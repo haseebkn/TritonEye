@@ -116,6 +116,9 @@ private evidence. The saved run ID is
 
 ## Before using imagery
 
+[Phase 3](PHASE3.md) records the navigation refinement, split checks and
+bounded review completed after this initial screen.
+
 Check the [one-second MSM123 navigation archive](https://doi.org/10.1594/PANGAEA.967498)
 for the VV/VH interval first. Verify clock alignment, the native image-row
 time and motion. Check the scene against split and exposure records before

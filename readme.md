@@ -28,9 +28,14 @@ replay. The [first screen](docs/evidence/public_navigation_20261211.json)
 compared 14,078 navigation fixes from three voyages with 792 unique
 Sentinel-1 slices. Nine distinct acquisitions cover estimated ship positions
 in the study area. Only one uses the detector's VV/VH polarization.
-Pixel coverage and ship identity remain unverified. Run
-`python -m agents.public_navigation` for a fresh checkout or follow
+Run `python -m agents.public_navigation` for a fresh checkout or follow
 the Phase 2 guide to verify the saved inputs offline.
+
+[Phase 3](docs/PHASE3.md) checks those nine acquisitions against one-second
+navigation. A bounded [radar review](docs/evidence/navigation_review_20261212.json)
+found one bright return in both VV and VH about 330 m from the estimated
+position. The vessel identity remains unconfirmed. The eight HH/HV cases
+remain separate. No training or evaluation labels were added.
 
 ### Watch the 2½-minute walkthrough
 

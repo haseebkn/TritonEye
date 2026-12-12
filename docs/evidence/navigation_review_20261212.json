@@ -1,0 +1,106 @@
+{
+  "detector_run": false,
+  "evaluation_approved": false,
+  "hh_hv": {
+    "by_platform": {
+      "S1A": 7,
+      "S1C": 1
+    },
+    "by_voyage": {
+      "M212": 2,
+      "M213": 1,
+      "MSM123": 5
+    },
+    "candidates": 8,
+    "detector_eligible": 0,
+    "native_groups": 8,
+    "prior_roi_conflicts": 1,
+    "same_ship_voyage_groups": [
+      [
+        "MSM123"
+      ],
+      [
+        "M212",
+        "M213"
+      ]
+    ],
+    "status": "hh_hv_catalogue_only",
+    "transfer_compatibility_established": false
+  },
+  "identity_verified": false,
+  "independent_review": false,
+  "input_run": "84d4b9573b6e84e5fcabafa9e7f6c83ce5a273c039f970cb7a93bd1af49868e6",
+  "labels_admitted": 0,
+  "navigation_roi_pairs_within_guard": 1,
+  "private_evidence_sha256": "9b10a260d9e0e26cc572df852fe52099e367d3ea3aed8736e0ae5e55faf4e079",
+  "protocol_sha256": "3af20d7e2f2630cc2f3430ca7aeaa477d23c611f9bff2d3be9c9361319a01dc4",
+  "schema": "tritoneye.navigation_review.v1",
+  "status": "development_screen_only",
+  "training_approved": false,
+  "vv_vh": {
+    "measurements_sha256": {
+      "VH": "e166116d51452b018718d79f80b762ebc6fc19d0fa6adf47692b00c40c778244",
+      "VV": "6785bd2af78529ade07ad87abffd478f95560cc63a6ef5def786fb590fb8d585"
+    },
+    "screen": {
+      "invalid_by_band": {
+        "VH": 0,
+        "VV": 0
+      },
+      "outcome": "single_candidate_unverified",
+      "oversize_or_clipped_components": 0,
+      "peaks_in_window": 1,
+      "peaks_near_navigation": 1,
+      "search_pixels": 17663,
+      "valid_pixels_both": 65536,
+      "valid_search_pixels_both": 17663,
+      "valid_support": true,
+      "window_pixels": 65536
+    },
+    "single_peak_diagnostics": {
+      "grid_minus_line_ms": 0.174,
+      "grid_minus_navigation_ms": -49.44,
+      "motion_compensated": false,
+      "nominal_offset_nearest_10m": 330.0
+    },
+    "water": {
+      "coastal_buffer_m": 300.0,
+      "coastal_policy_version": "open_water_v2",
+      "fixed_installations_screened": 2,
+      "fixed_reference_clear": true,
+      "infrastructure_radius_m": 500.0,
+      "infrastructure_sha256": "0a174db5df46cc6d7b84fba080c520c05306cc81f167e653a3e14ee7eb86e9f5",
+      "limitations": "Reference-relative offshore screen only. No local visual check, contemporaneous waterline or ice assessment. Fixed installation list is provisional and excludes mobile facilities.",
+      "local_controls": 0,
+      "operational_alert": false,
+      "physical_surface": "water",
+      "radius_m": 15000,
+      "reason": "open_water",
+      "shoreline": {
+        "licence": "ODbL, \u00a9 OpenStreetMap contributors",
+        "method": "minimum WGS84 clearance bound over all land envelopes",
+        "polygons_checked": 871125,
+        "prj_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+        "shp_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+        "snapshot_utc": "2026-08-24T00:00:00Z",
+        "source": "https://osmdata.openstreetmap.de/data/land-polygons.html"
+      },
+      "shoreline_controls_sha256": "f8ca9ef3ae75cd1c858051be7b9b04d97b18fe72d593fd59319976409481e622",
+      "water_eligible": true,
+      "window_shore_clearance_lower_bound_m": 203744
+    },
+    "window_plan": {
+      "block_height": 1024,
+      "block_width": 1024,
+      "full_scene_intersects_held_out_scene": true,
+      "minimum_separation_km_floor": 187,
+      "read_envelope_m": 15000,
+      "review_envelope_m": 5000,
+      "review_size_pixels": 256,
+      "status": "bounded_metadata_only",
+      "tiles_per_band": 1,
+      "training_approved": false
+    }
+  },
+  "windows_read": 1
+}
