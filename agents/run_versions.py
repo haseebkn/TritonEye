@@ -1,27 +1,18 @@
 """Content identities used to decide whether an acquisition needs re-evaluation."""
 
-import hashlib
-import json
-import subprocess
 import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+from subprocess import CalledProcessError, run
 from typing import Any
 
 import yaml
 
-from agents.acquisition import acquisition_start
+from agents.acquisition import acquisition_start, catalogue_digest
+from agents.artifacts import digest as digest
 from agents.artifacts import sha256_file
 from agents.landmask import SOURCES
-from agents.scene_watch import ais_rows_near
-
-
-def digest(value: Any) -> str:
-    return hashlib.sha256(
-        json.dumps(
-            value, sort_keys=True, separators=(",", ":"), allow_nan=False
-        ).encode()
-    ).hexdigest()
+from agents.scene_watch import read_ais_window
 
 
 def hash_paths(paths: list[Path], root: Path) -> dict[str, str]:
@@ -82,14 +73,14 @@ def processing_versions(
         except PackageNotFoundError:
             software[name] = "unavailable"
     try:
-        commit = subprocess.run(
+        commit = run(
             ["git", "rev-parse", "HEAD"],
             cwd=root,
             capture_output=True,
             text=True,
             check=True,
         ).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
+    except (OSError, CalledProcessError):
         commit = None
     return {
         "git_commit": commit,
@@ -127,20 +118,25 @@ def processing_versions(
 
 
 def acquisition_versions(
-    processing: dict[str, Any], product: dict[str, Any], archive_dir: str
+    processing: dict[str, Any],
+    product: dict[str, Any],
+    archive_dir: str,
+    *,
+    assessment: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    rows = ais_rows_near(archive_dir, acquisition_start(product))
+    # Use exactly the rows behind the precheck. Only the selected product
+    # needs a fresh archive read before freezing the inputs.
+    if assessment is not None and "ais_window_sha256" in assessment:
+        fingerprint = assessment["ais_window_sha256"]
+        count = assessment["ais_observations"] or 0
+    else:
+        window = read_ais_window(archive_dir, acquisition_start(product))
+        fingerprint = window.fingerprint()
+        count = len(window.rows)
     dataset = {
-        "catalogue_sha256": digest(
-            {
-                key: product.get(key)
-                for key in ("Id", "Name", "ContentDate", "GeoFootprint", "Checksum")
-            }
-        ),
-        "ais_window_sha256": digest(
-            sorted(rows, key=lambda row: json.dumps(row, sort_keys=True))
-        ),
-        "ais_window_rows": len(rows),
+        "catalogue_sha256": catalogue_digest(product),
+        "ais_window_sha256": fingerprint,
+        "ais_window_rows": count,
     }
     # The commit is recorded for navigation; actual source hashes determine
     # identity, so committing unchanged content does not invalidate a result.

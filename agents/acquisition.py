@@ -2,14 +2,22 @@
 
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any
 from uuid import UUID
 
-from shapely.errors import GEOSException
-from shapely.geometry import shape
-
 from agents.ais_validation import parse_utc
+from agents.artifacts import digest
+
+
+def catalogue_digest(product: dict[str, Any]) -> str:
+    """Tie discovery, retry and the live download to identical metadata."""
+    return digest(
+        {
+            key: product.get(key)
+            for key in ("Id", "Name", "ContentDate", "GeoFootprint", "Checksum")
+        }
+    )
 
 
 def acquisition_start(product: dict[str, Any]) -> str | None:
@@ -19,6 +27,9 @@ def acquisition_start(product: dict[str, Any]) -> str | None:
 
 
 def _complete_footprint(footprint: Any) -> bool:
+    from shapely.errors import GEOSException
+    from shapely.geometry import shape
+
     if not isinstance(footprint, dict) or footprint.get("type") not in (
         "Polygon",
         "MultiPolygon",
@@ -39,7 +50,11 @@ def _complete_footprint(footprint: Any) -> bool:
         return False
 
 
-def unique_acquisitions(products: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+def unique_acquisitions(
+    products: Sequence[dict[str, Any]],
+    *,
+    footprint_validator: Callable[[Any], bool] = _complete_footprint,
+) -> list[dict[str, Any]]:
     """Count physical slices once, without substituting their selected UUID.
 
     Original/COG and reprocessed catalogue variants have different CRCs/UUIDs.
@@ -60,7 +75,7 @@ def unique_acquisitions(products: Sequence[dict[str, Any]]) -> list[dict[str, An
         start, end = parse_utc(dates.get("Start")), parse_utc(dates.get("End"))
         footprint = p.get("GeoFootprint")
         key: tuple[str, ...] = ("uuid", identity)
-        if match and start and end and start < end and _complete_footprint(footprint):
+        if match and start and end and start < end and footprint_validator(footprint):
             key = (
                 "slice",
                 match.group(1),

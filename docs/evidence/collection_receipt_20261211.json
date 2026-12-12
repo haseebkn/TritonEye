@@ -1,0 +1,61 @@
+{
+  "reservation_version": "0.1.0",
+  "scope": "Cached IW HH/HV same-orbit groups covering target cell corners.",
+  "limits": "Counts span each inclusive collection window. Heartbeats do not establish AIS completeness. No pixel checks, product admission, labels or scores.",
+  "minimum_speed_knots": 1,
+  "training_approved": false,
+  "ignore_for_accuracy": true,
+  "windows": [
+    {
+      "reservation": "targeted_v010_01",
+      "collection_start_utc": "2026-10-17T09:25:43+00:00",
+      "collection_end_utc": "2026-10-17T10:36:50+00:00",
+      "planned_native_group": "S1C_009923_013C84",
+      "cached_candidate_groups": [
+        "S1C_009923_013C84"
+      ],
+      "status": "group_match_only",
+      "window_reports": 448,
+      "cell_reports": 3,
+      "cell_distinct_id_count": 2,
+      "cell_moving_reports": 0,
+      "cell_unknown_speed_reports": 0,
+      "connected_heartbeats": 71,
+      "max_heartbeat_gap_seconds_including_edges": 60.06
+    },
+    {
+      "reservation": "targeted_v010_02",
+      "collection_start_utc": "2026-10-18T09:20:59+00:00",
+      "collection_end_utc": "2026-10-18T10:28:48+00:00",
+      "planned_native_group": "S1D_005068_009965",
+      "cached_candidate_groups": [
+        "S1D_005068_009965"
+      ],
+      "status": "group_match_only",
+      "window_reports": 488,
+      "cell_reports": 74,
+      "cell_distinct_id_count": 6,
+      "cell_moving_reports": 0,
+      "cell_unknown_speed_reports": 0,
+      "connected_heartbeats": 67,
+      "max_heartbeat_gap_seconds_including_edges": 60.09
+    },
+    {
+      "reservation": "targeted_v010_03",
+      "collection_start_utc": "2026-10-20T09:04:37+00:00",
+      "collection_end_utc": "2026-10-20T10:12:32+00:00",
+      "planned_native_group": "S1D_005097_009A65",
+      "cached_candidate_groups": [
+        "S1D_005097_009A62"
+      ],
+      "status": "held_datatake_mismatch",
+      "window_reports": 511,
+      "cell_reports": 0,
+      "cell_distinct_id_count": 0,
+      "cell_moving_reports": 0,
+      "cell_unknown_speed_reports": 0,
+      "connected_heartbeats": 68,
+      "max_heartbeat_gap_seconds_including_edges": 60.04
+    }
+  ]
+}

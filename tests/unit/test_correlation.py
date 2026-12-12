@@ -4,6 +4,7 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Iterator, List, Optional, Tuple
+from unittest.mock import Mock
 
 import pytest
 
@@ -229,3 +230,74 @@ def test_competing_returns_remain_ambiguous(tmp_path: Path) -> None:
     assert targets.association_mmsi.notna().sum() == 1
     assert targets.review_required.all()
     assert not targets.operational_alert.any()
+
+
+@pytest.mark.parametrize("with_ais", [False, True])
+def test_geojson_round_trip_and_private_artifacts(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    with_ais: bool,
+) -> None:
+    """Read actual JSON values, without any type inference by a geospatial reader."""
+    from agents.correlation import correlation_agent as agent
+
+    det, ais = tmp_path / "detections.geojson", tmp_path / "ais.csv"
+    entries: List[Tuple[float, float, Optional[str]]] = [
+        (-52.0, 47.5, "water"),
+        (-52.3, 47.8, "water"),
+        (-52.2, 47.6, "coastal"),
+    ]
+    _write_detections(det, entries)
+    detections = json.loads(det.read_text(encoding="utf-8"))
+    for feature, (lon, lat, _) in zip(detections["features"], entries, strict=True):
+        feature["properties"].update(target_lon=lon, target_lat=lat)
+    det.write_text(json.dumps(detections), encoding="utf-8")
+    _write_empty_ais(ais)
+    if with_ais:
+        ais.write_text(
+            "mmsi,lat,lon,timestamp\n316000001,47.5,-52.0,2026-07-08T05:00:00Z\n"
+        )
+    targets = correlate_targets(
+        str(det), str(ais), "2026-07-08T05:00:00Z", ais_coverage="partial"
+    )
+    payload = {"detections_geojson": str(det), "ais_telemetry": str(ais)}
+    tracker = Mock()
+    monkeypatch.setattr(agent.RunTracker, "resume", Mock(return_value=tracker))
+    monkeypatch.setattr(agent, "correlate_targets", Mock(return_value=targets))
+    monkeypatch.setattr(sys, "argv", ["correlation", "--payload", json.dumps(payload)])
+    agent.main()
+    output = json.loads(capsys.readouterr().out)
+    tracker.log_metrics.assert_called_once()
+    tracker.log_artifact.assert_not_called()
+    assert output["correlation_summary"]["operational_alerts"] == 0
+    for key, expected in [
+        ("correlation_geojson", 3),
+        ("candidates_geojson", int(with_ais)),
+        ("coastal_research_geojson", 1),
+    ]:
+        collection = json.loads(Path(output[key]).read_text(encoding="utf-8"))
+        assert collection["type"] == "FeatureCollection"
+        features = collection["features"]
+        assert len(features) == expected
+        for feature in features:
+            props = feature["properties"]
+            assert props["operational_alert"] is False
+            assert isinstance(props["target_lat"], float)
+            assert isinstance(props["target_lon"], float)
+            for flag in (
+                "association_eligible",
+                "review_required",
+                "coastal_review_required",
+            ):
+                assert type(props[flag]) is bool
+            if with_ais and props["target_id"] == "TRITON-000":
+                assert props["candidate_mmsis"] == ["316000001"]
+                assert props["association_mmsi"] == "316000001"
+                assert 0 <= props["association_distance_m"] < 1
+                assert props["association_uncertainty_m"] == 100.0
+            else:
+                assert props["candidate_mmsis"] == []
+                assert props["association_mmsi"] is None
+                assert props["association_distance_m"] is None
+                assert props["association_uncertainty_m"] is None

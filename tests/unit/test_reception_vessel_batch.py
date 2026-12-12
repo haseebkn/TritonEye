@@ -181,13 +181,19 @@ def test_priority_is_frozen_and_whole_cell_and_envelope_roles_are_separate() -> 
     assert shortlist(report)[0]["id"] == "a"
 
 
-def test_historical_release_refuses_changed_overlap_implementation() -> None:
+def test_historical_release_refuses_changed_implementations() -> None:
     from agents.reception_vessel_batch import LOCK
 
     manifest = json.loads(checked(json.loads(LOCK.read_text())["manifest"]).read_text())
     assert manifest["labels_admitted"] == 0
+    changed = {
+        "agents/acquisition.py",
+        "agents/association.py",
+        "agents/overlap_audit.py",
+    }
+    assert changed <= {d["path"] for d in manifest["implementation_dependencies"]}
     for dependency in manifest["implementation_dependencies"]:
-        if dependency["path"] == "agents/overlap_audit.py":
+        if dependency["path"] in changed:
             with pytest.raises(ValueError, match="Source artifact hash/path mismatch"):
                 checked(dependency)
         else:

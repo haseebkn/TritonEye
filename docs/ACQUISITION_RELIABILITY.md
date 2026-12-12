@@ -50,6 +50,11 @@ recorder health, transition history and attempts.
 | processed | Pipeline completed with complete inference for the selected UUID |
 | measured | Evaluation explicitly scored, matching UUID, positive AIS denominator and finite recall in [0, 1] |
 | failed | Stage failure, identity mismatch or invalid claimed measurement |
+| resource_blocked | Insufficient storage. Retry after backoff without spending a failure attempt. |
+
+See [Phase 1 recovery](PHASE1.md) for single-product retry, byte-verified
+relocation, private outputs and detector cache behavior. HH/HV scenes now get a
+separate archive and overlap assessment. They remain ineligible for xView3.
 
 An evaluation with `scored: false` stays processed, retaining its reason.
 Measurement refers to observed-AIS-subset proximity recall, not independently

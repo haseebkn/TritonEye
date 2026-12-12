@@ -86,6 +86,8 @@ def inputs(root: Path) -> Path:
         transform=from_origin(-55.1, 49.3, 0.001, 0.001),
     ) as dst:
         dst.write(np.ones((100, 100), dtype="uint8"), 1)
+    vh = root / "vh.tif"
+    vh.write_bytes(raster.read_bytes())
     detections = {
         "type": "FeatureCollection",
         "features": [
@@ -103,7 +105,7 @@ def inputs(root: Path) -> Path:
         "sar_product_id": PRODUCT,
         "acquisition_time": "2026-09-27T21:30:23Z",
         "detections_geojson": str(root / "detections.geojson"),
-        "sar_bands": {"VV": str(raster)},
+        "sar_bands": {"VV": str(raster), "VH": str(vh)},
         "ais_telemetry": str(root / "ais.csv"),
         "spatial_bounds": {"ais_coverage": "none"},
         "mode": "mock",

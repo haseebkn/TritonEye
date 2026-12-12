@@ -429,9 +429,9 @@ def run_xview3_inference(
     This default backend needs calibrated sigma-nought and substantial compute.
     See EVALUATION.md for the current validation and resource limitations.
     """
+    from agents.inference_cache import detect_points, sample_pixel
     from agents.xview3_detector import (
         NOMINAL_HALF_EXTENT_PX,
-        XView3Detector,
         XView3Unavailable,
         dedupe_detections,
         resolve_weights,
@@ -451,34 +451,29 @@ def run_xview3_inference(
     threshold = detector_threshold(config, "xview3")
     overlap = int(config.get("tiling", {}).get("xview3_overlap", 128))
 
-    expected = config.get("model", {}).get("xview3_sha256")
-    if not expected or sha256_file(weights) != expected:
-        raise ValueError(
-            "xView3 weights SHA-256 mismatch or absent; "
-            "use the pinned reference artifact"
-        )
-    detector = XView3Detector(
-        weights, threshold=threshold, device=inf_cfg.get("device", "cuda")
+    raw, diagnostics = detect_points(
+        base_dir,
+        vv_path,
+        vh_path,
+        weights,
+        config.get("model", {}).get("xview3_sha256", ""),
+        threshold,
+        overlap,
+        inf_cfg.get("device", "cuda"),
     )
     print(
-        f"xView3 ensemble on {detector.device}, threshold {detector.threshold}",
+        f"xView3 ensemble on {diagnostics['compute_device']}, threshold {threshold}, "
+        f"cache hit: {diagnostics['cache_hit']}",
         file=sys.stderr,
     )
 
-    raw = list(detector.detect_scene(vv_path, vh_path, overlap=overlap, progress=True))
     kept = dedupe_detections(raw)
     if stats is not None:
         stats.update(
             {
-                "compute_device": detector.device,
-                "compute_precision": (
-                    "cuda_autocast_float16"
-                    if detector.device.startswith("cuda")
-                    else "float32"
-                ),
+                **diagnostics,
                 "raw_detections": len(raw),
                 "deduplicated_detections": len(kept),
-                **getattr(detector, "scene_stats", {}),
             }
         )
     print(
@@ -487,17 +482,19 @@ def run_xview3_inference(
     )
 
     half = NOMINAL_HALF_EXTENT_PX
-    boxes = [
-        (
-            d["col"] - half,
-            d["row"] - half,
-            d["col"] + half,
-            d["row"] + half,
-            d["score"],
-            UNKNOWN_CLASS_ID,
+    boxes = []
+    for point in kept:
+        row, col = sample_pixel(point)
+        boxes.append(
+            (
+                col - half,
+                row - half,
+                col + half,
+                row + half,
+                point["score"],
+                UNKNOWN_CLASS_ID,
+            )
         )
-        for d in kept
-    ]
 
     with rasterio.open(vv_path) as src:
         tiles = len(tile_origins(src.width, src.height, overlap))
@@ -735,20 +732,23 @@ def main() -> None:
                 if corner_rows
                 else (np.empty(0), np.empty(0))
             )
+            # xy uses the upper-left pixel convention. For xView3, georeference
+            # the centre of the exact sample used in the two-band nodata check.
+            # A display polygon's centroid can drift under nonlinear GCP warping.
+            rows = [(d[1] + d[3]) / 2 for d in final_detections]
+            cols = [(d[0] + d[2]) / 2 for d in final_detections]
+            if use_xview3:
+                rows = [round(r) + 0.5 for r in rows]
+                cols = [round(c) + 0.5 for c in cols]
+            points = geo.xy(rows, cols) if rows else (np.empty(0), np.empty(0))
 
     # Classify each detection against the coastline before features are built,
-    # so `surface` is available as a property. This runs on detection centroids
+    # so `surface` is available as a property. This runs on target points
     # rather than the raster: point-in-polygon over a few hundred points costs
     # milliseconds, where rasterising a coastline to a 25000x16000 scene grid
     # would cost hundreds of MB. See agents/landmask.py.
-    centroid_lons = [
-        float(np.mean([lons[idx * 4 + k] for k in range(4)]))
-        for idx in range(len(final_detections))
-    ]
-    centroid_lats = [
-        float(np.mean([lats[idx * 4 + k] for k in range(4)]))
-        for idx in range(len(final_detections))
-    ]
+    centroid_lons = [float(v) for v in points[0]]
+    centroid_lats = [float(v) for v in points[1]]
     surfaces, shore_dist, landmask_meta = classify_surfaces(
         centroid_lons, centroid_lats, scene_bounds, base_dir, config
     )
@@ -774,6 +774,8 @@ def main() -> None:
 
         properties = {
             "target_id": f"TRITON-{idx:03d}",
+            "target_lon": centroid_lons[idx],
+            "target_lat": centroid_lats[idx],
             "class_id": UNKNOWN_CLASS_ID,
             "class_name": "unknown",
             "confidence": float(score),  # retain precision for operating-point replay
@@ -868,7 +870,8 @@ def main() -> None:
             "VV": os.path.getsize(vv_path),
             "VH": os.path.getsize(vh_path),
         },
-        "input_sha256": {"VV": sha256_file(vv_path), "VH": sha256_file(vh_path)},
+        "input_sha256": scene_stats.get("input_sha256")
+        or {"VV": sha256_file(vv_path), "VH": sha256_file(vh_path)},
         "inference_seconds": round(inference_seconds, 2),
         "in_region_detections": len(features),
         "outside_region_detections": len(outside_features),
@@ -918,8 +921,8 @@ def main() -> None:
                 "tiles_processed": tiles_processed,
             }
         )
-        tracker.log_artifact(geojson_path, "detections")
-        tracker.log_artifact(str(mission_dir / "processing.json"), "provenance")
+        # Per-target coordinates and local paths stay in the private mission.
+        # The report stage publishes the allowlisted aggregate artifact.
         if not is_mock_mode:
             tracker.register_detector(
                 resolved_weights,

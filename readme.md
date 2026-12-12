@@ -13,6 +13,25 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Collection update · 11 December 2026
+
+The [Phase 1 implementation guide](docs/PHASE1.md) covers archive checks,
+recovery, private mission outputs and replay. The [open data guide](docs/OPEN_DATA.md)
+lists self-service alternatives to access requests. The three
+[October collection windows](docs/evidence/collection_receipt_20261211.json)
+yielded 3, 74 and 0 reports in their chosen cells. None met the 1-knot
+movement rule. The third datatake remains on hold. These are collection
+diagnostics and provide no additional accuracy measurements.
+
+[Phase 2](docs/PHASE2.md) adds public navigation collection and offline
+replay. The [first screen](docs/evidence/public_navigation_20261211.json)
+compared 14,078 navigation fixes from three voyages with 792 unique
+Sentinel-1 slices. Nine distinct acquisitions cover estimated ship positions
+in the study area. Only one uses the detector's VV/VH polarization.
+Pixel coverage and ship identity remain unverified. Run
+`python -m agents.public_navigation` for a fresh checkout or follow
+the Phase 2 guide to verify the saved inputs offline.
+
 ### Watch the 2½-minute walkthrough
 
 https://github.com/user-attachments/assets/73c81c39-3201-4a9f-98bf-ec93632ff434
@@ -31,7 +50,7 @@ modified Copernicus Sentinel data (2026); saved shoreline policy derives from
 © OpenStreetMap contributors, ODbL. No AIS tracks or restricted Kaggle chips
 are included.
 
-## Current status — 15 October 2026
+## Historical baseline - 15 October 2026
 
 Engineering baseline: `259d592` ([PR #44](https://github.com/haseebkn/TritonEye/pull/44)).
 [Main CI passed](https://github.com/haseebkn/TritonEye/actions/runs/38810857035):

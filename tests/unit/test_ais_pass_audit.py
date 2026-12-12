@@ -264,15 +264,21 @@ def test_recorder_records_actual_binary_confirmation_and_compression(
     assert not list(tmp_path.glob("ais_stream_*.csv"))
 
 
-def test_historical_neighbour_release_refuses_changed_overlap_implementation() -> None:
+def test_historical_neighbour_release_refuses_changed_implementations() -> None:
     from agents.neighbour_vessel_batch import LOCK
 
     manifest = json.loads(checked(json.loads(LOCK.read_text())["manifest"]).read_text())
     assert manifest["labels_admitted"] == 0
+    changed = {
+        "agents/acquisition.py",
+        "agents/association.py",
+        "agents/overlap_audit.py",
+    }
+    assert changed <= {d["path"] for d in manifest["implementation_dependencies"]}
     for reference in (
         list(manifest["inputs"].values()) + manifest["implementation_dependencies"]
     ):
-        if reference["path"] == "agents/overlap_audit.py":
+        if reference["path"] in changed:
             with pytest.raises(ValueError, match="Source artifact hash/path mismatch"):
                 checked(reference)
         else:

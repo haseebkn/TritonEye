@@ -17,12 +17,14 @@ from agents.coastal_policy import annotations
 from agents.correlation.correlation_agent import (
     correlate_targets,
     summarize_correlation,
+    write_targets,
 )
-from agents.evaluate.evaluate_agent import evaluate, swath_hull, valid_sar_points
+from agents.evaluate.evaluate_agent import evaluate, swath_hull
 from agents.inference.inference_agent import classify_surfaces, load_yaml_config
 from agents.nl_benchmark import require_development_scene
 from agents.report.report_agent import build_html_report
 from agents.run_versions import digest
+from agents.sar_support import detection_point, joint_sar_points
 
 
 def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
@@ -96,8 +98,13 @@ def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
             detections["acquisition_group"] = native_acquisition_group(native_name)
         from shapely.geometry import shape
 
-        centres = [shape(f["geometry"]).centroid for f in detections["features"]]
-        vv = payload["sar_bands"]["VV"]
+        centres = [
+            detection_point(shape(f["geometry"]), f.get("properties") or {})
+            for f in detections["features"]
+        ]
+        bands = payload["sar_bands"]
+        vv = bands["VV"]
+        valid = joint_sar_points(bands, centres)
         footprint = swath_hull(vv)
         surfaces, distances, metadata = classify_surfaces(
             [p.x for p in centres],
@@ -119,7 +126,6 @@ def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
                     bool(infrastructure[i]) if surfaces is not None else False,
                 )
             )
-        valid = valid_sar_points(vv, centres)
         detections["features"] = [
             f for f, keep in zip(detections["features"], valid) if keep
         ]
@@ -134,7 +140,7 @@ def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
             controls_path = registry_path.parent / collection["path"]
             controls = json.loads(controls_path.read_text(encoding="utf-8"))
             checks = controls["features"]
-            imaged = valid_sar_points(vv, [shape(f["geometry"]) for f in checks])
+            imaged = joint_sar_points(bands, [shape(f["geometry"]) for f in checks])
             coverage.append(
                 {
                     "location": collection["location"],
@@ -166,7 +172,7 @@ def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
         )
         if labels is not None:
             label_centres = [shape(f["geometry"]).centroid for f in labels["features"]]
-            if not all(valid_sar_points(vv, label_centres)):
+            if not all(joint_sar_points(bands, label_centres)):
                 raise ValueError("Benchmark labels outside valid SAR pixels")
             label_surfaces, label_distances, label_metadata = classify_surfaces(
                 [p.x for p in label_centres],
@@ -207,13 +213,16 @@ def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
             payload["acquisition_time"],
             ais_coverage=payload["spatial_bounds"].get("ais_coverage", "unknown"),
             analysis_region=payload["spatial_bounds"].get("analysis_region"),
+            sar_bands=bands,
         )
-        targets.to_file(directory / "correlation.geojson", driver="GeoJSON")
-        targets.loc[targets.coastal_review_required.astype(bool)].to_file(
-            directory / "coastal_research.geojson", driver="GeoJSON"
+        write_targets(directory / "correlation.geojson", targets)
+        write_targets(
+            directory / "coastal_research.geojson",
+            targets.loc[targets.coastal_review_required],
         )
-        targets.loc[targets.association_eligible.astype(bool)].to_file(
-            directory / "open_water_research.geojson", driver="GeoJSON"
+        write_targets(
+            directory / "open_water_research.geojson",
+            targets.loc[targets.association_eligible],
         )
         payload["evaluation"] = evaluation
         payload["correlation_summary"] = summarize_correlation(targets)
@@ -251,6 +260,7 @@ def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
                 Path(__file__).with_name("coastal_policy.py"),
                 Path(__file__).with_name("coastal_benchmark.py"),
                 Path(__file__).with_name("landmask.py"),
+                Path(__file__).with_name("sar_support.py"),
             )
         },
         "status": (

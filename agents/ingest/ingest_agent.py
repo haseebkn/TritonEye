@@ -6,7 +6,6 @@ Supports a deterministic mock mode for offline testing and pipeline validation.
 """
 
 import csv
-import glob
 import json
 import math
 import os
@@ -24,6 +23,13 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 from agents.ais_recorder import CSV_HEADER
 from agents.ais_validation import course_deg, parse_utc, speed_knots, utc_string
 from agents.artifacts import mission_directory, write_json
+from agents.ingest.storage import (
+    STORAGE_BLOCKED_EXIT,
+    check_download_space,
+    extract_download,
+    is_storage_error,
+    write_download,
+)
 from agents.region import REGION_NAME, contains_points, load_region, validate_aoi
 
 # Third-party imports (handled gracefully if missing during bootstrap checks)
@@ -402,9 +408,16 @@ def _filter_ais_file(
         print(f"Wrote {len(renamed_df)} AIS records to {output_path}", file=sys.stderr)
         return True
 
-    except Exception as e:
-        print(f"Error filtering {ais_file_path}: {e}", file=sys.stderr)
-        return False
+    except (ValueError, OSError) as exc:
+        if is_storage_error(exc):
+            raise
+        raise AISArchiveError(
+            f"Could not filter AIS archive {ais_file_path}: {exc}"
+        ) from exc
+
+
+class AISArchiveError(RuntimeError):
+    """The archive could not be read or parsed. No coverage claim is possible."""
 
 
 def filter_ais_stream_archive(
@@ -433,21 +446,29 @@ def filter_ais_stream_archive(
 
     import tempfile
 
-    sources = [
-        path
-        for date_str in sorted(candidate_dates)
-        for path in sorted(
-            glob.glob(os.path.join(archive_dir, f"ais_stream_{date_str}*.csv"))
+    # glob() suppresses directory errors. A missing archive is a legitimate
+    # unobserved window, but a permission failure must not masquerade as one.
+    try:
+        prefixes = tuple(f"ais_stream_{date}" for date in candidate_dates)
+        sources = sorted(
+            str(path)
+            for path in Path(archive_dir).iterdir()
+            if path.name.startswith(prefixes) and path.suffix.lower() == ".csv"
         )
-    ]
+    except FileNotFoundError:
+        sources = []
+    except OSError as exc:
+        if is_storage_error(exc):
+            raise
+        raise AISArchiveError(f"Cannot list AIS archive {archive_dir}: {exc}") from exc
     if Path(output_path).resolve() in {Path(source).resolve() for source in sources}:
         raise ValueError("Filtered output must not overwrite a source AIS archive")
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=Path(output_path).parent, suffix=".csv.tmp")
-    with os.fdopen(fd, "w", newline="", encoding="utf-8") as stream:
-        csv.writer(stream).writerow(CSV_HEADER)
     matched_any = False
     try:
+        with os.fdopen(fd, "w", newline="", encoding="utf-8") as stream:
+            csv.writer(stream).writerow(CSV_HEADER)
         for day_file in sources:
             if _filter_ais_file(
                 day_file, acquisition_time_str, bbox, temporary, _NORMALIZED_COLUMNS
@@ -573,7 +594,7 @@ def query_copernicus_data(
     poly = shapely.geometry.shape(geom)
     footprint = poly.wkt
 
-    from agents.acquisition import product_id
+    from agents.acquisition import catalogue_digest, product_id
 
     selected_id = product_id(target_product_id) if target_product_id else ""
 
@@ -644,6 +665,9 @@ def query_copernicus_data(
     product = products[0]
     if selected_id and product_id(product["Id"]) != selected_id:
         raise ValueError("Catalogue returned a different satellite product ID")
+    expected_catalogue = os.getenv("TRITONEYE_CATALOGUE_SHA256")
+    if expected_catalogue and catalogue_digest(product) != expected_catalogue:
+        raise ValueError("Catalogue metadata changed after acquisition selection")
     product_uuid = product_id(product["Id"])
     product_name = product["Name"]
     start_time_str = product["ContentDate"]["Start"]
@@ -701,6 +725,7 @@ def query_copernicus_data(
             )
         download_url = f"https://download.dataspace.copernicus.eu/odata/v1/Products({product_uuid})/$value"
 
+        catalogue_size = check_download_space(output_dir, product.get("ContentLength"))
         print(f"Downloading product {product_name}...", file=sys.stderr)
         fd, temp_zip_path = tempfile.mkstemp(suffix=".zip.part", dir=output_dir)
         os.close(fd)
@@ -710,33 +735,19 @@ def query_copernicus_data(
                 download_url, headers=headers, stream=True, timeout=120
             ) as r:
                 r.raise_for_status()
-                bytes_received = 0
-                with open(temp_zip_path, "wb") as f:
-                    for chunk in r.iter_content(chunk_size=8192):
-                        if chunk:
-                            f.write(chunk)
-                            bytes_received += len(chunk)
-                declared_length = r.headers.get("Content-Length")
-                if declared_length and bytes_received != int(declared_length):
-                    raise RuntimeError("Incomplete satellite product download")
+                write_download(
+                    Path(temp_zip_path),
+                    r.iter_content(chunk_size=65536),
+                    r.headers.get("Content-Length"),
+                    catalogue_size,
+                )
 
             print(f"Extracting product to {output_dir}...", file=sys.stderr)
             with tempfile.TemporaryDirectory(
                 prefix="safe_extract_", dir=output_dir
             ) as staging:
                 with zipfile.ZipFile(temp_zip_path, "r") as zip_ref:
-                    for member in zip_ref.infolist():
-                        target = (Path(staging) / member.filename).resolve()
-                        if (
-                            not target.is_relative_to(Path(staging).resolve())
-                            or "\\" in member.filename
-                        ):
-                            raise RuntimeError(
-                                "Unsafe path in satellite product archive"
-                            )
-                    # extractall verifies member CRC while writing. A partial
-                    # extraction never becomes the accepted cache directory.
-                    zip_ref.extractall(staging)
+                    extract_download(zip_ref, Path(staging))
                 extracted = Path(staging) / safe_name
                 if not (extracted / "manifest.safe").is_file():
                     raise RuntimeError(
@@ -894,15 +905,13 @@ def main() -> None:
     else:
         aoi_path = os.path.join(base_dir, "configs", "aois", DEFAULT_AOI)
 
-    # Ensure raw output dir exists
-    os.makedirs(output_dir, exist_ok=True)
-
     # 2. Check credentials & mock flag
     mock_flag = os.getenv("MOCK_INGEST", "false").lower() == "true"
     user = os.getenv("COPERNICUS_USER", "")
     password = os.getenv("COPERNICUS_PASS", "")
 
     try:
+        os.makedirs(output_dir, exist_ok=True)
         if aoi_override and os.path.basename(aoi_override) != aoi_override:
             raise ValueError("AOI_NAME must be a filename under configs/aois")
         aoi_data = load_aoi(aoi_path)
@@ -985,6 +994,14 @@ def main() -> None:
         print(json.dumps(result, indent=2))
 
     except Exception as err:
+        if is_storage_error(err):
+            error_payload = {
+                "status": "resource_blocked",
+                "resource": "disk_space",
+                "error": str(err),
+            }
+            print(json.dumps(error_payload), file=sys.stderr)
+            sys.exit(STORAGE_BLOCKED_EXIT)
         error_payload = {"status": "failed", "error": str(err)}
         print(json.dumps(error_payload), file=sys.stderr)
         sys.exit(1)

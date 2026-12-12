@@ -241,7 +241,7 @@ def test_empty_telemetry_has_zero_image_coverage_not_a_measurement(
     case = dataset["cases"][0]
     case["ais_records"] = []
     case["review"]["case_sha256"] = case_digest(case)
-    result = compare_bundle(dataset, artifact_root=tmp_path)
+    result = compare_bundle(dataset, artifact_root=tmp_path, private=True)
     row = result["validation_cases"][0]
     assert row["aligned_ais_in_roi"] == 0
     assert row["geometric"] is None
@@ -366,7 +366,7 @@ def test_catalogue_alias_preserves_native_polarization_stratum(
     case["name"] = case["name"].replace("_1SDV_", f"_{native_code}_")
     case["polarizations"] = declared
     case["review"]["case_sha256"] = case_digest(case)
-    result = compare_bundle(dataset, artifact_root=tmp_path)
+    result = compare_bundle(dataset, artifact_root=tmp_path, private=True)
     assert result["polarization_case_ids"]["/".join(declared).upper()] == [case["id"]]
     assert result["reviewed_validation_cases"] == 0
     assert result["validation_cases"][0]["geometric"] is None
@@ -561,8 +561,10 @@ def test_comparison_cli_persists_report_and_rejects_stale_review(
     assert report["learned_ranker"]["training_readiness"] is False
     assert report["reviewed_validation_cases"] == int(reviewed)
     row = report["validation_cases"][0]
-    assert row["candidate_pool"]["mmsis"] == ["316000001"]
-    assert row["candidate_pool"]["count"] == 1
+    assert report["export_scope"] == "aggregate"
+    assert row["candidate_pool"] == {"count": 1}
+    assert "assignments" not in row and "uncertainty_edges" not in row
+    assert "316000001" not in json.dumps(report)
     assert row["descriptive_assignments"] == {"geometric": 1, "uncertainty": 1}
     for method in ("geometric", "uncertainty"):
         if reviewed:
@@ -590,3 +592,50 @@ def test_comparison_cli_persists_report_and_rejects_stale_review(
         "Review refers to stale targets, telemetry or source bytes" in rejected.stderr
     )
     assert not rejected_path.exists()
+
+
+@pytest.mark.parametrize("reviewed", [False, True])
+def test_private_identity_details_never_reach_default_export(
+    tmp_path: Path, reviewed: bool
+) -> None:
+    dataset = bundle(tmp_path, reviewed=reviewed)
+    case = dataset["cases"][0]
+    dataset["dataset_version"] = "synthetic-316000001"
+    case["id"] = "track-316000001"
+    case["geographic_group"] = "private/location"
+    case["review"]["case_sha256"] = case_digest(case)
+    if reviewed:
+        dataset["review_history"][0].update(
+            case_id=case["id"], case_sha256=case_digest(case)
+        )
+    public = compare_bundle(dataset, artifact_root=tmp_path)
+    private = compare_bundle(dataset, artifact_root=tmp_path, private=True)
+    assert private["export_scope"] == "private"
+    detail = private["validation_cases"][0]
+    assert detail["candidate_pool"]["mmsis"] == ["316000001"]
+    assert detail["assignments"][0]["geometric_mmsi"] == "316000001"
+    assert detail["uncertainty_edges"]
+    text = json.dumps(public)
+    for excluded in ("316000001", "private/location", "mmsi", "lon", "lat"):
+        assert f'"{excluded}"' not in text
+    assert "316000001" not in text
+    assert public["dataset_version"] == "withheld"
+    assert public["polarization_case_ids"]["VV/VH"] == ["validation_0001"]
+    for field in ("geometric", "uncertainty", "descriptive_assignments"):
+        assert public["validation_cases"][0][field] == detail[field]
+    for field in ("error_rate_intervals", "paired_error_reduction_by_polarization"):
+        assert public[field] == private[field]
+
+
+@pytest.mark.parametrize("args", [["pilot"], ["compare", "--private"]])
+def test_private_exports_cannot_target_public_paths(
+    args: list[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from agents import association_study
+
+    monkeypatch.setattr(association_study, "REPO_ROOT", tmp_path)
+    target = tmp_path / "data" / ".." / "docs" / "evidence" / "must-not-exist.json"
+    monkeypatch.setattr(sys, "argv", ["study", *args, "--output", str(target)])
+    with pytest.raises(ValueError, match="Private AIS exports"):
+        association_study.main()
+    assert not target.exists()

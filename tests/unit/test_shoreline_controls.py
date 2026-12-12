@@ -108,7 +108,7 @@ def test_failed_controls_leave_production_targets_unassessable(
     )
     assert surfaces is None
     assert metadata["status"] == "unavailable"
-    assert water_eligible([WATER], str(tmp_path)) == 0
+    assert water_eligible([WATER], str(tmp_path)) is None
 
 
 def test_non_wgs84_controls_are_rejected(tmp_path: Path) -> None:
