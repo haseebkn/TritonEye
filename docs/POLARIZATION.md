@@ -9,6 +9,11 @@ tests whether native inputs work with the detector. The second identifies
 places and times where suitable radar coverage exists. Neither study
 added a verified vessel label.
 
+The [subsequent intake and validation](M184_VALIDATION.md) calibrated
+M184 and one central VV/VH window and screened the original development
+candidates for shoreline clutter. The catalogue and listing counts below
+describe the earlier discovery step.
+
 ## Native HH/HV replay
 
 The [development command](../agents/hh_hv_development.py) connects the

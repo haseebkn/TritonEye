@@ -1,0 +1,55 @@
+{
+  "accuracy_truth_admitted": false,
+  "operational_alerts": 0,
+  "predictions_sha256": "9070c71c015d36b5d2c39fa17c94f9ccfcf399a3eed2383b0a0f949d650ca403",
+  "promotion_eligible": false,
+  "results_sha256": "51a7905fd40dce151b24100a2f817534770d5a8c9afdd4be63f2d8a954c59eac",
+  "schema": "tritoneye.hh_hv_berth.v1",
+  "scope": "exposed_development",
+  "windows": {
+    "southwest_newfoundland_summer_coastal": {
+      "additional_review": 0,
+      "checked": 6,
+      "correlation": 0.8931,
+      "seasonal_review": 1,
+      "shift_xy": [
+        13,
+        0
+      ],
+      "status": "aligned"
+    },
+    "southwest_newfoundland_winter_coastal": {
+      "additional_review": 1,
+      "checked": 3,
+      "correlation": 0.8926,
+      "seasonal_review": 1,
+      "shift_xy": [
+        -13,
+        0
+      ],
+      "status": "aligned"
+    },
+    "st_lewis_shelf_summer_coastal": {
+      "additional_review": 0,
+      "checked": 0,
+      "correlation": 0.8796,
+      "seasonal_review": 0,
+      "shift_xy": [
+        1,
+        -1
+      ],
+      "status": "aligned"
+    },
+    "st_lewis_shelf_winter_coastal": {
+      "additional_review": 0,
+      "checked": 0,
+      "correlation": 0.8797,
+      "seasonal_review": 0,
+      "shift_xy": [
+        -1,
+        1
+      ],
+      "status": "aligned"
+    }
+  }
+}

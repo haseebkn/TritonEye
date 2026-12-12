@@ -14,6 +14,12 @@ additional VV/VH acquisition groups. Neither figure counts verified ships.
 The [navigation study](NAVIGATION_MOTION.md) reports a separate single-window
 motion correction and the remaining uncertainty about identity.
 
+The [next study](M184_VALIDATION.md) calibrated two new windows and
+compared a navigation prediction with HH/HV radar peaks. The separate
+[shoreline screen](HH_HV_SHORELINE.md) kept 142 of the original 2,845
+peaks. The [accuracy evaluation](HH_HV_METRICS.md) requires independent
+review of every validation window before it can report precision or recall.
+
 ## Engineering snapshot on 15 October 2026
 
 Engineering baseline: `259d5923ba233e3ba79fb8942e006d6937669ca2`

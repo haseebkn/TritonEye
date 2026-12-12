@@ -13,6 +13,9 @@ one-second navigation and inspected a single VV/VH window. The
 six HH/HV acquisition groups. This route has produced no AIS or labels.
 The [polarization study](POLARIZATION.md) checks additional VV/VH
 coverage and reports the results from Amundsen and Embed2Scale metadata.
+The [native intake and M184 check](M184_VALIDATION.md) then used two
+public Sentinel-1 products, a one-second voyage track and a station log.
+The station and track describe a single observation opportunity.
 
 ## Start with independent ship positions
 

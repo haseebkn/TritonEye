@@ -1,0 +1,89 @@
+{
+  "schema": "tritoneye.hh_hv_aids.v1",
+  "publisher": "Canadian Coast Guard, List of Lights, Buoys and Fog Signals, Newfoundland and Labrador Coast",
+  "accessed": "2026-12-12",
+  "sources": {
+    "burin_shelf": {
+      "url": "https://www.notmar.gc.ca/publications/list-lights/newfoundland/nl144-en",
+      "page_modified": "2026-11-26"
+    },
+    "cartwright_shelf": {
+      "url": "https://www.notmar.gc.ca/publications/list-lights/newfoundland/nl26999-en",
+      "page_modified": "2026-07-28"
+    },
+    "st_lewis_shelf": {
+      "url": "https://www.notmar.gc.ca/publications/list-lights/newfoundland/nl26999-en",
+      "page_modified": "2026-07-28"
+    },
+    "southwest_newfoundland": {
+      "url": "https://www.notmar.gc.ca/publications/list-lights/newfoundland/nl121-en",
+      "page_modified": "2026-11-26"
+    },
+    "argentia": {
+      "url": "https://www.notmar.gc.ca/publications/list-lights/newfoundland/nl144-en",
+      "page_modified": "2026-11-26",
+      "selection_bbox_wsen": [-54.075, 47.235, -53.91, 47.345]
+    }
+  },
+  "aids": [
+    {"site": "burin_shelf", "ll": "66.5", "id": "PR3", "kind": "buoy", "north": "47 02 00.4", "west": "055 07 16.8", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "67", "id": "LL67", "kind": "fixed_light", "north": "47 02 23.2", "west": "055 07 16.5", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "67.4", "id": "PB8", "kind": "buoy", "north": "47 02 29.4", "west": "055 09 21.6", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "67.5", "id": "PB10", "kind": "buoy", "north": "47 02 32.2", "west": "055 09 31.0", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "67.6", "id": "PB12", "kind": "buoy", "north": "47 02 31.0", "west": "055 09 44.2", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "67.7", "id": "LL67.7", "kind": "fixed_light", "north": "47 01 38.2", "west": "055 11 09.5", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "68", "id": "LL68", "kind": "fixed_light", "north": "47 00 14.7", "west": "055 09 05.2", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "68.5", "id": "PB4", "kind": "buoy", "north": "47 01 01.0", "west": "055 09 50.9", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "68.55", "id": "LL68.55", "kind": "fixed_light", "north": "47 01 53.1", "west": "055 10 20.2", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "69", "id": "LL69", "kind": "fixed_light", "north": "47 00 14.0", "west": "055 10 11.6", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "69.1", "id": "PU1", "kind": "buoy", "north": "47 00 11.4", "west": "055 09 59.4", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "69.2", "id": "PU2", "kind": "buoy", "north": "47 00 09.6", "west": "055 09 56.1", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "69.3", "id": "PU3", "kind": "buoy", "north": "47 00 10.1", "west": "055 09 52.3", "schedule": "year_round"},
+    {"site": "burin_shelf", "ll": "69.4", "id": "PU4", "kind": "buoy", "north": "47 00 09.7", "west": "055 09 52.5", "schedule": "year_round"},
+    {"site": "cartwright_shelf", "ll": "284.5", "id": "NC5", "kind": "buoy", "north": "53 42 10.0", "west": "057 02 07.0", "schedule": "seasonal"},
+    {"site": "cartwright_shelf", "ll": "284.51", "id": "LL284.51", "kind": "fixed_light", "north": "53 42 07.3", "west": "057 01 41.1", "schedule": "seasonal"},
+    {"site": "cartwright_shelf", "ll": "284.6", "id": "NC4", "kind": "buoy", "north": "53 43 00.4", "west": "057 01 35.8", "schedule": "seasonal"},
+    {"site": "cartwright_shelf", "ll": "284.71", "id": "NC6", "kind": "buoy", "north": "53 42 00.1", "west": "057 01 11.6", "schedule": "seasonal"},
+    {"site": "cartwright_shelf", "ll": "284.72", "id": "LL284.72", "kind": "fixed_light", "north": "53 42 11.0", "west": "057 01 16.5", "schedule": "seasonal"},
+    {"site": "st_lewis_shelf", "ll": "276.3", "id": "NF1", "kind": "buoy", "north": "52 21 37.2", "west": "055 41 49.6", "schedule": "seasonal"},
+    {"site": "st_lewis_shelf", "ll": "276.4", "id": "NF2", "kind": "buoy", "north": "52 21 35.7", "west": "055 41 41.4", "schedule": "seasonal"},
+    {"site": "st_lewis_shelf", "ll": "276.5", "id": "NF3", "kind": "buoy", "north": "52 21 55.0", "west": "055 41 04.5", "schedule": "seasonal"},
+    {"site": "southwest_newfoundland", "ll": "160", "id": "LL160", "kind": "fixed_light", "north": "47 33 57.0", "west": "059 07 24.6", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "160.1", "id": "QK2", "kind": "buoy", "north": "47 33 42.9", "west": "059 08 36.9", "schedule": "seasonal_in_place_year_round"},
+    {"site": "southwest_newfoundland", "ll": "160.2", "id": "QG1", "kind": "buoy", "north": "47 33 51.6", "west": "059 08 15.0", "schedule": "seasonal_in_place_year_round"},
+    {"site": "southwest_newfoundland", "ll": "160.3", "id": "QK4", "kind": "buoy", "north": "47 33 50.0", "west": "059 08 36.8", "schedule": "seasonal_in_place_year_round"},
+    {"site": "southwest_newfoundland", "ll": "160.7", "id": "LL160.7", "kind": "fixed_light", "north": "47 33 57.6", "west": "059 07 34.6", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "161", "id": "QP2", "kind": "buoy", "north": "47 34 23.8", "west": "059 07 32.1", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "162", "id": "LL162", "kind": "fixed_light", "north": "47 34 23.5", "west": "059 07 45.2", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "162.5", "id": "QP3", "kind": "buoy", "north": "47 34 25.2", "west": "059 07 46.8", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "163", "id": "LL163", "kind": "fixed_light", "north": "47 34 37.6", "west": "059 08 12.3", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "164", "id": "QP10", "kind": "buoy", "north": "47 34 39.0", "west": "059 08 14.8", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "165", "id": "QP12", "kind": "buoy", "north": "47 34 47.5", "west": "059 08 02.8", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "166", "id": "LL166", "kind": "fixed_light", "north": "47 34 45.9", "west": "059 08 33.0", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "167", "id": "LL167", "kind": "fixed_light", "north": "47 34 49.2", "west": "059 08 41.2", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "168", "id": "QP", "kind": "buoy", "north": "47 33 55.5", "west": "059 06 35.9", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "169", "id": "QP4", "kind": "buoy", "north": "47 34 27.5", "west": "059 07 41.7", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "170", "id": "LL170", "kind": "fixed_light", "north": "47 34 32.7", "west": "059 07 55.7", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "170.5", "id": "QP6", "kind": "buoy", "north": "47 34 31.8", "west": "059 07 56.0", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "171", "id": "QP7", "kind": "buoy", "north": "47 34 30.9", "west": "059 08 10.4", "schedule": "year_round"},
+    {"site": "southwest_newfoundland", "ll": "172", "id": "QP9", "kind": "buoy", "north": "47 34 34.8", "west": "059 08 22.0", "schedule": "year_round"},
+    {"site": "argentia", "ll": "16", "id": "LL16", "kind": "fixed_light", "north": "47 14 15.9", "west": "054 00 56.7", "schedule": "year_round"},
+    {"site": "argentia", "ll": "17", "id": "LL17", "kind": "fixed_light", "north": "47 14 50.2", "west": "053 57 51.3", "schedule": "year_round"},
+    {"site": "argentia", "ll": "18", "id": "LL18", "kind": "fixed_light", "north": "47 14 50.0", "west": "053 57 48.4", "schedule": "year_round"},
+    {"site": "argentia", "ll": "18.2", "id": "PX4", "kind": "buoy", "north": "47 14 55.1", "west": "053 58 00.0", "schedule": "year_round"},
+    {"site": "argentia", "ll": "18.4", "id": "LL18.4", "kind": "fixed_light", "north": "47 15 14.3", "west": "053 57 34.7", "schedule": "year_round"},
+    {"site": "argentia", "ll": "20", "id": "A2", "kind": "buoy", "north": "47 20 14.4", "west": "054 00 36.3", "schedule": "year_round"},
+    {"site": "argentia", "ll": "23", "id": "A4", "kind": "buoy", "north": "47 20 09.4", "west": "053 59 08.3", "schedule": "year_round"},
+    {"site": "argentia", "ll": "26", "id": "A6", "kind": "buoy", "north": "47 19 47.7", "west": "053 58 16.5", "schedule": "year_round"},
+    {"site": "argentia", "ll": "26.5", "id": "A8", "kind": "buoy", "north": "47 18 53.4", "west": "053 57 56.3", "schedule": "year_round"},
+    {"site": "argentia", "ll": "28", "id": "A10", "kind": "buoy", "north": "47 18 03.4", "west": "053 58 19.3", "schedule": "year_round"},
+    {"site": "argentia", "ll": "28.1", "id": "A13", "kind": "buoy", "north": "47 17 26.4", "west": "053 59 05.2", "schedule": "year_round"},
+    {"site": "argentia", "ll": "28.2", "id": "LL28.2", "kind": "fixed_light", "north": "47 17 52.2", "west": "053 58 57.8", "schedule": "year_round"},
+    {"site": "argentia", "ll": "28.3", "id": "A11", "kind": "buoy", "north": "47 17 41.4", "west": "053 58 33.5", "schedule": "year_round"},
+    {"site": "argentia", "ll": "29", "id": "LL29", "kind": "fixed_light", "north": "47 17 11.1", "west": "053 59 36.5", "schedule": "year_round"},
+    {"site": "argentia", "ll": "30", "id": "LL30", "kind": "fixed_light", "north": "47 17 06.0", "west": "053 59 44.5", "schedule": "year_round"},
+    {"site": "argentia", "ll": "36", "id": "AF2", "kind": "buoy", "north": "47 19 12.1", "west": "053 55 20.6", "schedule": "year_round"},
+    {"site": "argentia", "ll": "36.2", "id": "AF4", "kind": "buoy", "north": "47 19 11.4", "west": "053 55 17.9", "schedule": "year_round"},
+    {"site": "argentia", "ll": "36.3", "id": "AF5", "kind": "buoy", "north": "47 19 11.0", "west": "053 55 14.4", "schedule": "year_round"}
+  ]
+}

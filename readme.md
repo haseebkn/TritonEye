@@ -51,6 +51,28 @@ All 32 calibrated bands matched the reference rasters. The detector found
 unmeasured. The catalogue search found 48 additional VV/VH acquisitions
 across three survey sites, with no new verified vessel matches.
 
+[New imagery and independent checks](docs/M184_VALIDATION.md) cover two
+calibrated Sentinel-1 windows. One of eight HH/HV peaks was 52.6 m from
+the predicted position of RV METEOR during cruise M184. On the separate
+16-window development collection, [shoreline filtering](docs/HH_HV_SHORELINE.md)
+retained 142 of 2,845 peaks for review. [Precision and recall](docs/HH_HV_METRICS.md)
+remain unmeasured pending complete independent vessel labels.
+
+The [HH/HV harbour and offshore trial](docs/HH_HV_TRIAL.md) keeps a separate
+waterfront queue, tests seasonal change and adaptive background estimates,
+and flags sea clutter and charted aids. The [second blind AI review](docs/HH_HV_TRIAL.md#second-blind-review)
+located two vessel-like returns within three pixels of peaks in both the
+earlier and updated queues. A [multi-temporal harbour filter](docs/HH_HV_TRIAL.md#multi-temporal-harbour-suppression)
+set aside 3 of 71 harbour peaks with earlier coverage for separate review.
+These research outputs do not trigger alerts.
+
+[Phase 4](docs/PHASE4.md) compared 11 coastal windows at five sites.
+The possible vessel at Argentia had a nearby radar peak on two later dates.
+All three were 31–41 m from the charted position of buoy A10. The wider
+aid check flagged them for review without assigning an identity. The
+seasonal filter set aside three harbour peaks at Port aux Basques and
+three in the separate Burin training control.
+
 ### Watch the 2½-minute walkthrough
 
 https://github.com/user-attachments/assets/73c81c39-3201-4a9f-98bf-ec93632ff434

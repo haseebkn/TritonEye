@@ -1,0 +1,48 @@
+{
+  "accuracy_truth_admitted": false,
+  "argentia": {
+    "distance_m": 31.0,
+    "frozen_radius_m": 20.0,
+    "historical_position_verified": false,
+    "nearest_charted_aid": "A10",
+    "within_radius": false
+  },
+  "frozen_run": "b7d9d3d259805027df1baad4a21828d5dcb0bb5b25fa1e939cbecb7e58007c2d",
+  "identity_established": false,
+  "offshore": {
+    "comparison": {
+      "all_peaks": 13,
+      "decision": "unique_peak_in_gate",
+      "excluded_inside_primary": 0,
+      "nearest_open_water_m": 17.9,
+      "open_water_peaks": 13,
+      "open_water_peaks_by_radius_m": {
+        "100": 1,
+        "150": 3,
+        "250": 3,
+        "50": 1
+      },
+      "primary_radius_m": 100,
+      "unique_peak_offset": {
+        "change_m": 0.8,
+        "compensated_m": 17.9,
+        "sensitivity_m": {
+          "10": 17.6,
+          "2": 13.8,
+          "5": 17.9
+        },
+        "uncorrected_m": 17.1
+      }
+    },
+    "estimated_utc": "2022-08-30T09:32:20.308403Z",
+    "fix_count": 47,
+    "fixes_sha256": "eff0cd99a2c645c840af1beaa64b174fb94897f9e75ad4d0558d15f2b5396699",
+    "paired_peak_is_unique_in_primary_radius": true,
+    "track_selected_crop": true,
+    "track_sha256": "a59bdd641a5d18547db73e11ad261dc19da7c3c859494d4f95ab39e57ba740ba"
+  },
+  "operational_alerts": 0,
+  "review_comparison": "fdde228ee269b0346505baa2e9fbe5ccfadb47446f74ff88afdd8f5dc598fdfa",
+  "schema": "tritoneye.hh_hv_review_context.v1",
+  "status": "retrospective_context_only"
+}

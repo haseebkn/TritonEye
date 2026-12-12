@@ -98,14 +98,21 @@ def _closest(states: Vector, point: Vector, velocity: Vector) -> float:
     return (lo + hi) / 2
 
 
-def _geometry(orbit: Row, timing: Row) -> tuple[float, float, float]:
+_MSM123_CELL = tuple((y, x) for y in (10010, 12012) for x in (20512, 21794))
+Cell = tuple[tuple[int, int], ...]
+
+
+def _geometry(
+    orbit: Row, timing: Row, cell: Cell = _MSM123_CELL
+) -> tuple[float, float, float]:
     pts = orbit["points"]
-    if [(p[0], p[1]) for p in pts] != [
-        (y, x) for y in (10010, 12012) for x in (20512, 21794)
-    ]:
+    if len(cell) != 4 or tuple((p[0], p[1]) for p in pts) != cell:
         raise ValueError("Unexpected range grid")
-    u = (timing["pixel"] - 20512) / 1282
-    v = (timing["line"] - 10010) / 2002
+    (top, left), _, _, (bottom, right) = cell
+    if bottom <= top or right <= left or cell[1:3] != ((top, right), (bottom, left)):
+        raise ValueError("Unordered range grid")
+    u = (timing["pixel"] - left) / (right - left)
+    v = (timing["line"] - top) / (bottom - top)
     if not (0 <= u <= 1 and 0 <= v <= 1):
         raise ValueError("Position outside motion grid")
     delay, incidence, height = (_blend([p[i] for p in pts], u, v) for i in (2, 3, 4))
@@ -114,6 +121,21 @@ def _geometry(orbit: Row, timing: Row) -> tuple[float, float, float]:
 
 def predict(orbit: Row, timing: Row, annotation: Row, fixes: list[Row]) -> Row:
     """Frozen primary velocity half-window 5 s, with 2 s and 10 s sensitivity."""
+    return predict_cell(
+        orbit, timing, annotation, fixes, cell=_MSM123_CELL, direction="Ascending"
+    )
+
+
+def predict_cell(
+    orbit: Row,
+    timing: Row,
+    annotation: Row,
+    fixes: list[Row],
+    *,
+    cell: Cell,
+    direction: str,
+) -> Row:
+    """Use the declared local cell and pass, with increasing row time on both passes."""
     t = _time(timing["estimated_utc"])
     dt = float(annotation["timing"]["azimuthTimeInterval"])
     spacing = float(annotation["timing"]["azimuthPixelSpacing"])
@@ -127,10 +149,12 @@ def predict(orbit: Row, timing: Row, annotation: Row, fixes: list[Row]) -> Row:
         or np.any(np.abs(np.diff(states[:, 0]) - 10) > 0.001)
         or not 0.001 < dt < 0.002
         or spacing != 10
-        or orbit["pass"] != "Ascending"
+        or direction not in ("Ascending", "Descending")
+        or orbit["pass"] != direction
+        or not np.all(states[:, 6] * (1 if direction == "Ascending" else -1) > 0)
     ):
         raise ValueError("Unexpected state vector sampling or image geometry")
-    slant, angle, h = _geometry(orbit, timing)
+    slant, angle, h = _geometry(orbit, timing, cell)
     lon, lat = timing["lon"], timing["lat"]
     point = ecef(lon, lat, h)
     up = ecef(lon, lat, 1) - ecef(lon, lat)

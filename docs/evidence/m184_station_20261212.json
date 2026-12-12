@@ -1,0 +1,24 @@
+{
+  "additional_vessel_observations_counted": 0,
+  "distance_model": "great_circle_mean_radius",
+  "event": "DSOW5 Released",
+  "independent_position_source_established": false,
+  "labels_admitted": 0,
+  "location_run": "56c50d255b85bae82cf0ce61e1935e01d609653c3a1b404bc66347c5b3f0ffac",
+  "log_to_geolocated_peak_m": 46.6,
+  "log_to_navigation_m": 6.6,
+  "navigation_to_geolocated_peak_m": 52.6,
+  "near_track_component_pixels": 79,
+  "operational_alerts": 0,
+  "remaining_single_pixel_peaks": 7,
+  "report_url": "https://www.ldf.uni-hamburg.de/meteor/wochenberichte/wochenberichte-meteor/m181-m190/scr-m184.pdf#page=6",
+  "same_utc_minute": true,
+  "schema": "tritoneye.m184_station.v1",
+  "station": "M184_27-1",
+  "status": "retrospective_station_context_only",
+  "transcription_sha256": "beb79eb3813cd8332c2ae07dde521cd7ad0e3edbed9975b29078e6281c549e11",
+  "trigger_at_peak": [
+    "HH",
+    "HV"
+  ]
+}
