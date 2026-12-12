@@ -1,0 +1,587 @@
+{
+  "area_sha256": "9b7824ea2b84bf5e5182cc93cb47da82ca475fb27448e01813a318c2b54f7178",
+  "by_polarization": {
+    "HH/HV": {
+      "candidate_datatakes": 7,
+      "candidate_observations": 10,
+      "candidate_slices": 10,
+      "candidate_stems": 7,
+      "candidate_variant_stems": 3,
+      "direct_interior_datatakes": 6,
+      "direct_interior_slices": 8,
+      "exposure_checks": 8,
+      "full_scene_overlaps": 0,
+      "known_identity_matches": 0,
+      "new_direct_interior_datatakes": 6,
+      "new_robust_datatakes": 6,
+      "new_robust_datatakes_without_roi_conflict": 6,
+      "new_robust_stems": 6,
+      "phase2_candidate_datatake_overlap": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {
+        "direct_interior": 8,
+        "edge": 2
+      },
+      "variant_disagreement_stems": 0
+    },
+    "VV/VH": {
+      "candidate_datatakes": 0,
+      "candidate_observations": 0,
+      "candidate_slices": 0,
+      "candidate_stems": 0,
+      "candidate_variant_stems": 0,
+      "direct_interior_datatakes": 0,
+      "direct_interior_slices": 0,
+      "exposure_checks": 0,
+      "full_scene_overlaps": 0,
+      "known_identity_matches": 0,
+      "new_direct_interior_datatakes": 0,
+      "new_robust_datatakes": 0,
+      "new_robust_datatakes_without_roi_conflict": 0,
+      "new_robust_stems": 0,
+      "phase2_candidate_datatake_overlap": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {},
+      "variant_disagreement_stems": 0
+    },
+    "single": {
+      "candidate_datatakes": 0,
+      "candidate_observations": 0,
+      "candidate_slices": 0,
+      "candidate_stems": 0,
+      "candidate_variant_stems": 0,
+      "direct_interior_datatakes": 0,
+      "direct_interior_slices": 0,
+      "exposure_checks": 0,
+      "full_scene_overlaps": 0,
+      "known_identity_matches": 0,
+      "new_direct_interior_datatakes": 0,
+      "new_robust_datatakes": 0,
+      "new_robust_datatakes_without_roi_conflict": 0,
+      "new_robust_stems": 0,
+      "phase2_candidate_datatake_overlap": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {},
+      "variant_disagreement_stems": 0
+    }
+  },
+  "by_vessel_group": {
+    "Maria S. Merian": {
+      "candidate_datatakes": 4,
+      "candidate_observations": 4,
+      "candidate_slices": 4,
+      "candidate_stems": 4,
+      "candidate_variant_stems": 0,
+      "direct_interior_datatakes": 4,
+      "direct_interior_slices": 4,
+      "exposure_checks": 4,
+      "full_scene_overlaps": 0,
+      "known_identity_matches": 0,
+      "new_direct_interior_datatakes": 4,
+      "new_robust_datatakes": 4,
+      "new_robust_datatakes_without_roi_conflict": 4,
+      "new_robust_stems": 4,
+      "phase2_candidate_datatake_overlap": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {
+        "direct_interior": 4
+      },
+      "variant_disagreement_stems": 0,
+      "voyages": [
+        "MSM111",
+        "MSM120",
+        "MSM129_2"
+      ]
+    },
+    "Meteor": {
+      "candidate_datatakes": 3,
+      "candidate_observations": 6,
+      "candidate_slices": 6,
+      "candidate_stems": 3,
+      "candidate_variant_stems": 3,
+      "direct_interior_datatakes": 2,
+      "direct_interior_slices": 4,
+      "exposure_checks": 4,
+      "full_scene_overlaps": 0,
+      "known_identity_matches": 0,
+      "new_direct_interior_datatakes": 2,
+      "new_robust_datatakes": 2,
+      "new_robust_datatakes_without_roi_conflict": 2,
+      "new_robust_stems": 2,
+      "phase2_candidate_datatake_overlap": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {
+        "direct_interior": 4,
+        "edge": 2
+      },
+      "variant_disagreement_stems": 0,
+      "voyages": [
+        "M184"
+      ]
+    }
+  },
+  "catalogue_source": "bundle",
+  "classifier_scored": false,
+  "fix_time_allowance_seconds": 60,
+  "identity_verified": false,
+  "imagery_cleared": false,
+  "labels_admitted": 0,
+  "max_speed_m_s": 15.0,
+  "navigation_separation": {
+    "guard_m": 10000,
+    "new_vs_original": {
+      "pairs": 54,
+      "within_guard": 0
+    },
+    "within_new": {
+      "pairs": 15,
+      "within_guard": 1
+    }
+  },
+  "phase2_run": "147d2c1d1599f9822963ace28408355ee54447edaf91c793ff70f56763b92969",
+  "private_evidence_sha256": "5d94552a272faed1623e3815465fea7cd0cadab6d1e2c8d0cbe97d7fbd441e48",
+  "sample_stride_s": 60,
+  "satellite_source": "Copernicus Data Space Ecosystem Sentinel-1 IW GRDH",
+  "schema": "tritoneye.navigation_expansion.v1",
+  "search_margin_m": 15000,
+  "split_assigned": false,
+  "status": "metadata_only",
+  "totals": {
+    "aliases_removed": 269,
+    "archive_rows": 11296333,
+    "candidate_datatakes": 7,
+    "candidate_observations": 10,
+    "candidate_slices": 10,
+    "candidate_stems": 7,
+    "candidate_variant_stems": 3,
+    "catalogue_records": 940,
+    "datatakes": 71,
+    "direct_interior_datatakes": 6,
+    "direct_interior_slices": 8,
+    "exposure_checks": 8,
+    "fixes": 188258,
+    "fixes_in_region": 56505,
+    "full_scene_overlaps": 0,
+    "known_identity_matches": 0,
+    "new_direct_interior_datatakes": 6,
+    "new_robust_datatakes": 6,
+    "new_robust_datatakes_without_roi_conflict": 6,
+    "new_robust_stems": 6,
+    "phase2_candidate_datatake_overlap": 0,
+    "phase2_catalogue_datatake_overlap": 0,
+    "prior_roi_conflicts": 0,
+    "recheck_outcomes": {
+      "direct_interior": 8,
+      "edge": 2
+    },
+    "repeated_records": 0,
+    "slices": 671,
+    "variant_disagreement_stems": 0,
+    "variant_stems": 201
+  },
+  "training_approved": false,
+  "valid_pixels_verified": false,
+  "voyages": {
+    "M184": {
+      "aliases_removed": 0,
+      "archive_rows": 2929665,
+      "by_polarization": {
+        "HH/HV": {
+          "candidate_datatakes": 3,
+          "candidate_slices": 6,
+          "datatakes": 20,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 148,
+            "outside_region": 46,
+            "speed": 0
+          },
+          "interior": 4,
+          "possible_edge": 2,
+          "slices": 200,
+          "uncertain_edge": 0
+        },
+        "VV/VH": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 9,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 126,
+            "outside_region": 14,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 140,
+          "uncertain_edge": 0
+        },
+        "single": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 0,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 0,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 0,
+          "uncertain_edge": 0
+        }
+      },
+      "candidate_datatakes": 3,
+      "candidate_observations": 6,
+      "candidate_slices": 6,
+      "candidate_stems": 3,
+      "candidate_variant_stems": 3,
+      "catalogue_records": 340,
+      "datatakes": 29,
+      "direct_interior_datatakes": 2,
+      "direct_interior_slices": 4,
+      "doi": "10.1594/PANGAEA.954821",
+      "excluded": {
+        "gap": 0,
+        "no_bracket": 0,
+        "outside_footprint": 274,
+        "outside_region": 60,
+        "speed": 0
+      },
+      "exposure_checks": 4,
+      "fixes": 48813,
+      "fixes_in_region": 24187,
+      "flag_counts": {
+        "1": 2926544,
+        "2": 2527,
+        "3": 44,
+        "GAP": 484,
+        "INTERP": 66
+      },
+      "full_scene_overlaps": 0,
+      "interior": 4,
+      "known_identity_matches": 0,
+      "license": "CC-BY-4.0",
+      "new_direct_interior_datatakes": 2,
+      "new_robust_datatakes": 2,
+      "new_robust_datatakes_without_roi_conflict": 2,
+      "new_robust_stems": 2,
+      "phase2_candidate_datatake_overlap": 0,
+      "possible_edge": 2,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {
+        "direct_interior": 4,
+        "edge": 2
+      },
+      "search_days": 20,
+      "slices": 340,
+      "uncertain_edge": 0,
+      "variant_disagreement_stems": 0,
+      "variant_stems": 170,
+      "vessel_group": "Meteor"
+    },
+    "MSM111": {
+      "aliases_removed": 0,
+      "archive_rows": 2776259,
+      "by_polarization": {
+        "HH/HV": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 2,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 30,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 30,
+          "uncertain_edge": 0
+        },
+        "VV/VH": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 2,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 16,
+            "outside_footprint": 14,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 30,
+          "uncertain_edge": 0
+        },
+        "single": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 0,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 0,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 0,
+          "uncertain_edge": 0
+        }
+      },
+      "candidate_datatakes": 0,
+      "candidate_observations": 0,
+      "candidate_slices": 0,
+      "candidate_stems": 0,
+      "candidate_variant_stems": 0,
+      "catalogue_records": 60,
+      "datatakes": 4,
+      "direct_interior_datatakes": 0,
+      "direct_interior_slices": 0,
+      "doi": "10.1594/PANGAEA.952940",
+      "excluded": {
+        "gap": 0,
+        "no_bracket": 16,
+        "outside_footprint": 44,
+        "outside_region": 0,
+        "speed": 0
+      },
+      "exposure_checks": 0,
+      "fixes": 46271,
+      "fixes_in_region": 3293,
+      "flag_counts": {
+        "1": 2775758,
+        "2": 0,
+        "3": 498,
+        "GAP": 0,
+        "INTERP": 3
+      },
+      "full_scene_overlaps": 0,
+      "interior": 0,
+      "known_identity_matches": 0,
+      "license": "CC-BY-4.0",
+      "new_direct_interior_datatakes": 0,
+      "new_robust_datatakes": 0,
+      "new_robust_datatakes_without_roi_conflict": 0,
+      "new_robust_stems": 0,
+      "phase2_candidate_datatake_overlap": 0,
+      "possible_edge": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {},
+      "search_days": 3,
+      "slices": 60,
+      "uncertain_edge": 0,
+      "variant_disagreement_stems": 0,
+      "variant_stems": 30,
+      "vessel_group": "Maria S. Merian"
+    },
+    "MSM120": {
+      "aliases_removed": 76,
+      "archive_rows": 3092155,
+      "by_polarization": {
+        "HH/HV": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 8,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 6,
+            "outside_footprint": 36,
+            "outside_region": 11,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 53,
+          "uncertain_edge": 0
+        },
+        "VV/VH": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 3,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 16,
+            "outside_region": 7,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 23,
+          "uncertain_edge": 0
+        },
+        "single": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 0,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 0,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 0,
+          "uncertain_edge": 0
+        }
+      },
+      "candidate_datatakes": 0,
+      "candidate_observations": 0,
+      "candidate_slices": 0,
+      "candidate_stems": 0,
+      "candidate_variant_stems": 0,
+      "catalogue_records": 152,
+      "datatakes": 11,
+      "direct_interior_datatakes": 0,
+      "direct_interior_slices": 0,
+      "doi": "10.1594/PANGAEA.964021",
+      "excluded": {
+        "gap": 0,
+        "no_bracket": 6,
+        "outside_footprint": 52,
+        "outside_region": 18,
+        "speed": 0
+      },
+      "exposure_checks": 0,
+      "fixes": 51536,
+      "fixes_in_region": 7190,
+      "flag_counts": {
+        "1": 3091879,
+        "2": 1,
+        "3": 275,
+        "GAP": 0,
+        "INTERP": 0
+      },
+      "full_scene_overlaps": 0,
+      "interior": 0,
+      "known_identity_matches": 0,
+      "license": "CC-BY-4.0",
+      "new_direct_interior_datatakes": 0,
+      "new_robust_datatakes": 0,
+      "new_robust_datatakes_without_roi_conflict": 0,
+      "new_robust_stems": 0,
+      "phase2_candidate_datatake_overlap": 0,
+      "possible_edge": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {},
+      "search_days": 8,
+      "slices": 76,
+      "uncertain_edge": 0,
+      "variant_disagreement_stems": 0,
+      "variant_stems": 0,
+      "vessel_group": "Maria S. Merian"
+    },
+    "MSM129_2": {
+      "aliases_removed": 193,
+      "archive_rows": 2498254,
+      "by_polarization": {
+        "HH/HV": {
+          "candidate_datatakes": 4,
+          "candidate_slices": 4,
+          "datatakes": 18,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 86,
+            "outside_region": 38,
+            "speed": 0
+          },
+          "interior": 4,
+          "possible_edge": 0,
+          "slices": 128,
+          "uncertain_edge": 0
+        },
+        "VV/VH": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 9,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 51,
+            "outside_region": 16,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 67,
+          "uncertain_edge": 0
+        },
+        "single": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 0,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 0,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 0,
+          "uncertain_edge": 0
+        }
+      },
+      "candidate_datatakes": 4,
+      "candidate_observations": 4,
+      "candidate_slices": 4,
+      "candidate_stems": 4,
+      "candidate_variant_stems": 0,
+      "catalogue_records": 388,
+      "datatakes": 27,
+      "direct_interior_datatakes": 4,
+      "direct_interior_slices": 4,
+      "doi": "10.1594/PANGAEA.972534",
+      "excluded": {
+        "gap": 0,
+        "no_bracket": 0,
+        "outside_footprint": 137,
+        "outside_region": 54,
+        "speed": 0
+      },
+      "exposure_checks": 4,
+      "fixes": 41638,
+      "fixes_in_region": 21835,
+      "flag_counts": {
+        "1": 2497221,
+        "2": 23,
+        "3": 1010,
+        "GAP": 0,
+        "INTERP": 0
+      },
+      "full_scene_overlaps": 0,
+      "interior": 4,
+      "known_identity_matches": 0,
+      "license": "CC-BY-4.0",
+      "new_direct_interior_datatakes": 4,
+      "new_robust_datatakes": 4,
+      "new_robust_datatakes_without_roi_conflict": 4,
+      "new_robust_stems": 4,
+      "phase2_candidate_datatake_overlap": 0,
+      "possible_edge": 0,
+      "prior_roi_conflicts": 0,
+      "recheck_outcomes": {
+        "direct_interior": 4
+      },
+      "search_days": 20,
+      "slices": 195,
+      "uncertain_edge": 0,
+      "variant_disagreement_stems": 0,
+      "variant_stems": 1,
+      "vessel_group": "Maria S. Merian"
+    }
+  }
+}

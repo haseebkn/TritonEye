@@ -1,0 +1,38 @@
+{
+  "doi": "10.5884/12447",
+  "evaluation_approved": false,
+  "expansion_run": "f911a139ea3a70627ac2962f45f69da888c6a78b3e43abe02635585b370f374b",
+  "identity_verified": false,
+  "imagery_cleared": false,
+  "labels_admitted": 0,
+  "license": "CC-BY-4.0",
+  "polarization": "VV/VH",
+  "private_evidence_sha256": "e3c5d3b3209a50f7b9c7a01fa0efff0332bd937d06f970ae2ada5305e0d48c60",
+  "queries": 5,
+  "schema": "tritoneye.navigation_amundsen.v1",
+  "slice_outcomes": {
+    "outside_footprint": 8,
+    "outside_region": 27
+  },
+  "source": "Amundsen Science, CCGS Amundsen NAV, June 2024 Leg 1",
+  "status": "metadata_only",
+  "totals": {
+    "aliases_removed": 35,
+    "candidate_datatakes": 0,
+    "catalogue_records": 70,
+    "cnav": 0,
+    "datatakes": 5,
+    "expected_seconds": 918,
+    "fixes_in_region": 205,
+    "incomplete_rows": 0,
+    "interior_geometry_datatakes": 0,
+    "missing_seconds": 0,
+    "pos_mv": 0,
+    "position_fixes": 918,
+    "reported_rows": 918,
+    "retained_slices": 35,
+    "unknown_gps_source": 918,
+    "variant_disagreements": 0
+  },
+  "training_approved": false
+}

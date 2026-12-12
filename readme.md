@@ -13,7 +13,7 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
-## Collection update · 11 December 2026
+## Collection update · 12 December 2026
 
 The [Phase 1 implementation guide](docs/PHASE1.md) covers archive checks,
 recovery, private mission outputs and replay. The [open data guide](docs/OPEN_DATA.md)
@@ -36,6 +36,20 @@ navigation. A bounded [radar review](docs/evidence/navigation_review_20261212.js
 found one bright return in both VV and VH about 330 m from the estimated
 position. The vessel identity remains unconfirmed. The eight HH/HV cases
 remain separate. No training or evaluation labels were added.
+
+[Motion compensation and open-data expansion](docs/NAVIGATION_MOTION.md)
+reduced the separation in that one case from 330.4 m to 41.2 m. A second
+algorithm could not confirm a compact return in both bands. Four more
+voyages added six HH/HV acquisition groups with one-second navigation
+support. The combined inventory covers 15 groups across seven voyages
+on two ships. Only the original VV/VH window from this set has been inspected.
+
+[HH/HV detection and VV/VH discovery](docs/POLARIZATION.md) adds an offline
+research detector for the separate 16-window development collection.
+All 32 calibrated bands matched the reference rasters. The detector found
+2,711 coastal and 134 offshore radar candidates. Vessel accuracy remains
+unmeasured. The catalogue search found 48 additional VV/VH acquisitions
+across three survey sites, with no new verified vessel matches.
 
 ### Watch the 2½-minute walkthrough
 

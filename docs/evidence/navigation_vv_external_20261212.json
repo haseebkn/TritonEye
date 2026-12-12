@@ -1,0 +1,78 @@
+{
+  "band_order_verified": false,
+  "by_utc_year": {
+    "2020": 478,
+    "2021": 378,
+    "2022": 520,
+    "2023": 386,
+    "2024": 248
+  },
+  "center_tolerance_m": 0.01,
+  "date_code_minus_utc_days": {
+    "0": 752,
+    "1": 1258
+  },
+  "declared_chip_side_px": 264,
+  "dependence": {
+    "largest_component_rows": 719,
+    "linked_components": 471,
+    "mmsi_tokens": {
+      "distinct": 1557,
+      "max_rows_per_group": 9,
+      "repeated": 293,
+      "rows_in_repeated_groups": 746
+    },
+    "unix_timestamps": {
+      "distinct": 901,
+      "max_rows_per_group": 17,
+      "repeated": 498,
+      "rows_in_repeated_groups": 1607
+    }
+  },
+  "distinct_utc_days": 725,
+  "evaluation_approved": false,
+  "exceptions": {
+    "center_inside_study_area": 0,
+    "date_differs_from_unix_utc": 1258,
+    "imo_unexpected_format": 11,
+    "imo_zero_sentinel": 99,
+    "length_less_than_width": 2,
+    "missing_cargo": 539,
+    "missing_draft": 375,
+    "mmsi_not_nine_digits": 1,
+    "nonpositive_draft": 19
+  },
+  "georeferencing_verified": false,
+  "identity_verified": false,
+  "images_read": 0,
+  "labels_admitted": 0,
+  "nl_pooled": false,
+  "pixel_index_range": [
+    31,
+    234
+  ],
+  "pixel_indices_in_declared_bounds": 2010,
+  "private_evidence_sha256": "561fa57b34759d12af56d9db713a21b29abec7418641c95068639c489e38f4d8",
+  "rows": 2010,
+  "schema": "tritoneye.navigation_vv_external.v1",
+  "source": {
+    "attribution": "Embed2Scale, CC BY 4.0 for copyrightable contributions",
+    "bytes": 786958,
+    "dataset": "https://huggingface.co/datasets/embed2scale/S1-single-ship-downstream",
+    "local_sha256": "b2bf00cd93068c45cb02728a96b27f86603634dd72df426c32d5b6624608f6e9",
+    "reported_band_order": [
+      "VV",
+      "VH"
+    ],
+    "retrieved_utc_date": "2026-12-12",
+    "tree_at_retrieval": "f72be474b44c339ef9870f4a2641c99589d7c6b9",
+    "underlying": "NOAA Office for Coastal Management, Marine Cadastre and US Coast Guard. See dataset card for terms."
+  },
+  "split_assigned": false,
+  "status": "external_metadata_only",
+  "study_area_sha256": "9b7824ea2b84bf5e5182cc93cb47da82ca475fb27448e01813a318c2b54f7178",
+  "training_approved": false,
+  "unique_location_codes": 2010,
+  "unique_sample_keys": 2010,
+  "valid_centered_rectangles": 2010
+}

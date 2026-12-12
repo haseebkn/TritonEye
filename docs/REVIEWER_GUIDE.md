@@ -5,7 +5,16 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
-## Current summary — 15 October 2026
+## Polarization study on 12 December 2026
+
+The [native HH/HV replay and VV/VH search](POLARIZATION.md) cover 16
+development windows and three offshore survey sites. The detector generated
+2,845 unclassified radar components. The public catalogue yielded 48
+additional VV/VH acquisition groups. Neither figure counts verified ships.
+The [navigation study](NAVIGATION_MOTION.md) reports a separate single-window
+motion correction and the remaining uncertainty about identity.
+
+## Engineering snapshot on 15 October 2026
 
 Engineering baseline: `259d5923ba233e3ba79fb8942e006d6937669ca2`
 ([PR #44](https://github.com/haseebkn/TritonEye/pull/44)).

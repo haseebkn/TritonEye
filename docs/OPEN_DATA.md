@@ -7,7 +7,12 @@ terms as of 11 December 2026. [Phase 2](PHASE2.md) acquired the three
 10-minute navigation tables and public Sentinel-1 catalogue metadata.
 The [screening result](evidence/public_navigation_20261211.json) contains
 nine candidate acquisition groups in Newfoundland and Labrador (NL).
-No imagery, AIS or labels were acquired through this route.
+Phase 2 stopped at catalogue screening. [Phase 3](PHASE3.md) retrieved
+one-second navigation and inspected a single VV/VH window. The
+[follow-up](NAVIGATION_MOTION.md) added four more one-second tracks and
+six HH/HV acquisition groups. This route has produced no AIS or labels.
+The [polarization study](POLARIZATION.md) checks additional VV/VH
+coverage and reports the results from Amundsen and Embed2Scale metadata.
 
 ## Start with independent ship positions
 

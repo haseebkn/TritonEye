@@ -1,0 +1,35 @@
+{
+  "annotation_and_calibration_objects": 16,
+  "entries": {
+    "M184": {
+      "bands": "HH/HV",
+      "measurement_bytes": 907601258,
+      "metadata_bytes": 5540107
+    },
+    "central": {
+      "bands": "VV/VH",
+      "measurement_bytes": 959289108,
+      "metadata_bytes": 5302617
+    },
+    "east": {
+      "bands": "VV/VH",
+      "measurement_bytes": 990335446,
+      "metadata_bytes": 5302957
+    },
+    "west": {
+      "bands": "VV/VH",
+      "measurement_bytes": 982242953,
+      "metadata_bytes": 5360939
+    }
+  },
+  "hh_inventory_run": "cec2b503cb8f3cc5c2f21732c16d7ff6b9518a670ef4bb8989691afbfeba796e",
+  "imagery_cleared": false,
+  "labels_admitted": 0,
+  "measurement_objects": 8,
+  "object_bytes_verified": false,
+  "private_evidence_sha256": "12a9413ce82ee5f0c2c7cb9fc7846a669a43bc6e56849d4d84214b2a8c4ee801",
+  "schema": "tritoneye.navigation_archive.v1",
+  "source_host": "sentinel-s1-l1c.s3.eu-central-1.amazonaws.com",
+  "status": "listing_only",
+  "vv_discovery_run": "ac46a06a05c002cd029c438b4699d3d7253068a7a96fc2249dde7bf5fc575251"
+}

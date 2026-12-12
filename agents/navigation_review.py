@@ -77,9 +77,10 @@ def _check_water(candidate: Row, radius: int) -> Row:
     return water
 
 
-def _read_pair(
+def bounded_chips(
     candidate: Row, timing: Row, annotation: Row, rules: Row, *, download: bool
-) -> tuple[Row, Row, bytes | None]:
+) -> tuple[list[list[int]], list[list[int]], Row, Row, Row]:
+    """Decode the exact authorized pair only after all storage and water checks."""
     paths = {}
     hashes = {}
     for band in rules["polarization"]:
@@ -113,6 +114,17 @@ def _read_pair(
         water = _check_water(candidate, scope["read_envelope_m"])
         allowed = {(i, j) for i, j in plan["tile_indices"]}
         a, b = (r.read_window(*plan["window"], allowed_tiles=allowed) for r in (vv, vh))
+    return a, b, plan, water, hashes
+
+
+def _read_pair(
+    candidate: Row, timing: Row, annotation: Row, rules: Row, *, download: bool
+) -> tuple[Row, Row, bytes | None]:
+    a, b, plan, water, hashes = bounded_chips(
+        candidate, timing, annotation, rules, download=download
+    )
+    scope = plan["public"]
+    spacing = float(annotation["timing"]["azimuthPixelSpacing"])
     col, row = plan["window"][:2]
     result = screen(
         a,

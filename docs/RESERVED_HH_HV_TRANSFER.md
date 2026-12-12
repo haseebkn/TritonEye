@@ -6,6 +6,11 @@ both polarizations across each selected window before candidate generation or
 classifier scoring. This is a **provisional, unscored collection**, not a completed
 ship-versus-iceberg transfer benchmark.
 
+A [subsequent development run](POLARIZATION.md) applied the frozen candidate
+generator to these windows on 12 December. It kept the original release,
+annotations and splits intact. The collection history below describes the
+October snapshot before candidate generation.
+
 ## What the collection contains
 
 The [versioned collection](../datasets/hh_hv_transfer/v0.1.0/collection.json)

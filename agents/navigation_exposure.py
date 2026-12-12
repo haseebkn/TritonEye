@@ -333,6 +333,13 @@ def _distance(first: _Ring, second: _Ring) -> float:
     )
 
 
+def proposal_radius(motion: float) -> int:
+    """Enclose a 512 x 512 chip at 10 m and the original movement allowance."""
+    if not math.isfinite(motion) or motion <= 0:
+        raise ValueError("Invalid proposal movement allowance")
+    return 1000 * math.ceil((math.hypot(2560, 2560) + motion) / 1000)
+
+
 def _screen(candidate: _Record, polarization: str) -> _Record:
     native, ids = _identity(candidate, polarization)
     footprint = candidate["catalogue_record"]["GeoFootprint"]
@@ -349,7 +356,7 @@ def _screen(candidate: _Record, polarization: str) -> _Record:
     # Enclose a nominal 512 x 512 chip at 10 m plus the Phase 2 allowance.
     # Round the *radius* up, then report distances rounded down. Larger
     # movement allowances expand the screen, never narrow it.
-    radius = 1000 * math.ceil((math.hypot(2560, 2560) + motion) / 1000)
+    radius = proposal_radius(motion)
     areas, held, groups, summary = _inventory(ids)
     test_scenes = [_ring(g) for g in held]
     overlap = any(_distance(scene, test) == 0 for test in test_scenes)

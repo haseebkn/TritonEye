@@ -11,6 +11,10 @@ All 65,536 pixels passed the two-band amplitude validity check. The ship's
 identity remains unresolved. The pipeline admitted zero labels and did
 not run a trained detector, assign splits or change any benchmark.
 
+The [subsequent motion and data study](NAVIGATION_MOTION.md) reuses this
+frozen result and adds four voyages. The measurements below describe the
+original review before compensation.
+
 ## What the higher-frequency tracks changed
 
 The three open PANGAEA archives contain 8,466,366 one-second records.
