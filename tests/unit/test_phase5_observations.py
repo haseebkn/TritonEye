@@ -240,6 +240,48 @@ def test_no_requests_outside_public_sources() -> None:
         obs._request("https://example.org")
 
 
+def test_erddap_no_rows_is_query_bound_and_replays_after_backfill(
+    replay: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    area, passes, urls, *_ = obs._inputs()
+    name = DAY + ".csv"
+    url = urls[name]
+    body = (
+        b'Error {\n code=404;\n message="Not Found: Your query produced no '
+        b'matching results. (nRows = 0)";\n}'
+    )
+    for invalid in (b"404 Not Found", b"", body.replace(b"0)", b"1)")):
+        with pytest.raises(ValueError):
+            obs._no_rows(url, invalid)
+    with pytest.raises(ValueError):
+        obs._no_rows("https://example.org", body)
+    marker = obs._no_rows(url, body)
+    monkeypatch.setattr(obs.time, "sleep", lambda n: None)
+
+    def request(query: str) -> bytes:
+        if query == url:
+            return marker
+        return obs._json({"@odata.count": 1, "value": [_record()]})
+
+    monkeypatch.setattr(obs, "_request", request)
+    assert obs.main(["--download"]) == 0
+    (saved,) = replay.glob("runs/*/public_summary.json")
+    summary = json.loads(saved.read_bytes())
+    assert summary["amundsen"]["intervals_screened"] == 0
+    assert summary["amundsen"]["intervals_without_rows"] == 1
+    assert not summary["labels_admitted"]
+    assert not (replay / name).exists()
+    monkeypatch.setattr(obs, "_request", lambda _: pytest.fail("Redownload"))
+    assert obs.main(["--download"]) == 0
+    obs._stage(replay / name, CSV, area, passes, urls)
+    assert obs.main([]) == 0
+    assert obs.main(["--verify", str(saved)]) == 0
+    (replay / name).with_suffix(".no_rows.json").write_bytes(
+        obs._no_rows(url + "x", body)
+    )
+    assert obs.main(["--verify", str(saved)]) == 1
+
+
 def test_unavailable_service_does_not_block_other_open_inputs(
     replay: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

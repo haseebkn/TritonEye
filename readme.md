@@ -13,7 +13,7 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
-## Collection update · 12 December 2026
+## Collection update · 13 December 2026
 
 The [Phase 1 implementation guide](docs/PHASE1.md) covers archive checks,
 recovery, private mission outputs and replay. The [open data guide](docs/OPEN_DATA.md)
@@ -78,7 +78,9 @@ windows from four earlier acquisitions. The first VV/VH batch calibrated
 five of the 47 outstanding survey acquisitions, including one in each
 reserved geographic and time block. Two more voyages added 542 navigation
 fixes. Their only radar overlap failed the geographic separation check.
-The [combined receipt](docs/evidence/phase5_20261212.json) tracks pending
+Five Amundsen intervals added 1,517 fixes without a radar match. A sixth
+interval had no navigation records.
+The [combined receipt](docs/evidence/phase5_20261213.json) tracks pending
 downloads separately from verified windows. No vessel labels were added.
 
 ### Watch the 2½-minute walkthrough

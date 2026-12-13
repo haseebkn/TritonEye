@@ -38,6 +38,22 @@ OUTPUT = ROOT / "phase5/observations"
 EVIDENCE = REPO_ROOT / "docs/evidence"
 VV_RUN = "ac46a06a05c002cd029c438b4699d3d7253068a7a96fc2249dde7bf5fc575251"
 _LIMIT = 8 * 1024**2
+_NO_ROWS = (
+    b'Error { code=404; message="Not Found: Your query produced no matching '
+    b'results. (nRows = 0)"; }'
+)
+
+
+def _no_rows(url: str, body: bytes) -> bytes:
+    """Normalize only the specific ERDDAP empty result, bound to its query."""
+    if (
+        not url.startswith(
+            "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?"
+        )
+        or b" ".join(body.split()) != _NO_ROWS
+    ):
+        raise ValueError("Unrecognized ERDDAP response")
+    return _json({"url": url, "status": 404, "response": _NO_ROWS.decode()})
 
 
 def _safe(path: Path) -> Path:
@@ -409,6 +425,8 @@ def _request(url: str) -> bytes:
     with closing(HTTPSConnection(parts.netloc, timeout=120)) as connection:
         connection.request("GET", f"{parts.path}?{parts.query}")
         response = connection.getresponse()
+        if response.status == 404 and parts.netloc == "erddap.amundsenscience.com":
+            return _no_rows(url, response.read(4097))
         if response.status != 200:
             raise ValueError(f"Metadata HTTP {response.status}")
         raw = response.read(_LIMIT + 1)
@@ -437,6 +455,8 @@ def _stage(path: Path, data: bytes, area: Row, passes: Row, urls: Row) -> None:
     elif path.suffix == ".json":
         _page(urls[path.name], data)
         data = _json(json.loads(data))
+    elif data == _no_rows(urls[path.name], _NO_ROWS):
+        path = path.with_suffix(".no_rows.json")
     else:
         _amundsen(data, passes[path.stem], area)
     _publish(path, data)
@@ -461,10 +481,19 @@ def assess(
     proposed = list(proposals)
     for day, rows in passes.items():
         path = OUTPUT / f"{day}.csv"
-        if not _included(
-            path, None if snapshot is None else day in snapshot["amundsen"]
-        ):
-            missing.append(path.name)
+        prior = None if snapshot is None else snapshot["amundsen"].get(day, {})
+        if not _included(path, None if prior is None else "csv_sha256" in prior):
+            empty = path.with_suffix(".no_rows.json")
+            if _included(empty, None if prior is None else "no_rows_sha256" in prior):
+                marker = read_metadata(empty, 4096)
+                if marker != _no_rows(urls[path.name], _NO_ROWS):
+                    raise ValueError("Changed navigation gap evidence")
+                private["amundsen"][day] = {
+                    "url": urls[path.name],
+                    "no_rows_sha256": hashlib.sha256(marker).hexdigest(),
+                }
+            else:
+                missing.append(path.name)
             continue
         stats, record = _amundsen(read_metadata(path, 128 * 1024), rows, area)
         private["amundsen"][day] = record
@@ -521,6 +550,7 @@ def assess(
         extra, private["extension"] = _additional_coverage(
             area, archive, extension, proposed
         )
+    empty_count = sum("no_rows_sha256" in r for r in private["amundsen"].values())
     return {
         "schema": "tritoneye.phase5_observations.v1",
         "status": "partial" if missing else "screened",
@@ -530,7 +560,8 @@ def assess(
         "additional_coverage": extra,
         "amundsen": {
             "dataset": "10.5884/12447",
-            "intervals_screened": len(private["amundsen"]),
+            "intervals_screened": len(private["amundsen"]) - empty_count,
+            **({"intervals_without_rows": empty_count} if empty_count else {}),
             "intervals_planned": len(passes),
             "totals": dict(totals),
             "variant_outcomes": dict(outcomes),
@@ -562,6 +593,10 @@ def run(
     if download:
         for name, url in urls.items():
             if not _included(OUTPUT / name, None):
+                if name.endswith(".csv") and _included(
+                    (OUTPUT / name).with_suffix(".no_rows.json"), None
+                ):
+                    continue
                 try:
                     data = _request(url)
                 except (HTTPException, OSError, ValueError) as exc:

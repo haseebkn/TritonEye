@@ -36,10 +36,10 @@ from agents.public_navigation import ROOT, _json
 Row = dict[str, Any]
 OUTPUT = ROOT / "phase5"
 EVIDENCE = REPO_ROOT / "docs/evidence"
-OBSERVATIONS = EVIDENCE / "phase5_observations_20261212.json"
+OBSERVATIONS = EVIDENCE / "phase5_observations_20261213.json"
 PLAN_SHA = "210a9564993e33e50d1a654e3068a2ed558588dfcaa363887af714ba47999830"
 HH_SHA = "ca95d5484a3c4ea7c4f52dc9906ba5f03b724468934dbd0ec11f21266be41c13"
-OBS_SHA = "fa425f330fa2b92afa3c64e25deb2714bc331dc9e78b83e55c0b0058af0b76ca"
+OBS_SHA = "47ced176cbff02adc4d86284bd636b35ad3eb5e2ea3aba9c4627a550293e2ef7"
 # Fixed before looking at new survey imagery. Central already had one
 # development crop in 2022. No eastern/western dates may join development.
 BLOCKS = {
@@ -359,7 +359,9 @@ def finalize() -> int:
         pending
         or observations["missing_inputs"]
         or observations["status"] != "screened"
-        or navigation["intervals_screened"] != navigation["intervals_planned"]
+        or navigation["intervals_screened"]
+        + navigation.get("intervals_without_rows", 0)
+        != navigation["intervals_planned"]
         or context["optical_queries_executed"] != context["optical_queries_prepared"]
     ):
         print(

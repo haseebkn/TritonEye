@@ -1,6 +1,6 @@
 # Phase 5 public observations
 
-12 December 2026 · [Aggregate evidence](evidence/phase5_observations_20261212.json)
+13 December 2026 · [Aggregate evidence](evidence/phase5_observations_20261213.json)
 · [Screening code](../agents/phase5_observations.py)
 
 **One additional VV/VH acquisition covered the estimated position of the
@@ -44,10 +44,31 @@ and opened no pixels. A catalogue overlap alone cannot identify a radar return.
 The [Amundsen Science navigation table](https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.html)
 offers a second source. The plan pairs six bounded one-second requests
 with seven archived HH/HV acquisitions across 2022–2025. Each request
-extends two seconds beyond the relevant slice intervals. No new CSV was
-retrieved. These intervals remain pending, separate from the five earlier
-VV/VH checks. Missing data cannot count as a negative observation. The
-aggregate therefore carries a partial status.
+extends two seconds beyond the relevant slice intervals. The [earlier checkpoint](evidence/phase5_observations_20261212.json)
+had six pending requests. All six queries have now returned a response.
+
+| Date (UTC) | Position fixes | In the study region | Missing seconds within a returned file |
+| --- | ---: | ---: | ---: |
+| 3 October 2022 | 308 | 0 | 0 |
+| 16 August 2023 | 309 | 0 | 3 |
+| 16 June 2024 | No rows | Unknown | No file |
+| 18 June 2024 | 307 | 307 | 0 |
+| 23 June 2024 | 312 | 0 | 0 |
+| 9 August 2025 | 281 | 0 | 0 |
+
+The five CSVs supplied 1,517 fixes. All lacked GPS source information,
+so their use is limited to geometry checks. Of 71 retained radar variants,
+56 were outside the region, 12 missed the footprint and three lacked
+continuous navigation. None supplied a vessel match. No pixels were
+opened for this comparison.
+
+For 16 June the browser displayed ERDDAP's 404 response specifying zero
+matching rows. The cache records the exact query and a whitespace-normalized
+copy of the message. This is an observation gap. The two acquisitions that
+day have no navigation screen. The downloader recognizes only this explicit
+response for the requested table. Generic HTTP errors leave inputs pending.
+A subsequent CSV can supersede this marker for a new run. The original
+snapshot still checks its marker when replayed.
 
 ## AIS and optical context
 
@@ -80,7 +101,7 @@ Keep that folder private. Only the aggregate belongs in version control.
 ```sh
 python -m agents.phase5_observations --queries
 python -m agents.phase5_observations --optical-queries
-python -m agents.phase5_observations --verify docs/evidence/phase5_observations_20261212.json
+python -m agents.phase5_observations --verify docs/evidence/phase5_observations_20261213.json
 python -m pytest -q tests/unit/test_phase5_observations.py
 ```
 
@@ -124,7 +145,7 @@ and Windows directory junctions.
 - The two [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) tables
   were subset, normalized and interpolated. Amundsen Science and ArcticNet,
   [CCGS Amundsen navigation](https://doi.org/10.5884/12447), CC BY 4.0,
-  supplied the source for the pending requests.
+  supplied the five navigation excerpts and the no-results response.
 - Contains modified Copernicus Sentinel metadata from 2022 and 2024,
   accessed through the [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/).
   Land polygons © OpenStreetMap contributors, ODbL.

@@ -1,6 +1,6 @@
 # Phase 5. Expanding the open radar collection
 
-12 December 2026 · [Collection receipt](evidence/phase5_20261212.json) ·
+13 December 2026 · [Collection receipt](evidence/phase5_20261213.json) ·
 [Dataset indexer](../agents/phase5.py) · [Previous harbour study](PHASE4.md)
 
 The collection separates a fixed offshore survey from geographic extensions
@@ -14,7 +14,7 @@ verified empty areas or model releases result from these steps.
 | --- | --- | --- |
 | [VV/VH survey](PHASE5_VV.md) | 47 outstanding acquisitions at three offshore anchors, chosen from coverage metadata | One native window per acquisition. Keep the earlier central crop separate. |
 | [HH/HV contexts](PHASE5_HH.md) | 20 new windows at ten sites on four previously used acquisitions | Test geographic coverage, calibration and seasonal processing. No split assignment. |
-| [Public observations](PHASE5_OBSERVATIONS.md) | 542 ten-minute positions from two more voyages, compared with 98 catalogue records | Check overlap independently of survey selection. Keep positions private. |
+| [Public observations](PHASE5_OBSERVATIONS.md) | 542 ten-minute positions from two voyages and 1,517 one-second Amundsen positions | Check overlap independently of survey selection. Keep positions private. |
 
 Five VV/VH windows were calibrated in the first batch. The first eligible
 western and eastern acquisitions from 2022 extend the original central
@@ -38,8 +38,10 @@ The MSM112 voyage provided one geometric VV/VH overlap. The area conflicts
 with prior training and quarantine regions, so no pixels were opened for
 that comparison. A separate new western coverage lead stays outside the
 fixed survey. All 48 Sentinel-2 searches returned zero catalogue items
-within six hours of the original survey passes. Six Amundsen navigation
-requests remain pending. None of these observations establish empty water.
+within six hours of the original survey passes. Five Amundsen intervals supplied positions.
+The sixth query returned no matching records. None of these observations
+establish empty water. The [first checkpoint](evidence/phase5_20261212.json)
+preserves the original survey and observation counts.
 
 ## Geographic and temporal reservations
 
@@ -128,8 +130,8 @@ For separate steps or offline replay, use the following commands.
 
    ```sh
    python -m agents.phase5_hh --verify
-   python -m agents.phase5_observations --verify docs/evidence/phase5_observations_20261212.json
-   python -m agents.phase5 --verify docs/evidence/phase5_20261212.json
+   python -m agents.phase5_observations --verify docs/evidence/phase5_observations_20261213.json
+   python -m agents.phase5 --verify docs/evidence/phase5_20261213.json
    ```
 
 4. To include more radar downloads in a new index, run
