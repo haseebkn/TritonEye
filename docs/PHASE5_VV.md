@@ -13,7 +13,9 @@ products, with one 512 by 512 native window per acquisition.
 | East | 9 | 0 | 9 |
 | Total | 48 | 1 | 47 |
 
-These are planned counts. The schedule selects products from the frozen
+All 47 scheduled windows passed [offline verification](evidence/phase5_complete.json).
+The first five used whole-object intake and the remaining 42 used
+conditional ranges. The schedule selects products from the frozen
 catalogue independently of vessel positions, image brightness and detections.
 Dates at the same anchor share geography. The anchors were chosen for
 repeated coverage, so a random split by acquisition would risk leakage.

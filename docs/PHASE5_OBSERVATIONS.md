@@ -1,6 +1,6 @@
 # Phase 5 public observations
 
-13 December 2026 · [Aggregate evidence](evidence/phase5_observations_20261213.json)
+13 December 2026 · [Aggregate evidence](evidence/phase5_observations_complete.json)
 · [Screening code](../agents/phase5_observations.py)
 
 **One additional VV/VH acquisition covered the estimated position of the
@@ -101,7 +101,7 @@ Keep that folder private. Only the aggregate belongs in version control.
 ```sh
 python -m agents.phase5_observations --queries
 python -m agents.phase5_observations --optical-queries
-python -m agents.phase5_observations --verify docs/evidence/phase5_observations_20261213.json
+python -m agents.phase5_observations --verify docs/evidence/phase5_observations_complete.json
 python -m pytest -q tests/unit/test_phase5_observations.py
 ```
 

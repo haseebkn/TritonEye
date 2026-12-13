@@ -1,7 +1,12 @@
 # Phase 5. Expanding the open radar collection
 
-13 December 2026 · [Collection receipt](evidence/phase5_20261213.json) ·
+13 December 2026 · [Collection receipt](evidence/phase5_complete.json) ·
 [Dataset indexer](../agents/phase5.py) · [Previous harbour study](PHASE4.md)
+
+**Collection complete.** All 47 scheduled VV/VH acquisitions and 20 HH/HV
+contexts replayed successfully. The 67 calibrated arrays are distinct.
+The [observation checks](evidence/phase5_observations_complete.json) cover
+all six navigation requests and 48 optical searches.
 
 The collection separates a fixed offshore survey from geographic extensions
 of earlier radar scenes and a targeted navigation study. Only the offshore
@@ -12,7 +17,7 @@ verified empty areas or model releases result from these steps.
 
 | Source | Selection | Use |
 | --- | --- | --- |
-| [VV/VH survey](PHASE5_VV.md) | 47 outstanding acquisitions at three offshore anchors, chosen from coverage metadata | One native window per acquisition. Keep the earlier central crop separate. |
+| [VV/VH survey](PHASE5_VV.md) | 47 calibrated acquisitions at three offshore anchors, chosen from coverage metadata | One native window per acquisition. Keep the earlier central crop separate. |
 | [HH/HV contexts](PHASE5_HH.md) | 20 new windows at ten sites on four previously used acquisitions | Test geographic coverage, calibration and seasonal processing. No split assignment. |
 | [Public observations](PHASE5_OBSERVATIONS.md) | 542 ten-minute positions from two voyages and 1,517 one-second Amundsen positions | Check overlap independently of survey selection. Keep positions private. |
 
@@ -26,7 +31,16 @@ files and matched the 76 cached TIFF ranges byte for byte against the
 original measurements. The largest absolute difference from the separate
 pointwise calibration check was 0.0000009 dB. This measures numerical
 agreement using the same calibration tables. The remaining 42 survey
-acquisitions were pending at that checkpoint.
+acquisitions were pending at the [second checkpoint](evidence/phase5_20261213.json).
+
+The remaining 42 acquisitions used conditional byte ranges. For these
+acquisitions the reader verified the XML files and the requested parts of
+each TIFF. Unread bytes have no independent checksum here. Across both
+batches the offline audit rechecked 188 XML files and 674 retained ranges
+(191,626,933 bytes). Every VV/VH window had 262,144 valid pixels in each
+band. The maximum pointwise calibration difference across the survey was
+0.0000009 dB. These checks measure data integrity and numerical agreement.
+Vessel detection accuracy remains unknown.
 
 The HH/HV windows include 15 summer and five winter crops, three of them
 at Trepassey harbour and 17 offshore. Returning to the same swaths adds
@@ -51,22 +65,23 @@ site to one role and excludes all its dates outside that role's year
 block. This leaves 32 useful contexts that cannot be substituted into
 another split, even if a scheduled acquisition fails to download.
 
-| Prospective role | Offshore site | UTC acquisition years | Planned | First batch |
+| Prospective role | Offshore site | UTC acquisition years | Planned | Final |
 | --- | --- | --- | ---: | ---: |
-| Training | Central | 2022–2023 | 9 | 1 |
-| Validation | West | 2024 | 3 | 1 |
-| Test | East | 2025 | 3 | 1 |
-| Excluded | Other site and year combinations | 2022–2025 | 32 | 2 |
+| Training | Central | 2022–2023 | 9 | 9 |
+| Validation | West | 2024 | 3 | 3 |
+| Test | East | 2025 | 3 | 3 |
+| Excluded | Other site and year combinations | 2022–2025 | 32 | 32 |
 
 The gaps between the eligible acquisition dates are 173 and 417 days.
 Reserving a 20 km storage radius at each anchor leaves at least 159,765 m
-between sites in the study projection. Each actual read must still pass
-the existing pre-decode exposure checks. Incomplete pixel coverage
-excludes a window. Duplicate calibrated arrays and unresolved storage
+between sites in the study projection. All survey reads passed the
+pre-decode exposure checks. No window lost its reservation due to
+incomplete pixel coverage. Duplicate calibrated arrays and unresolved storage
 dependencies fail the collection audit.
 
-These are **reservations**. There is one site per role, the sites favour
-repeated coverage, and site and year effects are confounded. No supervised
+These are **reservations**. The three test windows all come from the
+same eastern site in 2025. They cannot establish regional performance.
+The design confounds site and year effects. No supervised
 training or scientific evaluation has been approved. The private test
 arrays are retained for integrity checks. Do not tune on them or use
 them as a source of training examples. The earlier benchmark locks,
@@ -130,8 +145,8 @@ For separate steps or offline replay, use the following commands.
 
    ```sh
    python -m agents.phase5_hh --verify
-   python -m agents.phase5_observations --verify docs/evidence/phase5_observations_20261213.json
-   python -m agents.phase5 --verify docs/evidence/phase5_20261213.json
+   python -m agents.phase5_observations --verify docs/evidence/phase5_observations_complete.json
+   python -m agents.phase5 --verify docs/evidence/phase5_complete.json
    ```
 
 4. To include more radar downloads in a new index, run
