@@ -14,6 +14,7 @@ import os
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from contextlib import ExitStack, closing
 from http.client import HTTPException, HTTPSConnection
 from itertools import product
@@ -259,10 +260,15 @@ def _spatial_guard(selection: Row, read_bound: int, crop_bound: int) -> Row:
     }
 
 
-def _guard(selection: Row, read_bound: int, crop_bound: int) -> Row:
+def _guard(
+    selection: Row,
+    read_bound: int,
+    crop_bound: int,
+    water_check: Callable[[float, float, float], Row] | None = None,
+) -> Row:
     guard = _spatial_guard(selection, read_bound, crop_bound)
     hit = selection["candidate"]
-    water = check_water(hit["lon"], hit["lat"], selection["radius_m"])
+    water = (water_check or check_water)(hit["lon"], hit["lat"], selection["radius_m"])
     if not water["water_eligible"]:
         raise ValueError("Insufficient offshore clearance")
     return {**guard, "water": water}
@@ -431,8 +437,32 @@ def process(site: str) -> tuple[Row, Row, Array]:
     prefix, objects = _manifest(site)
     folder = OUTPUT / site
     chosen = _selection(site, prefix)
-    hit = chosen["candidate"]
     hashes = {k: _local(_target(folder, k), v) for k, v in objects.items()}
+    return _process_window(
+        folder,
+        site,
+        prefix,
+        chosen,
+        hashes,
+        sum(o.size for o in objects.values()),
+        _ARCHIVE,
+        Raster,
+    )
+
+
+def _process_window(
+    folder: Path,
+    site: str,
+    prefix: str,
+    chosen: Row,
+    hashes: dict[str, str],
+    source_bytes: int,
+    archive_run: str,
+    raster: Callable[[Path], Raster],
+    water_check: Callable[[float, float, float], Row] | None = None,
+) -> tuple[Row, Row, Array]:
+    """Calibrate a verified source or replay its approved native crop."""
+    hit = chosen["candidate"]
     bands = chosen["bands"]
     meta, cals = zip(*(_metadata(folder, hit, b) for b in bands), strict=True)
     doc, col, row = _locate(meta[0], meta[1], hit)
@@ -443,12 +473,12 @@ def process(site: str) -> tuple[Row, Row, Array]:
     stats = {}
     with ExitStack() as stack:
         files = [
-            stack.enter_context(Raster(folder / "measurement" / f"iw-{b.lower()}.tiff"))
+            stack.enter_context(raster(folder / "measurement" / f"iw-{b.lower()}.tiff"))
             for b in bands
         ]
         plans = [_plan(t, c, window, doc) for t, c in zip(files, cals, strict=True)]
         read_bound = max(_extent_m(extent, doc, center) for _, extent in plans)
-        guard = _guard(chosen, read_bound, _extent_m(window, doc, center))
+        guard = _guard(chosen, read_bound, _extent_m(window, doc, center), water_check)
         for b, t, c, (tiles, _) in zip(bands, files, cals, plans, strict=True):
             dn = np.asarray(
                 t.read_window(*window, allowed_tiles=tiles), dtype=np.uint16
@@ -472,10 +502,10 @@ def process(site: str) -> tuple[Row, Row, Array]:
     public = {
         "schema": "tritoneye.navigation_intake.v1",
         "site": site,
-        "archive_run": _ARCHIVE,
+        "archive_run": archive_run,
         "bands": bands,
         "verified_objects": len(hashes),
-        "source_bytes": sum(o.size for o in objects.values()),
+        "source_bytes": source_bytes,
         "guard": guard,
         "sigma0_sha256": hashlib.sha256(values.tobytes()).hexdigest(),
         "private_evidence_sha256": digest(private),

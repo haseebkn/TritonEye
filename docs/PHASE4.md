@@ -121,6 +121,10 @@ outputs. The local record preserves the peaks, original routes, aid matches,
 alignment details and follow-up comparisons. No training labels or
 operational alerts were created. The active VV/VH pipeline is unchanged.
 
+[Phase 5](PHASE5.md) reuses the open acquisitions for additional
+geographic contexts. All new crops from these swaths remain linked to
+their previously seen parent scenes.
+
 Contains modified Copernicus Sentinel data (2022, 2023, 2025, 2026).
 [Sentinel-1 on AWS](https://registry.opendata.aws/sentinel-1/) accessed
 12 December 2026. Land polygons © OpenStreetMap contributors, ODbL.

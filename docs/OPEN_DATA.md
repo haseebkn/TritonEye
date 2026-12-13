@@ -16,6 +16,9 @@ coverage and reports the results from Amundsen and Embed2Scale metadata.
 The [native intake and M184 check](M184_VALIDATION.md) then used two
 public Sentinel-1 products, a one-second voyage track and a station log.
 The station and track describe a single observation opportunity.
+The [Phase 5 collection](PHASE5.md) adds geographic and seasonal windows,
+a resumable survey intake and [two further voyages](PHASE5_OBSERVATIONS.md).
+Survey sites and time blocks are fixed independently of vessel positions.
 
 ## Start with independent ship positions
 

@@ -162,3 +162,5 @@ tests/unit/test_targeted_collection.py text eol=lf
 docs/TARGETED_AIS_COLLECTION.md text eol=lf
 reservations/targeted_collection/v0.1.0/manifest.json text eol=lf
 docs/evidence/targeted_recorder_deployment_v010.json text eol=lf
+# Phase 5 replay compares serialized receipts byte for byte on Windows and Linux.
+docs/evidence/phase5*.json text eol=lf

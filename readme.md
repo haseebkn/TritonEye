@@ -73,6 +73,14 @@ aid check flagged them for review without assigning an identity. The
 seasonal filter set aside three harbour peaks at Port aux Basques and
 three in the separate Burin training control.
 
+[Phase 5](docs/PHASE5.md) expands the open collection with 20 new HH/HV
+windows from four earlier acquisitions. The first VV/VH batch calibrated
+five of the 47 outstanding survey acquisitions, including one in each
+reserved geographic and time block. Two more voyages added 542 navigation
+fixes. Their only radar overlap failed the geographic separation check.
+The [combined receipt](docs/evidence/phase5_20261212.json) tracks pending
+downloads separately from verified windows. No vessel labels were added.
+
 ### Watch the 2½-minute walkthrough
 
 https://github.com/user-attachments/assets/73c81c39-3201-4a9f-98bf-ec93632ff434
