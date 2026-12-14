@@ -1,0 +1,283 @@
+{
+  "accuracy_truth_admitted": false,
+  "baseline_config_sha256": "59360b88d1f07056d54e82e3fd6dbc33f6923f31eb6aa9797a1d36b161b5245d",
+  "detector_sources_sha256": {
+    "adaptive": "64c983e23bf9dca9420c58f589092c2d79234f03de69d45f9622cc5b053fa195",
+    "aids": "0067232a50c66bcf2c780df4d402f0fb68a1178c19788d9eae6a17bad3737b9e",
+    "baseline": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+    "clutter": "444045512b890c06469dd3a6300e97ed388b5d4247a12bf4db8e8e7257d69af5",
+    "shoreline": "5141cb16c920f6f68de557913f7fb1cb1635f0f3eaebc1dc17414e4f99ec9006",
+    "trial": "79ba6c8bfec45964522ba317d83b272d11cc11509c0f7b94c1ce553bd69a00c4"
+  },
+  "inventory_sha256": "b0a9d977d0869ef1718953698b58e88b8720a2eaa637087e33a65ee094c5fe08",
+  "operational_alerts": 0,
+  "precision": null,
+  "predictions_sha256": "d7c2512af25d14d645a6d7e7efa5a73d3bf0a00f4bd8db0967075224152faa49",
+  "promotion_eligible": false,
+  "recall": null,
+  "schema": "tritoneye.hh_hv_trial.v1",
+  "scope": "fresh_targeted",
+  "source_receipt": {
+    "manifest_sha256": "40c01d636ce49a500735231346e2d6e2b3f036278b8fa12ccacc829524776e8a",
+    "metadata_sha256": {
+      "A01": "484e91009c590b2d15273868cd5ec4c23778f95c7c4c7aff60df2f4924006dc7",
+      "A02": "e7b0316e075d5b15e4c4de18f37eadf51321405f467ac0363fff4525e66cc0b7"
+    },
+    "schema": "tritoneye.hh_hv_fresh_pack.v1",
+    "windows": {
+      "A01": {
+        "acquisition_group": "S1A_044678_055577",
+        "bands": [
+          "HH",
+          "HV"
+        ],
+        "calibration": {
+          "HH": {
+            "checked_pixels": 257,
+            "max_difference_db": 8e-07,
+            "median_db": -21.003,
+            "valid_pixels": 262144
+          },
+          "HV": {
+            "checked_pixels": 257,
+            "max_difference_db": 8e-07,
+            "median_db": -25.92,
+            "valid_pixels": 262144
+          }
+        },
+        "catalogue_sha256": "9e786ef1050ec024e4229752ffab10dace925f02af983446bebb5f2e4a26a93b",
+        "center_lon_lat": [
+          -53.9925,
+          47.290277777777774
+        ],
+        "center_source": "https://www.marineatlantic.ca/sailing-information/terminals/argentia-nl",
+        "end_utc": "2022-08-23T09:42:48.115000Z",
+        "guard": {
+          "crop_bound_m": 3697,
+          "crop_to_unassigned_m_floor": 97256,
+          "dependent_groups": [],
+          "other_intake_clearance_m_floor": 189790,
+          "purpose": "mixed_land_water_harbour",
+          "read_bound_m": 13884,
+          "storage_to_protected_m_floor": 26457
+        },
+        "labels_admitted": 0,
+        "operational_alerts": 0,
+        "product_id": "a9ef5fc3-c624-5ae7-8fe2-358425daf86b",
+        "product_name": "S1A_IW_GRDH_1SDH_20220823T094223_20220823T094248_044678_055577_479A.SAFE",
+        "read_windows": [
+          [
+            19456,
+            2048,
+            2048,
+            1024
+          ],
+          [
+            19456,
+            2048,
+            2048,
+            1024
+          ]
+        ],
+        "sigma0_sha256": "b16deb38279969e770882401dc91e2b970bfa14cd74dcaae2062e7532b0c298f",
+        "site": "argentia",
+        "source_bytes": 991286192,
+        "source_sha256": {
+          "annotation/calibration/calibration-iw-hh.xml": "e6694575e9a489428e627226692dd7fa993055017eb9ab4f4101c6c30031b24f",
+          "annotation/calibration/calibration-iw-hv.xml": "3f4650b6963c76483fad542d24fae8078f938210ba9931c6a76a0e0b7def098f",
+          "annotation/iw-hh.xml": "7ff90ae46d2f858ef4e65c2a79ece196ebfe4adaad9f0fb76740c4753136ba77",
+          "annotation/iw-hv.xml": "a0764e5508dc4a2b776912f5f979507a0ae353644c3d2b14077ccd4c27869954",
+          "measurement/iw-hh.tiff": "55dc60524bf21c8498f2c69b33440f9c3e65e6bf1bf27fc185f8fc0dcd5eec19",
+          "measurement/iw-hv.tiff": "8f94e44ec9831b4545a7c3b26372dab8b1064abf2b5096c2cdcda1bf536dc300"
+        },
+        "source_url": "https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com/GRD/2022/8/23/IW/DH/S1A_IW_GRDH_1SDH_20220823T094223_20220823T094248_044678_055577_479A/",
+        "start_utc": "2022-08-23T09:42:23.117000Z",
+        "training_approved": false,
+        "window": [
+          20051,
+          2468,
+          512,
+          512
+        ]
+      },
+      "A02": {
+        "acquisition_group": "S1A_044780_0558F0",
+        "bands": [
+          "HH",
+          "HV"
+        ],
+        "calibration": {
+          "HH": {
+            "checked_pixels": 257,
+            "max_difference_db": 9e-07,
+            "median_db": -16.827,
+            "valid_pixels": 262144
+          },
+          "HV": {
+            "checked_pixels": 257,
+            "max_difference_db": 9e-07,
+            "median_db": -25.091,
+            "valid_pixels": 262144
+          }
+        },
+        "catalogue_sha256": "9e786ef1050ec024e4229752ffab10dace925f02af983446bebb5f2e4a26a93b",
+        "center_lon_lat": [
+          -48.605727232625,
+          53.922002876125
+        ],
+        "center_source": "M184 navigation midpoint",
+        "end_utc": "2022-08-30T09:32:40.717000Z",
+        "guard": {
+          "crop_bound_m": 3634,
+          "crop_to_unassigned_m_floor": 54054,
+          "dependent_groups": [],
+          "other_intake_clearance_m_floor": 51686,
+          "read_bound_m": 12448,
+          "storage_to_protected_m_floor": 304790,
+          "water": {
+            "coastal_buffer_m": 300.0,
+            "coastal_policy_version": "open_water_v2",
+            "fixed_installations_screened": 2,
+            "fixed_reference_clear": true,
+            "infrastructure_radius_m": 500.0,
+            "infrastructure_sha256": "0a174db5df46cc6d7b84fba080c520c05306cc81f167e653a3e14ee7eb86e9f5",
+            "limitations": "Reference-relative offshore screen only. No local visual check, contemporaneous waterline or ice assessment. Fixed installation list is provisional and excludes mobile facilities.",
+            "local_controls": 0,
+            "operational_alert": false,
+            "physical_surface": "water",
+            "radius_m": 6000,
+            "reason": "open_water",
+            "shoreline": {
+              "licence": "ODbL, \u00a9 OpenStreetMap contributors",
+              "method": "minimum WGS84 clearance bound over all land envelopes",
+              "polygons_checked": 871125,
+              "prj_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+              "shp_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+              "snapshot_utc": "2026-08-24T00:00:00Z",
+              "source": "https://osmdata.openstreetmap.de/data/land-polygons.html"
+            },
+            "shoreline_controls_sha256": "f8ca9ef3ae75cd1c858051be7b9b04d97b18fe72d593fd59319976409481e622",
+            "water_eligible": true,
+            "window_shore_clearance_lower_bound_m": 452845
+          }
+        },
+        "labels_admitted": 0,
+        "operational_alerts": 0,
+        "product_id": "cbd925f0-7b18-594b-ad6f-94f44d5fe3ee",
+        "product_name": "S1A_IW_GRDH_1SDH_20220830T093215_20220830T093240_044780_0558F0_4060.SAFE",
+        "read_windows": [
+          [
+            9216,
+            2048,
+            1024,
+            2048
+          ],
+          [
+            9216,
+            2048,
+            1024,
+            2048
+          ]
+        ],
+        "sigma0_sha256": "5da3aba4687ed56f9c9d2fb505dab3ff70e7ab966798a9b2f359603022b98b26",
+        "site": "ocean",
+        "source_bytes": 966933885,
+        "source_sha256": {
+          "annotation/calibration/calibration-iw-hh.xml": "2f711e3a9d6c27ef60cb9079488a1b5d142b9b50ba3016db263f3844041b2544",
+          "annotation/calibration/calibration-iw-hv.xml": "e43ead9a8b6b12be48c57c44ae8d34aa5490a18338c212eb5d77c743319d38e5",
+          "annotation/iw-hh.xml": "53e26d8171deb6573ddf09a1b75c9a05bb9446cbf789cca4c65f058c8cf91875",
+          "annotation/iw-hv.xml": "fd55cf5f20f47fd623db70d91e272c26ae9b05784b9329ac94b66bb62bccbee8",
+          "measurement/iw-hh.tiff": "5944c988f576cd29e875ca3c02970db4fc6a22b994e4ef04e82af475b25b0022",
+          "measurement/iw-hv.tiff": "76461581b470aa54902336db259e98621fef34d95fefaa7d98e4595048bc8b67"
+        },
+        "source_url": "https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com/GRD/2022/8/30/IW/DH/S1A_IW_GRDH_1SDH_20220830T093215_20220830T093240_044780_0558F0_4060/",
+        "start_utc": "2022-08-30T09:32:15.718000Z",
+        "training_approved": false,
+        "window": [
+          9663,
+          2804,
+          512,
+          512
+        ]
+      }
+    }
+  },
+  "totals": {
+    "aid_proximity": 1,
+    "baseline_kept": 14,
+    "clutter_reasons": {
+      "cross_band_support": 21,
+      "dual_band_local_extremes": 16,
+      "heterogeneous_background": 270,
+      "repeated_weak_spikes": 36,
+      "spatial_support": 44,
+      "strong_single_band": 37,
+      "weak_single_band_sea_core": 8
+    },
+    "routes": {
+      "harbour_review": 25,
+      "likely_clutter": 44,
+      "navigation_aid": 1,
+      "open_priority": 1,
+      "open_review": 4,
+      "withheld": 357
+    },
+    "shortlist": 30,
+    "union": 432
+  },
+  "windows": {
+    "A01": {
+      "adaptive": 342,
+      "adaptive_added": 150,
+      "adaptive_sha256": "28b29de62e3db88458f7e61fe8aa1c3f3116c11a15204a15e1778a4aff4079a3",
+      "aid_proximity": 1,
+      "baseline": 269,
+      "baseline_kept": 1,
+      "baseline_sha256": "39a3f215e561cfb32229623ca5d186e45d0cb9ed46b28eb4bef14a70e8174409",
+      "clutter_reasons": {
+        "cross_band_support": 19,
+        "dual_band_local_extremes": 15,
+        "heterogeneous_background": 270,
+        "repeated_weak_spikes": 35,
+        "spatial_support": 44,
+        "strong_single_band": 36
+      },
+      "evaluated_pixels": 204304,
+      "routes": {
+        "harbour_review": 25,
+        "likely_clutter": 35,
+        "navigation_aid": 1,
+        "open_review": 1,
+        "withheld": 357
+      },
+      "shortlist": 26,
+      "sigma0_sha256": "b16deb38279969e770882401dc91e2b970bfa14cd74dcaae2062e7532b0c298f",
+      "union": 419
+    },
+    "A02": {
+      "adaptive": 13,
+      "adaptive_added": 0,
+      "adaptive_sha256": "1457c52fcd5078141d637690602d8964757fa2d7cbed3c83b5c8789406b8ccfe",
+      "aid_proximity": 0,
+      "baseline": 13,
+      "baseline_kept": 13,
+      "baseline_sha256": "31ff303efb0b0b3bd57e75ba26b7a333a0171be1abf6a5963ea67ba306dcfbe1",
+      "clutter_reasons": {
+        "cross_band_support": 2,
+        "dual_band_local_extremes": 1,
+        "repeated_weak_spikes": 1,
+        "strong_single_band": 1,
+        "weak_single_band_sea_core": 8
+      },
+      "evaluated_pixels": 204304,
+      "routes": {
+        "likely_clutter": 9,
+        "open_priority": 1,
+        "open_review": 3
+      },
+      "shortlist": 4,
+      "sigma0_sha256": "5da3aba4687ed56f9c9d2fb505dab3ff70e7ab966798a9b2f359603022b98b26",
+      "union": 13
+    }
+  }
+}

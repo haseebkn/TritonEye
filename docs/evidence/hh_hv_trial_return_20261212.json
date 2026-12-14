@@ -1,0 +1,257 @@
+{
+  "accuracy_truth_admitted": false,
+  "precision": null,
+  "predictions_sha256": "d7c2512af25d14d645a6d7e7efa5a73d3bf0a00f4bd8db0967075224152faa49",
+  "promotion_eligible": false,
+  "provisional_agreement": {
+    "accuracy_truth_admitted": false,
+    "by_radius": {
+      "10": {
+        "baseline_kept": {
+          "candidates": 14,
+          "paired": 3,
+          "paired_by_class": {
+            "Possible vessel": 1,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 1
+          },
+          "paired_by_route": {
+            "likely_clutter": 1,
+            "open_priority": 1,
+            "open_review": 1
+          },
+          "unpaired": 11,
+          "unpaired_by_class": {
+            "Coastal clutter": 6,
+            "Fixed infrastructure": 3,
+            "Speckle or imaging artifact": 13,
+            "Uncertain": 2
+          },
+          "unpaired_by_route": {
+            "likely_clutter": 8,
+            "open_review": 3
+          }
+        },
+        "baseline_raw": {
+          "candidates": 282,
+          "paired": 11,
+          "paired_by_class": {
+            "Coastal clutter": 4,
+            "Fixed infrastructure": 3,
+            "Possible vessel": 1,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 2
+          },
+          "paired_by_route": {
+            "harbour_review": 3,
+            "likely_clutter": 2,
+            "open_priority": 1,
+            "open_review": 1,
+            "withheld": 4
+          },
+          "unpaired": 271,
+          "unpaired_by_class": {
+            "Coastal clutter": 2,
+            "Speckle or imaging artifact": 12,
+            "Uncertain": 2
+          },
+          "unpaired_by_route": {
+            "harbour_review": 17,
+            "likely_clutter": 34,
+            "open_review": 3,
+            "withheld": 217
+          }
+        },
+        "shortlist": {
+          "candidates": 30,
+          "paired": 5,
+          "paired_by_class": {
+            "Coastal clutter": 1,
+            "Fixed infrastructure": 2,
+            "Possible vessel": 1,
+            "Probable vessel": 1
+          },
+          "paired_by_route": {
+            "harbour_review": 3,
+            "open_priority": 1,
+            "open_review": 1
+          },
+          "unpaired": 25,
+          "unpaired_by_class": {
+            "Coastal clutter": 5,
+            "Fixed infrastructure": 1,
+            "Speckle or imaging artifact": 14,
+            "Uncertain": 2
+          },
+          "unpaired_by_route": {
+            "harbour_review": 22,
+            "open_review": 3
+          }
+        },
+        "union": {
+          "candidates": 432,
+          "paired": 14,
+          "paired_by_class": {
+            "Coastal clutter": 6,
+            "Fixed infrastructure": 3,
+            "Possible vessel": 1,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 1
+          },
+          "paired_by_route": {
+            "harbour_review": 3,
+            "likely_clutter": 1,
+            "open_priority": 1,
+            "open_review": 1,
+            "withheld": 8
+          },
+          "unpaired": 418,
+          "unpaired_by_class": {
+            "Speckle or imaging artifact": 12,
+            "Uncertain": 1
+          },
+          "unpaired_by_route": {
+            "harbour_review": 22,
+            "likely_clutter": 43,
+            "navigation_aid": 1,
+            "open_review": 3,
+            "withheld": 349
+          }
+        }
+      },
+      "3": {
+        "baseline_kept": {
+          "candidates": 14,
+          "paired": 3,
+          "paired_by_class": {
+            "Possible vessel": 1,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 1
+          },
+          "paired_by_route": {
+            "likely_clutter": 1,
+            "open_priority": 1,
+            "open_review": 1
+          },
+          "unpaired": 11,
+          "unpaired_by_class": {
+            "Coastal clutter": 6,
+            "Fixed infrastructure": 3,
+            "Speckle or imaging artifact": 13,
+            "Uncertain": 2
+          },
+          "unpaired_by_route": {
+            "likely_clutter": 8,
+            "open_review": 3
+          }
+        },
+        "baseline_raw": {
+          "candidates": 282,
+          "paired": 8,
+          "paired_by_class": {
+            "Coastal clutter": 2,
+            "Fixed infrastructure": 3,
+            "Possible vessel": 1,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 1
+          },
+          "paired_by_route": {
+            "harbour_review": 2,
+            "likely_clutter": 1,
+            "open_priority": 1,
+            "open_review": 1,
+            "withheld": 3
+          },
+          "unpaired": 274,
+          "unpaired_by_class": {
+            "Coastal clutter": 4,
+            "Speckle or imaging artifact": 13,
+            "Uncertain": 2
+          },
+          "unpaired_by_route": {
+            "harbour_review": 18,
+            "likely_clutter": 35,
+            "open_review": 3,
+            "withheld": 218
+          }
+        },
+        "shortlist": {
+          "candidates": 30,
+          "paired": 4,
+          "paired_by_class": {
+            "Fixed infrastructure": 2,
+            "Possible vessel": 1,
+            "Probable vessel": 1
+          },
+          "paired_by_route": {
+            "harbour_review": 2,
+            "open_priority": 1,
+            "open_review": 1
+          },
+          "unpaired": 26,
+          "unpaired_by_class": {
+            "Coastal clutter": 6,
+            "Fixed infrastructure": 1,
+            "Speckle or imaging artifact": 14,
+            "Uncertain": 2
+          },
+          "unpaired_by_route": {
+            "harbour_review": 23,
+            "open_review": 3
+          }
+        },
+        "union": {
+          "candidates": 432,
+          "paired": 11,
+          "paired_by_class": {
+            "Coastal clutter": 4,
+            "Fixed infrastructure": 3,
+            "Possible vessel": 1,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 1
+          },
+          "paired_by_route": {
+            "harbour_review": 2,
+            "likely_clutter": 1,
+            "open_priority": 1,
+            "open_review": 1,
+            "withheld": 6
+          },
+          "unpaired": 421,
+          "unpaired_by_class": {
+            "Coastal clutter": 2,
+            "Speckle or imaging artifact": 13,
+            "Uncertain": 1
+          },
+          "unpaired_by_route": {
+            "harbour_review": 23,
+            "likely_clutter": 43,
+            "navigation_aid": 1,
+            "open_review": 3,
+            "withheld": 351
+          }
+        }
+      }
+    },
+    "coverage": {
+      "full": 2
+    },
+    "excluded_candidates": 0,
+    "manifest_sha256": "40c01d636ce49a500735231346e2d6e2b3f036278b8fa12ccacc829524776e8a",
+    "review_in_support": {
+      "Coastal clutter": 6,
+      "Fixed infrastructure": 3,
+      "Possible vessel": 1,
+      "Probable vessel": 1,
+      "Speckle or imaging artifact": 14,
+      "Uncertain": 2
+    },
+    "review_outside_support": 7,
+    "review_sha256": "58055187e985460b836bf84e14f92ed3a0d3b1e3ee226c72a7d25d3e4ade157b",
+    "status": "provisional_spatial_agreement_only"
+  },
+  "recall": null,
+  "schema": "tritoneye.hh_hv_trial_return.v1"
+}

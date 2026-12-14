@@ -92,6 +92,17 @@ def generate(
         usable = supported & (background > 0) & (power[band] > 0)
         contrast[band, usable] = 10 * np.log10(power[band, usable] / background[usable])
         supported &= usable
+    return _components(contrast, valid, supported, polarizations, settings)
+
+
+def _components(
+    contrast: Any,
+    valid: Any,
+    supported: Any,
+    polarizations: tuple[str, str],
+    settings: Settings,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Apply the same peak, connectivity and context rules to both backgrounds."""
     margins = contrast - np.asarray(settings.thresholds)[:, None, None]
     peak_margin = margins.max(axis=0)
     bright = supported & (peak_margin >= 0)
@@ -114,8 +125,8 @@ def generate(
                 "roi_boundary"
                 if row < 37
                 or col < 37
-                or row + 38 > images.shape[1]
-                or col + 38 > images.shape[2]
+                or row + 38 > contrast.shape[1]
+                or col + 38 > contrast.shape[2]
                 else "available"
             )
         )

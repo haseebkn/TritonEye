@@ -1,0 +1,82 @@
+{
+  "by_regime": {
+    "coastal": {
+      "candidates": 2711,
+      "excluded": 2703,
+      "kept": 8,
+      "reasons": {
+        "coastal_buffer": 312,
+        "open_water": 8,
+        "physical_land": 2391
+      },
+      "windows": 8
+    },
+    "offshore": {
+      "candidates": 134,
+      "excluded": 0,
+      "kept": 134,
+      "reasons": {
+        "open_water": 134
+      },
+      "windows": 8
+    }
+  },
+  "by_split": {
+    "train": {
+      "candidates": 1264,
+      "excluded": 1213,
+      "kept": 51,
+      "reasons": {
+        "coastal_buffer": 107,
+        "open_water": 51,
+        "physical_land": 1106
+      },
+      "windows": 8
+    },
+    "validation": {
+      "candidates": 1581,
+      "excluded": 1490,
+      "kept": 91,
+      "reasons": {
+        "coastal_buffer": 205,
+        "open_water": 91,
+        "physical_land": 1285
+      },
+      "windows": 8
+    }
+  },
+  "development_run": "0147f1f621d9c87e7e5beec196353cf58f0bf6963edd976730aef69e91456de4",
+  "labels_admitted": 0,
+  "operational_alerts": 0,
+  "private_evidence_sha256": "033921ddec20596f7528870c307c5732df53f2350f47b67cb641c802b8e7b666",
+  "promotion_eligible": false,
+  "schema": "tritoneye.hh_hv_shoreline.v1",
+  "shoreline": {
+    "buffer_m": 300.0,
+    "clearance_cap_m": 500,
+    "infrastructure_radius_m": 500.0,
+    "infrastructure_sha256": "0a174db5df46cc6d7b84fba080c520c05306cc81f167e653a3e14ee7eb86e9f5",
+    "licence": "ODbL, \u00a9 OpenStreetMap contributors",
+    "policy": "open_water_v2",
+    "polygons_checked": 871125,
+    "prj_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+    "regional_controls_passed": 33,
+    "regional_controls_sha256": "f8ca9ef3ae75cd1c858051be7b9b04d97b18fe72d593fd59319976409481e622",
+    "shp_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+    "snapshot_utc": "2026-08-24T00:00:00Z",
+    "source": "https://osmdata.openstreetmap.de/data/land-polygons.html"
+  },
+  "status": "open_water_research_screen",
+  "test_windows_read": 0,
+  "totals": {
+    "candidates": 2845,
+    "excluded": 2703,
+    "kept": 142,
+    "reasons": {
+      "coastal_buffer": 312,
+      "open_water": 142,
+      "physical_land": 2391
+    },
+    "windows": 16
+  }
+}

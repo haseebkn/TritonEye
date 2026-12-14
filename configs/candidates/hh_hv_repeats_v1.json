@@ -1,0 +1,60 @@
+{
+  "summer_2023": {
+    "name": "S1A_IW_GRDH_1SDH_20230818T094227_20230818T094252_049928_06017B_71EA.SAFE",
+    "files": {
+      "annotation/calibration/calibration-iw-hh.xml": [
+        1011703,
+        "5e0f63c2b94e46106c3410acc202c095"
+      ],
+      "annotation/calibration/calibration-iw-hv.xml": [
+        1011703,
+        "653d2a839b04f207eff8dd9a75ec9ee4"
+      ],
+      "annotation/iw-hh.xml": [
+        1694858,
+        "db46ae8da956265ac2e92d88078bf596"
+      ],
+      "annotation/iw-hv.xml": [
+        1695718,
+        "424aaf7b15d6541d790bf2bf0bf27005"
+      ],
+      "measurement/iw-hh.tiff": [
+        520412581,
+        "2e7e1da4bcae81fcab89970fb4c396b1"
+      ],
+      "measurement/iw-hv.tiff": [
+        453545430,
+        "c611dc9e0f321c72ca0a9515b4f4c1ed"
+      ]
+    }
+  },
+  "december_2023": {
+    "name": "S1A_IW_GRDH_1SDH_20231204T094228_20231204T094253_051503_063772_1A36.SAFE",
+    "files": {
+      "annotation/calibration/calibration-iw-hh.xml": [
+        1011703,
+        "d83f46fa6d21310d382d1e6cdc257d6b"
+      ],
+      "annotation/calibration/calibration-iw-hv.xml": [
+        1011703,
+        "145585470db7d6552fc1368483d20e32"
+      ],
+      "annotation/iw-hh.xml": [
+        1694880,
+        "24adf30cdb88176f6245a68774ec7fda"
+      ],
+      "annotation/iw-hv.xml": [
+        1695771,
+        "5cb50a45a96bed4d209981c52cd9f58f"
+      ],
+      "measurement/iw-hh.tiff": [
+        559287373,
+        "1f05d9eee4c2611e7821632764f6dad5"
+      ],
+      "measurement/iw-hv.tiff": [
+        448616479,
+        "9033f989b33c1eab018e035c45e8d4bf"
+      ]
+    }
+  }
+}
