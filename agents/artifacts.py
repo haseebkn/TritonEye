@@ -11,6 +11,15 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def digest(value: Any) -> str:
+    """Hash canonical JSON so assessment, selection and replay agree."""
+    return hashlib.sha256(
+        json.dumps(
+            value, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode()
+    ).hexdigest()
+
+
 def sha256_file(path: str | Path) -> str:
     digest = hashlib.sha256()
     with open(path, "rb") as stream:

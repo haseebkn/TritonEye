@@ -17,30 +17,34 @@ local AIS archive answers coverage for free. Only a scene that passes all three
 is worth downloading. Running the pipeline first and discovering afterwards that
 no telemetry existed is how the earlier attempts were wasted.
 
-This reports; agents.watch handles versioned processing and outcome records.
+Report archive overlap for both polarization pairs. Only the VV/VH detector
+can be scheduled by agents.watch. Archive readability describes local files,
+never receiver completeness or coverage at sea.
 
     python -m agents.scene_watch --days 12
     python -m agents.scene_watch --days 30 --json
 """
 
 import argparse
+import csv
 import json
 import os
 import sys
+from bisect import bisect_left, bisect_right
+from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache, partial
+from operator import itemgetter
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
 
-from agents.acquisition import acquisition_start, product_id, unique_acquisitions
 from agents.ais_validation import finite_number, parse_utc, valid_mmsi
+from agents.artifacts import digest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 CATALOGUE = "https://catalogue.dataspace.copernicus.eu/odata/v1/Products"
-TOKEN_URL = (
-    "https://identity.dataspace.copernicus.eu/auth/realms/CDSE"
-    "/protocol/openid-connect/token"
-)
 
 # The detector is trained on VV/VH; HH/HV products carry a different scattering
 # regime and are refused at ingest rather than relabelled.
@@ -52,30 +56,6 @@ AIS_WINDOW_MINUTES = 5
 
 class SceneWatchUnavailable(RuntimeError):  # noqa: N818 - reads better
     """Raised when the catalogue cannot be queried."""
-
-
-def _token() -> str:
-    import requests
-
-    user = os.getenv("COPERNICUS_USER")
-    password = os.getenv("COPERNICUS_PASS")
-    if not user or not password:
-        raise SceneWatchUnavailable(
-            "COPERNICUS_USER / COPERNICUS_PASS are not set; see .env.example"
-        )
-    r = requests.post(
-        TOKEN_URL,
-        data={
-            "client_id": "cdse-public",
-            "grant_type": "password",
-            "username": user,
-            "password": password,
-        },
-        timeout=30,
-    )
-    if r.status_code != 200:
-        raise SceneWatchUnavailable(f"CDSE authentication failed: HTTP {r.status_code}")
-    return str(r.json()["access_token"])
 
 
 def _footprint_wkt(aoi_path: str) -> str:
@@ -98,7 +78,11 @@ def search_acquisitions(
     """
     import requests
 
-    token = token or _token()
+    from agents.acquisition import unique_acquisitions
+
+    # Catalogue metadata is public. Authentication for a product download is
+    # handled by ingest, after the independent data and detector checks.
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime(
         "%Y-%m-%dT%H:%M:%SZ"
     )
@@ -116,7 +100,7 @@ def search_acquisitions(
     r = requests.get(
         CATALOGUE,
         params=params,
-        headers={"Authorization": f"Bearer {token}"},
+        headers=headers,
         timeout=90,
     )
     if r.status_code != 200:
@@ -138,9 +122,7 @@ def search_acquisitions(
         ):
             raise SceneWatchUnavailable("Invalid or cyclic catalogue pagination")
         visited.add(next_link)
-        response = requests.get(
-            next_link, headers={"Authorization": f"Bearer {token}"}, timeout=90
-        )
+        response = requests.get(next_link, headers=headers, timeout=90)
         if response.status_code != 200:
             raise SceneWatchUnavailable(
                 f"Catalogue page failed: HTTP {response.status_code}"
@@ -150,63 +132,123 @@ def search_acquisitions(
     return unique_acquisitions(products)
 
 
+@dataclass(frozen=True)
+class AISWindow:
+    """File access status is independent of actual AIS reception coverage."""
+
+    rows: list[dict[str, str]]
+    status: str
+
+    def fingerprint(self) -> str:
+        ordered = sorted(self.rows, key=lambda row: json.dumps(row, sort_keys=True))
+        return digest(ordered)
+
+
+@dataclass(frozen=True)
+class _ArchiveDay:
+    observations: list[tuple[datetime, dict[str, str]]]
+    status: str
+
+
+def _read_day(archive_dir: str, date: str) -> _ArchiveDay:
+    """Discard a file's rows on read failure, retaining other readable files."""
+    try:
+        paths = sorted(
+            os.path.join(archive_dir, name)
+            for name in os.listdir(archive_dir)
+            if name.startswith(f"ais_stream_{date}") and name.endswith(".csv")
+        )
+    except FileNotFoundError:
+        return _ArchiveDay([], "missing")
+    except OSError:
+        return _ArchiveDay([], "unreadable")
+    if not paths:
+        return _ArchiveDay([], "missing")
+
+    observations: list[tuple[datetime, dict[str, str]]] = []
+    failed = 0
+    for path in paths:
+        batch: list[tuple[datetime, dict[str, str]]] = []
+        try:
+            with open(path, newline="", encoding="utf-8-sig") as stream:
+                reader = csv.DictReader(stream, strict=True)
+                required = {"timestamp", "mmsi", "lon", "lat"}
+                if not required.issubset(reader.fieldnames or []):
+                    raise csv.Error("Invalid AIS header")
+                for row in reader:
+                    t = parse_utc(row.get("timestamp", ""), allow_naive=True)
+                    lon = finite_number(row.get("lon"))
+                    lat = finite_number(row.get("lat"))
+                    if (
+                        t is None
+                        or valid_mmsi(row.get("mmsi")) is None
+                        or lon is None
+                        or lat is None
+                        or not -180 <= lon <= 180
+                        or not -90 <= lat <= 90
+                    ):
+                        continue
+                    values = {
+                        key: value
+                        for key, value in row.items()
+                        if isinstance(key, str) and isinstance(value, str)
+                    }
+                    batch.append((t, values))
+        except (OSError, UnicodeError, csv.Error):
+            failed += 1
+        else:
+            observations.extend(batch)
+    if failed == len(paths):
+        return _ArchiveDay([], "unreadable")
+    observations.sort(key=itemgetter(0))
+    return _ArchiveDay(observations, "partial" if failed else "readable")
+
+
+def _window(
+    read_day: Callable[[str], _ArchiveDay],
+    acquisition_iso: str | None,
+    window_minutes: int,
+) -> AISWindow:
+    acq = parse_utc(acquisition_iso, allow_naive=True)
+    if acq is None:
+        return AISWindow([], "not_assessed")
+    margin = timedelta(minutes=window_minutes)
+    lo, hi = acq - margin, acq + margin
+    rows: list[dict[str, str]] = []
+    states: set[str] = set()
+    day = lo.date()
+    while day <= hi.date():
+        block = read_day(day.isoformat())
+        states.add(block.status)
+        start = bisect_left(block.observations, lo, key=itemgetter(0))
+        end = bisect_right(block.observations, hi, key=itemgetter(0))
+        rows.extend(row for _, row in block.observations[start:end])
+        day += timedelta(days=1)
+    if states == {"readable"}:
+        status = "readable" if rows else "empty"
+    elif states.intersection({"readable", "partial"}):
+        status = "partial"
+    else:
+        status = "unreadable" if "unreadable" in states else "missing"
+    return AISWindow(rows, status)
+
+
+def read_ais_window(
+    archive_dir: str,
+    acquisition_iso: str | None,
+    window_minutes: int = AIS_WINDOW_MINUTES,
+) -> AISWindow:
+    """Fresh read for snapshotting. Do not reuse the discovery cache here."""
+    return _window(partial(_read_day, archive_dir), acquisition_iso, window_minutes)
+
+
 def ais_rows_near(
     archive_dir: str,
     acquisition_iso: str | None,
     window_minutes: int = AIS_WINDOW_MINUTES,
 ) -> List[Dict[str, str]]:
-    """
-    Returns valid archived rows, including legacy and expanded-schema files.
-
-    Reads the daily archive directly rather than the pipeline's filter, because
-    this must answer "is there anything to score against" before any scene is
-    downloaded or any bbox is known.
-    """
-    import csv
-    import glob
-
-    acq = parse_utc(acquisition_iso, allow_naive=True)
-    if acq is None:
-        return []
-    lo, hi = (
-        acq - timedelta(minutes=window_minutes),
-        acq + timedelta(minutes=window_minutes),
-    )
-
-    # Day boundaries: a window can straddle midnight, so check both files.
-    days = {lo.strftime("%Y-%m-%d"), hi.strftime("%Y-%m-%d")}
-    found: List[Dict[str, str]] = []
-    for day in sorted(days):
-        for path in sorted(
-            glob.glob(os.path.join(archive_dir, f"ais_stream_{day}*.csv"))
-        ):
-            try:
-                with open(path, newline="", encoding="utf-8") as f:
-                    for row in csv.DictReader(f):
-                        t = parse_utc(row.get("timestamp", ""), allow_naive=True)
-                        if t is None or not (lo <= t <= hi):
-                            continue
-                        lon, lat = finite_number(row.get("lon")), finite_number(
-                            row.get("lat")
-                        )
-                        if (
-                            valid_mmsi(row.get("mmsi")) is None
-                            or lon is None
-                            or lat is None
-                            or not -180 <= lon <= 180
-                            or not -90 <= lat <= 90
-                        ):
-                            continue
-                        found.append(
-                            {
-                                key: value
-                                for key, value in row.items()
-                                if isinstance(key, str) and isinstance(value, str)
-                            }
-                        )
-            except OSError:
-                continue
-    return found
+    """Valid rows only, preserving the list API used for version hashing."""
+    return read_ais_window(archive_dir, acquisition_iso, window_minutes).rows
 
 
 def ais_observations_near(
@@ -254,11 +296,16 @@ def aligned_positions(
     Delegates to agents.association.aligned_ais so the watcher's notion of
     "usable AIS" cannot drift from the evaluator's again.
     """
+    return _align_rows(ais_rows_near(archive_dir, acquisition_iso), acquisition_iso)
+
+
+def _align_rows(
+    rows: list[dict[str, str]], acquisition_iso: str
+) -> list[tuple[float, float]]:
     import pandas as pd
 
     from agents.association import aligned_ais
 
-    rows = ais_rows_near(archive_dir, acquisition_iso)
     if not rows:
         return []
     aligned, _ = aligned_ais(pd.DataFrame(rows), acquisition_iso)
@@ -267,7 +314,9 @@ def aligned_positions(
     ]
 
 
-def water_eligible(positions: Sequence[Tuple[float, float]], cache_dir: str) -> int:
+def water_eligible(
+    positions: Sequence[Tuple[float, float]], cache_dir: str
+) -> int | None:
     """
     Counts AIS positions the pipeline would treat as alert-eligible water.
 
@@ -280,15 +329,15 @@ def water_eligible(positions: Sequence[Tuple[float, float]], cache_dir: str) -> 
     polygon leaves St. John's basin and The Narrows open; the earlier diagnosis
     of an enclosed harbour was incorrect. Eligibility remains policy-dependent.
 
-    Returns 0 rather than raising when the coastline is not downloaded; the
-    caller reports coverage as unknown instead of overstating it.
+    None means the coastline could not be assessed. A count of zero means
+    there were no qualifying positions.
     """
     if not positions:
         return 0
     try:
         from agents.landmask import LandMask
     except ImportError:
-        return 0
+        return None
 
     lons = [p[0] for p in positions]
     lats = [p[1] for p in positions]
@@ -298,7 +347,7 @@ def water_eligible(positions: Sequence[Tuple[float, float]], cache_dir: str) -> 
         mask = LandMask.for_footprint(bounds, source="osm", cache_dir=cache_dir)
         surfaces, _ = mask.classify(lons, lats)
     except Exception:
-        return 0
+        return None
     return sum(1 for s in surfaces if s == "water")
 
 
@@ -319,75 +368,101 @@ def assess(
     footprint -- two downloads and two full pipeline runs that could only ever
     come back `scored: False`.
     """
-    out = []
     from shapely.geometry import Point
 
+    from agents.acquisition import _complete_footprint, acquisition_start, product_id
     from agents.region import load_region
 
+    out = []
     region = load_region()
+    # Catalogue order is newest first. Three days suffice for all adjacent
+    # slices and midnight boundaries. Each assessment starts with a fresh cache.
+    read_day = lru_cache(maxsize=3)(partial(_read_day, archive_dir))
     for p in products:
         name = p["Name"]
         start = acquisition_start(p)
         usable_pol = f"_{REQUIRED_POLARIZATION}_" in name
-        in_window = (
-            ais_observations_near(archive_dir, start) if usable_pol and start else []
+        polarization = (
+            "VV/VH" if usable_pol else "HH/HV" if "_1SDH_" in name else "unknown"
         )
-        # Eligibility must use the evaluator's own alignment rule. Counting raw
-        # rows in the +/-5 min window accepted 2026-10-02 (product 2e0f5ee7)
-        # on two vessels whose only reports came 167-258 s AFTER acquisition;
-        # the evaluator cannot interpolate or propagate those, so a full
-        # download and 126-tile run ended "no valid, sufficiently recent AIS".
-        aligned = aligned_positions(archive_dir, start) if in_window and start else []
-        positions = within_footprint(aligned, p.get("GeoFootprint"))
-        positions = [
-            position for position in positions if region.covers(Point(*position))
-        ]
-        eligible = water_eligible(positions, cache_dir) if positions else 0
+        window = _window(read_day, start, AIS_WINDOW_MINUTES)
+        # Use the same rows for both counts and alignment. Fresh reports
+        # outside the swath do not establish reception in the study area.
+        aligned = _align_rows(window.rows, start) if window.rows and start else []
+        footprint = p.get("GeoFootprint")
+        footprint_ok = _complete_footprint(footprint)
+        on_swath = within_footprint(aligned, footprint) if footprint_ok else []
+        positions = [pos for pos in on_swath if region.covers(Point(*pos))]
+        in_water = water_eligible(positions, cache_dir) if positions else None
+        shoreline = "not_assessed"
+        if positions:
+            shoreline = "assessed" if in_water is not None else "unavailable"
+
+        if start is None:
+            status = "not_assessed"
+            detail = "missing or invalid acquisition time; acquisition time unavailable"
+        elif window.status in {"missing", "unreadable", "partial"}:
+            status = "archive_" + window.status
+            detail = f"AIS archive {window.status} for the acquisition window"
+        elif not window.rows:
+            status = "no_reports"
+            detail = "no recorded AIS in the +/-5 min window"
+        elif not footprint_ok:
+            status = "unknown_footprint"
+            detail = "missing or invalid satellite footprint; imaged swath is unknown"
+        elif not aligned:
+            status = "unalignable"
+            detail = (
+                f"{len(window.rows)} AIS observations in the window, but none the "
+                "evaluator can time-align (needs bracketing reports, or <=120 s "
+                "with valid kinematics, or <=60 s)"
+            )
+        elif not positions:
+            status = "outside_swath_or_region"
+            detail = (
+                f"{len(aligned)} time-aligned AIS vessels, but none "
+                "inside the imaged swath and NL study area"
+            )
+        elif in_water is None:
+            status = "shoreline_unavailable"
+            detail = "shoreline eligibility is unavailable"
+        elif not in_water:
+            status = "no_open_water"
+            detail = f"{len(positions)} AIS observations, none in alert-eligible water"
+        else:
+            status = "open_water_overlap"
+            detail = f"{in_water} of {len(positions)} AIS obs in open water"
 
         try:
             selected_id = product_id(p.get("Id", ""))
         except ValueError:
             selected_id = None
+        eligible = bool(selected_id and usable_pol and status == "open_water_overlap")
         if selected_id is None:
             reason = "missing or invalid satellite product ID"
-        elif start is None:
-            reason = "missing or invalid acquisition time; acquisition time unavailable"
         elif not usable_pol:
-            reason = "HH/HV - detector requires VV/VH"
-        elif not in_window:
-            reason = "no recorded AIS in the +/-5 min window"
-        elif not p.get("GeoFootprint"):
-            reason = "missing satellite footprint; imaged swath is unknown"
-        elif not aligned:
-            reason = (
-                f"{len(in_window)} AIS observations in the window, but none the "
-                "evaluator can time-align (needs bracketing reports, or <=120 s "
-                "with valid kinematics, or <=60 s)"
-            )
-        elif not positions:
-            reason = (
-                f"{len(aligned)} time-aligned AIS vessels, but none "
-                "inside the imaged swath and NL study area"
-            )
-        elif eligible == 0:
-            reason = (
-                f"{len(positions)} AIS observations, but none in alert-eligible "
-                "water, or shoreline eligibility is unavailable"
-            )
+            reason = f"{polarization} - detector requires VV/VH. {detail}"
         else:
-            reason = f"SCORABLE - {eligible} of {len(positions)} AIS obs in open water"
-
+            reason = f"SCORABLE - {detail}" if eligible else detail
+        readable = window.status not in {"missing", "unreadable"}
         out.append(
             {
                 "product_id": selected_id,
                 "acquired": start,
                 "name": name,
-                "polarization": "VV/VH" if usable_pol else "HH/HV",
-                "ais_observations": len(in_window),
-                "ais_in_swath": len(positions),
-                "ais_in_water": eligible,
-                "eligible": bool(selected_id and start and usable_pol and eligible),
-                "scorable": bool(selected_id and start and usable_pol and eligible),
+                "polarization": polarization,
+                "detector_supported": usable_pol,
+                "ais_archive_status": window.status,
+                "ais_window_sha256": window.fingerprint(),
+                "ais_observations": len(window.rows) if readable else None,
+                "ais_in_swath": (
+                    len(positions) if readable and start and footprint_ok else None
+                ),
+                "ais_in_water": in_water,
+                "shoreline_status": shoreline,
+                "collection_status": status,
+                "eligible": eligible,
+                "scorable": eligible,
                 "reason": reason,
             }
         )
@@ -404,13 +479,6 @@ def summarize(rows: Sequence[Dict[str, Any]]) -> Dict[str, int]:
 
 
 def main() -> None:
-    try:
-        from dotenv import load_dotenv
-
-        load_dotenv()
-    except ImportError:
-        pass
-
     base = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     ap = argparse.ArgumentParser(description="Find scorable Sentinel-1 acquisitions")
     ap.add_argument("--days", type=int, default=12, help="Look-back window.")
@@ -467,8 +535,8 @@ def main() -> None:
                     break
         else:
             print(
-                "\n  Nothing scorable. The recorder must be running BEFORE an "
-                "acquisition;\n  coverage cannot be backfilled."
+                "\n  No eligible VV/VH scene. Check archive and shoreline status. "
+                "Historical observations require a separate source."
             )
 
     # Exit 0 when something is scorable, 3 when not, so a scheduled job can
