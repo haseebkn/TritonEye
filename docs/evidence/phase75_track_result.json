@@ -1,0 +1,80 @@
+{
+  "calibration": {
+    "HH": {
+      "checked_pixels": 257,
+      "max_difference_db": 7e-07,
+      "median_db": -14.216,
+      "valid_pixels": 262144
+    },
+    "HV": {
+      "checked_pixels": 257,
+      "max_difference_db": 7e-07,
+      "median_db": -23.919,
+      "valid_pixels": 262144
+    }
+  },
+  "comparison": {
+    "baseline": {
+      "all_peaks": 9,
+      "decision": "unique_peak_in_gate",
+      "excluded_inside_primary": 0,
+      "nearest_open_water_m": 55.1,
+      "open_water_peaks": 9,
+      "open_water_peaks_by_radius_m": {
+        "100": 1,
+        "150": 1,
+        "250": 1,
+        "50": 0
+      },
+      "primary_radius_m": 100,
+      "unique_peak_offset": {
+        "change_m": -1.0,
+        "compensated_m": 55.1,
+        "sensitivity_m": {
+          "10": 55.3,
+          "2": 55.6,
+          "5": 55.1
+        },
+        "uncorrected_m": 56.1
+      }
+    },
+    "priority": {
+      "all_peaks": 6,
+      "decision": "unique_peak_in_gate",
+      "excluded_inside_primary": 0,
+      "nearest_open_water_m": 55.1,
+      "open_water_peaks": 6,
+      "open_water_peaks_by_radius_m": {
+        "100": 1,
+        "150": 1,
+        "250": 1,
+        "50": 0
+      },
+      "primary_radius_m": 100,
+      "unique_peak_offset": {
+        "change_m": -1.0,
+        "compensated_m": 55.1,
+        "sensitivity_m": {
+          "10": 55.3,
+          "2": 55.6,
+          "5": 55.1
+        },
+        "uncorrected_m": 56.1
+      }
+    }
+  },
+  "forecast_sha256": "6af4b1e69357629fa46241eefa411c595337af22910cc811354b5c114bde63e0",
+  "group": "S1A_051474_063678",
+  "labels_admitted": 0,
+  "precision": null,
+  "recall": null,
+  "sigma0_sha256": "cd844936f74f98337096749a3a98d9091cb9b6e4da6a8ab5645e3c55ca6612d0",
+  "source_sha256": {
+    "annotation/calibration/calibration-iw-hh.xml": "2190170757d71e102caa3b7b59c517d71b676229df077cce9ad0d2f6100b1232",
+    "annotation/calibration/calibration-iw-hv.xml": "02c94935ffc64f783a1cd43a61c7d5547896f79c4da560edbb4cc91399a6a77c",
+    "annotation/iw-hh.xml": "3f0bb88e4857e7563c219ea97b87838da2c6d5e3878173d269ac138417ba8073",
+    "annotation/iw-hv.xml": "d97de70a161fcfcb66fc20751eaf66f4801634abbdbf5e4aafe1889a5e46cb2c",
+    "measurement/iw-hh.tiff": "5fa9e84791e0232296d161edb840242b7316c89b6e16f8a051a43c57fdf0e426",
+    "measurement/iw-hv.tiff": "9f11c9ecc7b35b80204acd953b0853123e4fb444a6643ae4d03e6a0c3ffc2df9"
+  }
+}

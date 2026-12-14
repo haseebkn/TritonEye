@@ -1,0 +1,404 @@
+{
+  "labels_admitted": 0,
+  "precision": null,
+  "random_allocation": {
+    "v4": {
+      "Possible vessel": {
+        "experimental": 2,
+        "p_random_at_least": 1.0,
+        "p_random_at_most": 1.0,
+        "previous": 2,
+        "random_mean": 2.0
+      },
+      "Speckle or imaging artifact": {
+        "experimental": 2,
+        "p_random_at_least": 0.606,
+        "p_random_at_most": 0.8273,
+        "previous": 3,
+        "random_mean": 1.702
+      },
+      "Uncertain": {
+        "experimental": 1,
+        "p_random_at_least": 1.0,
+        "p_random_at_most": 1.0,
+        "previous": 1,
+        "random_mean": 1.0
+      }
+    },
+    "v5": {
+      "Possible vessel": {
+        "experimental": 0,
+        "p_random_at_least": 1.0,
+        "p_random_at_most": 1.0,
+        "previous": 0,
+        "random_mean": 0.0
+      },
+      "Speckle or imaging artifact": {
+        "experimental": 4,
+        "p_random_at_least": 0.5965,
+        "p_random_at_most": 0.7815,
+        "previous": 5,
+        "random_mean": 3.755
+      },
+      "Uncertain": {
+        "experimental": 3,
+        "p_random_at_least": 0.216,
+        "p_random_at_most": 1.0,
+        "previous": 1,
+        "random_mean": 2.003
+      }
+    }
+  },
+  "ranking_sha256": "4e9d0726462c19cdcf6b5c886ba83355202807ecd2dc86b84b0bf63b19fbeb33",
+  "recall": null,
+  "schema": "tritoneye.phase76.audit.v1",
+  "sensitivity": {
+    "configurations": 243,
+    "grid": {
+      "floor": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "half": [
+        1,
+        2,
+        3
+      ],
+      "pen": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "sizes": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5,
+          7
+        ]
+      ],
+      "w": [
+        0.0,
+        0.25,
+        0.5
+      ]
+    },
+    "reproduce_all_claimed": 27,
+    "v4_artifact": {
+      "0": 27,
+      "1": 159,
+      "2": 57
+    },
+    "v4_possible_vessel": {
+      "2": 243
+    },
+    "v5_artifact": {
+      "3": 99,
+      "4": 102,
+      "5": 42
+    },
+    "v5_uncertain": {
+      "2": 135,
+      "3": 108
+    }
+  },
+  "v5_cases": {
+    "A02-04": {
+      "classification": "Speckle or imaging artifact",
+      "contrast_3x3_unclipped_db": {
+        "HH": -0.83,
+        "HV": 4.72
+      },
+      "core_support": 8,
+      "experimental_priority": true,
+      "hh_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -3,
+          -1
+        ]
+      ],
+      "hv_margin_db": 0.34,
+      "offset_px": 0.0,
+      "peak": [
+        391,
+        320
+      ],
+      "pool_rank": 6,
+      "reason": "supported_hv",
+      "review_center": [
+        391,
+        320
+      ],
+      "score": 0.549,
+      "window": "A02",
+      "window_budget": 6
+    },
+    "A04-05": {
+      "classification": "Speckle or imaging artifact",
+      "contrast_3x3_unclipped_db": {
+        "HH": 1.55,
+        "HV": 5.15
+      },
+      "core_support": 8,
+      "experimental_priority": true,
+      "hh_offsets": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "hv_margin_db": 0.71,
+      "offset_px": 0.0,
+      "peak": [
+        450,
+        418
+      ],
+      "pool_rank": 1,
+      "reason": "supported_hv",
+      "review_center": [
+        450,
+        418
+      ],
+      "score": 2.182,
+      "window": "A04",
+      "window_budget": 3
+    },
+    "A04-07": {
+      "classification": "Speckle or imaging artifact",
+      "contrast_3x3_unclipped_db": {
+        "HH": 0.27,
+        "HV": 4.87
+      },
+      "core_support": 8,
+      "experimental_priority": true,
+      "hh_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "hv_margin_db": 0.56,
+      "offset_px": 0.0,
+      "peak": [
+        391,
+        185
+      ],
+      "pool_rank": 3,
+      "reason": "supported_hv",
+      "review_center": [
+        391,
+        185
+      ],
+      "score": 1.356,
+      "window": "A04",
+      "window_budget": 3
+    },
+    "A05-03": {
+      "classification": "Speckle or imaging artifact",
+      "contrast_3x3_unclipped_db": {
+        "HH": -0.48,
+        "HV": 5.43
+      },
+      "core_support": 9,
+      "experimental_priority": false,
+      "hh_offsets": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "hv_margin_db": 0.36,
+      "offset_px": 1.0,
+      "peak": [
+        241,
+        252
+      ],
+      "pool_rank": 3,
+      "reason": "supported_hv",
+      "review_center": [
+        240,
+        252
+      ],
+      "score": 1.181,
+      "window": "A05",
+      "window_budget": 1
+    },
+    "A06-06": {
+      "classification": "Speckle or imaging artifact",
+      "contrast_3x3_unclipped_db": {
+        "HH": -0.66,
+        "HV": 5.13
+      },
+      "core_support": 8,
+      "experimental_priority": false,
+      "hh_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "hv_margin_db": 0.78,
+      "offset_px": 0.0,
+      "peak": [
+        362,
+        349
+      ],
+      "pool_rank": 2,
+      "reason": "supported_hv",
+      "review_center": [
+        362,
+        349
+      ],
+      "score": 1.288,
+      "window": "A06",
+      "window_budget": 1
+    },
+    "A08-01": {
+      "classification": "Uncertain",
+      "contrast_3x3_unclipped_db": {
+        "HH": -1.07,
+        "HV": 4.06
+      },
+      "core_support": 5,
+      "experimental_priority": true,
+      "hh_offsets": [
+        [
+          2,
+          2
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "hv_margin_db": -0.1,
+      "offset_px": 3.0,
+      "peak": [
+        103,
+        478
+      ],
+      "pool_rank": 4,
+      "reason": "defer",
+      "review_center": [
+        103,
+        481
+      ],
+      "score": 1.62,
+      "window": "A08",
+      "window_budget": 4
+    },
+    "A08-02": {
+      "classification": "Uncertain",
+      "contrast_3x3_unclipped_db": {
+        "HH": 2.36,
+        "HV": 4.22
+      },
+      "core_support": 8,
+      "experimental_priority": true,
+      "hh_offsets": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "hv_margin_db": -0.16,
+      "offset_px": 1.0,
+      "peak": [
+        292,
+        412
+      ],
+      "pool_rank": 1,
+      "reason": "defer",
+      "review_center": [
+        292,
+        411
+      ],
+      "score": 3.356,
+      "window": "A08",
+      "window_budget": 4
+    }
+  },
+  "v5_classes": {
+    "Speckle or imaging artifact": 61,
+    "Uncertain": 10
+  },
+  "v5_reproduction": {
+    "location_exact": 136,
+    "locations": 142,
+    "max_abs_difference_db": 0.328,
+    "values": 568,
+    "within_0.05_db": 559
+  },
+  "v5_review_sha256": "e7aa3ffdefdd5626a627ebe92cc8bea311ca4d9c227134888afa02dd90fe4e0d",
+  "v5_verified_empty": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

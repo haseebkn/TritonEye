@@ -1,0 +1,285 @@
+{
+  "controls": {
+    "M184_first": {
+      "baseline": {
+        "all_peaks": 8,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 52.6,
+        "open_water_peaks": 8,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.0,
+          "compensated_m": 52.6,
+          "sensitivity_m": {
+            "10": 52.4,
+            "2": 52.7,
+            "5": 52.6
+          },
+          "uncorrected_m": 52.6
+        }
+      },
+      "nearest_peak": {
+        "distance_m": 52.6,
+        "experimental_priority": true,
+        "hv_margin_db": 20.25,
+        "reason": "dual",
+        "score": 23.265
+      },
+      "previous": {
+        "all_peaks": 3,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 52.6,
+        "open_water_peaks": 3,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.0,
+          "compensated_m": 52.6,
+          "sensitivity_m": {
+            "10": 52.4,
+            "2": 52.7,
+            "5": 52.6
+          },
+          "uncorrected_m": 52.6
+        }
+      },
+      "priority": {
+        "all_peaks": 3,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 52.6,
+        "open_water_peaks": 3,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.0,
+          "compensated_m": 52.6,
+          "sensitivity_m": {
+            "10": 52.4,
+            "2": 52.7,
+            "5": 52.6
+          },
+          "uncorrected_m": 52.6
+        }
+      }
+    },
+    "M184_second": {
+      "baseline": {
+        "all_peaks": 13,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 17.9,
+        "open_water_peaks": 13,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 3,
+          "250": 3,
+          "50": 1
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.8,
+          "compensated_m": 17.9,
+          "sensitivity_m": {
+            "10": 17.6,
+            "2": 13.8,
+            "5": 17.9
+          },
+          "uncorrected_m": 17.1
+        }
+      },
+      "nearest_peak": {
+        "distance_m": 17.9,
+        "experimental_priority": true,
+        "hv_margin_db": 9.25,
+        "reason": "dual",
+        "score": 15.204
+      },
+      "previous": {
+        "all_peaks": 8,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 17.9,
+        "open_water_peaks": 8,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 1
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.8,
+          "compensated_m": 17.9,
+          "sensitivity_m": {
+            "10": 17.6,
+            "2": 13.8,
+            "5": 17.9
+          },
+          "uncorrected_m": 17.1
+        }
+      },
+      "priority": {
+        "all_peaks": 8,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 17.9,
+        "open_water_peaks": 8,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 3,
+          "250": 3,
+          "50": 1
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.8,
+          "compensated_m": 17.9,
+          "sensitivity_m": {
+            "10": 17.6,
+            "2": 13.8,
+            "5": 17.9
+          },
+          "uncorrected_m": 17.1
+        }
+      }
+    },
+    "MSM123_2023-12-02": {
+      "baseline": {
+        "all_peaks": 9,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 55.1,
+        "open_water_peaks": 9,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": -1.0,
+          "compensated_m": 55.1,
+          "sensitivity_m": {
+            "10": 55.3,
+            "2": 55.6,
+            "5": 55.1
+          },
+          "uncorrected_m": 56.1
+        }
+      },
+      "nearest_peak": {
+        "distance_m": 55.1,
+        "experimental_priority": true,
+        "hv_margin_db": 14.44,
+        "reason": "dual",
+        "score": 14.205
+      },
+      "previous": {
+        "all_peaks": 6,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 55.1,
+        "open_water_peaks": 6,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": -1.0,
+          "compensated_m": 55.1,
+          "sensitivity_m": {
+            "10": 55.3,
+            "2": 55.6,
+            "5": 55.1
+          },
+          "uncorrected_m": 56.1
+        }
+      },
+      "priority": {
+        "all_peaks": 6,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 55.1,
+        "open_water_peaks": 6,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": -1.0,
+          "compensated_m": 55.1,
+          "sensitivity_m": {
+            "10": 55.3,
+            "2": 55.6,
+            "5": 55.1
+          },
+          "uncorrected_m": 56.1
+        }
+      }
+    }
+  },
+  "development": {
+    "by_setting": {
+      "mixed": {
+        "baseline": 1138,
+        "demoted_supported_hv": 28,
+        "previous": 333,
+        "priority": 333,
+        "promoted_from_defer": 28,
+        "windows": 3,
+        "windows_changed": 3
+      },
+      "water_sampled": {
+        "baseline": 964,
+        "demoted_supported_hv": 178,
+        "previous": 564,
+        "priority": 564,
+        "promoted_from_defer": 178,
+        "windows": 117,
+        "windows_changed": 101
+      }
+    },
+    "results_sha256": "685c8d232eb98861223b737674f96b6a359ba8fc240ca950bf2311594c597b7e",
+    "total": {
+      "baseline": 2102,
+      "demoted_supported_hv": 206,
+      "previous": 897,
+      "priority": 897,
+      "promoted_from_defer": 206,
+      "windows": 120,
+      "windows_changed": 104
+    }
+  },
+  "labels_admitted": 0,
+  "operational_alerts": 0,
+  "precision": null,
+  "ranking_sha256": "e478fa4f37f4cb2074d3d59c8d9b564a396f5a5fe5c63546ca6b1c153f49bf9b",
+  "recall": null,
+  "schema": "tritoneye.phase76.development.v1"
+}

@@ -1,0 +1,20 @@
+{
+  "development_distance_m_floor": 330957,
+  "doi": "10.1594/PANGAEA.967498",
+  "fixes_sha256": "3228cab77441da1ca615b6dc3270e6d59c185a5b33d85f7e3aa5d41aec1ee5be",
+  "group": "S1A_051474_063678",
+  "labels_admitted": 0,
+  "objects": [
+    "annotation/calibration/calibration-iw-hh.xml 1019532 0d9dd0122a2a27ac6c4d2e4f05f53c60",
+    "annotation/calibration/calibration-iw-hv.xml 1019532 217ee8b9949ade15cedde190ff247c44",
+    "annotation/iw-hh.xml 1762100 68e47289fecaae5b43e6f9809eb51613",
+    "annotation/iw-hv.xml 1763179 1c96131088f69c67f8dcc18d2449e06e",
+    "measurement/iw-hh.tiff 551113872 7a01f6da57aadb781485c1aeccc2683d",
+    "measurement/iw-hv.tiff 425314644 97e12c0c143999b024ce8aec410fa32e"
+  ],
+  "prefix": "GRD/2023/12/2/IW/DH/S1A_IW_GRDH_1SDH_20231202T095556_20231202T095621_051474_063678_FC3E/",
+  "primary_fixes": 47,
+  "primary_radius_m": 100,
+  "ranking_sha256": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+  "track_sha256": "3d4e7a74b0fb9232ab8cf4c82855fa0eafb67e3a9b2962b14addd7b9073a2948"
+}

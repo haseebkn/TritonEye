@@ -1,0 +1,233 @@
+{
+  "baseline_sha256": "7d5f14a4f624e3ea8819013695b9059c5ceb6f08543c2172ad8a5f80aeafce3c",
+  "by_setting": {
+    "mixed": {
+      "baseline": 1138,
+      "by_reason": {
+        "defer": 805,
+        "dual": 76,
+        "hh_only": 219,
+        "strong_hv": 4,
+        "supported_hv": 34
+      },
+      "priority": 333,
+      "windows": 3
+    },
+    "water_sampled": {
+      "baseline": 964,
+      "by_reason": {
+        "defer": 400,
+        "hh_only": 115,
+        "supported_hv": 449
+      },
+      "priority": 564,
+      "windows": 117
+    }
+  },
+  "labels_admitted": 0,
+  "m184_controls": [
+    {
+      "baseline": {
+        "all_peaks": 8,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 52.6,
+        "open_water_peaks": 8,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.0,
+          "compensated_m": 52.6,
+          "sensitivity_m": {
+            "10": 52.4,
+            "2": 52.7,
+            "5": 52.6
+          },
+          "uncorrected_m": 52.6
+        }
+      },
+      "priority": {
+        "all_peaks": 3,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 52.6,
+        "open_water_peaks": 3,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 0
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.0,
+          "compensated_m": 52.6,
+          "sensitivity_m": {
+            "10": 52.4,
+            "2": 52.7,
+            "5": 52.6
+          },
+          "uncorrected_m": 52.6
+        }
+      }
+    },
+    {
+      "baseline": {
+        "all_peaks": 13,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 17.9,
+        "open_water_peaks": 13,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 3,
+          "250": 3,
+          "50": 1
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.8,
+          "compensated_m": 17.9,
+          "sensitivity_m": {
+            "10": 17.6,
+            "2": 13.8,
+            "5": 17.9
+          },
+          "uncorrected_m": 17.1
+        }
+      },
+      "priority": {
+        "all_peaks": 8,
+        "decision": "unique_peak_in_gate",
+        "excluded_inside_primary": 0,
+        "nearest_open_water_m": 17.9,
+        "open_water_peaks": 8,
+        "open_water_peaks_by_radius_m": {
+          "100": 1,
+          "150": 1,
+          "250": 1,
+          "50": 1
+        },
+        "primary_radius_m": 100,
+        "unique_peak_offset": {
+          "change_m": 0.8,
+          "compensated_m": 17.9,
+          "sensitivity_m": {
+            "10": 17.6,
+            "2": 13.8,
+            "5": 17.9
+          },
+          "uncorrected_m": 17.1
+        }
+      }
+    }
+  ],
+  "operational_alerts": 0,
+  "precision": null,
+  "provisional_agreement": {
+    "baseline": {
+      "accuracy_truth_admitted": false,
+      "agreement_only": {
+        "empty_status_unknown": 17,
+        "full": 17,
+        "paired_centres": 2,
+        "provisional_centres": 2
+      },
+      "classes": {
+        "Coastal clutter": {
+          "all": 0,
+          "in_support": 0
+        },
+        "Fixed infrastructure": {
+          "all": 0,
+          "in_support": 0
+        },
+        "Ice or natural radar return": {
+          "all": 10,
+          "in_support": 7
+        },
+        "Possible vessel": {
+          "all": 2,
+          "in_support": 2
+        },
+        "Probable vessel": {
+          "all": 0,
+          "in_support": 0
+        },
+        "Speckle or imaging artifact": {
+          "all": 11,
+          "in_support": 8
+        },
+        "Uncertain": {
+          "all": 6,
+          "in_support": 4
+        }
+      },
+      "independent_review": false,
+      "objects": 29,
+      "objects_in_support": 21,
+      "review_sha256": "d6ea551a108fd8a03a9da2f18e2a092171f729140ebb0476a1a79f2d7bf76538"
+    },
+    "priority": {
+      "accuracy_truth_admitted": false,
+      "agreement_only": {
+        "empty_status_unknown": 17,
+        "full": 17,
+        "paired_centres": 2,
+        "provisional_centres": 2
+      },
+      "classes": {
+        "Coastal clutter": {
+          "all": 0,
+          "in_support": 0
+        },
+        "Fixed infrastructure": {
+          "all": 0,
+          "in_support": 0
+        },
+        "Ice or natural radar return": {
+          "all": 10,
+          "in_support": 7
+        },
+        "Possible vessel": {
+          "all": 2,
+          "in_support": 2
+        },
+        "Probable vessel": {
+          "all": 0,
+          "in_support": 0
+        },
+        "Speckle or imaging artifact": {
+          "all": 11,
+          "in_support": 8
+        },
+        "Uncertain": {
+          "all": 6,
+          "in_support": 4
+        }
+      },
+      "independent_review": false,
+      "objects": 29,
+      "objects_in_support": 21,
+      "review_sha256": "d6ea551a108fd8a03a9da2f18e2a092171f729140ebb0476a1a79f2d7bf76538"
+    }
+  },
+  "recall": null,
+  "results_sha256": "ac817f95f32bc5d58b0b40761e8a535dbd120545f0c851e6a5cf70495667cd22",
+  "schema": "tritoneye.phase75.v1",
+  "v4": {
+    "baseline": 122,
+    "by_reason": {
+      "defer": 52,
+      "hh_only": 7,
+      "supported_hv": 63
+    },
+    "priority": 70,
+    "windows": 17
+  }
+}

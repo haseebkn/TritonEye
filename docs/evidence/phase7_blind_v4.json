@@ -1,0 +1,199 @@
+{
+  "accuracy_truth_admitted": false,
+  "analysis_sha256": "7d5f14a4f624e3ea8819013695b9059c5ceb6f08543c2172ad8a5f80aeafce3c",
+  "cases": {
+    "A06-01": {
+      "contrast_3x3_db_hh_hv": [
+        5.73,
+        -0.9
+      ],
+      "exact_peak": {
+        "raw": false,
+        "retained": false
+      },
+      "in_support": true
+    },
+    "A08-01": {
+      "contrast_3x3_db_hh_hv": [
+        7.25,
+        -2.25
+      ],
+      "exact_peak": {
+        "raw": false,
+        "retained": false
+      },
+      "in_support": false
+    },
+    "A08-02": {
+      "contrast_3x3_db_hh_hv": [
+        6.62,
+        0.3
+      ],
+      "exact_peak": {
+        "raw": true,
+        "retained": true
+      },
+      "in_support": true
+    },
+    "A10-01": {
+      "contrast_3x3_db_hh_hv": [
+        5.37,
+        -1.53
+      ],
+      "exact_peak": {
+        "raw": false,
+        "retained": false
+      },
+      "in_support": false
+    },
+    "A11-01": {
+      "contrast_3x3_db_hh_hv": [
+        7.36,
+        -1.51
+      ],
+      "exact_peak": {
+        "raw": true,
+        "retained": true
+      },
+      "in_support": true
+    },
+    "A11-02": {
+      "contrast_3x3_db_hh_hv": [
+        6.43,
+        0.37
+      ],
+      "exact_peak": {
+        "raw": true,
+        "retained": true
+      },
+      "in_support": true
+    },
+    "A12-02": {
+      "contrast_3x3_db_hh_hv": [
+        6.12,
+        -0.85
+      ],
+      "exact_peak": {
+        "raw": false,
+        "retained": false
+      },
+      "in_support": true
+    },
+    "A16-01": {
+      "contrast_3x3_db_hh_hv": [
+        5.28,
+        0.94
+      ],
+      "exact_peak": {
+        "raw": false,
+        "retained": false
+      },
+      "in_support": true
+    }
+  },
+  "classes": {
+    "Coastal clutter": {
+      "all": 0,
+      "in_support": 0
+    },
+    "Fixed infrastructure": {
+      "all": 0,
+      "in_support": 0
+    },
+    "Ice or natural radar return": {
+      "all": 10,
+      "in_support": 7
+    },
+    "Possible vessel": {
+      "all": 2,
+      "in_support": 2
+    },
+    "Probable vessel": {
+      "all": 0,
+      "in_support": 0
+    },
+    "Speckle or imaging artifact": {
+      "all": 11,
+      "in_support": 8
+    },
+    "Uncertain": {
+      "all": 6,
+      "in_support": 4
+    }
+  },
+  "confidence": {
+    "low": 29
+  },
+  "context": {
+    "A08": {
+      "all_higher_count": 5,
+      "all_higher_peak": 14,
+      "hh_extremes": 13,
+      "in_support": 10,
+      "peak_3x3_db": 6.62,
+      "same_pass_higher_count": 0,
+      "same_pass_higher_peak": 4,
+      "same_pass_windows": 28
+    },
+    "A11": {
+      "all_higher_count": 20,
+      "all_higher_peak": 3,
+      "hh_extremes": 4,
+      "in_support": 3,
+      "peak_3x3_db": 7.36,
+      "same_pass_higher_count": 6,
+      "same_pass_higher_peak": 0,
+      "same_pass_windows": 28
+    }
+  },
+  "coverage": {
+    "full": 17
+  },
+  "independent_review": false,
+  "manifest_sha256": "2c420731a1081f96269b41b6e470136849baafdb704d039e13d95904c9906670",
+  "measurements_checked": 174,
+  "metrics": null,
+  "review_sha256": "d6ea551a108fd8a03a9da2f18e2a092171f729140ebb0476a1a79f2d7bf76538",
+  "schema": "tritoneye.phase7_blind_v4.v1",
+  "supported_pairs_by_class": {
+    "raw": {
+      "Ice or natural radar return": 3,
+      "Possible vessel": 2,
+      "Speckle or imaging artifact": 3,
+      "Uncertain": 1,
+      "candidates": 122,
+      "exact_pixel": 8,
+      "without_annotation": 113
+    },
+    "retained": {
+      "Ice or natural radar return": 3,
+      "Possible vessel": 2,
+      "Speckle or imaging artifact": 3,
+      "Uncertain": 1,
+      "candidates": 121,
+      "exact_pixel": 8,
+      "without_annotation": 112
+    }
+  },
+  "trigger_counts": {
+    "other": {
+      "HH": 94,
+      "HH_single_pixel": 54,
+      "HV": 613,
+      "HV_single_pixel": 555,
+      "windows": 83
+    },
+    "v4": {
+      "HH": 7,
+      "HH_single_pixel": 3,
+      "HV": 115,
+      "HV_single_pixel": 105,
+      "windows": 17
+    }
+  },
+  "verified_empty": null,
+  "vessel_only_pairs": {
+    "raw": 2,
+    "retained": 2
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "analysis_sha256": "7d5f14a4f624e3ea8819013695b9059c5ceb6f08543c2172ad8a5f80aeafce3c",
+  "development": {
+    "all": {
+      "metrics": null,
+      "raw": 2102,
+      "retained": 1724,
+      "windows": 120
+    },
+    "season/summer": {
+      "metrics": null,
+      "raw": 1524,
+      "retained": 1263,
+      "windows": 91
+    },
+    "season/winter": {
+      "metrics": null,
+      "raw": 578,
+      "retained": 461,
+      "windows": 29
+    },
+    "setting/mixed": {
+      "metrics": null,
+      "raw": 1138,
+      "retained": 765,
+      "windows": 3
+    },
+    "setting/water_sampled": {
+      "metrics": null,
+      "raw": 964,
+      "retained": 959,
+      "windows": 117
+    },
+    "site/banks_east": {
+      "metrics": null,
+      "raw": 329,
+      "retained": 324,
+      "windows": 39
+    },
+    "site/banks_middle": {
+      "metrics": null,
+      "raw": 104,
+      "retained": 104,
+      "windows": 15
+    },
+    "site/banks_north": {
+      "metrics": null,
+      "raw": 92,
+      "retained": 92,
+      "windows": 15
+    },
+    "site/banks_west": {
+      "metrics": null,
+      "raw": 119,
+      "retained": 119,
+      "windows": 15
+    },
+    "site/labrador_east": {
+      "metrics": null,
+      "raw": 45,
+      "retained": 45,
+      "windows": 5
+    },
+    "site/labrador_north": {
+      "metrics": null,
+      "raw": 39,
+      "retained": 39,
+      "windows": 5
+    },
+    "site/labrador_northwest": {
+      "metrics": null,
+      "raw": 129,
+      "retained": 129,
+      "windows": 13
+    },
+    "site/labrador_southeast": {
+      "metrics": null,
+      "raw": 35,
+      "retained": 35,
+      "windows": 5
+    },
+    "site/labrador_west": {
+      "metrics": null,
+      "raw": 72,
+      "retained": 72,
+      "windows": 5
+    },
+    "site/trepassey": {
+      "metrics": null,
+      "raw": 1138,
+      "retained": 765,
+      "windows": 3
+    }
+  },
+  "external_vv_diagnostic": {
+    "raw": 22,
+    "raw_paired": 14,
+    "retained": 21,
+    "retained_paired": 14,
+    "windows": 14
+  },
+  "ice_identity_verified": false,
+  "independent_new_passes": 0,
+  "labels_admitted": 0,
+  "new_hh_windows": 100,
+  "operational_release": false,
+  "parent_acquisitions": 4,
+  "prior_track_distances_m": {
+    "M184": 52.6,
+    "MSM123": 41.2
+  },
+  "review_reasons": {
+    "ambiguous_review": 915,
+    "coastal_or_infrastructure": 1138,
+    "compact_dual_band_review": 48,
+    "mixed_surface_review": 1
+  },
+  "schema": "tritoneye.phase7.v1",
+  "sites": 10,
+  "test_windows_opened": 0,
+  "training_approved": false,
+  "verified_empty": null
+}

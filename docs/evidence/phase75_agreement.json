@@ -1,0 +1,88 @@
+{
+  "baseline": {
+    "accuracy_truth_admitted": false,
+    "agreement_only": {
+      "empty_status_unknown": 8,
+      "full": 8,
+      "paired_centres": 0,
+      "provisional_centres": 0
+    },
+    "classes": {
+      "Coastal clutter": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Fixed infrastructure": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Ice or natural radar return": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Possible vessel": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Probable vessel": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Speckle or imaging artifact": {
+        "all": 61,
+        "in_support": 44
+      },
+      "Uncertain": {
+        "all": 10,
+        "in_support": 9
+      }
+    },
+    "independent_review": false,
+    "objects": 71,
+    "objects_in_support": 53,
+    "review_sha256": "e7aa3ffdefdd5626a627ebe92cc8bea311ca4d9c227134888afa02dd90fe4e0d"
+  },
+  "priority": {
+    "accuracy_truth_admitted": false,
+    "agreement_only": {
+      "empty_status_unknown": 8,
+      "full": 8,
+      "paired_centres": 0,
+      "provisional_centres": 0
+    },
+    "classes": {
+      "Coastal clutter": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Fixed infrastructure": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Ice or natural radar return": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Possible vessel": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Probable vessel": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Speckle or imaging artifact": {
+        "all": 61,
+        "in_support": 44
+      },
+      "Uncertain": {
+        "all": 10,
+        "in_support": 9
+      }
+    },
+    "independent_review": false,
+    "objects": 71,
+    "objects_in_support": 53,
+    "review_sha256": "e7aa3ffdefdd5626a627ebe92cc8bea311ca4d9c227134888afa02dd90fe4e0d"
+  }
+}
