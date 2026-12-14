@@ -1,0 +1,172 @@
+{
+  "area_sha256": "9b7824ea2b84bf5e5182cc93cb47da82ca475fb27448e01813a318c2b54f7178",
+  "by_search": {
+    "M184": 8,
+    "M212": 11,
+    "M213": 2,
+    "MSM111": 2,
+    "MSM120": 3,
+    "MSM123": 13,
+    "MSM129_2": 9
+  },
+  "by_year": {
+    "2022": 10,
+    "2023": 16,
+    "2024": 9,
+    "2025": 13
+  },
+  "expansion_run": "f911a139ea3a70627ac2962f45f69da888c6a78b3e43abe02635585b370f374b",
+  "extension": null,
+  "identity_verified": false,
+  "imagery_cleared": false,
+  "labels_admitted": 0,
+  "new_vessel_matches": 0,
+  "phase2_run": "147d2c1d1599f9822963ace28408355ee54447edaf91c793ff70f56763b92969",
+  "prior_inventory": {
+    "frozen_exposed_groups": 32,
+    "planned_cells": 3,
+    "prior_areas_by_split": {
+      "quarantine": 31,
+      "test": 4,
+      "train": 34,
+      "validation": 32
+    },
+    "prior_metadata_files": 20,
+    "prior_metadata_uuid_match": false,
+    "raw_native_groups": 15
+  },
+  "private_evidence_sha256": "f6d483e738769c33f3297fa89878a05df28e202f1ac96ce15e4a38b3f11f420e",
+  "satellite_source": "Copernicus Data Space Ecosystem Sentinel-1 IW GRDH VV/VH",
+  "schema": "tritoneye.navigation_vv_discovery.v1",
+  "search_radius_m": 15000,
+  "separation_guard_m": 10000,
+  "sites": {
+    "central": {
+      "datatakes": 20,
+      "gap_m_floor": {
+        "held_out": 1069281,
+        "navigation": 309459,
+        "prior": 86488
+      },
+      "slices": 20,
+      "water": {
+        "coastal_buffer_m": 300.0,
+        "coastal_policy_version": "open_water_v2",
+        "fixed_installations_screened": 2,
+        "fixed_reference_clear": true,
+        "infrastructure_radius_m": 500.0,
+        "infrastructure_sha256": "0a174db5df46cc6d7b84fba080c520c05306cc81f167e653a3e14ee7eb86e9f5",
+        "limitations": "Reference-relative offshore screen only. No local visual check, contemporaneous waterline or ice assessment. Fixed installation list is provisional and excludes mobile facilities.",
+        "local_controls": 0,
+        "operational_alert": false,
+        "physical_surface": "water",
+        "radius_m": 15000,
+        "reason": "open_water",
+        "shoreline": {
+          "licence": "ODbL, \u00a9 OpenStreetMap contributors",
+          "method": "minimum WGS84 clearance bound over all land envelopes",
+          "polygons_checked": 871125,
+          "prj_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+          "shp_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+          "snapshot_utc": "2026-08-24T00:00:00Z",
+          "source": "https://osmdata.openstreetmap.de/data/land-polygons.html"
+        },
+        "shoreline_controls_sha256": "f8ca9ef3ae75cd1c858051be7b9b04d97b18fe72d593fd59319976409481e622",
+        "water_eligible": true,
+        "window_shore_clearance_lower_bound_m": 133118
+      }
+    },
+    "east": {
+      "datatakes": 9,
+      "gap_m_floor": {
+        "held_out": 1075741,
+        "navigation": 192485,
+        "prior": 98041
+      },
+      "slices": 9,
+      "water": {
+        "coastal_buffer_m": 300.0,
+        "coastal_policy_version": "open_water_v2",
+        "fixed_installations_screened": 2,
+        "fixed_reference_clear": true,
+        "infrastructure_radius_m": 500.0,
+        "infrastructure_sha256": "0a174db5df46cc6d7b84fba080c520c05306cc81f167e653a3e14ee7eb86e9f5",
+        "limitations": "Reference-relative offshore screen only. No local visual check, contemporaneous waterline or ice assessment. Fixed installation list is provisional and excludes mobile facilities.",
+        "local_controls": 0,
+        "operational_alert": false,
+        "physical_surface": "water",
+        "radius_m": 15000,
+        "reason": "open_water",
+        "shoreline": {
+          "licence": "ODbL, \u00a9 OpenStreetMap contributors",
+          "method": "minimum WGS84 clearance bound over all land envelopes",
+          "polygons_checked": 871125,
+          "prj_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+          "shp_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+          "snapshot_utc": "2026-08-24T00:00:00Z",
+          "source": "https://osmdata.openstreetmap.de/data/land-polygons.html"
+        },
+        "shoreline_controls_sha256": "f8ca9ef3ae75cd1c858051be7b9b04d97b18fe72d593fd59319976409481e622",
+        "water_eligible": true,
+        "window_shore_clearance_lower_bound_m": 81569
+      }
+    },
+    "west": {
+      "datatakes": 19,
+      "gap_m_floor": {
+        "held_out": 1043549,
+        "navigation": 521980,
+        "prior": 81313
+      },
+      "slices": 19,
+      "water": {
+        "coastal_buffer_m": 300.0,
+        "coastal_policy_version": "open_water_v2",
+        "fixed_installations_screened": 2,
+        "fixed_reference_clear": true,
+        "infrastructure_radius_m": 500.0,
+        "infrastructure_sha256": "0a174db5df46cc6d7b84fba080c520c05306cc81f167e653a3e14ee7eb86e9f5",
+        "limitations": "Reference-relative offshore screen only. No local visual check, contemporaneous waterline or ice assessment. Fixed installation list is provisional and excludes mobile facilities.",
+        "local_controls": 0,
+        "operational_alert": false,
+        "physical_surface": "water",
+        "radius_m": 15000,
+        "reason": "open_water",
+        "shoreline": {
+          "licence": "ODbL, \u00a9 OpenStreetMap contributors",
+          "method": "minimum WGS84 clearance bound over all land envelopes",
+          "polygons_checked": 871125,
+          "prj_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+          "shp_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+          "snapshot_utc": "2026-08-24T00:00:00Z",
+          "source": "https://osmdata.openstreetmap.de/data/land-polygons.html"
+        },
+        "shoreline_controls_sha256": "f8ca9ef3ae75cd1c858051be7b9b04d97b18fe72d593fd59319976409481e622",
+        "water_eligible": true,
+        "window_shore_clearance_lower_bound_m": 61707
+      }
+    }
+  },
+  "split_assigned": false,
+  "status": "coverage_only",
+  "totals": {
+    "catalogue_records": 2524,
+    "confirmed_aliases_removed": 301,
+    "coverage_only_datatakes": 48,
+    "coverage_only_slices": 48,
+    "excluded_distinct_datatakes": 2,
+    "extension_only_coverage_datatakes": 0,
+    "multi_variant_stems": 85,
+    "navigation_proposal_datatakes": 1,
+    "no_eligible_site_datatakes": 0,
+    "prior_inventory_datatakes": 1,
+    "repeated_records": 0,
+    "retained_variants": 471,
+    "sites_with_coverage": 3,
+    "slice_stems": 386,
+    "vv_vh_datatakes": 50,
+    "vv_vh_records": 772
+  },
+  "training_approved": false,
+  "valid_pixels_verified": false
+}
