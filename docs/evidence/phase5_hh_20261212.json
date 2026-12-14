@@ -1,0 +1,27 @@
+{
+  "accuracy_truth_admitted": false,
+  "acquisitions_reused": 4,
+  "bands_checked": 40,
+  "calibration_checks": 10280,
+  "labels_admitted": 0,
+  "max_difference_db": 8e-07,
+  "minimum_storage_clearance_m_floor": 13009,
+  "navigation_selected_parent_windows": 5,
+  "new_acquisitions": 0,
+  "operational_alerts": 0,
+  "plan_sha256": "8f9824faf647a2252ce5fa402e1b04097ad175df0c632fa25938136094c16c1d",
+  "private_sha256": "b4e15ce284dfc8366aec89f1f8fef1b30af183b9f35b5e2505f978157c8c5552",
+  "schema": "tritoneye.phase5_hh.v1",
+  "season_setting": {
+    "summer_harbour": 2,
+    "summer_offshore": 13,
+    "winter_harbour": 1,
+    "winter_offshore": 4
+  },
+  "sites": 10,
+  "source_objects_verified": 24,
+  "split": "unassigned",
+  "training_approved": false,
+  "valid_band_samples": 10485760,
+  "windows": 20
+}

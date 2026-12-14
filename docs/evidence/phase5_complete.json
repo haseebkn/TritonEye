@@ -1,0 +1,53 @@
+{
+  "accuracy_truth_admitted": false,
+  "evaluation_approved": false,
+  "hh_hv": {
+    "excluded_from_splits": 20,
+    "new_windows": 20,
+    "reused_acquisitions": 4
+  },
+  "hh_run": "ca95d5484a3c4ea7c4f52dc9906ba5f03b724468934dbd0ec11f21266be41c13",
+  "labels_admitted": 0,
+  "observation_run": "47ced176cbff02adc4d86284bd636b35ad3eb5e2ea3aba9c4627a550293e2ef7",
+  "observations_status": "screened",
+  "operational_alerts": 0,
+  "private_sha256": "65b1f807c105615c2f796a654ee590d226e6a24ef3485491d491fcf1fbbcd8c1",
+  "reservations_sha256": "1de9b348be4024d9256da3e3cee20560ed0666948a53b4178cf646ab73c1d312",
+  "schedule_sha256": "210a9564993e33e50d1a654e3068a2ed558588dfcaa363887af714ba47999830",
+  "schema": "tritoneye.phase5.v1",
+  "survey_status": "calibrated",
+  "training_approved": false,
+  "vv_vh": {
+    "available_reservations": {
+      "excluded": 32,
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    },
+    "by_site": {
+      "central": 19,
+      "east": 9,
+      "west": 19
+    },
+    "calibrated": 47,
+    "minimum_storage_clearance_m": 159765,
+    "pending": 0,
+    "planned_reservations": {
+      "excluded": 32,
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    },
+    "retained_tiff_bytes": 191626933,
+    "scheduled": 47,
+    "source_bytes": 5284529705,
+    "temporal_gaps_days": [
+      173,
+      417
+    ],
+    "verification": {
+      "conditional_ranges": 42,
+      "whole_objects": 5
+    }
+  }
+}

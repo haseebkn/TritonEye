@@ -1,0 +1,208 @@
+{
+  "additional_coverage": {
+    "additional_vv_vh_datatakes": 1,
+    "assigned_to_survey": false,
+    "by_site": {
+      "central": 0,
+      "east": 0,
+      "west": 1
+    }
+  },
+  "amundsen": {
+    "dataset": "10.5884/12447",
+    "intervals_planned": 6,
+    "intervals_screened": 0,
+    "totals": {},
+    "variant_outcomes": {}
+  },
+  "evaluation_approved": false,
+  "identity_verified": false,
+  "imagery_cleared": false,
+  "labels_admitted": 0,
+  "merian": {
+    "MSM112": {
+      "catalogue_records": 38,
+      "dataset": "10.1594/PANGAEA.957646",
+      "exposure": {
+        "candidate_slice_stems": 1,
+        "spatial_hold_stems": 1,
+        "unanimous_interior_stems": 1
+      },
+      "fixes": 181,
+      "fixes_in_region": 126,
+      "matrix_sha256": "3187b43b6ca5c7dc44c27b06ab222b65ddbe8d3d6a361a854026cec6e198e211",
+      "prior_catalogue_records": 2524,
+      "prior_records_in_time": 0,
+      "screen": {
+        "by_polarization": {
+          "HH/HV": {
+            "candidate_datatakes": 0,
+            "candidate_slices": 0,
+            "datatakes": 2,
+            "excluded": {
+              "gap": 0,
+              "no_bracket": 10,
+              "outside_footprint": 12,
+              "outside_region": 0,
+              "speed": 0
+            },
+            "interior": 0,
+            "possible_edge": 0,
+            "slices": 22,
+            "uncertain_edge": 0
+          },
+          "VV/VH": {
+            "candidate_datatakes": 1,
+            "candidate_slices": 2,
+            "datatakes": 1,
+            "excluded": {
+              "gap": 0,
+              "no_bracket": 0,
+              "outside_footprint": 14,
+              "outside_region": 0,
+              "speed": 0
+            },
+            "interior": 2,
+            "possible_edge": 0,
+            "slices": 16,
+            "uncertain_edge": 0
+          },
+          "single": {
+            "candidate_datatakes": 0,
+            "candidate_slices": 0,
+            "datatakes": 0,
+            "excluded": {
+              "gap": 0,
+              "no_bracket": 0,
+              "outside_footprint": 0,
+              "outside_region": 0,
+              "speed": 0
+            },
+            "interior": 0,
+            "possible_edge": 0,
+            "slices": 0,
+            "uncertain_edge": 0
+          }
+        },
+        "candidate_datatakes": 1,
+        "candidate_slices": 2,
+        "datatakes": 3,
+        "excluded": {
+          "gap": 0,
+          "no_bracket": 10,
+          "outside_footprint": 26,
+          "outside_region": 0,
+          "speed": 0
+        },
+        "interior": 2,
+        "possible_edge": 0,
+        "slices": 38,
+        "uncertain_edge": 0
+      }
+    },
+    "MSM129_1": {
+      "catalogue_records": 60,
+      "dataset": "10.1594/PANGAEA.972524",
+      "exposure": {
+        "candidate_slice_stems": 0,
+        "spatial_hold_stems": 0,
+        "unanimous_interior_stems": 0
+      },
+      "fixes": 361,
+      "fixes_in_region": 261,
+      "matrix_sha256": "1bb831006534a71b6efbf419e3bb1fc2ab0f2d392e8188d077fc0f929a10400d",
+      "prior_catalogue_records": 2524,
+      "prior_records_in_time": 0,
+      "screen": {
+        "by_polarization": {
+          "HH/HV": {
+            "candidate_datatakes": 0,
+            "candidate_slices": 0,
+            "datatakes": 4,
+            "excluded": {
+              "gap": 0,
+              "no_bracket": 0,
+              "outside_footprint": 14,
+              "outside_region": 8,
+              "speed": 0
+            },
+            "interior": 0,
+            "possible_edge": 0,
+            "slices": 22,
+            "uncertain_edge": 0
+          },
+          "VV/VH": {
+            "candidate_datatakes": 0,
+            "candidate_slices": 0,
+            "datatakes": 1,
+            "excluded": {
+              "gap": 0,
+              "no_bracket": 8,
+              "outside_footprint": 0,
+              "outside_region": 0,
+              "speed": 0
+            },
+            "interior": 0,
+            "possible_edge": 0,
+            "slices": 8,
+            "uncertain_edge": 0
+          },
+          "single": {
+            "candidate_datatakes": 0,
+            "candidate_slices": 0,
+            "datatakes": 0,
+            "excluded": {
+              "gap": 0,
+              "no_bracket": 0,
+              "outside_footprint": 0,
+              "outside_region": 0,
+              "speed": 0
+            },
+            "interior": 0,
+            "possible_edge": 0,
+            "slices": 0,
+            "uncertain_edge": 0
+          }
+        },
+        "candidate_datatakes": 0,
+        "candidate_slices": 0,
+        "datatakes": 5,
+        "excluded": {
+          "gap": 0,
+          "no_bracket": 8,
+          "outside_footprint": 14,
+          "outside_region": 8,
+          "speed": 0
+        },
+        "interior": 0,
+        "possible_edge": 0,
+        "slices": 30,
+        "uncertain_edge": 0
+      }
+    }
+  },
+  "missing_inputs": [
+    "20221003.csv",
+    "20230816.csv",
+    "20240616.csv",
+    "20240618.csv",
+    "20240623.csv",
+    "20250809.csv"
+  ],
+  "navigation_licence": "CC-BY-4.0",
+  "private_evidence_sha256": "8ea1c006be3a8daa2fff04461d355f72ad6c53dae40269ff251f8d4c2d5fb462",
+  "schema": "tritoneye.phase5_observations.v1",
+  "status": "partial",
+  "survey_context": {
+    "ais_tracks_reviewed": 0,
+    "calendar_days": 48,
+    "groups_with_daily_ais_file": 0,
+    "groups_with_optical_coverage": 0,
+    "optical_pixels_checked": false,
+    "optical_queries_executed": 48,
+    "optical_queries_prepared": 48,
+    "vv_vh_groups": 48
+  },
+  "survey_run": "ac46a06a05c002cd029c438b4699d3d7253068a7a96fc2249dde7bf5fc575251",
+  "training_approved": false
+}
