@@ -48,6 +48,10 @@ dev = [
 [tool.black]
 line-length = 88
 target-version = ['py312']
+# Hash-locked files, see the mypy overrides below. Do not reformat them.
+extend-exclude = '''
+^/agents/(hh_hv_metrics|m184_validation|phase75_track|phase76_collect|phase8b_score)\.py$
+'''
 
 [tool.ruff]
 line-length = 88
@@ -57,17 +61,132 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "N"]
 ignore = []
 
+# These files are bound by hash in the frozen Phase 8D protocol. Do not reformat.
+[tool.ruff.lint.per-file-ignores]
+"agents/phase8d.py" = ["E501", "I001"]
+"agents/phase8d_sources.py" = ["I001"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
 ignore_missing_imports = true
 warn_unused_configs = true
+# Hash-locked functions that must stay unannotated; calling them is allowed.
+untyped_calls_exclude = [
+    "agents.phase75",
+    "agents.phase75_track",
+    "agents.phase76",
+    "agents.phase76_collect",
+    "agents.phase8a",
+    "agents.phase8a_amundsen",
+    "agents.phase8a_context",
+    "agents.phase8a_sources",
+    "agents.phase8b",
+    "agents.phase8b_score",
+    "agents.phase8c",
+    "agents.phase8d",
+    "agents.phase8d_sources",
+]
 
 # Keep strict checking on all explicit project files without recursively
 # analyzing implementation internals of the heavyweight ML dependencies.
 [[tool.mypy.overrides]]
 module = ["torch.*", "ultralytics.*", "mlflow.*", "huggingface_hub.*"]
 follow_imports = "skip"
+
+# The next sections cover only files whose hashes are recorded in frozen
+# protocols or published evidence. Do not edit those files to satisfy a checker,
+# and do not add files that can still be edited.
+[[tool.mypy.overrides]]
+module = [
+    "agents.phase75",
+    "agents.phase75_track",
+    "agents.phase76",
+    "agents.phase76_collect",
+    "agents.phase8a",
+    "agents.phase8a_amundsen",
+    "agents.phase8a_context",
+    "agents.phase8a_sources",
+    "agents.phase8b",
+    "agents.phase8b_score",
+    "agents.phase8c",
+    "agents.phase8d",
+    "agents.phase8d_sources",
+]
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = [
+    "agents.hh_hv_blind_return",
+    "agents.hh_hv_metrics",
+    "agents.hh_hv_shoreline",
+    "agents.hh_hv_trial",
+    "agents.m184_validation",
+    "agents.navigation_water",
+    "agents.phase75",
+    "agents.phase75_track",
+    "agents.phase76",
+    "agents.phase76_collect",
+    "agents.phase8a",
+    "agents.phase8a_amundsen",
+    "agents.phase8a_sources",
+    "agents.phase8b",
+    "agents.phase8b_score",
+    "agents.phase8c",
+    "agents.phase8d",
+    "agents.phase8d_sources",
+    "agents.public_cache",
+    "agents.public_navigation",
+]
+implicit_reexport = true
+
+[[tool.mypy.overrides]]
+module = ["agents.hh_hv_adaptive"]
+disable_error_code = ["no-any-return"]
+
+[[tool.mypy.overrides]]
+module = ["agents.hh_hv_shoreline"]
+disable_error_code = ["call-arg"]
+
+[[tool.mypy.overrides]]
+module = ["agents.hh_hv_trial"]
+disable_error_code = ["arg-type", "no-any-return"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase75"]
+disable_error_code = ["arg-type", "call-arg", "operator"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase75_track"]
+disable_error_code = ["attr-defined", "call-arg", "misc"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase76"]
+disable_error_code = ["operator", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase76_collect"]
+disable_error_code = ["index", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase8a"]
+disable_error_code = ["arg-type", "call-arg", "index", "no-untyped-call", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase8a_amundsen"]
+disable_error_code = ["arg-type", "index"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase8a_sources"]
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase8b", "agents.phase8b_score", "agents.phase8d"]
+disable_error_code = ["var-annotated"]
+
+[[tool.mypy.overrides]]
+module = ["agents.phase8d_sources"]
+disable_error_code = ["arg-type", "var-annotated"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
