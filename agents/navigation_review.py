@@ -7,8 +7,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from agents.artifacts import REPO_ROOT, digest
-from agents.ingest.storage import STORAGE_BLOCKED_EXIT, StorageBlockedError
+from agents.artifacts import REPO_ROOT as REPO_ROOT
+from agents.artifacts import digest
+from agents.ingest.storage import STORAGE_BLOCKED_EXIT as STORAGE_BLOCKED_EXIT
+from agents.ingest.storage import StorageBlockedError as StorageBlockedError
 from agents.navigation_annotation import ensure_annotation
 from agents.navigation_compatibility import assess_compatibility
 from agents.navigation_exposure import check_exposure
@@ -20,7 +22,7 @@ from agents.navigation_visibility import preview, screen
 from agents.navigation_water import check_water
 from agents.navigation_window import plan_window
 from agents.public_cache import publish_once, read_metadata
-from agents.public_navigation import ROOT
+from agents.public_navigation import ROOT as ROOT
 
 CONFIG = REPO_ROOT / "configs/navigation_review_v1.json"
 PROTOCOL = "3af20d7e2f2630cc2f3430ca7aeaa477d23c611f9bff2d3be9c9361319a01dc4"
@@ -28,7 +30,7 @@ Row = dict[str, Any]
 
 
 def _load(path: Path) -> Row:
-    return json.loads(read_metadata(path))
+    return json.loads(read_metadata(path))  # type: ignore[no-any-return]
 
 
 def _inputs_for_review(rules: Row) -> tuple[Row, Row, Row, Row]:

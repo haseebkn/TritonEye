@@ -90,9 +90,7 @@ def test_production_artifacts_enforce_datatake_locks(
     expected_group = (
         None
         if identity in {"missing", "malformed"}
-        else "S1A_063149_07ED3D"
-        if identity == "development"
-        else "S1A_063148_07ED3C"
+        else "S1A_063149_07ED3D" if identity == "development" else "S1A_063148_07ED3C"
     )
     for artifact in artifacts:
         assert artifact["sar_product_id"] == product

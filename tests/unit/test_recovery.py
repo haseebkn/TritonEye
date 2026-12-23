@@ -15,7 +15,7 @@ from agents.artifacts import sha256_file
 from agents.ingest.storage import STORAGE_BLOCKED_EXIT, StorageBlockedError
 
 UUID = "42286d3d-cd80-4dc7-9aec-1613992b8256"
-PRODUCT = {
+PRODUCT: dict[str, Any] = {
     "Id": UUID,
     "ContentDate": {"Start": "2026-10-19T21:47:04Z"},
     "Name": "S1D_IW_GRDH_1SDV_20261019T214704_20261019T214729_005090_009A27_817B.SAFE",
@@ -123,9 +123,8 @@ def test_retry_one_failed_uuid_preserves_history(settings: dict[str, Any]) -> No
     assert saved["attempts"][-1]["manual_retry"] is True
     assert not saved["retry_exhausted"]
     assert success.call_args.kwargs["env"]["TARGET_PRODUCT_ID"] == UUID
-    assert (
-        success.call_args.kwargs["env"]["TRITONEYE_CATALOGUE_SHA256"]
-        == (saved["attempts"][-1]["provenance"]["dataset"]["catalogue_sha256"])
+    assert success.call_args.kwargs["env"]["TRITONEYE_CATALOGUE_SHA256"] == (
+        saved["attempts"][-1]["provenance"]["dataset"]["catalogue_sha256"]
     )
     with pytest.raises(ValueError, match="failed attempt"):
         watch.run_check([], **settings, retry_product=UUID, runner=success)

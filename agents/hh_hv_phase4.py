@@ -10,14 +10,16 @@ from pathlib import Path
 from typing import Any
 
 from agents import hh_hv_aid_uncertainty as advisory
-from agents import hh_hv_fresh as fresh
-from agents import hh_hv_harbour_controls as controls
+from agents import hh_hv_fresh, hh_hv_harbour_controls, hh_hv_repeats
 from agents import hh_hv_persistence as temporal
-from agents import hh_hv_repeats as repeats
 from agents import hh_hv_trial as trial
 from agents.artifacts import digest
 from agents.public_cache import publish_once, read_metadata
 from agents.public_navigation import _json
+
+controls = hh_hv_harbour_controls
+fresh = hh_hv_fresh
+repeats = hh_hv_repeats
 
 Row = dict[str, Any]
 SUMMARY = trial.metrics.EVIDENCE / "hh_hv_phase4_20261212.json"
@@ -67,9 +69,9 @@ def _visit(meta: Row, image: trial.Image) -> trial.Scene:
     return image, xml, *meta["window"][:2]
 
 
-def _replays() -> tuple[
-    dict[str, trial.Scene], dict[str, Row], dict[str, list[Row]], Row
-]:
+def _replays() -> (
+    tuple[dict[str, trial.Scene], dict[str, Row], dict[str, list[Row]], Row]
+):
     """Use original predictions for the frozen coastal pairs and 2022 reference."""
     dev, old = temporal._load("development", temporal.DEVELOPMENT)
     v2, original = temporal._load("fresh", temporal.FRESH)

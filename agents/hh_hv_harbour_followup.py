@@ -12,12 +12,14 @@ from collections import Counter
 from typing import Any
 
 from agents import hh_hv_blind_return as blind
-from agents import hh_hv_persistence as persistence
+from agents import hh_hv_persistence
 from agents import hh_hv_review_audit as audit
 from agents import hh_hv_trial as trial
 from agents.artifacts import digest
 from agents.hh_hv_persistence import MATCH_PX, CoastalPass, Point
 from agents.public_cache import read_metadata
+
+persistence = hh_hv_persistence
 
 Row = dict[str, Any]
 REVIEW_SHA256 = "58055187e985460b836bf84e14f92ed3a0d3b1e3ee226c72a7d25d3e4ade157b"

@@ -38,7 +38,7 @@ def _footprint(shape: tuple[int, ...], radius: int) -> _Array:
     for size in shape:
         pos = np.arange(size)
         lengths.append(np.minimum(size, pos + radius + 1) - np.maximum(0, pos - radius))
-    return np.multiply.outer(*lengths)
+    return np.multiply.outer(*lengths)  # type: ignore[no-any-return]
 
 
 def _background(image: _Array) -> tuple[_Array, _Array] | None:

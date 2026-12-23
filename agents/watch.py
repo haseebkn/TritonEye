@@ -26,7 +26,8 @@ from agents.pipeline import run_pipeline
 from agents.recorder_health import recorder_health
 from agents.run_versions import acquisition_versions as acquisition_versions
 from agents.run_versions import digest, processing_versions
-from agents.scene_watch import assess, read_ais_window, search_acquisitions
+from agents.scene_watch import assess, search_acquisitions
+from agents.scene_watch import read_ais_window as read_ais_window
 
 # Failed attempts allowed per version key before the scene stops retrying.
 MAX_FAILED_ATTEMPTS = 3

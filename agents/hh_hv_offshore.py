@@ -235,13 +235,15 @@ def _screen(time: datetime, point: tuple[float, float], fixes: list[Fix]) -> Row
         "nearby_reports": count,
         "nearby_tracks": len(tracks),
         "bracketing_tracks": brackets,
-        "status": "ambiguous"
-        if brackets > 1
-        else "needs_review"
-        if brackets
-        else "no_bracket"
-        if count
-        else "no_local_observation",
+        "status": (
+            "ambiguous"
+            if brackets > 1
+            else (
+                "needs_review"
+                if brackets
+                else "no_bracket" if count else "no_local_observation"
+            )
+        ),
     }
 
 

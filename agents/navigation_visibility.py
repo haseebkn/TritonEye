@@ -17,7 +17,7 @@ def _components(
     rules: Row,
 ) -> tuple[list[Row], int]:
     """Use the weaker of the two band ratios at each co-located pixel."""
-    found = []
+    found: list[Row] = []
     clutter = 0
     while support:
         seed = support.pop()

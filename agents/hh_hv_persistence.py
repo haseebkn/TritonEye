@@ -19,11 +19,13 @@ import numpy as np
 from scipy.ndimage import uniform_filter
 from scipy.spatial import cKDTree
 
-from agents import hh_hv_berth as berth
-from agents import hh_hv_trial as trial
-from agents.artifacts import digest
+from agents import hh_hv_berth, hh_hv_trial
+from agents.artifacts import digest as digest
 from agents.public_cache import publish_once, read_metadata
 from agents.public_navigation import _json
+
+berth = hh_hv_berth
+trial = hh_hv_trial
 
 Row = dict[str, Any]
 Point = tuple[int, int]
@@ -136,10 +138,12 @@ def _links(src: list[Point], dst: list[Point], shift: Point) -> list[list[int]]:
     x0, y0, x1, y1 = trial.metrics.SUPPORT
     # At the edge a second, competing peak could fall outside detection support.
     return [
-        tree.query_ball_point((x + dx, y + dy), MATCH_PX)
-        if x0 + MATCH_PX <= x + dx < x1 - MATCH_PX
-        and y0 + MATCH_PX <= y + dy < y1 - MATCH_PX
-        else []
+        (
+            tree.query_ball_point((x + dx, y + dy), MATCH_PX)
+            if x0 + MATCH_PX <= x + dx < x1 - MATCH_PX
+            and y0 + MATCH_PX <= y + dy < y1 - MATCH_PX
+            else []
+        )
         for x, y in src
     ]
 
@@ -254,6 +258,7 @@ def screen(
 def _queues(
     peaks: list[Row], registrations: list[Row], records: dict[int, list[Row]]
 ) -> Row:
+    suppressed: list[Row]
     kept, suppressed, checks = [], [], []
     for i, p in enumerate(peaks):
         if p["route"] not in trial.SHORTLIST:

@@ -14,9 +14,11 @@ from collections.abc import Iterable, Sequence
 from typing import Any
 
 from agents import hh_hv_aids as aids
-from agents import hh_hv_shoreline as coast
+from agents import hh_hv_shoreline
 from agents import hh_hv_trial_comparison as comparison
 from agents.artifacts import digest
+
+coast = hh_hv_shoreline
 
 Row = dict[str, Any]
 GEOLOCATION_M = 10.0

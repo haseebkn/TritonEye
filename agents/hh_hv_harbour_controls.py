@@ -8,8 +8,10 @@ from typing import Any
 
 import numpy as np
 
-from agents import hh_hv_development as dev
+from agents import hh_hv_development
 from agents import hh_hv_trial as trial
+
+dev = hh_hv_development
 
 Row = dict[str, Any]
 CONTROLS = frozenset(

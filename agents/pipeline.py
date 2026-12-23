@@ -9,7 +9,7 @@ import argparse
 import hashlib
 import json
 import os
-import shutil
+import shutil as shutil
 import subprocess as subprocess
 import sys
 from datetime import datetime, timezone
@@ -211,7 +211,7 @@ def main() -> None:
         env["TARGET_PRODUCT_ID"] = product_id(args.product_id)
     env["AOI_NAME"] = args.aoi
     raw = args.input.read_bytes() if args.input else None
-    payload = json.loads(raw) if raw is not None else None
+    payload: Any = json.loads(raw) if raw is not None else None
     if args.input and not isinstance(payload, dict):
         parser.error("--input must be a mission JSON object")
     if args.rebase_from:

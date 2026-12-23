@@ -3,11 +3,12 @@
 import json
 import struct
 import zlib
+from typing import Any
 
 import pytest
 
 from agents.navigation_review import CONFIG
-from agents.navigation_visibility import preview, screen
+from agents.navigation_visibility import Grid, Row, preview, screen
 
 RULES = {
     **json.loads(CONFIG.read_text()),
@@ -16,22 +17,22 @@ RULES = {
 }
 
 
-def grids():
+def grids() -> tuple[Grid, Grid]:
     return [[10] * 48 for _ in range(48)], [[20] * 48 for _ in range(48)]
 
 
-def run(a, b, **override):
+def run(a: Grid, b: Grid, **override: Any) -> Row:
     return screen(a, b, RULES, **{"center_xy": (24, 24), "spacing_m": 10, **override})
 
 
-def signal(a, b, x, y):
+def signal(a: Grid, b: Grid, x: int, y: int) -> None:
     for grid, scale in [(a, 1), (b, 2)]:
         grid[y][x] = 40 * scale
         grid[y + 1][x + 1] = 25 * scale
         grid[y + 2][x + 2] = 25 * scale
 
 
-def test_joint_thresholds_and_native_offsets():
+def test_joint_thresholds_and_native_offsets() -> None:
     a, b = grids()
     signal(a, b, 24, 24)
     result = run(a, b, center_xy=(24.3, 23.6))
@@ -54,7 +55,7 @@ def test_joint_thresholds_and_native_offsets():
     assert run(a, b)["public"]["peaks_in_window"] == 0
 
 
-def test_multiple_and_outside():
+def test_multiple_and_outside() -> None:
     a, b = grids()
     signal(a, b, 5, 5)
     assert run(a, b)["public"]["outcome"] == "no_joint_peak_in_search"
@@ -69,7 +70,7 @@ def test_multiple_and_outside():
 
 
 @pytest.mark.parametrize("invalid", [0, 65535])
-def test_nodata_center_and_margins(invalid):
+def test_nodata_center_and_margins(invalid: int) -> None:
     a, b = grids()
     a[0][0] = invalid
     assert run(a, b)["public"]["valid_support"]
@@ -83,7 +84,7 @@ def test_nodata_center_and_margins(invalid):
     assert not run(a, b)["public"]["valid_support"]
 
 
-def test_truncated_or_excessive_return():
+def test_truncated_or_excessive_return() -> None:
     a, b = grids()
     signal(a, b, 0, 0)
     signal(a, b, 25, 25)
@@ -94,7 +95,7 @@ def test_truncated_or_excessive_return():
     assert run(a, b)["public"]["oversize_or_clipped_components"] == 2
 
 
-def test_geometry_and_types():
+def test_geometry_and_types() -> None:
     a, b = grids()
     for vals in (
         dict(spacing_m=1),
@@ -110,7 +111,7 @@ def test_geometry_and_types():
         run(b[:-1], b)
 
 
-def test_local_png_panels():
+def test_local_png_panels() -> None:
     a, b = grids()
     a[0][0], b[0][0] = 0, 40
     image = preview(a, b, [10, 20])

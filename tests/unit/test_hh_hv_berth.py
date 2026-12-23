@@ -1,19 +1,24 @@
 """Temporal review uses only calibrated coastal pairs and never raises alerts."""
 
+from typing import Any
+
 import numpy as np
 import pytest
 
 from agents import hh_hv_berth as berth
 
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
 
-def pair():
+
+def pair() -> tuple[Array, Array]:
     rng = np.random.default_rng(33)
     a = rng.uniform(-25, -10, (2, 512, 512)).astype("<f4")
     b = np.roll(a, (11, -7), axis=(1, 2))
     return a, b
 
 
-def peak():
+def peak() -> Row:
     return {
         "peak_pixel_xy": [240, 240],
         "route": "withheld",
@@ -24,7 +29,7 @@ def peak():
     }
 
 
-def test_registration_change_and_exclusions():
+def test_registration_change_and_exclusions() -> None:
     a, b = pair()
     a[:, 238:243, 238:243] = 5
     p = peak()
@@ -46,7 +51,7 @@ def test_registration_change_and_exclusions():
     assert p == peak()
 
 
-def test_stationary_and_single_band_changes():
+def test_stationary_and_single_band_changes() -> None:
     a, b = pair()
     a[:, 238:243, 238:243] = 3
     # The brightest patch is two pixels from the registered point in one band.
@@ -56,7 +61,7 @@ def test_stationary_and_single_band_changes():
     assert berth._change(a, b, 240, 240, -7, 11) == [0.0, 0.0]
 
 
-def test_unreliable_pairs_abstain():
+def test_unreliable_pairs_abstain() -> None:
     a, b = pair()
     assert berth.screen(a, np.full_like(a, -10), [peak()])["status"] == "unregistered"
     assert berth.screen(a, b[:, :, ::-1], [peak()])["status"] == "unregistered"

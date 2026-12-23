@@ -83,7 +83,7 @@ def test_loader_keeps_original_offsets_bands_and_split(
             lut_lines=[0, 999], lut_pixels=[0, 999], to_sigma0_db=calibrate
         )
         return SimpleNamespace(
-            polarization=dev.BANDS[i],
+            polarization=dev.BANDS[i],  # type: ignore[attr-defined]
             grid="same",
             width=1000,
             height=1000,

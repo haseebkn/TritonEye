@@ -22,7 +22,7 @@ from agents.association import (  # noqa: E402
 from agents.coastal_policy import eligible as policy_eligible  # noqa: E402
 from agents.region import load_region  # noqa: E402
 from agents.sar_support import scene_support  # noqa: E402
-from agents.tracking import RunTracker  # noqa: E402
+from agents.tracking import RunTracker as RunTracker  # noqa: E402
 
 CORRELATION_RADIUS_M = 500.0
 

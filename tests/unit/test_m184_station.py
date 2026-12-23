@@ -36,9 +36,11 @@ def test_selection_does_not_depend_on_station_distance(
         "utc_minute": "2022-01-01T00:00Z",
     }
     timing = {
-        "estimated_utc": "2022-01-01T00:01:10Z"
-        if variant == "other_time"
-        else "2022-01-01T00:00:10Z",
+        "estimated_utc": (
+            "2022-01-01T00:01:10Z"
+            if variant == "other_time"
+            else "2022-01-01T00:00:10Z"
+        ),
         "lon": -50,
         "lat": 52,
     }

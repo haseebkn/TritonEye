@@ -9,9 +9,11 @@ from typing import Any
 
 import numpy as np
 
-from agents import calibration, xview3_detector
-from agents.artifacts import digest as _digest
-from agents.artifacts import sha256_file, write_json
+from agents import calibration as calibration
+from agents import xview3_detector
+from agents.artifacts import digest, sha256_file, write_json
+
+_digest = digest
 
 _COUNTERS = {
     "tiles_total",
@@ -131,7 +133,7 @@ def _valid(data: Any, manifest: dict[str, Any]) -> bool:
             and c <= col < min(c + size, width)
         ):
             return False
-    return len(seen) <= stats["tiles_processed"]
+    return len(seen) <= stats["tiles_processed"]  # type: ignore[no-any-return]
 
 
 def _load(path: Path, key: str, manifest: dict[str, Any]) -> dict[str, Any] | None:

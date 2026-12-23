@@ -1,14 +1,18 @@
 """Public/private separation, reproducibility and fail-closed review CLI."""
 
 import json
+from pathlib import Path
+from typing import Any
 
 import pytest
 
 from agents import navigation_review as review
 from agents.artifacts import digest
 
+Row = dict[str, Any]
 
-def test_public_evidence_chain():
+
+def test_public_evidence_chain() -> None:
     folder = review.REPO_ROOT / "docs/evidence"
     nav, check, actual = [
         json.loads((folder / f"navigation_{stage}_20261212.json").read_bytes())
@@ -45,7 +49,7 @@ def test_public_evidence_chain():
 
 
 @pytest.fixture
-def scenario(tmp_path, monkeypatch):
+def scenario(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     compat = {
         "status": "hh_hv_catalogue_only",
         "candidates": 8,
@@ -74,7 +78,9 @@ def scenario(tmp_path, monkeypatch):
     return tmp_path
 
 
-def test_preflight_no_measurement_or_label(scenario, monkeypatch):
+def test_preflight_no_measurement_or_label(
+    scenario: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(
         review, "ensure_measurement", lambda *a, **kw: pytest.fail("Raster requested")
     )
@@ -106,8 +112,8 @@ def test_preflight_no_measurement_or_label(scenario, monkeypatch):
     assert review.main(["--preflight"]) == 1
 
 
-def test_preview_must_replay(scenario, monkeypatch):
-    def pair(*a, download):
+def test_preview_must_replay(scenario: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def pair(*a: object, download: bool) -> tuple[Row, Row, bytes]:
         assert not download
         return {"screen": {"valid_support": True}}, {"tile": "PRIVATE"}, b"PNG"
 
@@ -121,8 +127,10 @@ def test_preview_must_replay(scenario, monkeypatch):
     assert review.main(["--verify", str(path)]) == 1
 
 
-def test_failed_input_never_means_zero_returns(scenario, monkeypatch):
-    def missing(*args, **kwargs):
+def test_failed_input_never_means_zero_returns(
+    scenario: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def missing(*args: object, **kwargs: object) -> None:
         raise FileNotFoundError("missing")
 
     monkeypatch.setattr(review, "ensure_measurement", missing)
@@ -134,7 +142,9 @@ def test_failed_input_never_means_zero_returns(scenario, monkeypatch):
         review.main(["--verify", "file", "--download"])
 
 
-def test_protocol_cannot_be_changed(scenario, monkeypatch):
+def test_protocol_cannot_be_changed(
+    scenario: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     rules = json.loads(review.CONFIG.read_bytes())
     assert digest(rules) == review.PROTOCOL
     rules["allow_training"] = True
@@ -145,7 +155,9 @@ def test_protocol_cannot_be_changed(scenario, monkeypatch):
     assert not (scenario / "review").exists()
 
 
-def test_bound_refinement_rejects_tampering(tmp_path, monkeypatch):
+def test_bound_refinement_rejects_tampering(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(review, "ROOT", tmp_path)
     receipt = {"private_evidence_sha256": digest({"original": True})}
     folder = tmp_path / "refinement" / digest(receipt)
@@ -156,8 +168,10 @@ def test_bound_refinement_rejects_tampering(tmp_path, monkeypatch):
         review._inputs_for_review({"input_run": digest(receipt)})
 
 
-def test_insufficient_storage_is_retryable(scenario, monkeypatch):
-    def blocked(*args, **kwargs):
+def test_insufficient_storage_is_retryable(
+    scenario: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def blocked(*args: object, **kwargs: object) -> None:
         raise review.StorageBlockedError("low space")
 
     monkeypatch.setattr(review, "ensure_measurement", blocked)

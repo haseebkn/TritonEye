@@ -36,7 +36,7 @@ def _offset(source: trial.Image, other: trial.Image) -> tuple[int, int, float] |
             or np.any(image <= -60)
         ):
             raise ValueError("Require complete paired imagery")
-        return np.clip(image.astype(float), -30, 0).mean(axis=0)
+        return np.clip(image.astype(float), -30, 0).mean(axis=0)  # type: ignore[no-any-return]
 
     a = surface(source)[RADIUS:-RADIUS, RADIUS:-RADIUS]
     b = surface(other)
@@ -48,7 +48,7 @@ def _offset(source: trial.Image, other: trial.Image) -> tuple[int, int, float] |
     def sums(v: trial.Image) -> trial.Image:
         s = np.pad(v.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
         n = a.shape[0]
-        return s[n:, n:] + s[:-n, :-n] - s[:-n, n:] - s[n:, :-n]
+        return s[n:, n:] + s[:-n, :-n] - s[:-n, n:] - s[n:, :-n]  # type: ignore[no-any-return]
 
     norm = np.sqrt(energy * np.maximum(0, sums(b * b) - sums(b) ** 2 / a.size))
     match = fftconvolve(b, a[::-1, ::-1], mode="valid")
@@ -97,7 +97,7 @@ def screen(a: trial.Image, b: trial.Image, peaks: list[Row]) -> Row:
         ):
             continue
         xy = p["peak_pixel_xy"]
-        delta = _change(a, b, *xy, dx, dy)
+        delta = _change(a, b, *xy, dx, dy)  # type: ignore[call-arg]
         checks.append(
             {
                 "xy": xy,

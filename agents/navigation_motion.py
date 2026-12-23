@@ -10,7 +10,8 @@ from agents import navigation_review as review
 from agents.artifacts import REPO_ROOT, digest
 from agents.azimuth_motion import compare, predict
 from agents.independent_radar import analyze
-from agents.motion_annotation import ORBIT_SHA256, ensure_orbit
+from agents.motion_annotation import ORBIT_SHA256 as ORBIT_SHA256
+from agents.motion_annotation import ensure_orbit
 from agents.public_cache import publish_once, read_metadata
 from agents.public_navigation import ROOT, _json
 
