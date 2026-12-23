@@ -20,10 +20,8 @@ import subprocess
 from pathlib import Path
 
 CLAUDE = Path.home() / ".local/bin/claude.exe"
-DEPS = (
-    "D:/workspace/triton-phase1-deps/common",
-    "D:/workspace/triton-phase1-deps/cp314",
-)
+# Library tracebacks show this path to the reviewer, so it must stay neutral.
+DEPS = ("D:/pylib",)
 PYTHON = Path("C:/Program Files/Python314")
 GIT = Path("C:/Program Files/Git")
 KEEP = (
