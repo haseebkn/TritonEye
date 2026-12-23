@@ -1,0 +1,32 @@
+{
+  "comparison": "baseline detector, previous 7.5, priority 8C at equal budget",
+  "decision": "Descriptive only. One hull and one voyage. No promotion or significance test.",
+  "groups": [
+    "S1A_017803_01DD65",
+    "S1B_006702_00BC9F"
+  ],
+  "inherited": "3f41971a6f3c91b7a3432bffa41bca24748bc74d252986ea6416b33d366900a6",
+  "matching": "All classes jointly one-to-one within 10 px, support 30..481, provisional probable + possible primary",
+  "pairs": "Both distinct matches required for reviewer vessel pairs within 20 px. Report separately from independently documented pairs.",
+  "review": "One isolated first attempt, audit then explicit acceptance before scoring. No verified negatives.",
+  "safeguards": "Report unique losses, missed second objects, probable losses and extra artifact matches.",
+  "sampling": "One offset track and 19 disjoint grid controls per pass. No intensity selection. No replacement or reuse.",
+  "schema": "phase8d.arctic.pilot.v1",
+  "simulation": "Separate seeded stress diagnostics only. Never pool synthetic targets with V8.",
+  "source_sha256_lf": {
+    "phase75": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+    "phase75_track": "27d93fe56abe60f534e97d3f056e3c81bcdf39650b98e32401fc37514265a9c6",
+    "phase76": "4e9d0726462c19cdcf6b5c886ba83355202807ecd2dc86b84b0bf63b19fbeb33",
+    "phase8a": "793ff6e9c421b64129099f24a13c65e927e71d93c2663df655168995bed3c741",
+    "phase8a_amundsen": "44de6d51548aa5bff7101be07d60fcc22c298f86cd5b450ea8e1406529a965a4",
+    "phase8a_context": "e0c16dbe0882fdecac9ea7f5e8c5afbc869de3578dafad54f387eba1d368ea58",
+    "phase8a_sources": "32fda5f2e18382bc4602e2884b6cd6a0534701bb1f26bdd26bdff2e9c4e548af",
+    "phase8b_score": "12a29d01a1c18729f91a3d9704f584d773ff5839b5dccd4e4e483a2cc16e6ce8",
+    "phase8c": "5800c37002413c12caa90537742837ac76ddf1132dad680ec4c4eabb44e5d4d3",
+    "phase8d": "afff93ff7d02a8867c30f1bd1bf84bfea2c4c7f293c1bf939c049702b8845c54",
+    "phase8d_sources": "91917f25bb3dd378389c68b300dc27f8380e993478a5e0af74e3979e668ed52a"
+  },
+  "tracks": "Unique raw queue peak within 100 m of compensated forecast, no NL shore mask. No identity claims.",
+  "voyage": "Amundsen-2017",
+  "windows_per_pass": 20
+}

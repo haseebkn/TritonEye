@@ -1,0 +1,1518 @@
+{
+  "decision": "descriptive_only_retain_7.5",
+  "exploratory": {
+    "by_stratum": {
+      "ice_context": {
+        "artifact_delta": 0,
+        "assigned_to_changed_peak": 0,
+        "changed_windows": 17,
+        "close_pairs": 0,
+        "close_pairs_both": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "deferred": {
+          "detector": 0,
+          "phase_7_5": 1842,
+          "phase_8c": 1842
+        },
+        "matched": {
+          "detector": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 2,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 4
+          },
+          "phase_7_5": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 2,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 4
+          },
+          "phase_8c": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 2,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 4
+          }
+        },
+        "near_changed_peak": 0,
+        "outside_support": 3,
+        "primary_gains": 0,
+        "primary_losses": 0,
+        "probable_losses": 0,
+        "promoted_in_8c": 70,
+        "queue": {
+          "detector": 3352,
+          "phase_7_5": 1510,
+          "phase_8c": 1510
+        },
+        "reviewed": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 4,
+          "Possible vessel": 2,
+          "Probable vessel": 1,
+          "Speckle or imaging artifact": 0,
+          "Uncertain": 4
+        },
+        "track": {
+          "detector": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_7_5": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_8c": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          }
+        },
+        "track_losses": 0,
+        "windows": 18,
+        "workload_reduction": {
+          "detector": 0.0,
+          "phase_7_5": 0.5495,
+          "phase_8c": 0.5495
+        }
+      },
+      "limited_shoreline_clearance": {
+        "artifact_delta": 0,
+        "assigned_to_changed_peak": 0,
+        "changed_windows": 13,
+        "close_pairs": 0,
+        "close_pairs_both": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "deferred": {
+          "detector": 0,
+          "phase_7_5": 1887,
+          "phase_8c": 1887
+        },
+        "matched": {
+          "detector": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 2,
+            "Possible vessel": 3,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 4
+          },
+          "phase_7_5": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 2,
+            "Possible vessel": 3,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 4
+          },
+          "phase_8c": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 2,
+            "Possible vessel": 3,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 4
+          }
+        },
+        "near_changed_peak": 0,
+        "outside_support": 3,
+        "primary_gains": 0,
+        "primary_losses": 0,
+        "probable_losses": 0,
+        "promoted_in_8c": 79,
+        "queue": {
+          "detector": 2456,
+          "phase_7_5": 569,
+          "phase_8c": 569
+        },
+        "reviewed": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 2,
+          "Possible vessel": 3,
+          "Probable vessel": 1,
+          "Speckle or imaging artifact": 1,
+          "Uncertain": 4
+        },
+        "track": {
+          "detector": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 0
+          },
+          "phase_7_5": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 0
+          },
+          "phase_8c": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 0
+          }
+        },
+        "track_losses": 0,
+        "windows": 13,
+        "workload_reduction": {
+          "detector": 0.0,
+          "phase_7_5": 0.7683,
+          "phase_8c": 0.7683
+        }
+      },
+      "missing_wave_information": {
+        "artifact_delta": 0,
+        "assigned_to_changed_peak": 0,
+        "changed_windows": 7,
+        "close_pairs": 0,
+        "close_pairs_both": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "deferred": {
+          "detector": 0,
+          "phase_7_5": 132,
+          "phase_8c": 132
+        },
+        "matched": {
+          "detector": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 1,
+            "Probable vessel": 3,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 0
+          },
+          "phase_7_5": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 1,
+            "Probable vessel": 3,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 0
+          },
+          "phase_8c": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 1,
+            "Probable vessel": 3,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 0
+          }
+        },
+        "near_changed_peak": 0,
+        "outside_support": 1,
+        "primary_gains": 0,
+        "primary_losses": 0,
+        "probable_losses": 0,
+        "promoted_in_8c": 7,
+        "queue": {
+          "detector": 286,
+          "phase_7_5": 154,
+          "phase_8c": 154
+        },
+        "reviewed": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 0,
+          "Possible vessel": 1,
+          "Probable vessel": 3,
+          "Speckle or imaging artifact": 2,
+          "Uncertain": 0
+        },
+        "track": {
+          "detector": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_7_5": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_8c": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          }
+        },
+        "track_losses": 0,
+        "windows": 20,
+        "workload_reduction": {
+          "detector": 0.0,
+          "phase_7_5": 0.4615,
+          "phase_8c": 0.4615
+        }
+      },
+      "track": {
+        "artifact_delta": 0,
+        "assigned_to_changed_peak": 0,
+        "changed_windows": 2,
+        "close_pairs": 0,
+        "close_pairs_both": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "deferred": {
+          "detector": 0,
+          "phase_7_5": 59,
+          "phase_8c": 59
+        },
+        "matched": {
+          "detector": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 0,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 0
+          },
+          "phase_7_5": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 0,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 0
+          },
+          "phase_8c": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 0,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 0
+          }
+        },
+        "near_changed_peak": 0,
+        "outside_support": 0,
+        "primary_gains": 0,
+        "primary_losses": 0,
+        "probable_losses": 0,
+        "promoted_in_8c": 4,
+        "queue": {
+          "detector": 176,
+          "phase_7_5": 117,
+          "phase_8c": 117
+        },
+        "reviewed": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 0,
+          "Possible vessel": 0,
+          "Probable vessel": 2,
+          "Speckle or imaging artifact": 1,
+          "Uncertain": 0
+        },
+        "track": {
+          "detector": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 2
+          },
+          "phase_7_5": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 2
+          },
+          "phase_8c": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 2
+          }
+        },
+        "track_losses": 0,
+        "windows": 2,
+        "workload_reduction": {
+          "detector": 0.0,
+          "phase_7_5": 0.3352,
+          "phase_8c": 0.3352
+        }
+      },
+      "unverified_control": {
+        "artifact_delta": 0,
+        "assigned_to_changed_peak": 0,
+        "changed_windows": 24,
+        "close_pairs": 0,
+        "close_pairs_both": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "deferred": {
+          "detector": 0,
+          "phase_7_5": 2261,
+          "phase_8c": 2261
+        },
+        "matched": {
+          "detector": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 3,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 4
+          },
+          "phase_7_5": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 3,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 4
+          },
+          "phase_8c": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 3,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 1,
+            "Uncertain": 4
+          }
+        },
+        "near_changed_peak": 0,
+        "outside_support": 4,
+        "primary_gains": 0,
+        "primary_losses": 0,
+        "probable_losses": 0,
+        "promoted_in_8c": 94,
+        "queue": {
+          "detector": 3870,
+          "phase_7_5": 1609,
+          "phase_8c": 1609
+        },
+        "reviewed": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 4,
+          "Possible vessel": 3,
+          "Probable vessel": 2,
+          "Speckle or imaging artifact": 1,
+          "Uncertain": 4
+        },
+        "track": {
+          "detector": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 0
+          },
+          "phase_7_5": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 0
+          },
+          "phase_8c": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 0
+          }
+        },
+        "track_losses": 0,
+        "windows": 38,
+        "workload_reduction": {
+          "detector": 0.0,
+          "phase_7_5": 0.5842,
+          "phase_8c": 0.5842
+        }
+      }
+    },
+    "first_half_objects_by_listing_step": {
+      "both": 4,
+      "extra_step_only": 0,
+      "neither": 1,
+      "shared_steps_only": 7
+    },
+    "gate_fraction": {
+      "S1A_017803_01DD65": {
+        "detector": 0.186,
+        "phase_7_5": 0.0908,
+        "phase_8c": 0.0911
+      },
+      "S1B_006702_00BC9F": {
+        "detector": 0.0208,
+        "phase_7_5": 0.0114,
+        "phase_8c": 0.0114
+      }
+    },
+    "halves": {
+      "A01-A20/S1A_017803_01DD65": {
+        "agreement": {
+          "artifact_delta": 0,
+          "assigned_to_changed_peak": 0,
+          "changed_windows": 8,
+          "close_pairs": 0,
+          "close_pairs_both": {
+            "detector": 0,
+            "phase_7_5": 0,
+            "phase_8c": 0
+          },
+          "deferred": {
+            "detector": 0,
+            "phase_7_5": 972,
+            "phase_8c": 972
+          },
+          "matched": {
+            "detector": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 3,
+              "Possible vessel": 0,
+              "Probable vessel": 0,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 1
+            },
+            "phase_7_5": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 3,
+              "Possible vessel": 0,
+              "Probable vessel": 0,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 1
+            },
+            "phase_8c": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 3,
+              "Possible vessel": 0,
+              "Probable vessel": 0,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 1
+            }
+          },
+          "near_changed_peak": 0,
+          "outside_support": 2,
+          "primary_gains": 0,
+          "primary_losses": 0,
+          "probable_losses": 0,
+          "promoted_in_8c": 45,
+          "queue": {
+            "detector": 1433,
+            "phase_7_5": 461,
+            "phase_8c": 461
+          },
+          "reviewed": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 3,
+            "Possible vessel": 0,
+            "Probable vessel": 0,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 1
+          },
+          "track": {
+            "detector": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 0
+            },
+            "phase_7_5": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 0
+            },
+            "phase_8c": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 0
+            }
+          },
+          "track_losses": 0,
+          "windows": 8,
+          "workload_reduction": {
+            "detector": 0.0,
+            "phase_7_5": 0.6783,
+            "phase_8c": 0.6783
+          }
+        },
+        "chance_matches": {
+          "detector": 0.75,
+          "phase_7_5": 0.3,
+          "phase_8c": 0.3
+        },
+        "classes_including_outside_support": {
+          "Ice or natural radar return": 4,
+          "Uncertain": 2
+        },
+        "confidence": {
+          "low": 6
+        },
+        "context": {
+          "by_acquisition": {
+            "S1A_017803_01DD65": 8
+          },
+          "median_detector_candidates": 178.5,
+          "strata": {
+            "ice_context": 7,
+            "limited_shoreline_clearance": 6,
+            "unverified_control": 8
+          }
+        },
+        "missed_primary": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "objects_including_outside_support": 6,
+        "windows_with_objects": 3
+      },
+      "A01-A20/S1B_006702_00BC9F": {
+        "agreement": {
+          "artifact_delta": 0,
+          "assigned_to_changed_peak": 0,
+          "changed_windows": 5,
+          "close_pairs": 0,
+          "close_pairs_both": {
+            "detector": 0,
+            "phase_7_5": 0,
+            "phase_8c": 0
+          },
+          "deferred": {
+            "detector": 0,
+            "phase_7_5": 75,
+            "phase_8c": 75
+          },
+          "matched": {
+            "detector": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 0,
+              "Possible vessel": 1,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 2,
+              "Uncertain": 0
+            },
+            "phase_7_5": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 0,
+              "Possible vessel": 1,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 2,
+              "Uncertain": 0
+            },
+            "phase_8c": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 0,
+              "Possible vessel": 1,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 2,
+              "Uncertain": 0
+            }
+          },
+          "near_changed_peak": 0,
+          "outside_support": 1,
+          "primary_gains": 0,
+          "primary_losses": 0,
+          "probable_losses": 0,
+          "promoted_in_8c": 5,
+          "queue": {
+            "detector": 163,
+            "phase_7_5": 88,
+            "phase_8c": 88
+          },
+          "reviewed": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 1,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 0
+          },
+          "track": {
+            "detector": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_7_5": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_8c": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            }
+          },
+          "track_losses": 0,
+          "windows": 12,
+          "workload_reduction": {
+            "detector": 0.0,
+            "phase_7_5": 0.4601,
+            "phase_8c": 0.4601
+          }
+        },
+        "chance_matches": {
+          "detector": 0.17,
+          "phase_7_5": 0.09,
+          "phase_8c": 0.09
+        },
+        "classes_including_outside_support": {
+          "Possible vessel": 1,
+          "Probable vessel": 2,
+          "Speckle or imaging artifact": 2,
+          "Uncertain": 1
+        },
+        "confidence": {
+          "low": 3,
+          "medium": 3
+        },
+        "context": {
+          "by_acquisition": {
+            "S1B_006702_00BC9F": 12
+          },
+          "median_detector_candidates": 11.0,
+          "strata": {
+            "limited_shoreline_clearance": 1,
+            "missing_wave_information": 12,
+            "track": 1,
+            "unverified_control": 11
+          }
+        },
+        "missed_primary": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "objects_including_outside_support": 6,
+        "windows_with_objects": 2
+      },
+      "A01-A20/all": {
+        "agreement": {
+          "artifact_delta": 0,
+          "assigned_to_changed_peak": 0,
+          "changed_windows": 13,
+          "close_pairs": 0,
+          "close_pairs_both": {
+            "detector": 0,
+            "phase_7_5": 0,
+            "phase_8c": 0
+          },
+          "deferred": {
+            "detector": 0,
+            "phase_7_5": 1047,
+            "phase_8c": 1047
+          },
+          "matched": {
+            "detector": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 3,
+              "Possible vessel": 1,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 2,
+              "Uncertain": 1
+            },
+            "phase_7_5": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 3,
+              "Possible vessel": 1,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 2,
+              "Uncertain": 1
+            },
+            "phase_8c": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 3,
+              "Possible vessel": 1,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 2,
+              "Uncertain": 1
+            }
+          },
+          "near_changed_peak": 0,
+          "outside_support": 3,
+          "primary_gains": 0,
+          "primary_losses": 0,
+          "probable_losses": 0,
+          "promoted_in_8c": 50,
+          "queue": {
+            "detector": 1596,
+            "phase_7_5": 549,
+            "phase_8c": 549
+          },
+          "reviewed": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 3,
+            "Possible vessel": 1,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 1
+          },
+          "track": {
+            "detector": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_7_5": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_8c": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            }
+          },
+          "track_losses": 0,
+          "windows": 20,
+          "workload_reduction": {
+            "detector": 0.0,
+            "phase_7_5": 0.656,
+            "phase_8c": 0.656
+          }
+        },
+        "chance_matches": {
+          "detector": 0.92,
+          "phase_7_5": 0.39,
+          "phase_8c": 0.4
+        },
+        "classes_including_outside_support": {
+          "Ice or natural radar return": 4,
+          "Possible vessel": 1,
+          "Probable vessel": 2,
+          "Speckle or imaging artifact": 2,
+          "Uncertain": 3
+        },
+        "confidence": {
+          "low": 9,
+          "medium": 3
+        },
+        "context": {
+          "by_acquisition": {
+            "S1A_017803_01DD65": 8,
+            "S1B_006702_00BC9F": 12
+          },
+          "median_detector_candidates": 19.5,
+          "strata": {
+            "ice_context": 7,
+            "limited_shoreline_clearance": 7,
+            "missing_wave_information": 12,
+            "track": 1,
+            "unverified_control": 19
+          }
+        },
+        "missed_primary": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "objects_including_outside_support": 12,
+        "windows_with_objects": 5
+      },
+      "A21-A40/S1A_017803_01DD65": {
+        "agreement": {
+          "artifact_delta": 0,
+          "assigned_to_changed_peak": 0,
+          "changed_windows": 11,
+          "close_pairs": 0,
+          "close_pairs_both": {
+            "detector": 0,
+            "phase_7_5": 0,
+            "phase_8c": 0
+          },
+          "deferred": {
+            "detector": 0,
+            "phase_7_5": 1216,
+            "phase_8c": 1216
+          },
+          "matched": {
+            "detector": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 1,
+              "Possible vessel": 2,
+              "Probable vessel": 1,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 3
+            },
+            "phase_7_5": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 1,
+              "Possible vessel": 2,
+              "Probable vessel": 1,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 3
+            },
+            "phase_8c": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 1,
+              "Possible vessel": 2,
+              "Probable vessel": 1,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 3
+            }
+          },
+          "near_changed_peak": 0,
+          "outside_support": 1,
+          "primary_gains": 0,
+          "primary_losses": 0,
+          "probable_losses": 0,
+          "promoted_in_8c": 46,
+          "queue": {
+            "detector": 2327,
+            "phase_7_5": 1111,
+            "phase_8c": 1111
+          },
+          "reviewed": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 1,
+            "Possible vessel": 2,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 3
+          },
+          "track": {
+            "detector": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_7_5": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_8c": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            }
+          },
+          "track_losses": 0,
+          "windows": 12,
+          "workload_reduction": {
+            "detector": 0.0,
+            "phase_7_5": 0.5226,
+            "phase_8c": 0.5226
+          }
+        },
+        "chance_matches": {
+          "detector": 1.45,
+          "phase_7_5": 0.84,
+          "phase_8c": 0.84
+        },
+        "classes_including_outside_support": {
+          "Ice or natural radar return": 1,
+          "Possible vessel": 2,
+          "Probable vessel": 1,
+          "Uncertain": 4
+        },
+        "confidence": {
+          "low": 7,
+          "medium": 1
+        },
+        "context": {
+          "by_acquisition": {
+            "S1A_017803_01DD65": 12
+          },
+          "median_detector_candidates": 199.0,
+          "strata": {
+            "ice_context": 11,
+            "limited_shoreline_clearance": 6,
+            "track": 1,
+            "unverified_control": 11
+          }
+        },
+        "missed_primary": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "objects_including_outside_support": 8,
+        "windows_with_objects": 6
+      },
+      "A21-A40/S1B_006702_00BC9F": {
+        "agreement": {
+          "artifact_delta": 0,
+          "assigned_to_changed_peak": 0,
+          "changed_windows": 2,
+          "close_pairs": 0,
+          "close_pairs_both": {
+            "detector": 0,
+            "phase_7_5": 0,
+            "phase_8c": 0
+          },
+          "deferred": {
+            "detector": 0,
+            "phase_7_5": 57,
+            "phase_8c": 57
+          },
+          "matched": {
+            "detector": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 0,
+              "Possible vessel": 0,
+              "Probable vessel": 1,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 0
+            },
+            "phase_7_5": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 0,
+              "Possible vessel": 0,
+              "Probable vessel": 1,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 0
+            },
+            "phase_8c": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 0,
+              "Possible vessel": 0,
+              "Probable vessel": 1,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 0
+            }
+          },
+          "near_changed_peak": 0,
+          "outside_support": 0,
+          "primary_gains": 0,
+          "primary_losses": 0,
+          "probable_losses": 0,
+          "promoted_in_8c": 2,
+          "queue": {
+            "detector": 123,
+            "phase_7_5": 66,
+            "phase_8c": 66
+          },
+          "reviewed": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 0,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 0
+          },
+          "track": {
+            "detector": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 0
+            },
+            "phase_7_5": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 0
+            },
+            "phase_8c": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 0
+            }
+          },
+          "track_losses": 0,
+          "windows": 8,
+          "workload_reduction": {
+            "detector": 0.0,
+            "phase_7_5": 0.4634,
+            "phase_8c": 0.4634
+          }
+        },
+        "chance_matches": {
+          "detector": 0.02,
+          "phase_7_5": 0.01,
+          "phase_8c": 0.01
+        },
+        "classes_including_outside_support": {
+          "Probable vessel": 1
+        },
+        "confidence": {
+          "medium": 1
+        },
+        "context": {
+          "by_acquisition": {
+            "S1B_006702_00BC9F": 8
+          },
+          "median_detector_candidates": 15.0,
+          "strata": {
+            "missing_wave_information": 8,
+            "unverified_control": 8
+          }
+        },
+        "missed_primary": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "objects_including_outside_support": 1,
+        "windows_with_objects": 1
+      },
+      "A21-A40/all": {
+        "agreement": {
+          "artifact_delta": 0,
+          "assigned_to_changed_peak": 0,
+          "changed_windows": 13,
+          "close_pairs": 0,
+          "close_pairs_both": {
+            "detector": 0,
+            "phase_7_5": 0,
+            "phase_8c": 0
+          },
+          "deferred": {
+            "detector": 0,
+            "phase_7_5": 1273,
+            "phase_8c": 1273
+          },
+          "matched": {
+            "detector": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 1,
+              "Possible vessel": 2,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 3
+            },
+            "phase_7_5": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 1,
+              "Possible vessel": 2,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 3
+            },
+            "phase_8c": {
+              "Coastal clutter": 0,
+              "Fixed infrastructure": 0,
+              "Ice or natural radar return": 1,
+              "Possible vessel": 2,
+              "Probable vessel": 2,
+              "Speckle or imaging artifact": 0,
+              "Uncertain": 3
+            }
+          },
+          "near_changed_peak": 0,
+          "outside_support": 1,
+          "primary_gains": 0,
+          "primary_losses": 0,
+          "probable_losses": 0,
+          "promoted_in_8c": 48,
+          "queue": {
+            "detector": 2450,
+            "phase_7_5": 1177,
+            "phase_8c": 1177
+          },
+          "reviewed": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 1,
+            "Possible vessel": 2,
+            "Probable vessel": 2,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 3
+          },
+          "track": {
+            "detector": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_7_5": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            },
+            "phase_8c": {
+              "absent": 0,
+              "ambiguous": 0,
+              "unique": 1
+            }
+          },
+          "track_losses": 0,
+          "windows": 20,
+          "workload_reduction": {
+            "detector": 0.0,
+            "phase_7_5": 0.5196,
+            "phase_8c": 0.5196
+          }
+        },
+        "chance_matches": {
+          "detector": 1.47,
+          "phase_7_5": 0.85,
+          "phase_8c": 0.85
+        },
+        "classes_including_outside_support": {
+          "Ice or natural radar return": 1,
+          "Possible vessel": 2,
+          "Probable vessel": 2,
+          "Uncertain": 4
+        },
+        "confidence": {
+          "low": 7,
+          "medium": 2
+        },
+        "context": {
+          "by_acquisition": {
+            "S1A_017803_01DD65": 12,
+            "S1B_006702_00BC9F": 8
+          },
+          "median_detector_candidates": 142.0,
+          "strata": {
+            "ice_context": 11,
+            "limited_shoreline_clearance": 6,
+            "missing_wave_information": 8,
+            "track": 1,
+            "unverified_control": 19
+          }
+        },
+        "missed_primary": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "objects_including_outside_support": 9,
+        "windows_with_objects": 7
+      }
+    },
+    "label": "Chosen after the review. Descriptive. No significance tests."
+  },
+  "integrity": {
+    "acceptance": "28b078e4307145535447e6103838cf8fb176c59016bd7fa028de86d4fdc5885a",
+    "agreement": "d716d80b508d9e221a8e25b472e1e4e24dcdf1f8fbb43eb6f437981831d907a8",
+    "manifest": "f4cee9f3395e581ff84d84504f7b6d6436d0e10656e38f643742ab835f117bcf",
+    "phase8b_protocol": "3f41971a6f3c91b7a3432bffa41bca24748bc74d252986ea6416b33d366900a6",
+    "phase8c": "5800c37002413c12caa90537742837ac76ddf1132dad680ec4c4eabb44e5d4d3",
+    "protocol": "fd484c3964fc2cdd8b603fd64887c4a0b9c870f1bc91c5b5d4aec62587144e04",
+    "review": "ceb638cba9c514b8edaaf8b5049d319472532c86c32106d61a1ba799ef6f7d43",
+    "roster": "b52e6ecf2d6f8dba46919c8451ff6c860d5c035b15f0af735d8f70e2822f01d0",
+    "transcript": "7ecb35d7aa73563de91246beec5a32d484b54920064a5b0691d8ee7e13624606"
+  },
+  "isolation": {
+    "accepted_before_scoring": true,
+    "exceptions": [
+      "Automatic account email and anonymous directory exposure.",
+      "Uneven initial CFAR coverage, applied only to A01-A20.",
+      "Numerical-only second inspection pass.",
+      "One denied Python command.",
+      "Coordinator exposure to candidate coordinates during the post-review audit.",
+      "Automatic session context could not be independently reconstructed in full."
+    ],
+    "os_sandbox": false
+  },
+  "labels_admitted": 0,
+  "phase_8c_status": "experimental",
+  "precision": null,
+  "preregistered": {
+    "by_acquisition": {
+      "S1A_017803_01DD65": {
+        "artifact_delta": 0,
+        "assigned_to_changed_peak": 0,
+        "changed_windows": 19,
+        "close_pairs": 0,
+        "close_pairs_both": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "deferred": {
+          "detector": 0,
+          "phase_7_5": 2188,
+          "phase_8c": 2188
+        },
+        "matched": {
+          "detector": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 2,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 4
+          },
+          "phase_7_5": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 2,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 4
+          },
+          "phase_8c": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 4,
+            "Possible vessel": 2,
+            "Probable vessel": 1,
+            "Speckle or imaging artifact": 0,
+            "Uncertain": 4
+          }
+        },
+        "near_changed_peak": 0,
+        "outside_support": 3,
+        "primary_gains": 0,
+        "primary_losses": 0,
+        "probable_losses": 0,
+        "promoted_in_8c": 91,
+        "queue": {
+          "detector": 3760,
+          "phase_7_5": 1572,
+          "phase_8c": 1572
+        },
+        "reviewed": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 4,
+          "Possible vessel": 2,
+          "Probable vessel": 1,
+          "Speckle or imaging artifact": 0,
+          "Uncertain": 4
+        },
+        "track": {
+          "detector": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_7_5": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_8c": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          }
+        },
+        "track_losses": 0,
+        "windows": 20,
+        "workload_reduction": {
+          "detector": 0.0,
+          "phase_7_5": 0.5819,
+          "phase_8c": 0.5819
+        }
+      },
+      "S1B_006702_00BC9F": {
+        "artifact_delta": 0,
+        "assigned_to_changed_peak": 0,
+        "changed_windows": 7,
+        "close_pairs": 0,
+        "close_pairs_both": {
+          "detector": 0,
+          "phase_7_5": 0,
+          "phase_8c": 0
+        },
+        "deferred": {
+          "detector": 0,
+          "phase_7_5": 132,
+          "phase_8c": 132
+        },
+        "matched": {
+          "detector": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 1,
+            "Probable vessel": 3,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 0
+          },
+          "phase_7_5": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 1,
+            "Probable vessel": 3,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 0
+          },
+          "phase_8c": {
+            "Coastal clutter": 0,
+            "Fixed infrastructure": 0,
+            "Ice or natural radar return": 0,
+            "Possible vessel": 1,
+            "Probable vessel": 3,
+            "Speckle or imaging artifact": 2,
+            "Uncertain": 0
+          }
+        },
+        "near_changed_peak": 0,
+        "outside_support": 1,
+        "primary_gains": 0,
+        "primary_losses": 0,
+        "probable_losses": 0,
+        "promoted_in_8c": 7,
+        "queue": {
+          "detector": 286,
+          "phase_7_5": 154,
+          "phase_8c": 154
+        },
+        "reviewed": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 0,
+          "Possible vessel": 1,
+          "Probable vessel": 3,
+          "Speckle or imaging artifact": 2,
+          "Uncertain": 0
+        },
+        "track": {
+          "detector": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_7_5": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          },
+          "phase_8c": {
+            "absent": 0,
+            "ambiguous": 0,
+            "unique": 1
+          }
+        },
+        "track_losses": 0,
+        "windows": 20,
+        "workload_reduction": {
+          "detector": 0.0,
+          "phase_7_5": 0.4615,
+          "phase_8c": 0.4615
+        }
+      }
+    },
+    "total": {
+      "artifact_delta": 0,
+      "assigned_to_changed_peak": 0,
+      "changed_windows": 26,
+      "close_pairs": 0,
+      "close_pairs_both": {
+        "detector": 0,
+        "phase_7_5": 0,
+        "phase_8c": 0
+      },
+      "deferred": {
+        "detector": 0,
+        "phase_7_5": 2320,
+        "phase_8c": 2320
+      },
+      "matched": {
+        "detector": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 4,
+          "Possible vessel": 3,
+          "Probable vessel": 4,
+          "Speckle or imaging artifact": 2,
+          "Uncertain": 4
+        },
+        "phase_7_5": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 4,
+          "Possible vessel": 3,
+          "Probable vessel": 4,
+          "Speckle or imaging artifact": 2,
+          "Uncertain": 4
+        },
+        "phase_8c": {
+          "Coastal clutter": 0,
+          "Fixed infrastructure": 0,
+          "Ice or natural radar return": 4,
+          "Possible vessel": 3,
+          "Probable vessel": 4,
+          "Speckle or imaging artifact": 2,
+          "Uncertain": 4
+        }
+      },
+      "near_changed_peak": 0,
+      "outside_support": 4,
+      "primary_gains": 0,
+      "primary_losses": 0,
+      "probable_losses": 0,
+      "promoted_in_8c": 98,
+      "queue": {
+        "detector": 4046,
+        "phase_7_5": 1726,
+        "phase_8c": 1726
+      },
+      "reviewed": {
+        "Coastal clutter": 0,
+        "Fixed infrastructure": 0,
+        "Ice or natural radar return": 4,
+        "Possible vessel": 3,
+        "Probable vessel": 4,
+        "Speckle or imaging artifact": 2,
+        "Uncertain": 4
+      },
+      "track": {
+        "detector": {
+          "absent": 0,
+          "ambiguous": 0,
+          "unique": 2
+        },
+        "phase_7_5": {
+          "absent": 0,
+          "ambiguous": 0,
+          "unique": 2
+        },
+        "phase_8c": {
+          "absent": 0,
+          "ambiguous": 0,
+          "unique": 2
+        }
+      },
+      "track_losses": 0,
+      "windows": 40,
+      "workload_reduction": {
+        "detector": 0.0,
+        "phase_7_5": 0.5734,
+        "phase_8c": 0.5734
+      }
+    }
+  },
+  "recall": null,
+  "schema": "phase8d.agreement.public.v1",
+  "verified_negatives": 0
+}
