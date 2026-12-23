@@ -187,7 +187,7 @@ def test_historical_release_refuses_changed_overlap_implementation() -> None:
     manifest = json.loads(checked(json.loads(LOCK.read_text())["manifest"]).read_text())
     assert manifest["labels_admitted"] == 0
     for dependency in manifest["implementation_dependencies"]:
-        if dependency["path"] == "agents/overlap_audit.py":
+        if dependency["path"] in {"agents/acquisition.py", "agents/overlap_audit.py"}:
             with pytest.raises(ValueError, match="Source artifact hash/path mismatch"):
                 checked(dependency)
         else:
