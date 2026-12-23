@@ -6,7 +6,7 @@ import pytest
 from agents import phase6_external as e
 
 
-def test_publisher_integrity_and_layout():
+def test_publisher_integrity_and_layout() -> None:
     with pytest.raises(ValueError, match="checksum"):
         e.checked(b"changed", e.HASHES[0])
     with pytest.raises(ValueError, match="layout"):
@@ -17,7 +17,7 @@ def test_publisher_integrity_and_layout():
         e.utm(-81, 30, 16)
 
 
-def test_support_and_frozen_grid():
+def test_support_and_frozen_grid() -> None:
     a = np.full((2, 264, 264), -20.0)
     with pytest.raises(ValueError):
         e.scoring.detect(a)
@@ -32,7 +32,7 @@ def test_support_and_frozen_grid():
 @pytest.mark.parametrize(
     "state", ["speckle", "swell", "single_band_spikes", "dual_band_spike"]
 )
-def test_synthetic_vessel_free_controls(state):
+def test_synthetic_vessel_free_controls(state: str) -> None:
     rng = np.random.default_rng(613)
     power = rng.gamma(4, 0.25, (2, 264, 264))
     if state == "swell":
@@ -46,7 +46,7 @@ def test_synthetic_vessel_free_controls(state):
     assert len(peaks) == int(state == "dual_band_spike")
 
 
-def test_misalignment_duplicate_and_incomplete(monkeypatch):
+def test_misalignment_duplicate_and_incomplete(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(ValueError, match="Incomplete"):
         e.analyse([])
     monkeypatch.setattr(e, "decode", lambda *_: (None, (90, 90), 1, 17))

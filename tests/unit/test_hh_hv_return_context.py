@@ -22,7 +22,7 @@ def test_pair_must_survive_both_radii_and_arms() -> None:
         {"xy": [35, 35], "origin": "baseline"},
         {"xy": [34, 35], "origin": "adaptive"},
     ):
-        arms["3"]["shortlist"] = wrong
+        arms["3"]["shortlist"] = wrong  # type: ignore[assignment]
         with pytest.raises(ValueError):
             ctx._stable_peak([case], "id", "label")
 

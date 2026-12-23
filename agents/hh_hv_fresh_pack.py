@@ -14,10 +14,12 @@ from typing import Any
 import numpy as np
 
 from agents import hh_hv_blind_pack as pack
-from agents import hh_hv_fresh as fresh
+from agents import hh_hv_fresh
 from agents.calibration import CalibrationError
 from agents.public_cache import publish_once, read_metadata
 from agents.public_navigation import _json
+
+fresh = hh_hv_fresh
 
 Batch = dict[str, tuple[dict[str, Any], np.ndarray[Any, Any]]]
 SITES = {"A01": "argentia", "A02": "ocean"}

@@ -18,6 +18,9 @@ import re
 import secrets
 import subprocess
 from pathlib import Path
+from typing import Any
+
+Row = dict[str, Any]
 
 CLAUDE = Path.home() / ".local/bin/claude.exe"
 # Library tracebacks show this path to the reviewer, so it must stay neutral.
@@ -94,7 +97,7 @@ SUSPECT = re.compile(
 )
 
 
-def environment(scratch):
+def environment(scratch: Path) -> dict[str, str]:
     env = {k: os.environ[k] for k in KEEP if k in os.environ}
     env["PATH"] = os.pathsep.join(
         str(p)
@@ -121,7 +124,7 @@ def environment(scratch):
     return env
 
 
-def audit(log):
+def audit(log: Path) -> Row:
     """Flag every tool call whose input mentions paths or network outside the pack."""
     calls, flagged, result = 0, [], None
     for line in log.read_text(encoding="utf-8").splitlines():
@@ -142,7 +145,9 @@ def audit(log):
     return dict(tool_calls=calls, flagged=flagged, final=result)
 
 
-def launch(folder, prompt, log, debug, model=None):
+def launch(
+    folder: Path, prompt: str, log: Path, debug: Path, model: str | None = None
+) -> Row:
     folder = folder.resolve()
     if (folder / "review.json").exists():
         raise ValueError("Review already exists")
@@ -171,7 +176,7 @@ def launch(folder, prompt, log, debug, model=None):
     return report
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--folder", type=Path, default=Path("D:/workspace/SAR-Blind-V6")

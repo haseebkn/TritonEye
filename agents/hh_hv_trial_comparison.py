@@ -13,7 +13,9 @@ from typing import Any
 
 from agents import hh_hv_blind_return as blind
 from agents import hh_hv_metrics as metrics
-from agents import hh_hv_review_audit as audit
+from agents import hh_hv_review_audit
+
+audit = hh_hv_review_audit
 
 Row = dict[str, Any]
 SHORTLIST = frozenset(("harbour_review", "open_priority", "open_review"))
@@ -208,9 +210,11 @@ def compare(windows: dict[str, list[Row]], review: dict[str, Row] | None = None)
                 )
     return {
         "summary": {
-            "status": "provisional_spatial_agreement_only"
-            if coverage["full"]
-            else "no_full_windows",
+            "status": (
+                "provisional_spatial_agreement_only"
+                if coverage["full"]
+                else "no_full_windows"
+            ),
             "accuracy_truth_admitted": False,
             **sources,
             "coverage": dict(coverage),

@@ -24,17 +24,21 @@ from typing import Any, Self
 
 import numpy as np
 
-from agents import navigation_archive as archive
-from agents import navigation_intake as intake
-from agents import navigation_water as water
+from agents import navigation_archive, navigation_intake, navigation_water
 from agents.acquisition import native_acquisition_group
 from agents.artifacts import digest
 from agents.calibration import CalibrationError
 from agents.ingest.storage import StorageBlockedError, require_space
-from agents.navigation_measurements import Measurement, _local
-from agents.navigation_raster import Raster
+from agents.navigation_measurements import Measurement as Measurement
+from agents.navigation_measurements import _local
+from agents.navigation_raster import Raster as Raster
 from agents.public_cache import publish_once, read_metadata
-from agents.public_navigation import ROOT, _json
+from agents.public_navigation import ROOT
+from agents.public_navigation import _json as _json
+
+archive = navigation_archive
+intake = navigation_intake
+water = navigation_water
 
 Row = dict[str, Any]
 OUTPUT = ROOT / "phase5" / "vv"
@@ -123,7 +127,7 @@ def _listing(
 ) -> dict[str, Measurement]:
     folder = OUTPUT / row["group"]
     target = intake._target(folder, "listing.json")
-    records = []
+    records: list[Row] = []
     if row["prior_listing"]:
         prefix, known = intake._manifest(row["site"])
         if prefix != row["prefix"]:

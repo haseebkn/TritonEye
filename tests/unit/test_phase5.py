@@ -2,16 +2,20 @@
 
 import hashlib
 import json
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
 
 from agents import phase5 as p
 
+Row = dict[str, Any]
+
 ANCHORS = {"west": [-59, 45], "central": [-55, 45], "east": [-52, 45]}
 
 
-def rows():
+def rows() -> list[Row]:
     return [
         {"site": "central", "date": "2023-10-31", "group": "A"},
         {"site": "west", "date": "2024-06-20", "group": "B"},
@@ -20,7 +24,7 @@ def rows():
     ]
 
 
-def test_reserved_sites_are_disjoint_and_exclusions_never_backfill():
+def test_reserved_sites_are_disjoint_and_exclusions_never_backfill() -> None:
     survey = rows()
     policy = p.reserve(survey, ANCHORS)
     assert {k: v["reservation"] for k, v in policy["reservations"].items()} == {
@@ -36,7 +40,7 @@ def test_reserved_sites_are_disjoint_and_exclusions_never_backfill():
     assert reverse["reservations"] == policy["reservations"]
 
 
-def test_insufficient_space_or_time_and_repeated_datatakes_fail_closed():
+def test_insufficient_space_or_time_and_repeated_datatakes_fail_closed() -> None:
     survey = rows()
     with pytest.raises(ValueError, match="too close"):
         p.reserve(survey, {**ANCHORS, "east": [-55.01, 45]})
@@ -49,13 +53,15 @@ def test_insufficient_space_or_time_and_repeated_datatakes_fail_closed():
         p.reserve(survey, ANCHORS)
 
 
-def test_changed_schedule_fails_before_any_input_reads(monkeypatch):
+def test_changed_schedule_fails_before_any_input_reads(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setattr(p.vv, "plan", rows)
     with pytest.raises(ValueError, match="drift"):
         p.plan()
 
 
-def test_array_shape_hash_finiteness_and_dtype(tmp_path):
+def test_array_shape_hash_finiteness_and_dtype(tmp_path: Path) -> None:
     path = tmp_path / "window.npy"
     values = np.ones((2, 512, 512), dtype="<f4")
     np.save(path, values, allow_pickle=False)
@@ -70,7 +76,7 @@ def test_array_shape_hash_finiteness_and_dtype(tmp_path):
 
 
 @pytest.fixture()
-def cache(tmp_path, monkeypatch):
+def cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[set[str], Row]:
     monkeypatch.setattr(p, "OUTPUT", tmp_path)
     survey = rows()
     policy = p.reserve(survey, ANCHORS)
@@ -80,7 +86,7 @@ def cache(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "_hh", lambda: ({"acquisitions_reused": 1}, [context]))
     available = {"A"}
 
-    def offshore(row, reservation, batch):
+    def offshore(row: Row, reservation: Row, batch: Any) -> Row | None:
         if row["group"] not in available:
             return None
         return {
@@ -97,7 +103,9 @@ def cache(tmp_path, monkeypatch):
     return available, context
 
 
-def test_snapshot_replays_subsets_after_new_intake(cache, tmp_path):
+def test_snapshot_replays_subsets_after_new_intake(
+    cache: tuple[set[str], Row], tmp_path: Path
+) -> None:
     available, _ = cache
     assert p.main(["--plan"]) == 0
     assert p.main(["--snapshot"]) == 2
@@ -121,7 +129,9 @@ def test_snapshot_replays_subsets_after_new_intake(cache, tmp_path):
         p.run(verify=saved)
 
 
-def test_mutated_source_or_reservation_refused(cache, tmp_path):
+def test_mutated_source_or_reservation_refused(
+    cache: tuple[set[str], Row], tmp_path: Path
+) -> None:
     first = p.run()
     folder = tmp_path / "runs" / p.digest(first)
     saved = folder / "public_summary.json"
@@ -135,7 +145,9 @@ def test_mutated_source_or_reservation_refused(cache, tmp_path):
         p.run(verify=saved)
 
 
-def test_prior_acquisition_and_duplicate_array_cannot_leak(cache):
+def test_prior_acquisition_and_duplicate_array_cannot_leak(
+    cache: tuple[set[str], Row],
+) -> None:
     _, context = cache
     context["group"] = "D"
     with pytest.raises(ValueError, match="Exposed"):
@@ -146,7 +158,9 @@ def test_prior_acquisition_and_duplicate_array_cannot_leak(cache):
         p.run()
 
 
-def test_symlinked_paths_rejected_without_read(tmp_path, monkeypatch):
+def test_symlinked_paths_rejected_without_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     fake = tmp_path / "test.json"
     fake.write_text("{}")
     monkeypatch.setattr(p.Path, "resolve", lambda self: tmp_path / "different")
@@ -155,8 +169,8 @@ def test_symlinked_paths_rejected_without_read(tmp_path, monkeypatch):
 
 
 def test_redirected_output_rejected_before_lock_publication(
-    cache, tmp_path, monkeypatch
-):
+    cache: tuple[set[str], Row], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(p.Path, "resolve", lambda self: tmp_path / "different")
     with pytest.raises(ValueError, match="Unsafe"):
         p.run(plan_only=True)
@@ -164,8 +178,8 @@ def test_redirected_output_rejected_before_lock_publication(
 
 
 def test_explicit_observation_run_requires_matching_source_and_scope(
-    tmp_path, monkeypatch
-):
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(p, "OUTPUT", tmp_path)
     with pytest.raises(ValueError, match="digest"):
         p._observations("../unexpected")
@@ -194,7 +208,9 @@ def test_explicit_observation_run_requires_matching_source_and_scope(
                 p._observations(key)
 
 
-def test_vv_incomplete_coverage_or_dependency(tmp_path, monkeypatch):
+def test_vv_incomplete_coverage_or_dependency(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(p, "OUTPUT", tmp_path)
     monkeypatch.setattr(p.vv, "OUTPUT", tmp_path / "vv")
     row = rows()[0]
@@ -204,8 +220,8 @@ def test_vv_incomplete_coverage_or_dependency(tmp_path, monkeypatch):
     folder = tmp_path / "vv/A"
     folder.mkdir(parents=True)
     (folder / "public_summary.json").write_text("{}")
-    private = {"dependent_groups": []}
-    public = {
+    private: Row = {"dependent_groups": []}
+    public: Row = {
         "guard": {
             "water": {"water_eligible": True},
             "read_bound_m": 15300,
@@ -228,9 +244,9 @@ def test_vv_incomplete_coverage_or_dependency(tmp_path, monkeypatch):
     }
     monkeypatch.setattr(p.vv, "verify", lambda *a, **kw: (public, private))
     monkeypatch.setattr(p, "_image", lambda *a: "file")
-    assert p._offshore(row, policy, batch)["reason"] == "incomplete_pixels"
+    assert p._offshore(row, policy, batch)["reason"] == "incomplete_pixels"  # type: ignore[index]
     public["calibration"]["VH"]["valid_pixels"] += 1
-    assert p._offshore(row, policy, batch)["reservation"] == "train"
+    assert p._offshore(row, policy, batch)["reservation"] == "train"  # type: ignore[index]
     private["dependent_groups"] = ["other"]
     with pytest.raises(ValueError, match="dependency"):
         p._offshore(row, policy, batch)
@@ -247,13 +263,19 @@ def test_vv_incomplete_coverage_or_dependency(tmp_path, monkeypatch):
     ],
 )
 def test_resume_audits_new_snapshot_and_preserves_errors(
-    cache, tmp_path, monkeypatch, radar_exit, all_radar, observations, expected
-):
+    cache: tuple[set[str], Row],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    radar_exit: int,
+    all_radar: bool,
+    observations: str,
+    expected: int,
+) -> None:
     available, _ = cache
     calls = []
     public = {"status": observations}
 
-    def radar(args):
+    def radar(args: list[str]) -> int:
         assert (tmp_path / "reservations_v1.json").is_file()
         assert args == ["--all", "--range-download"]
         if all_radar:
@@ -261,16 +283,16 @@ def test_resume_audits_new_snapshot_and_preserves_errors(
         calls.append("radar")
         return radar_exit
 
-    def optical(area, *, download):
+    def optical(area: str, *, download: bool) -> None:
         assert area == "region" and download
         calls.append("optical")
 
-    def navigation(*inputs, download):
+    def navigation(*inputs: str, download: bool) -> Row:
         assert inputs == ("region",) and download
         calls.append("navigation")
         return public
 
-    def observe(key):
+    def observe(key: str) -> Row:
         assert key == p.digest(public)
         calls.append("audit")
         return public
@@ -287,7 +309,9 @@ def test_resume_audits_new_snapshot_and_preserves_errors(
     assert calls[-2:] == ["audit", "audit"]
 
 
-def test_resume_invalid_lock_aborts_before_network(cache, tmp_path, monkeypatch):
+def test_resume_invalid_lock_aborts_before_network(
+    cache: tuple[set[str], Row], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     (tmp_path / "reservations_v1.json").write_text("{}")
     monkeypatch.setattr(p.vv, "main", lambda *_: pytest.fail("Unexpected download"))
     assert p.main(["--resume-download"]) == 1
@@ -307,8 +331,12 @@ def test_resume_invalid_lock_aborts_before_network(cache, tmp_path, monkeypatch)
     ],
 )
 def test_finalization_exports_only_a_complete_offline_run(
-    cache, tmp_path, monkeypatch, fault, code
-):
+    cache: tuple[set[str], Row],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    fault: str,
+    code: int,
+) -> None:
     available, _ = cache
     monkeypatch.setattr(p, "EVIDENCE", tmp_path)
     monkeypatch.setattr(p.vv, "OUTPUT", tmp_path / "vv")
@@ -338,7 +366,7 @@ def test_finalization_exports_only_a_complete_offline_run(
     monkeypatch.setattr(p, "_observations", lambda key: observations)
     monkeypatch.setattr(p, "HH_SHA", p.digest({"acquisitions_reused": 1}))
 
-    def replay(*, verify):
+    def replay(*, verify: bool) -> Row:
         assert verify and code != 2
         return {} if fault == "hh" else {"acquisitions_reused": 1}
 

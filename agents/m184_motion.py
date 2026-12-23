@@ -15,17 +15,19 @@ from typing import Any
 from zipfile import ZipFile
 
 from agents import navigation_intake as intake
-from agents.ais_validation import utc_string
+from agents.ais_validation import utc_string as utc_string
 from agents.artifacts import digest
-from agents.azimuth_motion import Cell, predict_cell
+from agents.azimuth_motion import Cell
+from agents.azimuth_motion import predict_cell as predict_cell
 from agents.expansion_tracks import _HEADER, TRACKS, _member, ensure_track
 from agents.hh_hv_native import _element, _text
 from agents.mastertrack import bracket, position
 from agents.navigation_annotation import _FIELDS, _TIMING
 from agents.navigation_annotation import _HEADER as FIELDS
-from agents.navigation_timing import _blend, _inverse, _time
+from agents.navigation_timing import _blend, _inverse
+from agents.navigation_timing import _time as _time
 from agents.public_cache import read_metadata
-from agents.track_geometry import distance_m
+from agents.track_geometry import distance_m as distance_m
 
 Row = dict[str, Any]
 _SITE = "M184"

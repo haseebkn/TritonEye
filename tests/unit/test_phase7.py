@@ -1,5 +1,7 @@
 """Synthetic controls only."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -7,7 +9,7 @@ from agents import phase7 as p
 from agents import phase7_tracks as t
 
 
-def test_crop_inside_both_and_no_overlap():
+def test_crop_inside_both_and_no_overlap() -> None:
     row = dict(
         window=[0, 0, 512, 512],
         read_windows=[[0, 0, 1024, 1024], [0, 0, 1024, 512]],
@@ -20,7 +22,7 @@ def test_crop_inside_both_and_no_overlap():
         list(p.collect.adjacent(row))
 
 
-def test_non_transitive_order_independent():
+def test_non_transitive_order_independent() -> None:
     image = np.full((2, 264, 264), -20.0)
     points = [(100, 100), (110, 100), (120, 100)]
     image[:, 100, 100:121] = -10
@@ -35,7 +37,7 @@ def test_non_transitive_order_independent():
     assert a == ([points[0], points[2]], [(points[1], points[0])])
 
 
-def test_separate_vessels():
+def test_separate_vessels() -> None:
     image = np.full((2, 264, 264), -20.0)
     points = [(100, 100), (105, 100)]
     image[:, 100, [100, 105]] = 0
@@ -55,7 +57,7 @@ def test_separate_vessels():
         (True, "priority", 3, "compact_dual_band_review"),
     ],
 )
-def test_context(keep, tier, size, expected):
+def test_context(keep: bool, tier: str, size: int, expected: str) -> None:
     assert (
         p.analysis.environment(
             dict(component_pixels=size),
@@ -66,7 +68,7 @@ def test_context(keep, tier, size, expected):
     )
 
 
-def test_statistics_and_no_empty_assumption():
+def test_statistics_and_no_empty_assumption() -> None:
     r = dict(file="a", raw=[(90, 90), (91, 90)], retained=[(90, 90)])
     with pytest.raises(ValueError):
         p.analysis.score_subset([r], {})
@@ -77,12 +79,12 @@ def test_statistics_and_no_empty_assumption():
     assert p.analysis.score_subset([r], {"a": []})["raw"]["recall"] is None
 
 
-def test_no_unreviewed_truth(tmp_path):
+def test_no_unreviewed_truth(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="admitted"):
         p.report({"rows": []}, tmp_path / "review.json")
 
 
-def test_msm123_gap(monkeypatch):
+def test_msm123_gap(monkeypatch: pytest.MonkeyPatch) -> None:
     a = t.datetime.fromisoformat("2023-12-04T00:00:00Z")
     monkeypatch.setattr(t, "ensure_archive", lambda *args: None)
     monkeypatch.setattr(
@@ -93,7 +95,9 @@ def test_msm123_gap(monkeypatch):
     assert t.fixes("MSM123", [(a, a)]) == []
 
 
-def test_pack_and_provisional_return(tmp_path, monkeypatch):
+def test_pack_and_provisional_return(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     import hashlib
 
     folder = tmp_path / "pack"

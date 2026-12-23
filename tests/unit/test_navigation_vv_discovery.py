@@ -166,9 +166,11 @@ def test_both_bundles_must_match_their_original_evidence(
                         }
                     ],
                     "candidates": [
-                        {"coarse": {"value": label}}
-                        if label == "b"
-                        else {"value": label}
+                        (
+                            {"coarse": {"value": label}}
+                            if label == "b"
+                            else {"value": label}
+                        )
                     ],
                 }
             },

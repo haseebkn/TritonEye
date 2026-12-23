@@ -124,7 +124,7 @@ def test_range_only(survey: Row, monkeypatch: pytest.MonkeyPatch) -> None:
     def fetch(prefix: str, item: vv.Measurement, offset: int, size: int) -> bytes:
         assert prefix == survey["row"]["prefix"]
         retrieved.append(size)
-        return (survey["src"] / item.filename).read_bytes()[offset : offset + size]
+        return (survey["src"] / item.filename).read_bytes()[offset : offset + size]  # type: ignore[no-any-return]
 
     monkeypatch.setattr(vv, "_range", fetch)
     assert vv.main([*args, "--range-download"]) == 0
@@ -272,7 +272,7 @@ def test_batch_rechecks_sources_and_radius(
 def test_plan_excludes_only_original_central_and_no_duplicate_groups(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    leads = []
+    leads: list[Row] = []
     for i in range(48):
         name = (
             f"S1A_IW_GRDH_1SDV_20220818T093215_20220818T093221_044605_{i:06X}_ED63.SAFE"

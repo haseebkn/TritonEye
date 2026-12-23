@@ -3,12 +3,17 @@
 import argparse
 import io
 import json
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 from agents import phase75 as study
 from agents.phase75 import OUT, hh, p
+
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
 
 PREFIX = (
     "GRD/2023/12/2/IW/DH/"
@@ -24,7 +29,7 @@ measurement/iw-hv.tiff 425314644 97e12c0c143999b024ce8aec410fa32e"""
 SOURCE = OUT / "MSM123"
 
 
-def stage(folder=None, download=False):
+def stage(folder: Path | None = None, download: bool = False) -> dict[str, str]:
     hashes = {}
     for line in reversed(OBJECTS.splitlines()):
         key, size, etag = line.split()
@@ -41,7 +46,7 @@ def stage(folder=None, download=False):
     return hashes
 
 
-def parents():
+def parents() -> Iterator[tuple[Path, Row, Row]]:
     receipt = hh.intake.audit("M184")
     if receipt["missing"]:
         raise ValueError("Missing M184 source")
@@ -56,7 +61,7 @@ def parents():
     yield hh.fresh.OUTPUT / "ocean", hh.fresh._selection("ocean"), meta
 
 
-def adjacent():
+def adjacent() -> Iterator[tuple[Row, Array]]:
     for root, choice, parent in parents():
         for window in p.collect.adjacent(
             dict(parent, split="unassigned", bands=list(hh._BANDS))
@@ -82,7 +87,7 @@ def adjacent():
             yield row, np.load(io.BytesIO(payload), allow_pickle=False)
 
 
-def build(folder, verify=False):
+def build(folder: Path, verify: bool = False) -> None:
     pairs = sorted(adjacent(), key=lambda pair: pair[0]["file_sha256"])
     hashes = {r["file_sha256"] for r, _ in pairs}
     if (
@@ -119,7 +124,7 @@ def build(folder, verify=False):
     print(report)
 
 
-def compare(folder):
+def compare(folder: Path) -> None:
     receipt = json.loads(p.phase5._read(p.phase5.EVIDENCE / "phase75_blind.json"))
     private = p.phase5._checked(OUT / "blind.json", receipt["private_sha256"])
     returned = p.phase6.blind.load_review(folder, receipt["manifest"])

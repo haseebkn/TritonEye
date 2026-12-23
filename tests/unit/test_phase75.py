@@ -1,5 +1,8 @@
 """Synthetic checks for the research queue and intake."""
 
+from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pytest
 
@@ -7,8 +10,10 @@ from agents import phase75 as study
 from agents import phase75_collect as collect
 from agents import phase75_track as track
 
+Array = np.ndarray[Any, Any]
 
-def blank():
+
+def blank() -> Array:
     return np.full((2, 512, 512), -24, dtype=np.float32)
 
 
@@ -16,7 +21,7 @@ def blank():
     ("band", "contrast", "reason"),
     [(0, 9, "hh_only"), (1, 7, "defer"), (1, 12, "strong_hv")],
 )
-def test_isolated(band, contrast, reason):
+def test_isolated(band: int, contrast: int, reason: str) -> None:
     image = blank()
     image[band, 30, 481] += contrast
     result = study.rank(image)
@@ -25,7 +30,7 @@ def test_isolated(band, contrast, reason):
     assert bool(study.points(result, True)) == (reason != "defer")
 
 
-def test_supported_hv_and_dual():
+def test_supported_hv_and_dual() -> None:
     image = blank()
     image[1, 100:103, 100:103] += 5
     image[1, 101, 101] += 3
@@ -37,7 +42,7 @@ def test_supported_hv_and_dual():
     assert study.summary([result])["priority"] == 2
 
 
-def test_texture_raises_threshold():
+def test_texture_raises_threshold() -> None:
     image = blank()
     image[1, 210, 210] += 12
     low = study.rank(image)["rows"][0]
@@ -47,14 +52,16 @@ def test_texture_raises_threshold():
 
 
 @pytest.mark.parametrize("value", [-60, np.nan, np.inf])
-def test_incomplete(value):
+def test_incomplete(value: float) -> None:
     image = blank()
     image[0, 0, 0] = value
     with pytest.raises(ValueError, match="support"):
         study.rank(image)
 
 
-def test_missing_and_corrupt_objects(tmp_path, monkeypatch):
+def test_missing_and_corrupt_objects(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(collect, "SOURCE", tmp_path)
     assert collect.stage() == {}
     path = tmp_path / "annotation/iw-hh.xml"
@@ -64,7 +71,7 @@ def test_missing_and_corrupt_objects(tmp_path, monkeypatch):
         collect.stage()
 
 
-def test_track_rejects_nonprimary(monkeypatch):
+def test_track_rejects_nonprimary(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(track.mastertrack_source, "ensure_archive", lambda *args: None)
     monkeypatch.setattr(
         track.mastertrack,
@@ -80,7 +87,9 @@ def test_track_rejects_nonprimary(monkeypatch):
         track.fixes({"candidate": {}})
 
 
-def test_anonymous_return_and_integrity(tmp_path, monkeypatch):
+def test_anonymous_return_and_integrity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     import json
 
     image = blank()
@@ -125,7 +134,7 @@ def test_anonymous_return_and_integrity(tmp_path, monkeypatch):
         collect.compare(folder)
 
 
-def test_msm123_forecast_bound_to_result():
+def test_msm123_forecast_bound_to_result() -> None:
     """When the local caches exist, the sealed forecast must match the receipt."""
     import json
 

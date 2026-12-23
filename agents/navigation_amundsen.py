@@ -20,7 +20,9 @@ from agents.ais_validation import finite_number, parse_utc, utc_string
 from agents.artifacts import REPO_ROOT, digest
 from agents.navigation_expansion import _group, _pages, _stem
 from agents.public_cache import publish_once, read_metadata
-from agents.public_navigation import AREA, ROOT, _footprint, _json
+from agents.public_navigation import AREA, _footprint
+from agents.public_navigation import ROOT as ROOT
+from agents.public_navigation import _json as _json
 from agents.public_tracks import Fix
 from agents.track_geometry import covers, distance_m
 from agents.voyage_overlap import MAX_SPEED_M_S, screen

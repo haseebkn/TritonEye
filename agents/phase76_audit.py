@@ -13,17 +13,21 @@ import math
 import re
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from scipy.ndimage import uniform_filter
 
 from agents import phase76 as model
 
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
+
 old = model.old
 FOCUS = ("A08-01", "A08-02", "A02-04", "A04-05", "A04-07", "A05-03", "A06-06")
 CLASSES = ("Possible vessel", "Uncertain", "Speckle or imaging artifact")
-BASE = dict(floor=0.25, w=0.25, pen=0.5, half=3, sizes=(1, 3, 5), stat="mad")
-GRID = dict(
+BASE: Row = dict(floor=0.25, w=0.25, pen=0.5, half=3, sizes=(1, 3, 5), stat="mad")
+GRID: Row = dict(
     floor=(0.1, 0.25, 0.5),
     w=(0.0, 0.25, 0.5),
     pen=(0.25, 0.5, 1.0),
@@ -38,7 +42,15 @@ _QUOTE = re.compile(
 )
 
 
-def score(patch, floor, w, pen, half, sizes, stat):
+def score(
+    patch: Array,
+    floor: float,
+    w: float,
+    pen: float,
+    half: int,
+    sizes: tuple[int, ...],
+    stat: str,
+) -> float:
     """Parametrized copy of phase76.evidence. BASE reproduces it exactly."""
     power = 10 ** (patch.astype(float) / 10)
     mask = np.pad(np.zeros((15, 15), bool), 21, constant_values=True)
@@ -59,7 +71,7 @@ def score(patch, floor, w, pen, half, sizes, stat):
     return float(np.mean(values))
 
 
-def allocate(rows, scores):
+def allocate(rows: list[Row], scores: list[float]) -> list[bool]:
     budget = sum(r["reason"] == "supported_hv" for r in rows)
     chosen = [r["reason"] not in ("supported_hv", "defer") for r in rows]
     pool = sorted(
@@ -71,7 +83,9 @@ def allocate(rows, scores):
     return chosen
 
 
-def load(root, version):
+def load(
+    root: Path, version: int
+) -> dict[str, tuple[Row, list[Row], list[Array], Array]]:
     folder = root / f"SAR-Blind-V{version}"
     receipt = json.loads((model.EVIDENCE / "phase75_blind.json").read_bytes())
     manifest, digest = (
@@ -94,19 +108,22 @@ def load(root, version):
     return data
 
 
-def count(data, chosen):
-    total = Counter()
+def count(
+    data: dict[str, tuple[Row, list[Row], list[Array], Array]],
+    chosen: dict[str, list[bool]],
+) -> Counter[str]:
+    total: Counter[str] = Counter()
     for key, (window, rows, _, _) in data.items():
         pts = [r["xy"] for r, c in zip(rows, chosen[key], strict=True) if c]
         total.update(old.v4.compare_all({"m": pts}, window["objects"], "m"))
     return total
 
 
-def _db(x):
+def _db(x: Any) -> Any:
     return 10 * np.log10(x)
 
 
-def quoted(a, x, y):
+def quoted(a: Array, x: int, y: int) -> dict[str, tuple[Any, ...]]:
     """Reviewer's stated method: 41x41 box minus 11x11 guard, clipped at edges."""
     result = {}
     for b, name in enumerate(("HH", "HV")):
@@ -128,9 +145,9 @@ def quoted(a, x, y):
     return result
 
 
-def reproduce(data):
+def reproduce(data: dict[str, tuple[Row, list[Row], list[Array], Array]]) -> Row:
     """Compare every quoted HH and HV value with an independent recomputation."""
-    checked = Counter()
+    checked: Counter[str] = Counter()
     worst = 0.0
     for _, (window, _, _, a) in data.items():
         for o in window["objects"]:
@@ -151,7 +168,7 @@ def reproduce(data):
     return dict(checked, max_abs_difference_db=round(worst, 3))
 
 
-def cases(data):
+def cases(data: dict[str, tuple[Row, list[Row], list[Array], Array]]) -> Row:
     out = {}
     objects = {
         o["object_id"]: (k, o) for k, (w, *_) in data.items() for o in w["objects"]
@@ -194,9 +211,11 @@ def cases(data):
     return out
 
 
-def null(data, draws, seed):
+def null(
+    data: dict[str, tuple[Row, list[Row], list[Array], Array]], draws: int, seed: int
+) -> Row:
     rng = np.random.default_rng(seed)
-    samples = []
+    samples: Any = []
     for _ in range(draws):
         chosen = {
             k: allocate(rows, list(rng.random(len(rows))))
@@ -224,7 +243,9 @@ def null(data, draws, seed):
     }
 
 
-def sensitivity(sets):
+def sensitivity(
+    sets: dict[str, dict[str, tuple[Row, list[Row], list[Array], Array]]],
+) -> Row:
     rows = []
     for combo in itertools.product(*GRID.values()):
         prm = dict(BASE, **dict(zip(GRID, combo, strict=True)))
@@ -252,7 +273,7 @@ def sensitivity(sets):
     )
 
 
-def run(root, verify=False):
+def run(root: Path, verify: bool = False) -> Row:
     sets = {f"v{v}": load(root, v) for v in (4, 5)}
     for data in sets.values():
         for _, rows, patches, a in data.values():

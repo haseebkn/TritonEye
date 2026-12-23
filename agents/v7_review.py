@@ -8,19 +8,25 @@ import argparse
 import json
 import os
 import re
-import secrets
+import secrets as secrets
 import shutil
 import socket
-import subprocess
+import subprocess as subprocess
 import sys
 import time
+from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import Any
 from uuid import uuid4
 
-from agents import phase8b as protocol
-from agents import phase76_review as cli
-from agents.artifacts import sha256_file
+from agents import phase8b, phase76_review
+from agents.artifacts import sha256_file as sha256_file
 from agents.public_cache import read_metadata
+
+cli = phase76_review
+protocol = phase8b
+
+Row = dict[str, Any]
 
 SEAL = "3f41971a6f3c91b7a3432bffa41bca24748bc74d252986ea6416b33d366900a6"
 IDS = {f"A{n:02d}" for n in range(1, 41)}
@@ -70,22 +76,22 @@ CONTEXT = re.compile(
 ROOTED = re.compile(r"(?i)(?<![a-z0-9])[a-z]:/|(?<![\w./])/[a-z]/")
 
 
-def check(ok, reason):
+def check(ok: object, reason: str) -> None:
     if not ok:
         raise ValueError(reason)
 
 
-def direct(path):
+def direct(path: Path) -> Path:
     check(path.is_absolute() and path.resolve() == path, "Unsafe redirected path")
     return path
 
 
-def record(path, data):
+def record(path: Path, data: Row) -> None:
     with direct(path).open("xb") as stream:
         stream.write(protocol.collection.p._json(data))
 
 
-def pack_files(source, digest):
+def pack_files(source: Path, digest: str) -> list[Path]:
     """The external output sentinel prevents accepting a review in an original."""
     direct(source)
     files = protocol.blind._inputs(source, digest, source.parent / "unused")
@@ -93,7 +99,7 @@ def pack_files(source, digest):
     return sorted(source.iterdir())
 
 
-def stage(source, dest, digest):
+def stage(source: Path, dest: Path, digest: str) -> None:
     files = pack_files(source, digest)
     direct(dest).mkdir()
     for f in files:
@@ -102,7 +108,7 @@ def stage(source, dest, digest):
     pack_files(dest, digest)
 
 
-def check_cli():
+def check_cli() -> None:
     check(cli.CLAUDE.is_file(), "Claude Code was not found")
     check(all(Path(d).is_dir() for d in cli.DEPS), "Python libraries missing")
     check(sys.version_info[:2] == (3, 14), "Use the Python 3.14 environment")
@@ -124,7 +130,7 @@ def check_cli():
     socket.getaddrinfo("api.anthropic.com", 443)
 
 
-def launch(folder, log, digest, session):
+def launch(folder: Path, log: Path, digest: str, session: str) -> int:
     # Timeout notices can echo the entire temporary path to the reviewer.
     # Keep scratch beside the anonymous copy, outside both pack and operator log.
     direct(folder)
@@ -156,7 +162,7 @@ def launch(folder, log, digest, session):
     return done.returncode
 
 
-def texts(value):
+def texts(value: Any) -> Iterator[str]:
     """Every string in one returned message, except encoded image data."""
     if isinstance(value, str):
         yield value
@@ -168,9 +174,9 @@ def texts(value):
             yield from texts(item)
 
 
-def exposed(value, folder):
+def exposed(value: Any, folder: Path) -> list[str]:
     """Name identifying terms and outside paths without quoting the message."""
-    found = set()
+    found: set[str] = set()
     drive, rest = folder.as_posix()[:1], folder.as_posix()[2:]
     libraries = "|".join(map(re.escape, cli.DEPS))
     allowed = re.compile(
@@ -185,7 +191,7 @@ def exposed(value, folder):
     return sorted(found)
 
 
-def audit(transcript, folder, session):
+def audit(transcript: Path, folder: Path, session: str) -> Row:
     """Check session identity, tool calls, returned text and visual coverage."""
     calls, successes, paths, flags = {}, set(), {}, set()
     exposures = []
@@ -283,7 +289,7 @@ def audit(transcript, folder, session):
         and not final.get("is_error"),
         "Incomplete or failed Claude session",
     )
-    if init.get("mcp_servers") or Path(init.get("cwd", "")) != folder:
+    if init.get("mcp_servers") or Path(init.get("cwd", "")) != folder:  # type: ignore[union-attr]
         flags.add("unexpected session context")
     reads = {paths[k] for k, v in calls.items() if v == "Read" and k in successes}
     if not {"REVIEW.md", *(i + ".png" for i in IDS)} <= reads:
@@ -296,14 +302,14 @@ def audit(transcript, folder, session):
         flags=sorted(flags),
         exposures=exposures,
         tool_calls=len(calls),
-        model=init.get("model"),
+        model=init.get("model"),  # type: ignore[union-attr]
         stopped_background_tasks=len(background) if wakeup else 0,
         unsuccessful_calls=len(set(calls) - successes),
         transcript_sha256=sha256_file(transcript),
     )
 
 
-def usage(transcript):
+def usage(transcript: Path) -> tuple[Row, Row] | None:
     """Subscription use at the start and end of one session. Reads no findings."""
     rows = []
     with transcript.open(encoding="utf-8") as stream:
@@ -316,12 +322,17 @@ def usage(transcript):
     return (rows[0], rows[-1]) if rows else None
 
 
-def pace(transcript, *, now=time.time, sleep=time.sleep):
+def pace(
+    transcript: Path,
+    *,
+    now: Callable[[], float] = time.time,
+    sleep: Callable[[float], object] = time.sleep,
+) -> None:
     """Wait or stop before a session that the plan would probably cut short."""
     seen = usage(transcript)
     check(seen, "Plan usage unknown. Stop before the next session.")
     for key in ("seven_day", "five_hour"):
-        first, last = (s[key] for s in seen)
+        first, last = (s[key] for s in seen)  # type: ignore[union-attr]
         used = last["utilization"]
         # A reset during the session makes the difference negative.
         need = 1.3 * max(used - first["utilization"], 0.02)
@@ -335,7 +346,7 @@ def pace(transcript, *, now=time.time, sleep=time.sleep):
             sleep(60)
 
 
-def validate(source, dest, digest, log, session):
+def validate(source: Path, dest: Path, digest: str, log: Path, session: str) -> str:
     pack_files(source, digest)
     rows = protocol.blind.load_review(dest, digest)
     check(
@@ -359,10 +370,10 @@ def validate(source, dest, digest, log, session):
             transcript_sha256=report["transcript_sha256"],
         ),
     )
-    return pin
+    return pin  # type: ignore[no-any-return]
 
 
-def preserved(name, source, digest, logs, root):
+def preserved(name: str, source: Path, digest: str, logs: Path, root: Path) -> str:
     """Accept one existing return, or refuse. Never start or repeat a review."""
     log = direct(logs / name)
     check((log / "start.json").is_file(), "Unexplained operator record")
@@ -399,10 +410,12 @@ def preserved(name, source, digest, logs, root):
         and sha256_file(log / "review.json") == done["review_sha256"],
         f"{name} no longer matches its completed record",
     )
-    return done["review_sha256"]
+    return done["review_sha256"]  # type: ignore[no-any-return]
 
 
-def run(root, plan, *, preflight=False, resume=False):
+def run(
+    root: Path, plan: Row, *, preflight: bool = False, resume: bool = False
+) -> None:
     pack_root = direct(root / "validation" / plan["inventory"] / "packs")
     output = direct(root.parent / "phase8b")
     logs = direct(output / "operator")
@@ -491,7 +504,7 @@ def run(root, plan, *, preflight=False, resume=False):
     print("Four returns ready for isolation audit. No scoring performed.")
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("check", "run", "resume"))
     args = parser.parse_args()

@@ -1,13 +1,21 @@
 """Synthetic tests of the exploratory queue. No Drive or live review needed."""
 
 from copy import deepcopy
+from typing import Any
 
 import pytest
 
 from agents import phase8c as c
 
+Row = dict[str, Any]
 
-def row(x, reason="defer", score=4, signals=(3, 3, 3)):
+
+def row(
+    x: int,
+    reason: str = "defer",
+    score: float = 4,
+    signals: tuple[float, float, float] = (3, 3, 3),
+) -> Row:
     return dict(
         xy=[x, 100],
         reason=reason,
@@ -17,7 +25,7 @@ def row(x, reason="defer", score=4, signals=(3, 3, 3)):
     )
 
 
-def chosen(rows):
+def chosen(rows: list[Row]) -> set[int]:
     before = deepcopy(rows)
     updated = c.guarded(rows)
     assert rows == before
@@ -29,12 +37,12 @@ def chosen(rows):
 
 @pytest.mark.parametrize("anchor", ["dual", "hh_only", "strong_hv"])
 @pytest.mark.parametrize("distance", [5, 10, 15, 20, 21])
-def test_guard_boundary_and_fixed_budget(anchor, distance):
+def test_guard_boundary_and_fixed_budget(anchor: str, distance: int) -> None:
     rows = [row(100, anchor), row(300, "supported_hv", 1), row(100 + distance)]
     assert chosen(rows) == {100, 300 if distance <= 20 else 100 + distance}
 
 
-def test_isolated_multiscale_promotion_and_order():
+def test_isolated_multiscale_promotion_and_order() -> None:
     rows = [
         row(200, "supported_hv", 1),
         row(300, "supported_hv", 2),
@@ -45,7 +53,7 @@ def test_isolated_multiscale_promotion_and_order():
     assert chosen(rows) == chosen(rows[::-1]) == {80, 150}
 
 
-def test_no_new_slots_and_no_single_scale_spike():
+def test_no_new_slots_and_no_single_scale_spike() -> None:
     assert chosen([]) == set()
     assert chosen([row(100)]) == set()
     assert chosen(
@@ -53,7 +61,7 @@ def test_no_new_slots_and_no_single_scale_spike():
     ) == {100}
 
 
-def test_invalid_inputs():
+def test_invalid_inputs() -> None:
     for bad in (
         row(100, score=float("nan")),
         row(29),
@@ -65,7 +73,7 @@ def test_invalid_inputs():
         c.guarded([row(100), row(100)])
 
 
-def test_real_close_pair_can_be_deferred():
+def test_real_close_pair_can_be_deferred() -> None:
     # Known cost of the guard. Both peaks remain in the generator output.
     rows = [row(100, "dual"), row(200, "supported_hv", 1), row(115, score=10)]
     cts, _ = c.scoring.compare_window(

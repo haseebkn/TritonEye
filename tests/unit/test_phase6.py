@@ -3,6 +3,8 @@
 import json
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -10,8 +12,10 @@ import pytest
 from agents import phase6 as p
 from agents.public_tracks import Fix
 
+Row = dict[str, Any]
 
-def rows():
+
+def rows() -> list[Row]:
     return [
         dict(
             reservation="validation",
@@ -39,20 +43,20 @@ def rows():
         ("sha256", "1" * 64),
     ],
 )
-def test_invalid_cohort(field, value):
+def test_invalid_cohort(field: str, value: object) -> None:
     data = rows()
     data[0][field] = value
     with pytest.raises(ValueError):
         p.select(data)
 
 
-def test_selection_uses_validation_only():
+def test_selection_uses_validation_only() -> None:
     assert p.select(
         rows()[::-1] + [{"reservation": "test"}, {"reservation": "train"}]
     ) == p.select(rows())
 
 
-def test_contrast_and_support():
+def test_contrast_and_support() -> None:
     a = np.full((2, 512, 512), -20, dtype="<f4")
     a[0, 100:106, 100:106] = 3
     a[:, 300, 300] = 3
@@ -66,7 +70,7 @@ def test_contrast_and_support():
         p.scoring.detect(a)
 
 
-def test_track_gaps_and_proximity():
+def test_track_gaps_and_proximity() -> None:
     t = datetime(2024, 6, 12, tzinfo=UTC)
     interval = t, t + timedelta(seconds=1)
     hit = {"lon": 0, "lat": 0}
@@ -78,7 +82,7 @@ def test_track_gaps_and_proximity():
     assert p.screen(sample, interval, hit) == "outside_15km"
 
 
-def fixture():
+def fixture() -> tuple[Row, Row, dict[str, list[Any]]]:
     details = {
         k: {"window": w, "candidate": {"start_utc": "2024-06-12T12:00:00Z"}}
         for k, w in p.select(rows()).items()
@@ -100,7 +104,7 @@ def fixture():
     return template, truth, {k: [] for k in details}
 
 
-def test_metrics_and_one_to_one():
+def test_metrics_and_one_to_one() -> None:
     template, truth, pred = fixture()
     pred["A01"] = [(100, 100), (110, 100), (200, 100)]
     truth["windows"][0].update(
@@ -115,7 +119,7 @@ def test_metrics_and_one_to_one():
         assert lo < result[k] < hi
 
 
-def test_no_denominators():
+def test_no_denominators() -> None:
     template, truth, pred = fixture()
     result = p.scoring.score(pred, truth, template)
     assert result["precision"] is result["recall"] is result["f1"] is None
@@ -135,14 +139,14 @@ def test_no_denominators():
         {"vessels": [[20, 20]], "verified_empty": False},
     ],
 )
-def test_ineligible_reference(bad):
+def test_ineligible_reference(bad: Row) -> None:
     template, truth, pred = fixture()
     truth["windows"][0].update(bad)
     with pytest.raises(ValueError):
         p.scoring.score(pred, truth, template)
 
 
-def test_self_attestation_is_insufficient(tmp_path):
+def test_self_attestation_is_insufficient(tmp_path: Path) -> None:
     template, truth, pred = fixture()
     path = tmp_path / "claim.json"
     path.write_bytes(p._json(truth))
@@ -151,8 +155,8 @@ def test_self_attestation_is_insufficient(tmp_path):
         p.assess(pred, template, path)
 
 
-def test_provisional_counts_keep_borders_and_uncertainty_separate():
-    def obj(label, x, inside=True):
+def test_provisional_counts_keep_borders_and_uncertainty_separate() -> None:
+    def obj(label: str, x: int, inside: bool = True) -> Row:
         return dict(classification=label, center_xy=[x, 100], in_support=inside)
 
     review = {
@@ -181,14 +185,16 @@ def test_provisional_counts_keep_borders_and_uncertainty_separate():
         p.compare(review, {"A01": [], "A02": []})
 
 
-def test_no_mixed_truth_and_review(tmp_path):
+def test_no_mixed_truth_and_review(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         p.run(review=tmp_path, truth=tmp_path)
     with pytest.raises(ValueError):
         p.run(folder=tmp_path, verify=tmp_path)
 
 
-def test_blind_roundtrip_and_tamper(tmp_path, monkeypatch):
+def test_blind_roundtrip_and_tamper(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     folder = tmp_path / "pack"
     images = {
         k: np.full((2, 512, 512), -20 + i, dtype="<f4")

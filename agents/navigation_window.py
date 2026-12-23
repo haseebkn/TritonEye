@@ -12,7 +12,8 @@ from itertools import pairwise, product
 from typing import Any
 
 from agents.artifacts import digest
-from agents.navigation_exposure import _edge_gap, _location, _ring, _xy, check_exposure
+from agents.navigation_exposure import _edge_gap, _location, _ring, check_exposure
+from agents.navigation_exposure import _xy as _xy
 from agents.navigation_timing import EXTRACT, _blend, _validate
 from agents.public_cache import read_metadata
 from agents.public_navigation import AREA

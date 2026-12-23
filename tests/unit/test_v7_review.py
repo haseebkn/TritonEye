@@ -1,14 +1,19 @@
 """Synthetic handoffs only. No model, real imagery, credentials or Drive access."""
 
 import json
+import subprocess
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from agents import v7_review as v7
 
+Row = dict[str, Any]
 
-def make_pack(folder, name):
+
+def make_pack(folder: Path, name: str) -> str:
     pack = v7.protocol.blind.pack
     folder.mkdir(parents=True)
     (folder / "REVIEW.md").write_bytes(pack.REVIEW.encode())
@@ -33,7 +38,7 @@ def make_pack(folder, name):
     return v7.sha256_file(folder / "manifest.json")
 
 
-def fake_session(folder, log, digest, session):
+def fake_session(folder: Path, log: Path, digest: str, session: str) -> int:
     hashes = json.loads((folder / "manifest.json").read_bytes())["sha256"]
     v7.record(
         folder / "review.json",
@@ -67,7 +72,9 @@ def fake_session(folder, log, digest, session):
             ("Write", dict(file_path="review.json")),
         ]
     )
-    events = [dict(type="system", subtype="init", session_id=session, cwd=str(folder))]
+    events: list[Row] = [
+        dict(type="system", subtype="init", session_id=session, cwd=str(folder))
+    ]
     for i, (name, args) in enumerate(calls):
         events.extend(
             [
@@ -94,7 +101,7 @@ def fake_session(folder, log, digest, session):
     return 0
 
 
-def test_four_private_handoffs(tmp_path, monkeypatch):
+def test_four_private_handoffs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = tmp_path / "dataset" / "phase8a"
     packs = root / "validation" / "inventory" / "packs"
     manifests = {n: make_pack(packs / n, n) for n in v7.protocol.PACKS}
@@ -102,7 +109,7 @@ def test_four_private_handoffs(tmp_path, monkeypatch):
     logs = root.parent / "phase8b" / "operator"
     monkeypatch.setattr(v7, "check_cli", lambda: None)
     monkeypatch.setattr(v7, "launch", fake_session)
-    paced = []
+    paced: list[Path] = []
     monkeypatch.setattr(v7, "pace", paced.append)
     v7.run(root, plan, preflight=True)
     assert not logs.exists()
@@ -123,7 +130,7 @@ def test_four_private_handoffs(tmp_path, monkeypatch):
         v7.run(root, plan)
 
 
-def test_declines_modified_input_and_existing_output(tmp_path):
+def test_declines_modified_input_and_existing_output(tmp_path: Path) -> None:
     source = tmp_path / "source"
     dest = tmp_path / "dest"
     h = make_pack(source, "x")
@@ -137,7 +144,7 @@ def test_declines_modified_input_and_existing_output(tmp_path):
     assert not dest.exists()
 
 
-def test_transcript_rejects_mixed_context_and_unexpected_tools(tmp_path):
+def test_transcript_rejects_mixed_context_and_unexpected_tools(tmp_path: Path) -> None:
     session = "synthetic"
     log = tmp_path / "log"
     log.write_text(
@@ -192,7 +199,9 @@ def test_transcript_rejects_mixed_context_and_unexpected_tools(tmp_path):
         v7.audit(log, tmp_path, "different")
 
 
-def test_prompt_and_launch_are_anonymous(tmp_path, monkeypatch):
+def test_prompt_and_launch_are_anonymous(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     work = tmp_path / "anonymous"
     work.mkdir()
     logs = tmp_path / "TritonEye Dataset" / "phase8b" / "operator"
@@ -202,7 +211,14 @@ def test_prompt_and_launch_are_anonymous(tmp_path, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "never")
     monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "previous")
 
-    def simulated(command, *, input, cwd, env, **kwargs):
+    def simulated(
+        command: list[str],
+        *,
+        input: bytes,
+        cwd: Path,
+        env: dict[str, str],
+        **kwargs: Any,
+    ) -> subprocess.CompletedProcess[bytes]:
         assert cwd == work
         scratch = Path(env["TMP"])
         assert scratch.is_dir() and scratch.parent == work.parent
@@ -241,7 +257,7 @@ def test_prompt_and_launch_are_anonymous(tmp_path, monkeypatch):
     ]
 
 
-def test_launch_rejects_identifying_parent_before_start(tmp_path):
+def test_launch_rejects_identifying_parent_before_start(tmp_path: Path) -> None:
     work = tmp_path / "TritonEye Dataset" / "anonymous"
     work.mkdir(parents=True)
     with pytest.raises(ValueError, match="Identifying reviewer path"):
@@ -249,7 +265,9 @@ def test_launch_rejects_identifying_parent_before_start(tmp_path):
     assert not (tmp_path / "settings.json").exists()
 
 
-def test_launch_never_reuses_existing_scratch(tmp_path, monkeypatch):
+def test_launch_never_reuses_existing_scratch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     work = tmp_path / "anonymous"
     work.mkdir()
     scratch = tmp_path / ("Temp-" + "a" * 24)
@@ -261,14 +279,14 @@ def test_launch_never_reuses_existing_scratch(tmp_path, monkeypatch):
     assert not (tmp_path / "session.jsonl").exists()
 
 
-def test_prompt_matches_command_audit_and_library_path():
+def test_prompt_matches_command_audit_and_library_path() -> None:
     """An isolated interpreter hides NumPy, and a cd prefix always trips the audit."""
     assert "never pass -I, -E or -S" in v7.PROMPT
     assert "Begin every Bash command with the word python" in v7.PROMPT
     assert not v7.SUSPECT.search(v7.PROMPT)
 
 
-def limits(path, *rows):
+def limits(path: Path, *rows: tuple[float, float]) -> Path:
     path.write_text(
         "\n".join(
             json.dumps(
@@ -288,10 +306,12 @@ def limits(path, *rows):
     return path
 
 
-def test_pacing_waits_or_stops_before_a_session_that_would_be_cut(tmp_path):
-    clock = [0]
+def test_pacing_waits_or_stops_before_a_session_that_would_be_cut(
+    tmp_path: Path,
+) -> None:
+    clock: list[float] = [0]
 
-    def sleep(seconds):
+    def sleep(seconds: float) -> None:
         clock[0] += seconds
 
     log = tmp_path / "session.jsonl"
@@ -305,7 +325,7 @@ def test_pacing_waits_or_stops_before_a_session_that_would_be_cut(tmp_path):
         v7.pace(limits(log), now=lambda: 0, sleep=sleep)
 
 
-def wakeup_events(folder, session):
+def wakeup_events(folder: Path, session: str) -> list[Row]:
     """The extra events seen when the CLI stops a timed-out command at the end."""
     return [
         dict(
@@ -327,7 +347,10 @@ def wakeup_events(folder, session):
     ]
 
 
-def make_transcript(tmp_path, change=lambda events: events):
+def make_transcript(
+    tmp_path: Path,
+    change: Callable[[list[Row]], list[Row]] = lambda events: events,
+) -> tuple[Path, Path]:
     folder, log = tmp_path / "pack", tmp_path / "log"
     digest = make_pack(folder, "x")
     log.mkdir()
@@ -339,20 +362,20 @@ def make_transcript(tmp_path, change=lambda events: events):
     return path, folder
 
 
-def test_audit_accepts_only_a_stopped_background_task_wakeup(tmp_path):
+def test_audit_accepts_only_a_stopped_background_task_wakeup(tmp_path: Path) -> None:
     report = v7.audit(*make_transcript(tmp_path), "s")
     assert report["flags"] == [] and report["stopped_background_tasks"] == 1
 
 
-def edit(index, **values):
-    def change(events):
+def edit(index: int, **values: Any) -> Callable[[list[Row]], list[Row]]:
+    def change(events: list[Row]) -> list[Row]:
         events[index].update(values)
         return events
 
     return change
 
 
-def unsuccessful_write(events):
+def unsuccessful_write(events: list[Row]) -> list[Row]:
     for e in events:
         for part in (e.get("message") or {}).get("content", []):
             if part.get("type") == "tool_result" and part["tool_use_id"] == "42":
@@ -376,12 +399,14 @@ def unsuccessful_write(events):
         lambda e: e + e[-2:],  # a third init
     ],
 )
-def test_audit_still_refuses_other_repeated_inits(tmp_path, change):
+def test_audit_still_refuses_other_repeated_inits(
+    tmp_path: Path, change: Callable[[list[Row]], list[Row]]
+) -> None:
     with pytest.raises(ValueError, match="Multiple init"):
         v7.audit(*make_transcript(tmp_path, change), "s")
 
 
-def test_audit_flags_late_tools_and_needs_the_last_result(tmp_path):
+def test_audit_flags_late_tools_and_needs_the_last_result(tmp_path: Path) -> None:
     call = dict(
         type="assistant",
         message=dict(
@@ -408,7 +433,9 @@ def test_audit_flags_late_tools_and_needs_the_last_result(tmp_path):
         v7.audit(path, folder, "s")
 
 
-def interrupted(tmp_path, monkeypatch):
+def interrupted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[Path, Row, Path, Path, list[str]]:
     """One finished first attempt that the operator audit has not accepted."""
     root = tmp_path / "dataset" / "phase8a"
     packs = root / "validation" / "inventory" / "packs"
@@ -437,7 +464,7 @@ def interrupted(tmp_path, monkeypatch):
     monkeypatch.setattr(v7, "pace", lambda previous: None)
     started = []
 
-    def launch(folder, log, digest, session):
+    def launch(folder: Path, log: Path, digest: str, session: str) -> int:
         started.append(log.name)
         return fake_session(folder, log, digest, session)
 
@@ -445,11 +472,13 @@ def interrupted(tmp_path, monkeypatch):
     return root, plan, logs, dest, started
 
 
-def test_resume_keeps_the_first_return_and_runs_only_missing(tmp_path, monkeypatch):
+def test_resume_keeps_the_first_return_and_runs_only_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root, plan, logs, dest, started = interrupted(tmp_path, monkeypatch)
     before = (dest / "review.json").read_bytes()
 
-    def limit(previous):
+    def limit(previous: Path) -> None:
         if previous.parent.name == "V7-02":
             raise ValueError("Weekly")
 
@@ -467,7 +496,9 @@ def test_resume_keeps_the_first_return_and_runs_only_missing(tmp_path, monkeypat
         v7.run(root, plan, resume=True)
 
 
-def test_resume_refuses_changed_or_unfinished_attempts(tmp_path, monkeypatch):
+def test_resume_refuses_changed_or_unfinished_attempts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root, plan, logs, dest, started = interrupted(tmp_path, monkeypatch)
     other = logs / "V7-02"
     other.mkdir()
@@ -490,7 +521,9 @@ def test_resume_refuses_changed_or_unfinished_attempts(tmp_path, monkeypatch):
     assert started == []
 
 
-def test_resume_accepts_only_the_pinned_first_return(tmp_path, monkeypatch):
+def test_resume_accepts_only_the_pinned_first_return(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root, plan, logs, dest, started = interrupted(tmp_path, monkeypatch)
     v7.PRESERVED["V7-01"]["review"] = "0" * 64
     with pytest.raises(ValueError, match="V7-01 started without completing"):
@@ -498,10 +531,10 @@ def test_resume_accepts_only_the_pinned_first_return(tmp_path, monkeypatch):
     assert started == [] and not (logs / "V7-01" / "audit.json").exists()
 
 
-def returned(content, **result):
+def returned(content: Any, **result: Any) -> Callable[[list[Row]], list[Row]]:
     """Replace what the numerical command sent back to the reviewer."""
 
-    def change(events):
+    def change(events: list[Row]) -> list[Row]:
         for e in events:
             for part in (e.get("message") or {}).get("content", []):
                 if part.get("type") == "tool_result" and part["tool_use_id"] == "41":
@@ -538,19 +571,21 @@ EXPOSED = "unexpected context in tool output"
         edit(-3, output_file=LEAK),
     ],
 )
-def test_audit_flags_context_returned_to_the_reviewer(tmp_path, change):
+def test_audit_flags_context_returned_to_the_reviewer(
+    tmp_path: Path, change: Callable[[list[Row]], list[Row]]
+) -> None:
     """Every tool input is clean. Only returned text or a CLI notice leaks."""
     report = v7.audit(*make_transcript(tmp_path, change), "s")
     assert report["flags"] == [EXPOSED]
     assert report["exposures"] and "example.org" not in json.dumps(report)
 
 
-def test_audit_flags_context_in_a_failed_command(tmp_path):
+def test_audit_flags_context_in_a_failed_command(tmp_path: Path) -> None:
     report = v7.audit(*make_transcript(tmp_path, returned(LEAK, is_error=True)), "s")
     assert EXPOSED in report["flags"] and len(report["exposures"]) == 1
 
 
-def test_output_audit_reports_event_and_terms_without_quoting(tmp_path):
+def test_output_audit_reports_event_and_terms_without_quoting(tmp_path: Path) -> None:
     secret = "Probable vessel at 10,20 "
     path, folder = make_transcript(tmp_path, returned(secret + LEAK))
     report = v7.audit(path, folder, "s")
@@ -562,7 +597,7 @@ def test_output_audit_reports_event_and_terms_without_quoting(tmp_path):
     assert "Probable" not in json.dumps(report)
 
 
-def test_output_audit_allows_ordinary_review_text():
+def test_output_audit_allows_ordinary_review_text() -> None:
     clean = Path("G:/My Drive/Radar-0a1b")
     ordinary = [
         rf"{clean}\A01.npy",
@@ -577,13 +612,15 @@ def test_output_audit_allows_ordinary_review_text():
         assert v7.exposed(outside, clean) == ["path outside the pack"]
 
 
-def test_run_stops_on_returned_context(tmp_path, monkeypatch):
+def test_run_stops_on_returned_context(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root = tmp_path / "dataset" / "phase8a"
     packs = root / "validation" / "inventory" / "packs"
     manifests = {n: make_pack(packs / n, n) for n in v7.protocol.PACKS}
     started = []
 
-    def launch(folder, log, digest, session):
+    def launch(folder: Path, log: Path, digest: str, session: str) -> int:
         started.append(log.name)
         fake_session(folder, log, digest, session)
         path = log / "session.jsonl"
@@ -603,7 +640,7 @@ def test_run_stops_on_returned_context(tmp_path, monkeypatch):
     assert not (logs / "V7-01" / "complete.json").exists()
 
 
-def test_library_tracebacks_do_not_identify_the_project(tmp_path):
+def test_library_tracebacks_do_not_identify_the_project(tmp_path: Path) -> None:
     """A NumPy error shows the reviewer where the library lives."""
     if not all(Path(d).is_dir() for d in v7.cli.DEPS):
         pytest.skip("Reviewer libraries are not installed")

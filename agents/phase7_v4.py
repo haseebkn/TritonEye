@@ -3,22 +3,30 @@
 import argparse
 import re
 from collections import Counter
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from scipy.ndimage import maximum_filter, uniform_filter
 from scipy.special import gammaincc
 
-from agents import hh_hv_blind_return as blind
-from agents import hh_hv_metrics as metrics
+from agents import hh_hv_blind_return, hh_hv_metrics
 from agents import phase7 as study
 from agents.public_navigation import _json
+
+metrics = hh_hv_metrics
+
+blind = hh_hv_blind_return
+
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
 
 REVIEW = "d6ea551a108fd8a03a9da2f18e2a092171f729140ebb0476a1a79f2d7bf76538"
 ANALYSIS = "7d5f14a4f624e3ea8819013695b9059c5ceb6f08543c2172ad8a5f80aeafce3c"
 
 
-def measurements(image, xy):
+def measurements(image: Array, xy: Sequence[int]) -> Array:
     """HH then HV. Reflect the ring, clip the core at real image edges."""
     x, y = xy
     patch = np.pad(image.astype(float), ((0, 0), (20, 20), (20, 20)), mode="symmetric")
@@ -31,7 +39,7 @@ def measurements(image, xy):
     return np.column_stack((image[:, y, x], 10 * np.log10(background), contrast))
 
 
-def check_values(image, obj):
+def check_values(image: Array, obj: Row) -> Array:
     # The six numeric fields in the pinned V4 prose, not a general review format.
     text = obj["evidence"]
     reported = [float(v) for v in re.findall(r"= ([+\-]?\d+\.\d+) dB", text)[:6]]
@@ -44,7 +52,7 @@ def check_values(image, obj):
     return values
 
 
-def context(hh):
+def context(hh: Array) -> tuple[int, int, float]:
     """Descriptive HH extremes on a real window. The gamma tail is a ranking device."""
     p = 10 ** (hh.astype(float) / 10)
     bg = (uniform_filter(p, 41) * 41**2 - uniform_filter(p, 15) * 15**2) / (
@@ -64,7 +72,7 @@ def context(hh):
     )
 
 
-def compare_all(row, objects, mode):
+def compare_all(row: Row, objects: list[Row], mode: str) -> Counter[str]:
     """One assignment across all supported classes, never counting an edge object."""
     supported = [o for o in objects if o["in_support"]]
     peaks = row[mode]
@@ -78,7 +86,7 @@ def compare_all(row, objects, mode):
     return counts
 
 
-def audit(folder):
+def audit(folder: Path) -> Row:
     returned = blind.load_review(folder, study.BLIND_SHA)
     if any(w["review_sha256"] != REVIEW for w in returned.values()):
         raise ValueError("Unexpected V4 return")
@@ -89,8 +97,8 @@ def audit(folder):
     rows = {r["file_sha256"]: r for r in private["rows"]}
     reviewed = {w["source_sha256"]: k for k, w in returned.items()}
     groups = {}
-    matches = {mode: Counter() for mode in agreement}
-    bands = {"v4": Counter(), "other": Counter()}
+    matches: dict[str, Counter[str]] = {mode: Counter() for mode in agreement}
+    bands: dict[str, Counter[str]] = {"v4": Counter(), "other": Counter()}
     cases = {}
     contexts = {}
     measurements_checked = 0

@@ -9,7 +9,7 @@ import struct
 import zlib
 from itertools import accumulate
 from pathlib import Path
-from typing import Self
+from typing import Literal, Self
 
 
 def _lzw(data: bytes, limit: int) -> bytes:
@@ -99,7 +99,7 @@ class Raster:
         self._order = {b"II": "<", b"MM": ">"}.get(header[:2], "")
         if not self._order:
             raise ValueError("Missing TIFF byte order")
-        endian = "little" if self._order == "<" else "big"
+        endian: Literal["little", "big"] = "little" if self._order == "<" else "big"
         version = int.from_bytes(header[2:4], endian)
         if version == 42:
             offset = int.from_bytes(header[4:], endian)

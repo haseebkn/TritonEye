@@ -39,7 +39,7 @@ def _detect_grid(image: np.ndarray[Any, Any], side: int) -> list[Point]:
     power = np.power(10.0, image.astype(float) / 10.0)
 
     def total(side: int) -> np.ndarray[Any, Any]:
-        return ndimage.uniform_filter(power, size=(1, side, side)) * side**2
+        return ndimage.uniform_filter(power, size=(1, side, side)) * side**2  # type: ignore[no-any-return]
 
     outer, guard = BASELINE["outer"], BASELINE["guard"]
     background = (total(outer) - total(guard)) / (outer**2 - guard**2)

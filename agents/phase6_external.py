@@ -7,16 +7,23 @@ import io
 import json
 import math
 from collections import Counter
+from collections.abc import Iterable, Iterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 from urllib.request import urlopen
 
 import numpy as np
 
 from agents import navigation_vv_external as source
-from agents import phase6_scoring as scoring
+from agents import phase6_scoring
 from agents.public_cache import publish_once
 from agents.public_navigation import _json
+
+scoring = phase6_scoring
+
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
 
 HASHES = """05eec8229d1b40c38f7f62be262bbf7424712e503f3a5d0f696560420967935c
 0ac5515c963974eaee51f912eb4477e724895ec2b9ad066267a5d04a8cf0c923
@@ -35,14 +42,14 @@ fccf9b7ee0a482682cf715e4e39f34def7f0b04c7eee664adb4b4b829b0e68ff
 CACHE = source.OUTPUT / "pilot"
 
 
-def checked(data, sha):
+def checked(data: bytes, sha: str) -> bytes:
     if hashlib.sha256(data).hexdigest() != sha:
         raise ValueError("Publisher checksum mismatch")
     return data
 
 
-def samples(download=False):
-    def load(name, sha):
+def samples(download: bool = False) -> Iterator[tuple[dict[str, str], bytes]]:
+    def load(name: str, sha: str) -> bytes:
         path = CACHE / Path(name).name
         if download and not path.exists():
             url = f"{source._CARD}/resolve/{source._REVISION}/{name}"
@@ -64,7 +71,7 @@ def samples(download=False):
         yield row, load("data/s1/" + row["file_name"] + ".tif", sha)
 
 
-def utm(lon, lat, zone):
+def utm(lon: float, lat: float, zone: int) -> tuple[float, float]:
     """WGS84 northern UTM series, restricted to this US sample."""
     if not (24 < lat < 44 and -97 < lon < -69 and abs(lon - (6 * zone - 183)) <= 3):
         raise ValueError("Outside external cohort")
@@ -98,7 +105,9 @@ def utm(lon, lat, zone):
     return x, y
 
 
-def decode(row, data):
+def decode(
+    row: dict[str, str], data: bytes
+) -> tuple[Array, tuple[float, float], float, int]:
     # Fixed layout ONLY for the 14 byte-pinned little-endian GeoTIFFs.
     if (
         len(data) != 1117092
@@ -125,8 +134,8 @@ def decode(row, data):
     return image, (x, y), delta, zone
 
 
-def analyse(records):
-    years = Counter()
+def analyse(records: Iterable[tuple[dict[str, str], bytes]]) -> Row:
+    years: Counter[str] = Counter()
     zones = set()
     errors = []
     matched = []
@@ -188,7 +197,7 @@ def analyse(records):
     )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--verify", type=Path)

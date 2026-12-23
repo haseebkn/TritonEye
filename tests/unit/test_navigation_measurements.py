@@ -114,7 +114,7 @@ def test_opt_in(target: Path, network: MagicMock) -> None:
 def test_failed_verification(
     target: Path, network: MagicMock, data: bytes, headers: dict[str, str], reason: str
 ) -> None:
-    network.return_value.getresponse.return_value = reply(data, **headers)
+    network.return_value.getresponse.return_value = reply(data, **headers)  # type: ignore[arg-type]
     with pytest.raises(PublicCacheError, match=reason):
         source.ensure_measurement("VV", target.parent, offline=False)
     assert not list(target.parent.iterdir())

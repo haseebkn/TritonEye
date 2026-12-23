@@ -3,28 +3,31 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
-import io
+import hashlib as hashlib
+import io as io
 import json
 import sys
 from collections import Counter
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from agents import hh_hv_blind_pack as pack
-from agents import hh_hv_blind_return as blind
+from agents import hh_hv_blind_pack, hh_hv_blind_return, phase5, phase6_scoring
 from agents import hh_hv_metrics as metrics
 from agents import navigation_amundsen as am
-from agents import phase5 as p5
-from agents import phase6_scoring as scoring
 from agents.artifacts import digest
 from agents.expansion_tracks import read_track
 from agents.public_cache import publish_once
-from agents.public_navigation import ROOT, _json
+from agents.public_navigation import ROOT
+from agents.public_navigation import _json as _json
 from agents.track_geometry import distance_m
+
+blind = hh_hv_blind_return
+p5 = phase5
+pack = hh_hv_blind_pack
+scoring = phase6_scoring
 
 Row = dict[str, Any]
 COLLECTION = "d7845b99b355cf579c971690e51ce945a6836c7dd67f2d338363e045665db495"
@@ -129,7 +132,7 @@ def template(details: Row) -> Row:
     }
 
 
-def screen(samples: Row, interval: tuple[Any, Any], hit: Row) -> str:
+def screen(samples: dict[datetime, Any], interval: tuple[Any, Any], hit: Row) -> str:
     start, end = interval
     fixes = [
         samples.get(start + timedelta(seconds=i))
@@ -138,7 +141,7 @@ def screen(samples: Row, interval: tuple[Any, Any], hit: Row) -> str:
     if not all(fixes):
         return "navigation_gap"
     # Conservative envelope around the survey anchor, not a pixel match.
-    nearest = min(distance_m(hit["lon"], hit["lat"], f.lon, f.lat) for f in fixes)
+    nearest = min(distance_m(hit["lon"], hit["lat"], f.lon, f.lat) for f in fixes)  # type: ignore[union-attr]
     return "within_15km_review_only" if nearest <= 15000 else "outside_15km"
 
 
@@ -195,9 +198,11 @@ def assess(predictions: Row, reference: Row, truth_path: Path | None) -> Row:
     return {
         "metrics": stats,
         "accuracy_truth_admitted": stats is not None,
-        "status": "withheld_no_exhaustive_reference"
-        if stats is None
-        else "conditional_validation_only",
+        "status": (
+            "withheld_no_exhaustive_reference"
+            if stats is None
+            else "conditional_validation_only"
+        ),
         "geographic_blocks": 1,
         "regional_accuracy_accepted": False,
         "training_approved": False,
@@ -209,7 +214,7 @@ def compare(review: Row, predictions: Row) -> Row:
     """Summarize provisional annotations without assigning truth or error labels."""
     if not review or review.keys() != predictions.keys():
         raise ValueError("Review and baseline windows differ")
-    counts = Counter()
+    counts: Counter[str] = Counter()
     all_objects: Counter[str] = Counter()
     supported: Counter[str] = Counter()
     for key, row in review.items():

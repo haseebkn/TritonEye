@@ -11,12 +11,17 @@ retrieval are recorded and checked on every later read.
 
 import hashlib
 import json
+from collections.abc import Callable, Iterable, Iterator
 from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 from zipfile import ZipFile
 
 from agents.phase8a_r2r import UnavailableError, _get
 from agents.public_cache import publish_once, read_metadata
 from agents.public_tracks import Fix
+
+Row = dict[str, Any]
 
 HOSTS = {"download.pangaea.de"}
 LICENSE = "CC-BY-4.0 (PANGAEA)"
@@ -43,7 +48,7 @@ RELEASES = {
 }
 
 
-def fetch(root, voyage, offline):
+def fetch(root: Path, voyage: str, offline: bool) -> tuple[Path, Row]:
     dataset, name, _ = RELEASES[voyage]
     folder = root / "sources" / "pangaea" / voyage
     path = folder / name
@@ -71,7 +76,7 @@ def fetch(root, voyage, offline):
     return path, meta
 
 
-def _stream(path, sha256):
+def _stream(path: Path, sha256: str) -> Iterator[list[bytes]]:
     digest = hashlib.sha256()
     with path.open("rb") as f:
         while chunk := f.read(1024**2):
@@ -98,7 +103,7 @@ def _stream(path, sha256):
                 yield fields
 
 
-def minute_track(path, sha256):
+def minute_track(path: Path, sha256: str) -> list[Fix]:
     fixes = []
     for stamp, lat, lon, flag in _stream(path, sha256):
         if flag == b"1" and stamp.endswith(b":00"):
@@ -110,7 +115,7 @@ def minute_track(path, sha256):
     return fixes
 
 
-def seconds(path, sha256, wanted):
+def seconds(path: Path, sha256: str, wanted: set[datetime]) -> dict[datetime, Any]:
     keys = {t.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S").encode() for t in wanted}
     result = {}
     for stamp, lat, lon, flag in _stream(path, sha256):
@@ -125,7 +130,14 @@ def seconds(path, sha256, wanted):
     return result
 
 
-def search(root, offline, hits_for, interval, voyages=None, log=print):
+def search(
+    root: Path,
+    offline: bool,
+    hits_for: Callable[[list[Fix]], list[Row]],
+    interval: Callable[[Row], Iterable[datetime]],
+    voyages: Iterable[str] | None = None,
+    log: Callable[[str], object] = print,
+) -> Iterator[tuple[Row, str, str, Row, dict[datetime, Any]]]:
     for voyage in voyages or RELEASES:
         try:
             path, meta = fetch(root, voyage, offline)

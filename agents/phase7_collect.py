@@ -2,15 +2,21 @@
 
 import argparse
 import json
+from collections.abc import Iterator
+from typing import Any
 
-from agents import phase5_hh as hh
+from agents import phase5_hh
 from agents.public_navigation import ROOT, _json
+
+hh = phase5_hh
+
+Row = dict[str, Any]
 
 OUT = ROOT / "phase7"
 PLAN = "8f9824faf647a2252ce5fa402e1b04097ad175df0c632fa25938136094c16c1d"
 
 
-def adjacent(row):
+def adjacent(row: Row) -> Iterator[list[int]]:
     x, y, w, h = row["window"]
     if (
         w != 512
@@ -31,14 +37,14 @@ def adjacent(row):
                 yield [i, j, 512, 512]
 
 
-def plan():
+def plan() -> Row:
     raw = hh.read_metadata(hh.OUTPUT / "plan.json")
     if hh.digest(json.loads(raw)) != PLAN:
         raise ValueError("Changed parent plan")
-    return json.loads(raw)
+    return json.loads(raw)  # type: ignore[no-any-return]
 
 
-def run(verify=False):
+def run(verify: bool = False) -> None:
     parent = plan()
     rows = []
     for key, expected in parent["sources"].items():

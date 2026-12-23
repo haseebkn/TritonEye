@@ -143,9 +143,11 @@ def audit_pack(pack: Path, terms: list[str]) -> tuple[list[str], int]:
     text = "\n".join(
         [
             json.dumps(redacted, sort_keys=True),
-            (pack / "REVIEW.md").read_text(encoding="utf-8")
-            if "REVIEW.md" in names
-            else "",
+            (
+                (pack / "REVIEW.md").read_text(encoding="utf-8")
+                if "REVIEW.md" in names
+                else ""
+            ),
             *sorted(names),
         ]
     )

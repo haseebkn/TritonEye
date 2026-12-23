@@ -12,7 +12,8 @@ from zipfile import BadZipFile
 from agents.artifacts import REPO_ROOT, digest
 from agents.ingest.storage import STORAGE_BLOCKED_EXIT, StorageBlockedError
 from agents.mastertrack import PROFILES, bracket, read_seconds, refine
-from agents.mastertrack_source import ARCHIVES, ensure_archive
+from agents.mastertrack_source import ARCHIVES as ARCHIVES
+from agents.mastertrack_source import ensure_archive
 from agents.navigation_annotation import ensure_annotation
 from agents.navigation_exposure import check_exposure
 from agents.navigation_timing import estimate

@@ -17,13 +17,22 @@ from typing import Any
 
 from agents.acquisition import native_acquisition_group, product_id
 from agents.ais_validation import parse_utc
-from agents.artifacts import REPO_ROOT, digest
+from agents.artifacts import REPO_ROOT as REPO_ROOT
+from agents.artifacts import digest
 from agents.track_geometry import (
     _intersect,
-    _location,
-    boundary_distance_m,
-    covers,
-    validate_geometry,
+)
+from agents.track_geometry import (
+    _location as _location,
+)
+from agents.track_geometry import (
+    boundary_distance_m as boundary_distance_m,
+)
+from agents.track_geometry import (
+    covers as covers,
+)
+from agents.track_geometry import (
+    validate_geometry as validate_geometry,
 )
 
 _LOCK = "configs/reservations/targeted_collection_v010.lock.json"
@@ -281,7 +290,7 @@ def _m(phi: float) -> float:
 
 def _t(phi: float) -> float:
     u = _E * math.sin(phi)
-    return math.tan(math.pi / 4 - phi / 2) * ((1 + u) / (1 - u)) ** (_E / 2)
+    return math.tan(math.pi / 4 - phi / 2) * ((1 + u) / (1 - u)) ** (_E / 2)  # type: ignore[no-any-return]
 
 
 _FIRST, _SECOND = math.radians(49), math.radians(77)

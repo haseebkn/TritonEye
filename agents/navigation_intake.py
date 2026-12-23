@@ -25,8 +25,10 @@ import numpy as np
 
 from agents import navigation_archive as archive
 from agents.artifacts import digest
-from agents.calibration import CalibrationError, Calibrator, interpolate_lut
-from agents.hh_hv_native import _element, _text, _xml
+from agents.calibration import CalibrationError, interpolate_lut
+from agents.calibration import Calibrator as Calibrator
+from agents.hh_hv_native import _element, _text
+from agents.hh_hv_native import _xml as _xml
 from agents.ingest.storage import StorageBlockedError, require_space
 from agents.navigation_annotation import _FIELDS, _HEADER, _TIMING
 from agents.navigation_exposure import (
@@ -39,7 +41,9 @@ from agents.navigation_exposure import (
     _xy,
     proposal_radius,
 )
-from agents.navigation_measurements import Measurement, _local, _verify
+from agents.navigation_measurements import Measurement as Measurement
+from agents.navigation_measurements import _local as _local
+from agents.navigation_measurements import _verify
 from agents.navigation_raster import Raster
 from agents.navigation_timing import _blend, _inverse, _time
 from agents.navigation_vv_discovery import _historical

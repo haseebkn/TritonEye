@@ -7,8 +7,12 @@ import hashlib
 import math
 import struct
 import zipfile
+from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
 
+import numpy as np
 import pytest
 
 from agents import phase8a_context as ctx
@@ -24,13 +28,13 @@ BEST = (
 )
 
 
-def best_file(tmp_path, rows):
+def best_file(tmp_path: Path, rows: list[str]) -> Path:
     path = tmp_path / "X_bestres.geoCSV"
     path.write_text(BEST + "".join(r + "\n" for r in rows), encoding="utf-8")
     return path
 
 
-def test_r2r_primary_definition(tmp_path):
+def test_r2r_primary_definition(tmp_path: Path) -> None:
     path = best_file(
         tmp_path,
         [
@@ -54,7 +58,7 @@ def test_r2r_primary_definition(tmp_path):
     assert T0 + timedelta(seconds=4) not in got
 
 
-def test_r2r_rejects_unordered_and_bad_columns(tmp_path):
+def test_r2r_rejects_unordered_and_bad_columns(tmp_path: Path) -> None:
     path = best_file(
         tmp_path,
         [
@@ -70,7 +74,7 @@ def test_r2r_rejects_unordered_and_bad_columns(tmp_path):
         r2r.seconds(bad, {T0})
 
 
-def test_r2r_minute_track_and_ids(tmp_path):
+def test_r2r_minute_track_and_ids(tmp_path: Path) -> None:
     path = tmp_path / "m.geoCSV"
     path.write_text(
         "#x\n" + ",".join(r2r._HEADER_1MIN) + "\n"
@@ -85,14 +89,14 @@ def test_r2r_minute_track_and_ids(tmp_path):
     assert not r2r._ID.fullmatch("../AR21")
 
 
-def test_r2r_rejects_other_hosts():
+def test_r2r_rejects_other_hosts() -> None:
     with pytest.raises(r2r.UnavailableError):
         r2r._get("https://example.com/x")
     with pytest.raises(r2r.UnavailableError):
         r2r._get("http://service.rvdata.us/api/")
 
 
-def pangaea_zip(tmp_path, rows):
+def pangaea_zip(tmp_path: Path, rows: list[bytes]) -> tuple[Path, str]:
     path = tmp_path / "V_mastertrack.zip"
     body = pg._HEADER + b"\r\n" + b"".join(r + b"\r\n" for r in rows)
     with zipfile.ZipFile(path, "w") as z:
@@ -100,7 +104,7 @@ def pangaea_zip(tmp_path, rows):
     return path, hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def test_pangaea_flags_and_checksum(tmp_path):
+def test_pangaea_flags_and_checksum(tmp_path: Path) -> None:
     path, sha = pangaea_zip(
         tmp_path,
         [
@@ -121,7 +125,7 @@ def test_pangaea_flags_and_checksum(tmp_path):
         pg.minute_track(path, "0" * 64)
 
 
-def test_pangaea_rejects_repeated_seconds(tmp_path):
+def test_pangaea_rejects_repeated_seconds(tmp_path: Path) -> None:
     path, sha = pangaea_zip(
         tmp_path,
         [
@@ -133,14 +137,14 @@ def test_pangaea_rejects_repeated_seconds(tmp_path):
         pg.minute_track(path, sha)
 
 
-def masie_bytes(ice_at=None):
+def masie_bytes(ice_at: tuple[float, float] | None = None) -> bytes:
     """A synthetic uncompressed MASIE-layout TIFF with one ice cell."""
     side = ctx._SIDE
     entries = []
     extra = bytearray()
     base = 8 + 2 + 12 * 13 + 4
 
-    def add(tag, typ, values, fmt):
+    def add(tag: int, typ: int, values: Sequence[float], fmt: str) -> None:
         nonlocal extra
         packed = struct.pack("<" + fmt * len(values), *values)
         if len(packed) <= 4:
@@ -180,14 +184,14 @@ def masie_bytes(ice_at=None):
     return bytes(data)
 
 
-def test_masie_ice_lookup():
+def test_masie_ice_lookup() -> None:
     grid = ctx.Masie(masie_bytes(ice_at=(-57.0, 55.0)))
     assert grid.ice(-57.0, 55.0, 6000)["ice_cells"] == 1
     assert grid.ice(-50.0, 47.0, 6000)["ice_cells"] == 0
     assert grid.ice(-57.0, 55.0, 6000)["cells"] > 1
 
 
-def test_masie_rejects_other_projection():
+def test_masie_rejects_other_projection() -> None:
     data = bytearray(masie_bytes())
     i = bytes(data).find(struct.pack("<d", 60.0))
     data[i : i + 8] = struct.pack("<d", 70.0)
@@ -195,7 +199,7 @@ def test_masie_rejects_other_projection():
         ctx.Masie(bytes(data))
 
 
-def test_masie_projection_known_points():
+def test_masie_projection_known_points() -> None:
     # True scale latitude 60N on the -80 meridian lies directly below the pole.
     x, y = ctx.masie_xy(-80.0, 90.0)
     assert abs(x) < 1e-6 and abs(y) < 1e-6
@@ -203,7 +207,7 @@ def test_masie_projection_known_points():
     assert x > 0 and abs(y) < 1e-6
 
 
-def test_wave_context():
+def test_wave_context() -> None:
     nodes = [(-55.0, 52.0, 2.6), (-54.5, 52.0, 1.0)]
     assert ctx.wave_at(nodes, -55.1, 52.05) == 2.6
     assert ctx.wave_at(nodes, -40.0, 52.0) is None
@@ -214,14 +218,14 @@ def test_wave_context():
     assert not math.isnan(ctx.ROUGH_HS_M)
 
 
-def test_wave_unavailable_before_archive(tmp_path):
+def test_wave_unavailable_before_archive(tmp_path: Path) -> None:
     c = ctx.Context(tmp_path, True)
     assert c.waves(datetime(2016, 8, 1, tzinfo=UTC), (-56, 50, -54, 52)) == (None, None)
     with pytest.raises(r2r.UnavailableError):
         c.masie(datetime(2016, 8, 1, tzinfo=UTC))
 
 
-def test_strata_order():
+def test_strata_order() -> None:
     from agents import phase8a as a
 
     assert a.STRATA["coast"] == (
@@ -234,12 +238,14 @@ def test_strata_order():
     assert a.STRATA["ice_or_rough"][0] == "ice"
 
 
-def test_resilient_waits_for_mount(monkeypatch, tmp_path):
+def test_resilient_waits_for_mount(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     calls = []
     monkeypatch.setattr(s, "ROOT", tmp_path)
     monkeypatch.setattr(s, "wait_for_drive", lambda: calls.append("wait"))
 
-    def flaky():
+    def flaky() -> int:
         calls.append("run")
         if len(calls) == 1:
             raise FileNotFoundError("G: vanished")
@@ -248,20 +254,20 @@ def test_resilient_waits_for_mount(monkeypatch, tmp_path):
     assert s.resilient(flaky) == 7
     assert calls == ["run", "wait", "run"]
 
-    def broken():
+    def broken() -> None:
         raise ValueError("real error")
 
     with pytest.raises(ValueError, match="real error"):
         s.resilient(broken)
 
 
-def _scalar_bound(boxes, lon, lat):
+def _scalar_bound(boxes: Any, lon: float, lat: float) -> int:
     from agents import navigation_water as nw
 
     return math.floor(min(nw._bound(lon, lat, *map(float, b)) for b in boxes))
 
 
-def _synthetic_boxes(rng, count):
+def _synthetic_boxes(rng: np.random.Generator, count: int) -> list[tuple[Any, ...]]:
     boxes = []
     for _ in range(count):
         w, e = sorted(rng.uniform(-180, 180, 2))
@@ -273,7 +279,7 @@ def _synthetic_boxes(rng, count):
     return boxes
 
 
-def test_vectorized_shoreline_bound_matches_scalar_formula():
+def test_vectorized_shoreline_bound_matches_scalar_formula() -> None:
     import numpy as np
 
     from agents.phase8a import nearest_envelope_bound
@@ -319,7 +325,7 @@ def test_vectorized_shoreline_bound_matches_scalar_formula():
     not __import__("agents.navigation_water", fromlist=["_LAND"])._LAND.exists(),
     reason="pinned land polygons not present",
 )
-def test_fast_shoreline_matches_original():
+def test_fast_shoreline_matches_original() -> None:
     from concurrent.futures import ProcessPoolExecutor
 
     import numpy as np

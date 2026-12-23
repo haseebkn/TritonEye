@@ -13,16 +13,18 @@ import math
 from pathlib import Path
 from typing import Any
 
-from agents import hh_hv_aids as aids
-from agents import hh_hv_fresh as fresh
+from agents import hh_hv_aids, hh_hv_fresh, m184_motion, navigation_intake
 from agents import hh_hv_trial as trial
-from agents import m184_motion as motion
 from agents import m184_validation as check
-from agents import navigation_intake as intake
 from agents.artifacts import digest
 from agents.hh_hv_shoreline import locate
 from agents.public_cache import publish_once, read_metadata
 from agents.public_navigation import _json
+
+aids = hh_hv_aids
+fresh = hh_hv_fresh
+intake = navigation_intake
+motion = m184_motion
 
 Row = dict[str, Any]
 FRESH = "b7d9d3d259805027df1baad4a21828d5dcb0bb5b25fa1e939cbecb7e58007c2d"
@@ -49,7 +51,7 @@ def _stable_peak(cases: list[Row], image: str, label: str) -> Row:
         p and p["origin"] == "baseline" and p["xy"] == matches[0]["xy"] for p in matches
     ):
         raise ValueError("No consistent baseline and shortlist pair")
-    return matches[0]
+    return matches[0]  # type: ignore[no-any-return]
 
 
 def _argentia(meta: Row, peak: Row) -> Row:
@@ -78,7 +80,7 @@ def _offshore(meta: Row, rows: list[Row], peak: Row) -> Row:
         roots.append(root)
         docs.append(fields)
         hashes[key] = meta["source_sha256"][key]
-    doc, x, y = intake._locate(*docs, hit)
+    doc, x, y = intake._locate(*docs, hit)  # type: ignore[call-arg]
     window = meta["window"]
     if window != [math.floor(x + 0.5) - 256, math.floor(y + 0.5) - 256, 512, 512]:
         raise ValueError("Unexpected navigation crop")

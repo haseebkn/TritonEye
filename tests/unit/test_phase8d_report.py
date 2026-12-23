@@ -3,18 +3,23 @@
 import json
 import math
 import re
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
 
 import pytest
 
 from agents import phase8d_report as r
 
+Row = dict[str, Any]
+
 
 @pytest.fixture(scope="module")
-def public():
-    return json.loads(r.PUBLIC.read_text(encoding="utf-8"))
+def public() -> Row:
+    return json.loads(r.PUBLIC.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
 
 
-def test_public_result_discloses_no_private_details():
+def test_public_result_discloses_no_private_details() -> None:
     text = r.PUBLIC.read_text(encoding="utf-8")
     assert not re.search(r"\bA\d\d-\d\d\b|@|center_|lon|lat\b|Radar-|Temp-", text)
     assert not re.search(r"(?i)[a-z]:[\\/]|https?:|amundsen|\d{4}-\d\d-\d\d", text)
@@ -22,7 +27,7 @@ def test_public_result_discloses_no_private_details():
     assert set(re.findall(r"\bA\d\d\b", text)) == {"A01", "A20", "A21", "A40"}
 
 
-def test_public_result_pins_the_accepted_attempt(public):
+def test_public_result_pins_the_accepted_attempt(public: Row) -> None:
     pins = public["integrity"]
     assert pins["protocol"] == r.d.b.sha(r.d.LOCK.read_bytes().replace(b"\r\n", b"\n"))
     assert pins["manifest"] == r.review.MANIFEST and pins["roster"] == r.review.ROSTER
@@ -33,14 +38,14 @@ def test_public_result_pins_the_accepted_attempt(public):
     assert len(public["isolation"]["exceptions"]) == 6
 
 
-def test_no_truth_claims_or_promotion(public):
+def test_no_truth_claims_or_promotion(public: Row) -> None:
     assert public["decision"] == "descriptive_only_retain_7.5"
     assert public["phase_8c_status"] == "experimental"
     assert public["labels_admitted"] == public["verified_negatives"] == 0
     assert public["precision"] is None and public["recall"] is None
 
 
-def add(parts, *path):
+def add(parts: Iterable[Any], *path: str) -> int:
     total = 0
     for part in parts:
         for key in path:
@@ -49,7 +54,7 @@ def add(parts, *path):
     return total
 
 
-def test_strata_partition_the_total(public):
+def test_strata_partition_the_total(public: Row) -> None:
     total = public["preregistered"]["total"]
     extra = public["exploratory"]
     partitions = (
@@ -68,7 +73,7 @@ def test_strata_partition_the_total(public):
                 assert add(parts, "matched", name, label) == count
 
 
-def test_equal_budgets_and_reported_outcomes(public):
+def test_equal_budgets_and_reported_outcomes(public: Row) -> None:
     total = public["preregistered"]["total"]
     assert total["queue"]["phase_7_5"] == total["queue"]["phase_8c"]
     for name in r.NAMES.values():
@@ -78,7 +83,7 @@ def test_equal_budgets_and_reported_outcomes(public):
     assert total["assigned_to_changed_peak"] == total["close_pairs"] == 0
 
 
-def test_gate_fraction():
+def test_gate_fraction() -> None:
     assert r.gate_fraction([]) == 0
     disc = sum(math.hypot(x, y) <= 10 for x in range(-10, 11) for y in range(-10, 11))
     one = r.gate_fraction([(200, 200)])
@@ -87,13 +92,13 @@ def test_gate_fraction():
     assert r.gate_fraction([(30, 30)]) < one
 
 
-def call(key, code, text):
+def call(key: str, code: str, text: Any) -> list[Row]:
     use = dict(type="tool_use", id=key, name="Bash", input=dict(command=code))
     result = dict(type="tool_result", tool_use_id=key, content=text)
     return [dict(message=dict(content=[part])) for part in (use, result)]
 
 
-def test_cfar_trace_separates_the_extra_step():
+def test_cfar_trace_separates_the_extra_step() -> None:
     events = [
         dict(type="system", message="Permission denied"),
         *call("a", "def cfar: 'pk=('", "A01 n\n  pk=(50,50)\n  pk=(90,90)"),
@@ -109,7 +114,7 @@ def test_cfar_trace_separates_the_extra_step():
     )
 
 
-def test_publish_refuses_drift(tmp_path, monkeypatch):
+def test_publish_refuses_drift(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     log = tmp_path / "operator" / r.review.NAME
     log.mkdir(parents=True)
     (log / "session.jsonl").write_text("")

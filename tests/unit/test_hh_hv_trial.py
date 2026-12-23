@@ -209,16 +209,16 @@ def test_refuse_bad_inputs_and_changed_support(
 def test_reconcile_validates_before_reading_return(
     monkeypatch: pytest.MonkeyPatch, issue: str | None
 ) -> None:
-    windows = {"synthetic": []}
+    windows: Row = {"synthetic": []}
     receipt = {
         "manifest_sha256": "a" * 64,
         "windows": ["wrong" if issue == "keys" else "synthetic"],
     }
     pinned = {
         "source_receipt": {} if issue == "receipt" else receipt,
-        "predictions_sha256": "b" * 64
-        if issue == "predictions"
-        else trial.digest(windows),
+        "predictions_sha256": (
+            "b" * 64 if issue == "predictions" else trial.digest(windows)
+        ),
     }
     fake = {
         trial.metrics.EVIDENCE / "hh_hv_trial_fresh_20261212.json": pinned,

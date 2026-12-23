@@ -8,7 +8,7 @@ import hashlib
 import os
 import stat
 import tempfile
-import time
+import time as time
 from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass

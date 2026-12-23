@@ -5,24 +5,36 @@ import hashlib
 import io
 import json
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 from agents import (
-    hh_hv_candidates as generator,
+    hh_hv_candidates,
+    phase7_analysis,
+    phase7_collect,
 )
 from agents import (
     hh_hv_clutter as clutter,
 )
 from agents import (
-    phase5,
-    phase6,
+    phase5 as phase5,
 )
-from agents import phase7_analysis as analysis
-from agents import phase7_collect as collect
-from agents.artifacts import digest
-from agents.public_navigation import _json
+from agents import (
+    phase6 as phase6,
+)
+from agents.artifacts import digest as digest
+from agents.public_navigation import _json as _json
+
+generator = hh_hv_candidates
+
+analysis = phase7_analysis
+collect = phase7_collect
+
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
 
 hh = collect.hh
 OUT = collect.OUT
@@ -32,14 +44,14 @@ BLIND_SHA = "2c420731a1081f96269b41b6e470136849baafdb704d039e13d95904c9906670"
 ADMITTED: dict[str, str] = {}
 
 
-def load(path, sha):
+def load(path: Path, sha: str) -> bytes:
     body = phase5._read(path)
     if hashlib.sha256(body).hexdigest() != sha:
         raise ValueError("Changed Phase 7 input")
     return body
 
 
-def records():
+def records() -> Iterator[tuple[Row, Path]]:
     new = phase5._checked(OUT / "index.json", INDEX)["windows"]
     old = phase5._checked(hh.OUTPUT / "private.json", OLD)["windows"]
     for r in new:
@@ -48,14 +60,14 @@ def records():
         yield dict(r, group=r["acquisition_group"]), hh.OUTPUT
 
 
-def image(row, folder):
+def image(row: Row, folder: Path) -> Array:
     data = load(folder / row["file"], row["file_sha256"])
-    return np.load(io.BytesIO(data), allow_pickle=False)
+    return np.load(io.BytesIO(data), allow_pickle=False)  # type: ignore[no-any-return]
 
 
-def pack(folder, review=False):
+def pack(folder: Path, review: bool = False) -> Row:
     # One per source and anchor, ordered by content hash before detection.
-    selected = {}
+    selected: dict[tuple[str, str], tuple[Row, Path]] = {}
     for r, root in sorted(records(), key=lambda pair: pair[0]["file_sha256"]):
         if root == OUT / "windows":
             selected.setdefault((r["source"], r["site"]), (r, root))
@@ -95,7 +107,7 @@ def pack(folder, review=False):
     }
 
 
-def prior():
+def prior() -> Row:
     a = json.loads(
         load(
             phase5.EVIDENCE / "navigation_motion_20261212.json",
@@ -114,7 +126,7 @@ def prior():
     )
 
 
-def analyse():
+def analyse() -> Row:
     parent = collect.plan()
     settings = generator.frozen_settings()[0]
     rows = []
@@ -133,7 +145,7 @@ def analyse():
             raise ValueError("Incomplete support")
         x, y = r["window"][:2]
 
-        def locate(i, j):
+        def locate(i: int, j: int) -> tuple[float, float]:
             return hh.shore.locate(xml[r["source"]], y + j, x + i)
 
         grid = [locate(i, j) for i in (32, 256, 480) for j in (32, 256, 480)]
@@ -172,7 +184,7 @@ def analyse():
     return dict(rows=rows, config=generator.CONFIG_SHA256, index=INDEX, old=OLD)
 
 
-def template(rows):
+def template(rows: list[Row]) -> Row:
     ref = phase6.template(
         {
             r["file"]: dict(
@@ -191,7 +203,7 @@ def template(rows):
     return ref
 
 
-def report(private, truth_path=None):
+def report(private: Row, truth_path: Path | None = None) -> Row:
     rows = private["rows"]
     ref = template(rows)
     truth = None
@@ -205,16 +217,18 @@ def report(private, truth_path=None):
         for r in rows:
             groups.setdefault(field + "/" + r[field], []).append(r)
 
-    def summarize(batch):
+    def summarize(batch: list[Row]) -> Row:
         return dict(
             windows=len(batch),
             raw=sum(len(r["raw"]) for r in batch),
             retained=sum(len(r["retained"]) for r in batch),
-            metrics=analysis.score_subset(
-                batch, {r["file"]: truth[r["file"]] for r in batch}
-            )
-            if truth is not None
-            else None,
+            metrics=(
+                analysis.score_subset(
+                    batch, {r["file"]: truth[r["file"]] for r in batch}
+                )
+                if truth is not None
+                else None
+            ),
         )
 
     return dict(
@@ -237,7 +251,7 @@ def report(private, truth_path=None):
     )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     for flag in ("publish", "verify"):

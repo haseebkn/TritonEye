@@ -3,8 +3,11 @@
 import io
 import random
 import secrets
+from collections.abc import Iterator, Sequence
 from contextlib import ExitStack
 from itertools import product
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -13,8 +16,10 @@ from agents import phase8a_audit as audit
 from agents.phase8d_collect import a, d, ds, src
 from agents.phase8d_sources import metadata
 
+Row = dict[str, Any]
 
-def grid(origin, rng):
+
+def grid(origin: Sequence[int], rng: random.Random) -> Iterator[list[int]]:
     # At least 7 km between centres. Use inward offsets on scene edges.
     cells = [
         (i, j) for i, j in product(range(-5, 6), repeat=2) if max(abs(i), abs(j)) >= 2
@@ -24,7 +29,7 @@ def grid(origin, rng):
         yield [origin[0] + i * 700 - 256, origin[1] + j * 700 - 256, 512, 512]
 
 
-def plan(root, g, seed):
+def plan(root: Path, g: Row, seed: str) -> tuple[list[Row], Row]:
     rng = random.Random(seed + g["acquisition_group"])
     folder, forecast = metadata(root, g, True)
     hh = a.hh
@@ -32,7 +37,7 @@ def plan(root, g, seed):
     docs, cals = zip(
         *(hh.intake._metadata(folder, hit, b) for b in hh._BANDS), strict=True
     )
-    _, x, y = hh.intake._locate(*docs, hit)
+    _, x, y = hh.intake._locate(*docs, hit)  # type: ignore[call-arg]
     xml = src.read_metadata(folder / "annotation/iw-hh.xml")
     when = src.parse_utc(hit["midpoint_utc"])
     ctx = a.ctx.Context(root, True)
@@ -86,7 +91,7 @@ def plan(root, g, seed):
     raise ValueError("Insufficient complete windows")
 
 
-def build():
+def build() -> None:
     root = ds.storage()
     seal = d.lock()
     data = d.b.read(root / "sources.json")

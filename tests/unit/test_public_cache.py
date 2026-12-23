@@ -162,7 +162,7 @@ def test_size_and_truncation(
     tmp_path: Path, network: MagicMock, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(public_cache, "_LIMIT", 4)
-    for response in [reply(data=b"abcde"), reply(**{"Content-Length": "80"})]:
+    for response in [reply(data=b"abcde"), reply(**{"Content-Length": "80"})]:  # type: ignore[arg-type]
         network.return_value.getresponse.return_value = response
         with pytest.raises(PublicCacheError, match="truncated"):
             PublicCache(tmp_path).fetch(DOI)

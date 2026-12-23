@@ -6,7 +6,7 @@ import struct
 import sys
 
 from agents.hh_hv_development import _bound, _release
-from agents.hh_hv_metrics import review_template
+from agents.hh_hv_metrics import review_template as review_template
 from agents.public_cache import publish_once, read_metadata
 from agents.public_navigation import ROOT, _json
 

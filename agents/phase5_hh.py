@@ -20,20 +20,34 @@ from typing import Any
 
 import numpy as np
 
-from agents import hh_hv_fresh as fresh
-from agents import hh_hv_repeats as repeats
-from agents import hh_hv_shoreline as shore
-from agents import navigation_archive as archive
-from agents import navigation_intake as intake
-from agents import navigation_vv_discovery as vv
-from agents.artifacts import REPO_ROOT, digest
+from agents import (
+    hh_hv_fresh,
+    hh_hv_repeats,
+    hh_hv_shoreline,
+    navigation_archive,
+    navigation_intake,
+    navigation_vv_discovery,
+)
+from agents.artifacts import REPO_ROOT
+from agents.artifacts import digest as digest
 from agents.ingest.storage import StorageBlockedError, require_space
-from agents.navigation_exposure import _GUARD_M, _xy
-from agents.navigation_raster import Raster
-from agents.navigation_water import check_water
-from agents.navigation_window import _extent_m
-from agents.public_cache import publish_once, read_metadata
-from agents.public_navigation import ROOT, _json
+from agents.navigation_exposure import _GUARD_M as _GUARD_M
+from agents.navigation_exposure import _xy as _xy
+from agents.navigation_raster import Raster as Raster
+from agents.navigation_water import check_water as check_water
+from agents.navigation_window import _extent_m as _extent_m
+from agents.public_cache import publish_once
+from agents.public_cache import read_metadata as read_metadata
+from agents.public_navigation import ROOT as ROOT
+from agents.public_navigation import _json
+
+archive = navigation_archive
+repeats = hh_hv_repeats
+vv = navigation_vv_discovery
+
+fresh = hh_hv_fresh
+intake = navigation_intake
+shore = hh_hv_shoreline
 
 Row = dict[str, Any]
 Point = tuple[float, float]
@@ -180,7 +194,7 @@ def _separate(rows: list[Row], previous: list[Point]) -> int:
 
 def _shoreline(rows: list[Row], folders: dict[str, Path]) -> Row:
     """Check the full offshore disk and actual land/water mix at the harbour."""
-    points = []
+    points: list[Point] = []
     for row in rows:
         if row["setting"] == "harbour":
             raw = read_metadata(folders[row["source"]] / "annotation/iw-hh.xml")
@@ -197,7 +211,7 @@ def _shoreline(rows: list[Row], folders: dict[str, Path]) -> Row:
     for row in rows:
         site = row["site"]
         if row["setting"] == "offshore" and site not in water:
-            screen = check_water(*row["center_lon_lat"], _RADIUS_M)
+            screen = check_water(*row["center_lon_lat"], _RADIUS_M)  # type: ignore[call-arg]
             if not screen["water_eligible"]:
                 raise ValueError("Insufficient offshore clearance")
             water[site] = screen

@@ -2,10 +2,11 @@
 
 import argparse
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime as datetime
+from datetime import timedelta
 
 from agents import expansion_tracks as tracks
-from agents import mastertrack
+from agents import mastertrack as mastertrack
 from agents import phase7 as p
 from agents.mastertrack_source import ensure_archive
 from agents.public_tracks import Fix
@@ -19,7 +20,7 @@ VOYAGES = {
 }
 
 
-def fixes(key, intervals):
+def fixes(key: str, intervals: list[tuple[datetime, datetime]]) -> list[Fix]:
     if key != "MSM123":
         return tracks.read_track(key, intervals)[0]
     path = ensure_archive(key, p.hh.ROOT / "high_rate")
@@ -40,7 +41,7 @@ def fixes(key, intervals):
     )
 
 
-def run(verify):
+def run(verify: bool) -> None:
     plan = p.collect.plan()
     intervals = {
         r["source"]: (
@@ -54,7 +55,7 @@ def run(verify):
         selected = {k: v for k, v in intervals.items() if VOYAGES[k] == voyage}
         samples = fixes(voyage, sorted(selected.values()))
         for key, span in selected.items():
-            status = Counter()
+            status: Counter[str] = Counter()
             root = (
                 p.hh.repeats.OUTPUT if key in p.hh.repeats.SITES else p.hh.fresh.OUTPUT
             )

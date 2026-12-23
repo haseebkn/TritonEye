@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 from collections import Counter
+from typing import Any
 
 import numpy as np
 
@@ -18,12 +19,15 @@ from agents import phase75_collect as collect75
 from agents import phase75_track as track75
 from agents import phase76 as model
 
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
+
 p = old.p
 hh = old.hh
 MODES = ("baseline", "previous", "priority")
 
 
-def queues(rows):
+def queues(rows: list[Row]) -> dict[str, list[tuple[int, int]]]:
     return dict(
         baseline=[tuple(r["xy"]) for r in rows],
         previous=[tuple(r["xy"]) for r in rows if r["reason"] != "defer"],
@@ -31,7 +35,7 @@ def queues(rows):
     )
 
 
-def turnover(rows):
+def turnover(rows: list[Row]) -> Counter[str]:
     q = queues(rows)
     a, b = set(q["previous"]), set(q["priority"])
     return Counter(
@@ -45,10 +49,10 @@ def turnover(rows):
     )
 
 
-def development():
+def development() -> Row:
     baseline = p.phase5._checked(p.OUT / "analysis.json", old.v4.ANALYSIS)
     setting = {r["file_sha256"]: r["setting"] for r in baseline["rows"]}
-    by_setting = {}
+    by_setting: dict[str, Counter[str]] = {}
     results = {}
     for row, root in p.records():
         key = row["file_sha256"]
@@ -59,7 +63,7 @@ def development():
         by_setting.setdefault(setting[key], Counter()).update(turnover(rows))
     if results.keys() != setting.keys():
         raise ValueError("Missing development windows")
-    total = sum(by_setting.values(), Counter())
+    total: Counter[str] = sum(by_setting.values(), Counter())
     return dict(
         by_setting={k: dict(v) for k, v in sorted(by_setting.items())},
         total=dict(total),
@@ -72,13 +76,13 @@ def development():
     )
 
 
-def association(image, protocol, window, xml):
+def association(image: Array, protocol: Row, window: list[int], xml: bytes) -> Row:
     rows = model.rerank(image)
     pts = [tuple(r["xy"]) for r in rows]
     water = hh.shore.screen_points(
         [hh.shore.locate(xml, window[1] + y, window[0] + x) for x, y in pts]
     )
-    peaks = {
+    peaks: dict[Any, Row] = {
         pt: dict(peak_pixel_xy=list(pt), shoreline=s)
         for pt, s in zip(pts, water, strict=True)
     }
@@ -107,7 +111,7 @@ def association(image, protocol, window, xml):
     return result
 
 
-def controls():
+def controls() -> Row:
     _, evidence = old.check.assess(verify=True)
     root = old.check.INTAKE / "runs" / old.check.SOURCE
     private = p.phase5._checked(
@@ -138,8 +142,8 @@ def controls():
         ),
         strict=True,
     )
-    doc, _, _ = hh.intake._locate(*docs, choice["candidate"])
-    timing, prediction = old.ctx.motion.forecast(choice, roots, doc, hashes)
+    doc, _, _ = hh.intake._locate(*docs, choice["candidate"])  # type: ignore[call-arg]
+    timing, prediction = old.ctx.motion.forecast(choice, roots, doc, hashes)  # type: ignore[arg-type]
     protocol = dict(
         timing=timing,
         prediction=prediction,
@@ -174,7 +178,7 @@ def controls():
     return out
 
 
-def run(verify=False):
+def run(verify: bool = False) -> Row:
     report = dict(
         schema="tritoneye.phase76.development.v1",
         ranking_sha256=p.digest(

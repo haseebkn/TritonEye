@@ -219,7 +219,7 @@ def test_last_second_must_pass_speed_motion_and_spatial_checks(
     fixes = mt.read_seconds(path, VOYAGE, [mt.bracket(scene)])
     region = REGION
     east = -52.9997 if case == "edge" else -52.99975
-    narrow = {
+    narrow: dict[str, Any] = {
         "type": "Polygon",
         "coordinates": [[[-54, 47], [east, 47], [east, 49], [-54, 49], [-54, 47]]],
     }

@@ -4,11 +4,15 @@ import hashlib
 import json
 import struct
 import zlib
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
 
 from agents import phase8a_audit as audit
+
+Row = dict[str, Any]
 
 ENTRY = dict(
     acquisition_group="S1A_012930_014720",
@@ -23,7 +27,7 @@ ENTRY = dict(
 )
 
 
-def _chunk(kind, data):
+def _chunk(kind: bytes, data: bytes) -> bytes:
     return (
         struct.pack(">I", len(data))
         + kind
@@ -32,7 +36,7 @@ def _chunk(kind, data):
     )
 
 
-def _png(extra=b"", text=None):
+def _png(extra: bytes = b"", text: bytes | None = None) -> bytes:
     raw = b"".join(b"\x00" + bytes([i % 256] * 4) for i in range(4)) + extra
     body = _chunk(b"IHDR", struct.pack(">2I5B", 4, 4, 8, 0, 0, 0, 0))
     if text is not None:
@@ -41,7 +45,11 @@ def _png(extra=b"", text=None):
     return b"\x89PNG\r\n\x1a\n" + body
 
 
-def _build(pack, review="Inspect each anonymous image in isolation.\n", **kw):
+def _build(
+    pack: Path,
+    review: str = "Inspect each anonymous image in isolation.\n",
+    **kw: Any,
+) -> Row:
     pack.mkdir()
     rng = np.random.default_rng(0)
     for i in (1, 2):
@@ -67,11 +75,11 @@ def _build(pack, review="Inspect each anonymous image in isolation.\n", **kw):
 
 
 @pytest.fixture
-def terms():
+def terms() -> list[str]:
     return audit.forbidden_terms([ENTRY])
 
 
-def _year_png():
+def _year_png() -> bytes:
     """A valid preview whose SHA-256 happens to contain a forbidden year."""
     for k in range(200_000):
         data = _png(k.to_bytes(4, "big"))
@@ -81,7 +89,7 @@ def _year_png():
     raise AssertionError("no digest with a year found")
 
 
-def test_forbidden_terms_cover_roster_metadata(terms):
+def test_forbidden_terms_cover_roster_metadata(terms: list[str]) -> None:
     for t in (
         "S1A_012930_014720",
         "S1A_012930",
@@ -97,35 +105,43 @@ def test_forbidden_terms_cover_roster_metadata(terms):
         assert t in terms
 
 
-def test_clean_pack_passes_even_when_a_verified_digest_contains_a_year(tmp_path, terms):
+def test_clean_pack_passes_even_when_a_verified_digest_contains_a_year(
+    tmp_path: Path, terms: list[str]
+) -> None:
     manifest = _build(tmp_path / "p", png1=_year_png())
     assert any(y in manifest["sha256"]["A01.png"] for y in audit.YEARS)
     findings, verified = audit.audit_pack(tmp_path / "p", terms)
     assert findings == [] and verified == 5
 
 
-def test_leak_in_an_ordinary_manifest_field_is_detected(tmp_path, terms):
+def test_leak_in_an_ordinary_manifest_field_is_detected(
+    tmp_path: Path, terms: list[str]
+) -> None:
     _build(tmp_path / "p", manifest=dict(units="sigma0_db 2016-09-06"))
     findings, verified = audit.audit_pack(tmp_path / "p", terms)
     assert verified == 5
     assert "metadata leak '2016-09-06'" in findings
 
 
-def test_extra_manifest_field_is_flagged_and_searched(tmp_path, terms):
+def test_extra_manifest_field_is_flagged_and_searched(
+    tmp_path: Path, terms: list[str]
+) -> None:
     _build(tmp_path / "p", manifest=dict(voyage="ar7-02"))
     findings, _ = audit.audit_pack(tmp_path / "p", terms)
     assert any("unexpected manifest keys" in f for f in findings)
     assert "metadata leak 'AR7-02'" in findings
 
 
-def test_hex_string_outside_the_sha256_map_is_not_exempt(tmp_path, terms):
+def test_hex_string_outside_the_sha256_map_is_not_exempt(
+    tmp_path: Path, terms: list[str]
+) -> None:
     disguised = ("0" * 30 + "2016" + "0" * 30)[:64]
     _build(tmp_path / "p", manifest=dict(schema=disguised))
     findings, _ = audit.audit_pack(tmp_path / "p", terms)
     assert "metadata leak '2016'" in findings
 
 
-def test_mismatched_digest_is_not_exempt(tmp_path, terms):
+def test_mismatched_digest_is_not_exempt(tmp_path: Path, terms: list[str]) -> None:
     p = tmp_path / "p"
     manifest = _build(p)
     manifest["sha256"]["A02.png"] = ("ab" * 14 + "012930" + "cd" * 16)[:64]
@@ -136,7 +152,9 @@ def test_mismatched_digest_is_not_exempt(tmp_path, terms):
     assert "metadata leak '012930'" in findings
 
 
-def test_digest_for_a_file_absent_from_the_pack_is_not_exempt(tmp_path, terms):
+def test_digest_for_a_file_absent_from_the_pack_is_not_exempt(
+    tmp_path: Path, terms: list[str]
+) -> None:
     p = tmp_path / "p"
     manifest = _build(p)
     manifest["sha256"]["S1A_012930.npy"] = hashlib.sha256(b"x").hexdigest()
@@ -146,7 +164,9 @@ def test_digest_for_a_file_absent_from_the_pack_is_not_exempt(tmp_path, terms):
     assert "metadata leak 'S1A_012930'" in findings
 
 
-def test_review_text_and_file_names_are_searched(tmp_path, terms):
+def test_review_text_and_file_names_are_searched(
+    tmp_path: Path, terms: list[str]
+) -> None:
     p = tmp_path / "p"
     _build(p, review="These passes came from the NEIL ARMSTRONG at lat 47.\n")
     (p / "S1B_notes.txt").write_text("", encoding="utf-8")
@@ -157,13 +177,15 @@ def test_review_text_and_file_names_are_searched(tmp_path, terms):
     assert "unexpected file S1B_notes.txt" in findings
 
 
-def test_generic_words_match_whole_words_only(tmp_path, terms):
+def test_generic_words_match_whole_words_only(tmp_path: Path, terms: list[str]) -> None:
     _build(tmp_path / "p", review="Work in isolation; translate nothing.\n")
     findings, _ = audit.audit_pack(tmp_path / "p", terms)
     assert findings == []
 
 
-def test_png_text_chunk_and_changed_npy_are_flagged(tmp_path, terms):
+def test_png_text_chunk_and_changed_npy_are_flagged(
+    tmp_path: Path, terms: list[str]
+) -> None:
     p = tmp_path / "p"
     _build(p, png2=_png(text=b"Comment\x00S1A_012930_014720"))
     np.save(p / "A01.npy", np.zeros((2, 512, 512)))  # float64: header changes

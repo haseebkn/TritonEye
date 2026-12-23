@@ -18,10 +18,12 @@ from agents.acquisition import native_acquisition_group
 from agents.artifacts import REPO_ROOT, digest
 from agents.navigation_compatibility import assess_compatibility
 from agents.navigation_expansion import _exposure, _separation
-from agents.navigation_exposure import _GUARD_M, _xy, proposal_radius
+from agents.navigation_exposure import _GUARD_M, proposal_radius
+from agents.navigation_exposure import _xy as _xy
 from agents.navigation_refinement import PHASE2_RUN, _inputs
 from agents.public_cache import publish_once, read_metadata
-from agents.public_navigation import ROOT, _json
+from agents.public_navigation import ROOT
+from agents.public_navigation import _json as _json
 
 Row = dict[str, Any]
 OUTPUT = ROOT / "hh_inventory"

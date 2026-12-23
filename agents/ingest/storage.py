@@ -1,7 +1,7 @@
 """Local storage checks for acquisition, shared with the pipeline and watcher."""
 
 import errno
-import shutil
+import shutil as shutil
 from collections.abc import Iterable
 from pathlib import Path
 from zipfile import ZipFile

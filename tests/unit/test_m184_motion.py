@@ -26,9 +26,9 @@ def _xml(band: str) -> bytes:
     header = ET.SubElement(root, "adsHeader")
     info = ET.SubElement(ET.SubElement(root, "imageAnnotation"), "imageInformation")
     general = ET.SubElement(root, "generalAnnotation")
-    ET.SubElement(
-        ET.SubElement(general, "productInformation"), "pass"
-    ).text = "Descending"
+    ET.SubElement(ET.SubElement(general, "productInformation"), "pass").text = (
+        "Descending"
+    )
     states = ET.SubElement(general, "orbitList", count="4")
     grid = ET.SubElement(
         ET.SubElement(root, "geolocationGrid"), "geolocationGridPointList", count="16"

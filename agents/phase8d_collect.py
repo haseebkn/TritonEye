@@ -1,14 +1,19 @@
 """Acquire only the two pinned passes, on the mounted Drive."""
 
 import shutil
+from typing import Any
 
-from agents import phase8a as a
-from agents import phase8d as d
-from agents import phase8d_sources as ds
-from agents.phase8d_sources import src
+from agents import phase8a, phase8d, phase8d_sources
+from agents.phase8d_sources import src as src
+
+a = phase8a
+d = phase8d
+ds = phase8d_sources
+
+Row = dict[str, Any]
 
 
-def acquire(online):
+def acquire(online: bool) -> list[Row]:
     seal = d.lock()
     root = ds.storage()
     report = ds.discover(True)

@@ -18,20 +18,24 @@ from collections import Counter
 from datetime import date
 from http.client import HTTPException
 from itertools import combinations
-from pathlib import Path
+from pathlib import Path as Path
 from typing import Any
 
 import numpy as np
 
-from agents import navigation_archive as archive
-from agents import phase5_hh as hh
-from agents import phase5_observations as obs
-from agents import phase5_vv as vv
-from agents.artifacts import REPO_ROOT, digest
+from agents import navigation_archive, phase5_hh, phase5_observations, phase5_vv
+from agents.artifacts import REPO_ROOT
+from agents.artifacts import digest as digest
 from agents.navigation_exposure import _GUARD_M, _xy
-from agents.navigation_intake import _target
+from agents.navigation_intake import _target as _target
 from agents.public_cache import publish_once, read_metadata
-from agents.public_navigation import ROOT, _json
+from agents.public_navigation import ROOT
+from agents.public_navigation import _json as _json
+
+archive = navigation_archive
+hh = phase5_hh
+obs = phase5_observations
+vv = phase5_vv
 
 Row = dict[str, Any]
 OUTPUT = ROOT / "phase5"
@@ -216,9 +220,13 @@ def _offshore(row: Row, assigned: Row, batch: vv.SurveyBatch) -> Row | None:
         "group": row["group"],
         "source_selection": "survey",
         "reservation": assigned["reservation"] if full else "excluded",
-        "reason": "incomplete_pixels"
-        if not full
-        else ("outside_time_block" if assigned["reservation"] == "excluded" else None),
+        "reason": (
+            "incomplete_pixels"
+            if not full
+            else (
+                "outside_time_block" if assigned["reservation"] == "excluded" else None
+            )
+        ),
         "file": path.relative_to(OUTPUT).as_posix(),
         "sha256": _image(path, public["sigma0_sha256"]),
         "sigma0_sha256": public["sigma0_sha256"],

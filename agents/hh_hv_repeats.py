@@ -16,14 +16,16 @@ from typing import Any
 import numpy as np
 
 from agents import hh_hv_fresh as fresh
-from agents import navigation_archive as archive
-from agents import navigation_intake as intake
+from agents import navigation_archive, navigation_intake
 from agents.artifacts import REPO_ROOT, digest
 from agents.hh_hv_native import _text, _xml
 from agents.ingest.storage import StorageBlockedError
-from agents.navigation_measurements import Measurement
+from agents.navigation_measurements import Measurement as Measurement
 from agents.public_cache import read_metadata
 from agents.public_navigation import ROOT
+
+archive = navigation_archive
+intake = navigation_intake
 
 Row = dict[str, Any]
 CONFIG = REPO_ROOT / "configs/candidates/hh_hv_repeats_v1.json"
@@ -135,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.urls:
-            urls = []
+            urls: list[str] = []
             for site in SITES:
                 prefix, objects = _manifest(site)
                 urls.extend(f"https://{archive.HOST}/{prefix}{key}" for key in objects)

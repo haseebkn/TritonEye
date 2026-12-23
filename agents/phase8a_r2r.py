@@ -19,14 +19,19 @@ import csv
 import hashlib
 import json
 import re
+from collections.abc import Callable, Collection, Iterable, Iterator, Sequence
 from datetime import UTC, datetime
 from http.client import HTTPException, HTTPSConnection
+from pathlib import Path
 from time import monotonic, sleep
+from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 from agents.ais_validation import finite_number, parse_utc, utc_string
 from agents.public_cache import publish_once, read_metadata
 from agents.public_tracks import Fix
+
+Row = dict[str, Any]
 
 API = "https://service.rvdata.us/api"
 NCEI = "https://www.ncei.noaa.gov/data/oceans/archive"
@@ -74,7 +79,12 @@ class UnavailableError(ValueError):
     """A public object that is missing or not hosted on an approved endpoint."""
 
 
-def _get(url, stream_to=None, limit=_LIMIT, hosts=HOSTS):
+def _get(
+    url: str,
+    stream_to: Path | None = None,
+    limit: int = _LIMIT,
+    hosts: Collection[str] = HOSTS,
+) -> Any:
     """HTTPS GET on approved hosts only."""
     for _ in range(4):
         parts = urlsplit(url)
@@ -86,7 +96,7 @@ def _get(url, stream_to=None, limit=_LIMIT, hosts=HOSTS):
                 sleep(wait)
             _last[0] = monotonic()
             try:
-                conn = HTTPSConnection(parts.hostname, timeout=120)
+                conn = HTTPSConnection(parts.hostname, timeout=120)  # type: ignore[arg-type]
                 try:
                     target = parts.path + ("?" + parts.query if parts.query else "")
                     conn.request(
@@ -132,11 +142,11 @@ def _get(url, stream_to=None, limit=_LIMIT, hosts=HOSTS):
 class Store:
     """Write-once cache of public responses under the G: dataset root."""
 
-    def __init__(self, root, offline):
+    def __init__(self, root: Path, offline: bool) -> None:
         self.root = root / "catalogue" / "r2r"
         self.offline = offline
 
-    def json(self, url):
+    def json(self, url: str) -> Any:
         path = self.root / (hashlib.sha256(url.encode()).hexdigest()[:32] + ".json")
         if not path.exists():
             if self.offline:
@@ -146,7 +156,7 @@ class Store:
             publish_once(path, body)
         return json.loads(read_metadata(path))
 
-    def text(self, url, name):
+    def text(self, url: str, name: str) -> str:
         path = self.root / "listings" / name
         if not path.exists():
             if self.offline:
@@ -155,7 +165,7 @@ class Store:
         return read_metadata(path).decode("utf-8", "replace")
 
 
-def product(store, cruise):
+def product(store: Store, cruise: str) -> Row:
     """Return the vessel record and the NCEI-hosted r2rnav manifest."""
     if not _ID.fullmatch(cruise):
         raise ValueError("Unexpected cruise identifier")
@@ -191,10 +201,10 @@ def product(store, cruise):
     )
 
 
-def locate(store, accession):
+def locate(store: Store, accession: str) -> str:
     """Find the NCEI archive directory that holds an accession."""
     index = store.root / "ncei_index.json"
-    known = json.loads(read_metadata(index)) if index.exists() else {}
+    known: dict[str, str] = json.loads(read_metadata(index)) if index.exists() else {}
     if accession in known:
         return known[accession]
     top = store.text(NCEI + "/", "archive.html")
@@ -216,7 +226,7 @@ def locate(store, accession):
     raise UnavailableError("Accession not found in NCEI archive listings")
 
 
-def fetch(store, info, kind):
+def fetch(store: Store, info: Row, kind: str) -> tuple[Path, Row]:
     """Download one navigation file to G:, verifying both MD5 manifests."""
     name = f"{info['cruise']}_{kind}.geoCSV"
     size, md5 = info["files"][name]
@@ -254,7 +264,7 @@ def fetch(store, info, kind):
     return path, meta
 
 
-def _rows(path, header):
+def _rows(path: Path, header: Sequence[str]) -> Iterator[list[str]]:
     with path.open(encoding="utf-8", newline="") as f:
         lines = (line for line in f if not line.startswith("#"))
         reader = csv.reader(lines, strict=True)
@@ -263,7 +273,7 @@ def _rows(path, header):
         yield from reader
 
 
-def minute_track(path):
+def minute_track(path: Path) -> list[Fix]:
     """Minute samples for catalogue searches only."""
     fixes, last = [], None
     for row in _rows(path, _HEADER_1MIN):
@@ -280,7 +290,7 @@ def minute_track(path):
     return fixes
 
 
-def seconds(path, wanted):
+def seconds(path: Path, wanted: set[datetime]) -> dict[datetime, Any]:
     """Primary flags for requested whole seconds. Absent seconds stay absent."""
     wanted = {t.astimezone(UTC) for t in wanted}
     keys = {utc_string(t)[:19] for t in wanted}
@@ -306,7 +316,7 @@ def seconds(path, wanted):
         whole = re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.0+)?Z", row[0])
         lon, lat = finite_number(row[1]), finite_number(row[2])
         ok = bool(whole) and lon is not None and lat is not None
-        if ok and not (-180 <= lon <= 180 and -90 <= lat <= 90):
+        if ok and not (-180 <= lon <= 180 and -90 <= lat <= 90):  # type: ignore[operator]
             raise ValueError("Invalid R2R position")
         if t in result:
             raise ValueError("Repeated R2R second")
@@ -318,7 +328,7 @@ def seconds(path, wanted):
     return result
 
 
-def source(info, meta):
+def source(info: Row, meta: Row) -> Row:
     return dict(
         url=meta["url"],
         sha256=meta["sha256"],
@@ -333,7 +343,14 @@ def source(info, meta):
     )
 
 
-def search(root, offline, hits_for, interval, cruises=CRUISES, log=print):
+def search(
+    root: Path,
+    offline: bool,
+    hits_for: Callable[[list[Fix]], list[Row]],
+    interval: Callable[[Row], Iterable[datetime]],
+    cruises: Iterable[str] = CRUISES,
+    log: Callable[[str], object] = print,
+) -> Iterator[tuple[Row, str, str, Row, dict[datetime, Any]]]:
     """Yield (hit, vessel, voyage, source, fixes) for HH/HV interior slices."""
     store = Store(root, offline)
     for cruise in cruises:

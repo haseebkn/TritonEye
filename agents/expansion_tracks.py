@@ -194,7 +194,7 @@ def read_track(
     cursor = sampled = 0
     with ZipFile(path) as archive:
         member = _member(archive, voyage)
-        with archive.open(member) as src, BufferedReader(src, 1024**2) as stream:
+        with archive.open(member) as src, BufferedReader(src, 1024**2) as stream:  # type: ignore[type-var]
             if stream.readline(128).rstrip(b"\r\n") != _HEADER:
                 raise ValueError("Unexpected mastertrack header")
             for n, row in enumerate(stream):

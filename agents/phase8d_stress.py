@@ -2,19 +2,22 @@
 
 import json
 from collections import Counter
+from typing import Any
 
 import numpy as np
 
 from agents import phase8d as d
 
+Array = np.ndarray[Any, Any]
 
-def scene(seed, kind):
+
+def scene(seed: int, kind: str) -> tuple[Array, list[tuple[int, int]]]:
     rng = np.random.default_rng(seed)
     y, x = np.ogrid[-256:256, -256:256]
     power = rng.gamma(4, 0.25, (2, 512, 512))
     centers = [(256, 256)]
 
-    def add(offset, hh, hv, width=1.2):
+    def add(offset: int, hh: float, hv: float, width: float = 1.2) -> None:
         profile = np.exp(-0.5 * (((x - offset) / width) ** 2 + (y / 1.1) ** 2))
         power[:] += profile * (10 ** (np.array([hh, hv])[:, None, None] / 10) - 1)
 
@@ -36,11 +39,11 @@ def scene(seed, kind):
     ), centers
 
 
-def run():
+def run() -> None:
     seal = d.lock()
     report = {}
     for kind in ("blank", "weak", "elongated", "6", "10", "15", "20", "25"):
-        counts = Counter()
+        counts: Counter[str] = Counter()
         for seed in range(12):
             image, centers = scene(seed, kind)
             rows = d.c.guarded(d.phase76.rerank(image))

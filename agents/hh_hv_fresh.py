@@ -18,8 +18,7 @@ from typing import Any
 
 import numpy as np
 
-from agents import navigation_archive as archive
-from agents import navigation_intake as intake
+from agents import navigation_archive, navigation_intake
 from agents.acquisition import native_acquisition_group
 from agents.ingest.storage import StorageBlockedError
 from agents.navigation_exposure import _GUARD_M, _xy
@@ -28,6 +27,9 @@ from agents.navigation_raster import Raster
 from agents.navigation_window import _extent_m
 from agents.public_cache import read_metadata
 from agents.public_navigation import ROOT
+
+archive = navigation_archive
+intake = navigation_intake
 
 Row = dict[str, Any]
 Manifest = tuple[str, dict[str, Measurement]]

@@ -8,7 +8,8 @@ from typing import Any
 from zipfile import ZIP_STORED, ZipFile
 
 from agents.ais_validation import parse_utc, utc_string
-from agents.track_geometry import covers, distance_m
+from agents.track_geometry import covers
+from agents.track_geometry import distance_m as distance_m
 from agents.voyage_overlap import MAX_SPEED_M_S
 
 _SECOND = timedelta(seconds=1)

@@ -9,7 +9,7 @@ import csv
 import hashlib
 import json
 import sys
-import time
+import time as time
 from collections import Counter, defaultdict
 from contextlib import closing
 from dataclasses import dataclass
@@ -28,7 +28,8 @@ from agents.navigation_expansion import _exposure, _group, _stem
 from agents.navigation_exposure import _inventory, _ring
 from agents.navigation_vv_discovery import _eligible, _historical, _sites
 from agents.public_cache import publish_once, read_metadata
-from agents.public_navigation import AREA, ROOT, _footprint, _json
+from agents.public_navigation import AREA, ROOT, _footprint
+from agents.public_navigation import _json as _json
 from agents.public_tracks import Fix, _MatrixParser
 from agents.track_geometry import covers
 from agents.voyage_overlap import screen
@@ -161,7 +162,7 @@ def _merian(data: bytes, leg: Leg) -> tuple[bytes, list[Fix]]:
         ).encode()
     if hashlib.sha256(data).hexdigest() != leg.sha256:
         raise ValueError("PANGAEA excerpt SHA-256 mismatch")
-    fixes = []
+    fixes: list[Fix] = []
     for row in data.decode().splitlines():
         stamp, lat, lon, _, _ = row.split("\t")
         at = datetime.fromisoformat(stamp).replace(tzinfo=UTC)
@@ -388,9 +389,11 @@ def _context(
             "site": site,
             "utc_date": stamp.date().isoformat(),
             "optical_url": url,
-            "optical": _optical(read_metadata(path), stamp, lon, lat, delta)
-            if available
-            else None,
+            "optical": (
+                _optical(read_metadata(path), stamp, lon, lat, delta)
+                if available
+                else None
+            ),
             "ais_day_on_disk": _included(REPO_ROOT / "data/raw" / file / file, ais),
         }
     checked = [q["optical"] for q in queries.values() if q["optical"] is not None]
@@ -402,11 +405,11 @@ def _context(
         ),
         "optical_queries_prepared": len(queries),
         "optical_queries_executed": len(checked),
-        "groups_with_optical_coverage": sum(
-            item["anchor_covering_items"] > 0 for item in checked
-        )
-        if checked
-        else None,
+        "groups_with_optical_coverage": (
+            sum(item["anchor_covering_items"] > 0 for item in checked)
+            if checked
+            else None
+        ),
         "optical_pixels_checked": False,
         "ais_tracks_reviewed": 0,
     }, queries

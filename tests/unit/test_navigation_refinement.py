@@ -126,7 +126,7 @@ def test_reject_clock_disagreement_and_points_outside_grid() -> None:
         clock._inverse([(0.0, 0.0)] * 4, (0.5, 0.5))
 
 
-def test_clock_at_the_observed_return():
+def test_clock_at_the_observed_return() -> None:
     doc, _, _ = _sample()
     timing = {"estimated_utc": utc_string(BASE + timedelta(seconds=1.25))}
     result = clock.return_clock(doc, timing, 125, 120)
@@ -166,7 +166,7 @@ def test_bound_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(nav, "AREA", area)
     receipt = tmp_path / "s.json"
     monkeypatch.setattr(nav, "PHASE2", receipt)
-    private = {"voyages": {k: {"candidates": []} for k in nav.ARCHIVES}}
+    private: dict[str, Any] = {"voyages": {k: {"candidates": []} for k in nav.ARCHIVES}}
     public = {"area_sha256": digest({}), "private_evidence_sha256": digest(private)}
     receipt.write_text(json.dumps(public))
     with pytest.raises(ValueError, match="release"):

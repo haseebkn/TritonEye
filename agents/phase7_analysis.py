@@ -2,16 +2,25 @@
 
 import math
 from collections import Counter
+from typing import Any
 
 import numpy as np
 
-from agents import hh_hv_metrics as metrics
+from agents import hh_hv_metrics
 from agents import phase6_external as us
 from agents import phase6_scoring as baseline
 from agents.baseline_statistics import poisson_interval
 
+metrics = hh_hv_metrics
 
-def suppress(image, peaks):
+Row = dict[str, Any]
+Array = np.ndarray[Any, Any]
+Point = tuple[int, int]
+
+
+def suppress(
+    image: Array, peaks: list[Point]
+) -> tuple[list[Point], list[tuple[Point, Point]]]:
     """Greedy strongest-first suppression. Protect peaks separated by a deep saddle."""
     power = 10.0 ** (image.astype(float) / 10)
     if len(set(peaks)) != len(peaks):
@@ -24,8 +33,8 @@ def suppress(image, peaks):
             :, y - 5 : y + 6, x - 5 : x + 6
         ].sum((1, 2))
         ranked.append((-min(power[:, y, x] * 3600 / ring), y, x))
-    kept = []
-    suppressed = []
+    kept: list[Point] = []
+    suppressed: list[tuple[Point, Point]] = []
     for _, y, x in sorted(ranked):
         for u, v in kept:
             d = math.dist((x, y), (u, v))
@@ -45,8 +54,8 @@ def suppress(image, peaks):
     return kept, suppressed
 
 
-def external():
-    result = Counter()
+def external() -> dict[str, int]:
+    result: Counter[str] = Counter()
     for row, data in us.samples():
         image, point, delta, _ = us.decode(row, data)
         if delta > 0.71:
@@ -62,7 +71,7 @@ def external():
     return dict(result)
 
 
-def environment(candidate, clutter, shore):
+def environment(candidate: Row, clutter: Row, shore: Row) -> str:
     if not shore["keep"]:
         return "coastal_or_infrastructure"
     if clutter["tier"] == "likely_clutter":
@@ -76,7 +85,7 @@ def environment(candidate, clutter, shore):
     return "ambiguous_review"
 
 
-def score_subset(rows, truth):
+def score_subset(rows: list[Row], truth: dict[str, list[Point]]) -> Row:
     """Called only with separately admitted exhaustive support labels."""
     if not rows or set(truth) != {r["file"] for r in rows} or len(rows) != len(truth):
         raise ValueError("Incomplete reference")

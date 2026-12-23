@@ -146,7 +146,7 @@ def _identity(item: Any, start: datetime, end: datetime) -> str:
         named = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)
         if abs((named - instant).total_seconds()) >= 1:
             raise ValueError("Acquisition interval conflicts with product name")
-    return product_id(item.get("Id"))
+    return product_id(item.get("Id"))  # type: ignore[arg-type]
 
 
 def fetch_catalogue(url: str, fetch: Callable[[str], bytes]) -> list[dict[str, Any]]:

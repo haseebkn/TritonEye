@@ -17,7 +17,7 @@ from typing import Any
 
 from agents.acquisition import catalogue_digest, product_id, unique_acquisitions
 from agents.artifacts import REPO_ROOT, digest
-from agents.historical_catalogue import catalogue_urls
+from agents.historical_catalogue import catalogue_urls as catalogue_urls
 from agents.navigation_expansion import _group, _pages, _stem
 from agents.navigation_exposure import (
     _GUARD_M,
@@ -31,8 +31,10 @@ from agents.navigation_exposure import (
 )
 from agents.navigation_refinement import PHASE2, PHASE2_RUN
 from agents.navigation_water import check_water
-from agents.public_cache import PublicCache, publish_once, read_metadata
-from agents.public_navigation import AREA, ROOT, _bundle, _catalogue, _footprint, _json
+from agents.public_cache import PublicCache as PublicCache
+from agents.public_cache import publish_once, read_metadata
+from agents.public_navigation import AREA, ROOT, _bundle, _catalogue, _footprint
+from agents.public_navigation import _json as _json
 from agents.track_geometry import _location, boundary_distance_m, covers
 
 _Row = dict[str, Any]

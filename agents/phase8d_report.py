@@ -8,13 +8,20 @@ No labels are admitted, and no window IDs, positions or timestamps are exported.
 import json
 import math
 import re
-from collections import Counter
+from collections import Counter as Counter
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 
-from agents import phase8d as d
-from agents import phase8d_review as review
+from agents import phase8d, phase8d_review
 from agents import phase8d_sources as ds
+
+d = phase8d
+review = phase8d_review
+
+Row = dict[str, Any]
 
 PUBLIC = d.b.EVIDENCE / "phase8d_agreement.json"
 MODES = d.s.MODES
@@ -31,7 +38,7 @@ EXCEPTIONS = [
 PEAK = re.compile(r"pk=\((\d+),(\d+)\)")
 
 
-def gate_fraction(peaks):
+def gate_fraction(peaks: list[tuple[int, int]]) -> float:
     """Share of the support area within the matching radius of any queued peak."""
     y, x = np.mgrid[30:482, 30:482]
     near = np.zeros(x.shape, bool)
@@ -40,7 +47,7 @@ def gate_fraction(peaks):
     return float(near.mean())
 
 
-def strata(row):
+def strata(row: Row) -> list[str]:
     names = ["track" if row["target"] else "unverified_control"]
     if row["context"]["ice"]:
         names.append("ice_context")
@@ -51,9 +58,9 @@ def strata(row):
     return names
 
 
-def summary(items):
+def summary(items: list[Row]) -> Row:
     """Aggregate frozen counts. Rates of truth are deliberately unavailable."""
-    c = Counter()
+    c: Counter[str] = Counter()
     for item in items:
         c.update(item["counts"])
     total = c["baseline"]
@@ -89,7 +96,7 @@ def summary(items):
     )
 
 
-def context(items):
+def context(items: list[Row]) -> Row:
     return dict(
         by_acquisition=dict(sorted(Counter(i["group"] for i in items).items())),
         strata=dict(sorted(Counter(s for i in items for s in i["strata"]).items())),
@@ -99,7 +106,7 @@ def context(items):
     )
 
 
-def half(items):
+def half(items: list[Row]) -> Row:
     """Describe one half. Include every object, with support kept explicit."""
     objects = [o for i in items for o in i["all_objects"]]
     return dict(
@@ -133,8 +140,9 @@ def half(items):
     )
 
 
-def listed(events):
+def listed(events: Iterable[Row]) -> dict[str, dict[str, Any]]:
     """Peak positions printed by the first detector step and by later screening."""
+    found: dict[str, dict[Any, Any]]
     commands, found = {}, dict(cfar={}, later={})
     for event in events:
         message = event.get("message")
@@ -157,9 +165,9 @@ def listed(events):
     return found
 
 
-def cfar_trace(items, found):
+def cfar_trace(items: list[Row], found: dict[str, dict[str, Any]]) -> dict[str, int]:
     """Were first-half objects ones that only the extra step had listed?"""
-    result = Counter()
+    result: Counter[str] = Counter()
     for item in items[:SPLIT]:
         for obj in item["all_objects"]:
             near = {
@@ -170,19 +178,21 @@ def cfar_trace(items, found):
                 for k, v in found.items()
             }
             result[
-                "both"
-                if all(near.values())
-                else "extra_step_only"
-                if near["cfar"]
-                else "shared_steps_only"
-                if near["later"]
-                else "neither"
+                (
+                    "both"
+                    if all(near.values())
+                    else (
+                        "extra_step_only"
+                        if near["cfar"]
+                        else "shared_steps_only" if near["later"] else "neither"
+                    )
+                )
             ] += 1
     keys = ("both", "extra_step_only", "shared_steps_only", "neither")
     return {k: result[k] for k in keys}
 
 
-def recompute(root):
+def recompute(root: Path) -> tuple[list[Row], Row, Row]:
     """Score from frozen inputs and require exact agreement with the saved result."""
     expected = review.handoff(root)
     record = d.b.read(root / "operator" / "acceptance.json")
@@ -195,6 +205,7 @@ def recompute(root):
     log = root / "operator" / review.NAME
     copy = root.parent.parent / d.b.read(log / "start.json")["copy"]
     returns = d.b.blind.load_review(copy, review.MANIFEST)
+    totals: Counter[str]
     items, totals = [], Counter()
     for i, row in enumerate(d.b.read(root / "roster.json")["rows"], 1):
         key = f"A{i:02}"
@@ -219,7 +230,7 @@ def recompute(root):
     return items, expected, record
 
 
-def publish(root):
+def publish(root: Path) -> str:
     items, pins, record = recompute(root)
     with (root / "operator" / review.NAME / "session.jsonl").open(
         encoding="utf-8"
