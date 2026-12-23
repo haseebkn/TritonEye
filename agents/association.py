@@ -24,9 +24,12 @@ UNCERTAINTY_GROWTH_M_S = 2.0
 KNOT_M_S = 1852.0 / 3600.0
 
 
-def real_ais_source(coverage: str) -> bool:
-    """True means real observations may exist, never verified scene coverage."""
-    return coverage.lower() not in {"", "none", "mock", "unknown", "n/a", "synthetic"}
+def real_ais_source(coverage: object) -> bool:
+    """Recognize recorded observations only. No status certifies completeness."""
+    return isinstance(coverage, str) and coverage.strip().lower() in {
+        "partial",
+        "aisstream",  # Historical ingestion payloads.
+    }
 
 
 def aligned_ais(

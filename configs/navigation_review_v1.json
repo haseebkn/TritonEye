@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "scope": "navigation_supported_development_only",
+  "input_run": "84d4b9573b6e84e5fcabafa9e7f6c83ce5a273c039f970cb7a93bd1af49868e6",
+  "polarization": ["VV", "VH"],
+  "window_side_px": 256,
+  "review_radius_m": 5000,
+  "nearest_prior_guard_m": 10000,
+  "association_search_m": 750,
+  "min_center_valid_fraction": 1.0,
+  "min_window_valid_fraction": 0.99,
+  "reference_statistic": "median raw amplitude by band over the entire review window",
+  "min_peak_multiple": 4.0,
+  "min_support_multiple": 2.5,
+  "min_component_pixels": 3,
+  "max_component_pixels": 500,
+  "min_separation_px": 10,
+  "independent_review": false,
+  "allow_training": false,
+  "allow_evaluation": false
+}

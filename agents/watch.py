@@ -13,15 +13,20 @@ from importlib import import_module
 from pathlib import Path
 from typing import Any, Callable, Iterator
 
-from agents.acquisition import product_id, require_product
+from agents.acquisition import (
+    acquisition_start,
+    native_acquisition_group,
+    product_id,
+    require_product,
+)
 from agents.ais_validation import finite_number, parse_utc, utc_string
 from agents.artifacts import REPO_ROOT, sha256_file, write_json
+from agents.ingest.storage import STORAGE_BLOCKED_EXIT, is_storage_error
 from agents.pipeline import run_pipeline
 from agents.recorder_health import recorder_health
-from agents.region import validate_aoi
 from agents.run_versions import acquisition_versions as acquisition_versions
 from agents.run_versions import digest, processing_versions
-from agents.scene_watch import ais_rows_near, assess, search_acquisitions
+from agents.scene_watch import assess, read_ais_window, search_acquisitions
 
 # Failed attempts allowed per version key before the scene stops retrying.
 MAX_FAILED_ATTEMPTS = 3
@@ -59,8 +64,10 @@ def watch_lock(directory: Path) -> Iterator[None]:
 def snapshot_ais(
     directory: Path, archive: str, row: dict[str, Any], revision: dict[str, Any]
 ) -> Path:
-    rows = ais_rows_near(archive, row["acquired"])
-    ordered = sorted(rows, key=lambda value: json.dumps(value, sort_keys=True))
+    window = read_ais_window(archive, row["acquired"])
+    if window.status in {"missing", "partial", "unreadable"}:
+        raise ValueError(f"AIS archive became {window.status} during selection")
+    ordered = sorted(window.rows, key=lambda value: json.dumps(value, sort_keys=True))
     if digest(ordered) != revision["dataset"]["ais_window_sha256"]:
         raise ValueError(
             "AIS window changed during selection; retry with its new version"
@@ -114,6 +121,35 @@ def transition(
     )
 
 
+def retry_catalogue(
+    directory: Path, aoi: str, identity: str, archive: str
+) -> dict[str, Any]:
+    """Select one failed acquisition only when its recorded inputs still agree."""
+    if not aoi or Path(aoi).name != aoi or aoi in (".", ".."):
+        raise ValueError("Invalid retry AOI")
+    selected = product_id(identity)
+    path = directory / "records" / aoi / f"{selected}.json"
+    record = json.loads(path.read_text(encoding="utf-8"))
+    attempts = record.get("attempts") or []
+    previous = attempts[-1] if attempts else {}
+    product = record.get("catalogue")
+    if (
+        not isinstance(product, dict)
+        or record.get("aoi") != aoi
+        or record.get("product_id") != selected
+        or previous.get("selected_product_id") != selected
+        or previous.get("state") not in {"failed", "resource_blocked"}
+        or product_id(product.get("Id", "")) != selected
+        or not native_acquisition_group(product.get("Name"))
+        or not acquisition_start(product)
+    ):
+        raise ValueError("Expected a failed attempt with matching catalogue identity")
+    saved = previous.get("provenance", {}).get("dataset")
+    if acquisition_versions({}, product, archive)["dataset"] != saved:
+        raise ValueError("Catalogue or AIS window differs from the failed attempt")
+    return product
+
+
 def run_check(
     products: list[dict[str, Any]],
     *,
@@ -124,6 +160,7 @@ def run_check(
     versions: dict[str, Any],
     env: dict[str, str],
     check_only: bool = False,
+    retry_product: str | None = None,
     now: datetime | None = None,
     runner: PipelineRunner = run_pipeline,
 ) -> dict[str, Any]:
@@ -131,6 +168,10 @@ def run_check(
     instant = now or datetime.now(timezone.utc)
     if not aoi or Path(aoi).name != aoi or aoi in (".", ".."):
         raise ValueError("AOI must be a filename under configs/aois")
+    if retry_product is not None:
+        if products:
+            raise ValueError("A retry cannot include other discovery results")
+        products = [retry_catalogue(record_dir, aoi, retry_product, archive_dir)]
     rows = assess(products, archive_dir, cache_dir)
     # Read health at the moment of reading, not at `instant`: assessment above
     # can take minutes, during which the recorder keeps writing heartbeats, so
@@ -161,7 +202,11 @@ def run_check(
             last_checked_at=utc_string(instant),
             recorder_health=health,
         )
-        revision = acquisition_versions(versions, product, archive_dir)
+        revision = acquisition_versions(versions, product, archive_dir, assessment=row)
+        if retry_product and (
+            revision["dataset"] != record["attempts"][-1]["provenance"]["dataset"]
+        ):
+            raise ValueError("Retry inputs changed during assessment")
         record["current_version_key"] = revision["version_key"]
         previous = [
             attempt
@@ -176,7 +221,7 @@ def run_check(
         if row["eligible"]:
             if latest and latest["state"] in ("processed", "measured"):
                 record["state"] = latest["state"]
-            elif record["retry_exhausted"]:
+            elif record["retry_exhausted"] and not retry_product:
                 # A deterministic failure after inference would otherwise burn
                 # ~16 min of GPU every hour indefinitely. Changed code, model,
                 # config or data yields a new version key and reopens the scene.
@@ -186,7 +231,7 @@ def run_check(
                 retry_due = (
                     retry_at is None or (instant - retry_at).total_seconds() >= 3600
                 )
-                if retry_due:
+                if retry_due or retry_product:
                     if record.get("state") != "eligible":
                         transition(
                             record,
@@ -197,7 +242,8 @@ def run_check(
                     candidates.append((path, record, row, revision))
         else:
             record["state"] = "discovered"
-        write_json(path, record)
+        if not (check_only and retry_product):
+            write_json(path, record)
     result: dict[str, Any] = {
         "acquisitions": rows,
         "recorder_health": health,
@@ -223,13 +269,17 @@ def run_check(
         "state": "eligible",
     }
     record["attempts"].append(attempt)
+    if retry_product:
+        attempt["manual_retry"] = True
     write_json(path, record)
     run_env = {
         **env,
         "TARGET_PRODUCT_ID": row["product_id"],
+        "TRITONEYE_CATALOGUE_SHA256": revision["dataset"]["catalogue_sha256"],
         "TARGET_DATE": row["acquired"][:10],
         "AOI_NAME": aoi,
         "MOCK_INGEST": "false",
+        "TRITONEYE_INFERENCE_CACHE": env.get("TRITONEYE_INFERENCE_CACHE", "1"),
     }
     try:
         run_env["AIS_ARCHIVE_DIR"] = str(
@@ -260,6 +310,7 @@ def run_check(
             execution_dir=payload.get("execution_dir"),
             actual_processing=processing,
         )
+        record["retry_exhausted"] = False
         ais_path = payload.get("ais_telemetry")
         attempt["filtered_ais_sha256"] = (
             sha256_file(ais_path) if ais_path and Path(ais_path).is_file() else None
@@ -300,9 +351,10 @@ def run_check(
         }
     except Exception as error:
         finished = datetime.now(timezone.utc) if now is None else instant
-        attempt.update(
-            state="failed", finished_at=utc_string(finished), error=str(error)
-        )
+        state = "resource_blocked" if is_storage_error(error) else "failed"
+        attempt.update(state=state, finished_at=utc_string(finished), error=str(error))
+        if state == "resource_blocked":
+            attempt["resource"] = "disk_space"
         record["retry_exhausted"] = (
             sum(
                 1
@@ -314,7 +366,7 @@ def run_check(
         )
         transition(
             record,
-            "failed",
+            state,
             finished,
             version_key=revision["version_key"],
             error=str(error),
@@ -322,7 +374,7 @@ def run_check(
         write_json(path, record)
         return {
             **result,
-            "outcome": "failed",
+            "outcome": state,
             "product_id": row["product_id"],
             "record": str(path),
             "error": str(error),
@@ -332,6 +384,8 @@ def run_check(
 def main() -> None:
     from dotenv import load_dotenv
 
+    from agents.region import validate_aoi
+
     load_dotenv()
     parser = argparse.ArgumentParser(description=__doc__)
     # The whole study polygon: every eligible scene in the first week of
@@ -339,11 +393,12 @@ def main() -> None:
     parser.add_argument("--aoi", default="newfoundland_labrador")
     parser.add_argument("--days", type=int, default=12)
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--retry-product", help="Recheck one failed cached UUID")
     parser.add_argument(
         "--archive-dir", type=Path, default=REPO_ROOT / "data/raw/ais_stream"
     )
     args = parser.parse_args()
-    if Path(args.aoi).name != args.aoi or args.days <= 0:
+    if not args.aoi or Path(args.aoi).name != args.aoi or args.days <= 0:
         parser.error("AOI must be a filename and days must be positive")
     env = dict(os.environ)
     aoi_path = (
@@ -359,7 +414,11 @@ def main() -> None:
         aoi_feature = json.loads(aoi_path.read_text(encoding="utf-8"))["features"][0]
         validate_aoi(aoi_feature["geometry"])
         with watch_lock(REPO_ROOT / "data/watch"):
-            products = search_acquisitions(str(aoi_path), days=args.days)
+            products = (
+                []
+                if args.retry_product
+                else search_acquisitions(str(aoi_path), days=args.days)
+            )
             result = run_check(
                 products,
                 aoi=args.aoi,
@@ -369,12 +428,15 @@ def main() -> None:
                 versions=processing_versions(REPO_ROOT, env),
                 env=env,
                 check_only=args.check_only,
+                retry_product=args.retry_product,
             )
         print(json.dumps(result, indent=2, allow_nan=False))
+        if result["outcome"] == "resource_blocked":
+            sys.exit(STORAGE_BLOCKED_EXIT)
         sys.exit(1 if result["outcome"] == "failed" else 0)
     except (OSError, ValueError, RuntimeError) as error:
         print(f"Watch failed: {error}", file=sys.stderr)
-        sys.exit(1)
+        sys.exit(STORAGE_BLOCKED_EXIT if is_storage_error(error) else 1)
 
 
 if __name__ == "__main__":

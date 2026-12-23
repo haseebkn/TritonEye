@@ -21,9 +21,11 @@ from shapely.geometry import Point, mapping, shape
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
-from agents.artifacts import mission_directory  # noqa: E402
+from agents.artifacts import mission_directory, write_json  # noqa: E402
+from agents.association import real_ais_source  # noqa: E402
 from agents.coastal_policy import eligible as policy_eligible  # noqa: E402
 from agents.region import REGION_NAME, load_region  # noqa: E402
+from agents.sar_support import detection_point  # noqa: E402
 from agents.tracking import RunTracker  # noqa: E402
 
 STATE_LABELS = {
@@ -37,6 +39,7 @@ STATE_LABELS = {
     "excluded_unknown_surface": "Excluded: surface unverified",
     "excluded_outside_region": "Outside study area",
     "excluded_invalid_geometry": "Invalid geometry",
+    "excluded_invalid_sar": "Excluded: missing joint VV/VH support",
 }
 REVIEW_STATES = {"uncorrelated_candidate", "ambiguous_association"}
 
@@ -110,15 +113,11 @@ def prepare_report_data(
     spatial = payload.get("spatial_bounds") or {}
     area = load_region(spatial.get("analysis_region"))
     coverage = str(spatial.get("ais_coverage", "unknown"))
-    coverage_absent = coverage.lower() in {
-        "none",
-        "unknown",
-        "n/a",
-        "mock",
-        "synthetic",
-        "unavailable",
-        "",
-    }
+    coverage_absent = (
+        not real_ais_source(coverage)
+        or payload.get("mode") in {"mock", "synthetic"}
+        or (payload.get("processing") or {}).get("detector") == "mock"
+    )
     annotated: dict[str, dict[str, Any]] = {}
     for feature in (correlations or {}).get("features", []):
         props = feature.get("properties") or {}
@@ -130,12 +129,24 @@ def prepare_report_data(
     surfaces: Counter[str] = Counter()
     for feature in detections.get("features", []):
         props = dict(feature.get("properties") or {})
-        props.update(annotated.get(str(props.get("target_id")), {}))
+        # An association overlay must never move a target or override its mask.
+        overlay = annotated.get(str(props.get("target_id")), {})
+        for key in (
+            "correlation_status",
+            "correlation_reason",
+            "association_mmsi",
+            "association_distance_m",
+            "association_uncertainty_m",
+            "association_method",
+            "edge_competitor_count",
+        ):
+            if key in overlay:
+                props[key] = overlay[key]
         try:
             geom = shape(feature.get("geometry"))
             if geom.is_empty or not geom.is_valid:
                 raise ValueError("Empty or invalid target geometry")
-            center = geom.centroid
+            center = detection_point(geom, props)
             if not all(math.isfinite(v) for v in (*geom.bounds, center.x, center.y)):
                 raise ValueError("Nonfinite target geometry")
         except (TypeError, ValueError, AttributeError, ShapelyError):
@@ -147,9 +158,12 @@ def prepare_report_data(
         # Clip boxes straddling the boundary so even rejected layers remain local.
         geom = geom.intersection(area)
         surface = str(props.get("surface") or "unknown")
+        props["surface"] = surface
         surfaces[surface] += 1
         state = str(props.get("correlation_status") or "unassessable")
-        if surface in {"infrastructure", "infrastructure_proximity"}:
+        if state == "excluded_invalid_sar":
+            props["association_eligible"] = False
+        elif surface in {"infrastructure", "infrastructure_proximity"}:
             state = "excluded_infrastructure"
         elif surface in {"land", "coastal"}:
             state = "excluded_" + surface
@@ -159,6 +173,9 @@ def prepare_report_data(
             state = "unassessable"
         elif coverage_absent:
             state = "unassessable"
+        if state not in {"ais_associated", "ambiguous_association"}:
+            props.pop("association_mmsi", None)
+            props.pop("candidate_mmsis", None)
         props["correlation_status"] = state
         props["state_label"] = STATE_LABELS[state]
         props["review_required"] = state in REVIEW_STATES
@@ -197,6 +214,30 @@ def prepare_report_data(
         "ais_coverage": coverage,
         "raw_detections": len(detections.get("features", [])),
         "review_count": sum(states[s] for s in REVIEW_STATES),
+    }
+
+
+def public_summary(
+    payload: dict[str, Any],
+    detections: dict[str, Any],
+    correlations: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Only release counts and fixed labels. No map, tracks or arbitrary fields."""
+    data = prepare_report_data(payload, detections, correlations)
+    return {
+        "schema_version": 1,
+        "scope": "provisional research counts",
+        "synthetic": (
+            payload.get("mode") in {"mock", "synthetic"}
+            or (payload.get("processing") or {}).get("detector") == "mock"
+            or data["ais_coverage"] in {"mock", "synthetic"}
+        ),
+        "raw_detections": data["raw_detections"],
+        "review_count": data["review_count"],
+        "states": data["states"],
+        "operational_alerts": 0,
+        "identity_verified": False,
+        "accuracy_verified": False,
     }
 
 
@@ -272,7 +313,7 @@ def build_html_report(
     synthetic_notice = (
         '<div class="notice"><strong>SYNTHETIC DEMONSTRATION</strong><br>'
         "Simulated imagery and AIS. Not real surveillance or accuracy evidence.</div>"
-        if payload.get("mode") == "mock"
+        if payload.get("mode") in {"mock", "synthetic"}
         or model.get("detector") == "mock"
         or data["ais_coverage"] in {"mock", "synthetic"}
         else ""
@@ -294,7 +335,7 @@ def build_html_report(
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TritonEye | {_text(provenance["mission_id"])}</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="referrer" content="no-referrer">
 <style>
 :root{{color-scheme:dark}}*{{box-sizing:border-box}}body{{margin:0;background:#09131e;
 color:#dce7ef;font:15px/1.55 system-ui,sans-serif}}main{{max-width:1280px;margin:auto;
@@ -346,10 +387,11 @@ AIS points are historical observations, not current vessel positions.</p>
 The surface field describes operating zones, not physical land/water.
 Coastal returns are retained for research;
 policy exclusions are not AIS associations.</p>
-<h2>Study area and observations</h2><div id="map" role="img"
+<h2>Study area and observations</h2><div id="map" role="img" hidden
 aria-label="Map of the Newfoundland and Labrador maritime study area"></div>
-<p id="map-status" class="muted">The optional map requires the Leaflet CDN and online
-Esri tiles. All target tables and provenance below remain available offline.</p>
+<p id="map-status" class="muted">Private report. Tables and provenance work offline.
+Loading the map requests Leaflet from unpkg and Esri tiles for the viewed area.</p>
+<button id="load-map" type="button">Load online map</button>
 <h2>Uncorrelated and ambiguous candidates</h2>
 <p class="muted">Review the SAR chip, land/coast proximity, acquisition-matched ice
 information and AIS history before assigning an identity. Suppression can also remove
@@ -377,10 +419,33 @@ unavailable; the report supplies no inferred accuracy estimate.</p>
 docs/MDA_METHODS.md and docs/DATA_SOURCES.md in the project repository.</p>
 </main>
 <script type="application/json" id="report-data">{_safe_json(data)}</script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (() => {{
+  const button = document.getElementById('load-map');
+  const status = document.getElementById('map-status');
+  button.addEventListener('click', () => {{
+    button.disabled = true;
+    status.textContent = 'Loading online map…';
+    const css = document.createElement('link');
+    const js = document.createElement('script');
+    css.rel = 'stylesheet';
+    css.crossOrigin = js.crossOrigin = 'anonymous';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    css.onerror = js.onerror = () => {{
+      status.textContent = 'Map unavailable. Offline tables remain available.';
+      button.disabled = false;
+    }};
+    css.onload = () => document.head.appendChild(js);
+    js.onload = renderMap;
+    document.head.appendChild(css);
+  }});
+  function renderMap() {{
   if (typeof L === 'undefined') return;
+  button.hidden = true;
+  document.getElementById('map').hidden = false;
   const data = JSON.parse(document.getElementById('report-data').textContent);
   const box = data.bbox;
   const map = L.map('map').fitBounds([[box[1],box[0]],[box[3],box[2]]]);
@@ -415,6 +480,7 @@ docs/MDA_METHODS.md and docs/DATA_SOURCES.md in the project repository.</p>
         ['Target',p.target_id], ['State',p.state_label],
         ['Detector score (uncalibrated)',p.confidence],
         ['Associated MMSI',p.association_mmsi], ['Reason',p.correlation_reason],
+        ['Nearby fixes excluded by region or pixel support',p.edge_competitor_count],
         ['Iceberg discrimination','unresolved']]))}}).addTo(groups[group]);
   }});
   data.ais.forEach(v => L.circleMarker([v.lat,v.lon],{{radius:4,color:'#9372db'}})
@@ -425,6 +491,7 @@ docs/MDA_METHODS.md and docs/DATA_SOURCES.md in the project repository.</p>
   document.getElementById('map-status').textContent =
     'Online basemap. Excluded returns and recorded AIS are optional layers. ' +
     'All observations are limited to the NL study area; no operational alerts.';
+  }}
 }})();
 </script></body></html>"""
 
@@ -457,10 +524,14 @@ def main() -> None:
     report_path = directory / "report.html"
     report_path.write_text(report, encoding="utf-8")
     payload["report_html"] = str(report_path)
+    payload["report_visibility"] = "private"
+    summary_path = directory / "public_summary.json"
+    write_json(summary_path, public_summary(payload, detections, correlations))
+    payload["public_summary_json"] = str(summary_path)
     tracker = RunTracker.resume(payload.get("mlflow_run_id"))
     try:
         tracker.set_tags({"stage": "report"})
-        tracker.log_artifact(str(report_path), "report")
+        tracker.log_artifact(str(summary_path), "report")
     finally:
         tracker.end()
     print(json.dumps(payload, indent=2, allow_nan=False))

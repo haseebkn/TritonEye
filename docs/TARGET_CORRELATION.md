@@ -38,9 +38,12 @@ matching does not validate HH/HV vessel detection or offshore coverage.
 
 The review bundle is saved locally at
 `data/association_research/20261006_review_02.json`; the replay records its file
-hash, dataset content digest and matching-code hashes. Existing raw imagery,
-AIS snapshots, released annotations and historical baseline evidence remain
-unchanged. The bundle contains SAR and AIS source paths and SHA256 hashes.
+hash, dataset content digest and matching-code hashes. The bundle contains SAR
+and AIS source paths and SHA256 hashes. The public shared-pool and validated
+replays retain the original case counts and experiment provenance. They omit
+identity lists, per-target assignments and candidate edges. The field
+`private_source_sha256` identifies each original comparison before redaction.
+These edits do not remove identifiers from earlier Git history.
 The [earlier replay](evidence/association_comparison_20261006.json) remains
 historical evidence from before the shared-pool correction. The
 [shared-pool replay](evidence/association_shared_pool_20261006.json) predates the
@@ -64,8 +67,9 @@ positions to NL. The experimental method retains the full report histories of
 only those identities, including raw reports outside NL. Reports outside the
 study boundary can therefore move into the shared pool. Per-target refinement
 cannot introduce an identity absent from that pool; this is a controlled
-comparison, not evaluation of a wider experimental retrieval universe. Reports
-record the shared pool's scope, identity count and MMSIs. This fixes the earlier
+comparison, not evaluation of a wider experimental retrieval universe. Public
+comparisons retain the pool size. Private comparisons also record the scope,
+MMSIs, target assignments and uncertainty edges. This fixes the earlier
 asymmetry between aligned-position filtering and raw-report filtering without
 changing the production geometric matcher.
 
@@ -179,12 +183,22 @@ or implement a ranker. Current reviewed training pairs: zero.
 
 ## Reproduction
 
+The pilot contains raw identities and telemetry. The CLI restricts the pilot
+and `compare --private` outputs to the ignored `data/` tree. By default,
+`compare` writes aggregate statistics using case ordinals in place of source
+labels. It computes identity metrics and dependence groups before redaction.
+The mission's local correlation GeoJSON contains individual positions and may
+include MMSIs. Its review flags are JSON booleans, distances and uncertainties
+are numbers or null, and candidate IDs are arrays of strings. The correlation
+stage sends only summary metrics, configuration and tags to MLflow.
+
 From the repository root, use new output names to retain prior artifacts:
 
 ```sh
 python -m agents.association_study pilot --output data/association_research/review_new.json
 python -m agents.association_study compare --bundle data/association_research/review_new.json --output data/association_research/comparison_new.json
-python -m pytest tests/unit/test_association_study.py tests/unit/test_association.py tests/unit/test_correlation.py -q
+python -m agents.association_study compare --private --bundle data/association_research/review_new.json --output data/association_research/comparison_private_new.json
+python -m pytest tests/unit/test_public_evidence.py tests/unit/test_association_study.py tests/unit/test_association.py tests/unit/test_correlation.py -q
 ```
 
 Tests use explicitly synthetic identities to check motion, covariance, timing,

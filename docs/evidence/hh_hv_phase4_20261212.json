@@ -1,0 +1,799 @@
+{
+  "accuracy_truth_admitted": false,
+  "advisory_policy": {
+    "advisory_only": true,
+    "buoy_swing_m": 20.0,
+    "frozen_radius_m": 20.0,
+    "geolocation_m": 10.0,
+    "historical_position_verified": false,
+    "inventory_sha256": "b0a9d977d0869ef1718953698b58e88b8720a2eaa637087e33a65ee094c5fe08"
+  },
+  "labels_admitted": 0,
+  "new_imagery": {
+    "december_2023": {
+      "acquisition_group": "S1A_051503_063772",
+      "bands": [
+        "HH",
+        "HV"
+      ],
+      "calibration": {
+        "HH": {
+          "checked_pixels": 257,
+          "max_difference_db": 8e-07,
+          "median_db": -20.349,
+          "valid_pixels": 262144
+        },
+        "HV": {
+          "checked_pixels": 257,
+          "max_difference_db": 8e-07,
+          "median_db": -26.53,
+          "valid_pixels": 262144
+        }
+      },
+      "catalogue_sha256": "cdeecf474a33c4aad15d308ae75b324e951481c0aeb345bd9b288cf5188e13d2",
+      "center_lon_lat": [
+        -53.9925,
+        47.290277777777774
+      ],
+      "center_source": "https://www.marineatlantic.ca/sailing-information/terminals/argentia-nl",
+      "end_utc": "2023-12-04T09:42:53.371078Z",
+      "geographic_group": "argentia",
+      "guard": {
+        "crop_bound_m": 3703,
+        "crop_to_unassigned_m_floor": 97250,
+        "dependent_groups": [],
+        "other_intake_clearance_m_floor": 189869,
+        "purpose": "mixed_land_water_harbour",
+        "read_bound_m": 13805,
+        "storage_to_protected_m_floor": 26536
+      },
+      "inventory_sha256": "8339307d71bd07c9a48ee2d89ae7f47d5f267d9a71e58f0291cd614902e85bc6",
+      "labels_admitted": 0,
+      "operational_alerts": 0,
+      "orbit_direction": "DESCENDING",
+      "product_id": "5c8ca13f-9a70-4274-b9f0-2298f13a5fc6",
+      "product_name": "S1A_IW_GRDH_1SDH_20231204T094228_20231204T094253_051503_063772_1A36.SAFE",
+      "read_windows": [
+        [
+          19456,
+          2048,
+          2048,
+          1024
+        ],
+        [
+          19456,
+          2048,
+          2048,
+          1024
+        ]
+      ],
+      "relative_orbit_number": 156,
+      "sigma0_sha256": "f42d392ea111b8769de9b9a880ace6c616da6bc7523085e3c9c106983ef39888",
+      "site": "december_2023",
+      "source_bytes": 1013317909,
+      "source_sha256": {
+        "annotation/calibration/calibration-iw-hh.xml": "a6ad41ddeafcab9bd64fd5b8a16d95a8cd6a3a4be4161c5adf0694ca075177d2",
+        "annotation/calibration/calibration-iw-hv.xml": "eac56e220508e68514413d60faf89ace00797a008a63fcb6ab5cb7dfa3cf194d",
+        "annotation/iw-hh.xml": "6fb0aa9d1f7825c54f4da3b64ce1ecd47c7a5348cc8c867c9ec45b51159538af",
+        "annotation/iw-hv.xml": "39a83e43d188f9b5facc1dfbf1e6ce90bb195a3c87ac7047f152b91adfb9ba2f",
+        "measurement/iw-hh.tiff": "af70f40e273c110977eabcb9c6d7c21fb03bafb5b9b544eeca0614165982116c",
+        "measurement/iw-hv.tiff": "f04729cdcd2b01207380d6c8f56bae5fe0de795ef0270885974f5be9caf5ea47"
+      },
+      "source_url": "https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com/GRD/2023/12/4/IW/DH/S1A_IW_GRDH_1SDH_20231204T094228_20231204T094253_051503_063772_1A36/",
+      "start_utc": "2023-12-04T09:42:28.372210Z",
+      "training_approved": false,
+      "window": [
+        20062,
+        2472,
+        512,
+        512
+      ]
+    },
+    "summer_2023": {
+      "acquisition_group": "S1A_049928_06017B",
+      "bands": [
+        "HH",
+        "HV"
+      ],
+      "calibration": {
+        "HH": {
+          "checked_pixels": 257,
+          "max_difference_db": 9e-07,
+          "median_db": -19.885,
+          "valid_pixels": 262144
+        },
+        "HV": {
+          "checked_pixels": 257,
+          "max_difference_db": 9e-07,
+          "median_db": -25.912,
+          "valid_pixels": 262144
+        }
+      },
+      "catalogue_sha256": "9e786ef1050ec024e4229752ffab10dace925f02af983446bebb5f2e4a26a93b",
+      "center_lon_lat": [
+        -53.9925,
+        47.290277777777774
+      ],
+      "center_source": "https://www.marineatlantic.ca/sailing-information/terminals/argentia-nl",
+      "end_utc": "2023-08-18T09:42:52.875832Z",
+      "geographic_group": "argentia",
+      "guard": {
+        "crop_bound_m": 3701,
+        "crop_to_unassigned_m_floor": 97252,
+        "dependent_groups": [],
+        "other_intake_clearance_m_floor": 189774,
+        "purpose": "mixed_land_water_harbour",
+        "read_bound_m": 13900,
+        "storage_to_protected_m_floor": 26441
+      },
+      "inventory_sha256": "8339307d71bd07c9a48ee2d89ae7f47d5f267d9a71e58f0291cd614902e85bc6",
+      "labels_admitted": 0,
+      "operational_alerts": 0,
+      "orbit_direction": "DESCENDING",
+      "product_id": "fe7aee51-577a-4481-99c7-60382b48fadc",
+      "product_name": "S1A_IW_GRDH_1SDH_20230818T094227_20230818T094252_049928_06017B_71EA.SAFE",
+      "read_windows": [
+        [
+          19456,
+          2048,
+          2048,
+          1024
+        ],
+        [
+          19456,
+          2048,
+          2048,
+          1024
+        ]
+      ],
+      "relative_orbit_number": 156,
+      "sigma0_sha256": "0cd7bc65d1293154d050db162da9feb108c260290145cc575db977597b7cf932",
+      "site": "summer_2023",
+      "source_bytes": 979371993,
+      "source_sha256": {
+        "annotation/calibration/calibration-iw-hh.xml": "c8c01eefdb63b8251079f012b4bcba015317c7bafbe65a4b82bdf04ee6816482",
+        "annotation/calibration/calibration-iw-hv.xml": "721b4075462a011aae737b78fed87befb9d539b017b2763f30a1fe8849ebb2af",
+        "annotation/iw-hh.xml": "d99843cbfe1d45caa6a4fa532de04e4259884279c63731f7311fbfd4de822f2f",
+        "annotation/iw-hv.xml": "7fc1014ca5048fc568ad65ed47026b964863e3a9f421b80a6a0594ab4350d84f",
+        "measurement/iw-hh.tiff": "d240f7e12ce5de48758cebac269f72a39a2f503d9f0b93411b17ef62cc2c6596",
+        "measurement/iw-hv.tiff": "94d1b24fc22fbc064e0fef125b239b71556b9d1ec01f278cd0312b2937b9fa23"
+      },
+      "source_url": "https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com/GRD/2023/8/18/IW/DH/S1A_IW_GRDH_1SDH_20230818T094227_20230818T094252_049928_06017B_71EA/",
+      "start_utc": "2023-08-18T09:42:27.877334Z",
+      "training_approved": false,
+      "window": [
+        20048,
+        2467,
+        512,
+        512
+      ]
+    }
+  },
+  "operational_alerts": 0,
+  "precision": null,
+  "private_sha256": "fef1a08841cb5a39597bf135f78cece8fca3673c7a65ee695303e880ab48f4d0",
+  "promotion_eligible": false,
+  "recall": null,
+  "retrospective_followup": {
+    "accuracy_truth_admitted": false,
+    "cases": 3,
+    "identity_established": false,
+    "original_date": "2022-08-23",
+    "original_window": "A01",
+    "radius_px": 3,
+    "totals": {
+      "incomplete_support": 2,
+      "no_repeat": 2,
+      "repeated_peak": 2
+    },
+    "windows": {
+      "december_2023": {
+        "by_class": {
+          "Fixed infrastructure": {
+            "incomplete_support": 1,
+            "no_repeat": 1
+          },
+          "Possible vessel": {
+            "repeated_peak": 1
+          }
+        },
+        "counts": {
+          "incomplete_support": 1,
+          "no_repeat": 1,
+          "repeated_peak": 1
+        },
+        "date": "2023-12-04",
+        "registration": "aligned"
+      },
+      "summer_2023": {
+        "by_class": {
+          "Fixed infrastructure": {
+            "incomplete_support": 1,
+            "no_repeat": 1
+          },
+          "Possible vessel": {
+            "repeated_peak": 1
+          }
+        },
+        "counts": {
+          "incomplete_support": 1,
+          "no_repeat": 1,
+          "repeated_peak": 1
+        },
+        "date": "2023-08-18",
+        "registration": "aligned"
+      }
+    }
+  },
+  "schema": "tritoneye.hh_hv_phase4.v1",
+  "sources": {
+    "development": "040dcb1e1502b00f26f2fab8b7082e57cfac4505b05276441c7a4ee8cfd3a37e",
+    "original": "b7d9d3d259805027df1baad4a21828d5dcb0bb5b25fa1e939cbecb7e58007c2d",
+    "repeats": "8339307d71bd07c9a48ee2d89ae7f47d5f267d9a71e58f0291cd614902e85bc6"
+  },
+  "windows": {
+    "A01": {
+      "acquisition_group": "S1A_044678_055577",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 1,
+          "20": 1,
+          "30": 1
+        },
+        "advisory": 1,
+        "advisory_by_kind": {
+          "buoy": 1
+        },
+        "advisory_by_route": {
+          "open_review": 1
+        },
+        "candidates": 419,
+        "multiple_markers": 0,
+        "no_match": 417,
+        "within_20m": 1
+      },
+      "date": "2022-08-23",
+      "harbour_after": 25,
+      "harbour_before": 25,
+      "predictions_sha256": "ae15dc3c92fc463a70298995cb0b688dd6abd244c10016207710363cc5f07a11",
+      "reasons": {
+        "no_history": 25
+      },
+      "references": [],
+      "routes": {
+        "harbour_review": 25,
+        "likely_clutter": 35,
+        "navigation_aid": 1,
+        "open_review": 1,
+        "withheld": 357
+      },
+      "shortlist_after": 26,
+      "shortlist_before": 26,
+      "sigma0_sha256": "b16deb38279969e770882401dc91e2b970bfa14cd74dcaae2062e7532b0c298f",
+      "site": "argentia",
+      "split": "unassigned",
+      "suppressed": 0
+    },
+    "burin_shelf_summer_coastal": {
+      "acquisition_group": "S1C_008377_010936",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 1,
+          "30": 2
+        },
+        "advisory": 1,
+        "advisory_by_kind": {
+          "buoy": 1
+        },
+        "advisory_by_route": {
+          "withheld": 1
+        },
+        "candidates": 646,
+        "multiple_markers": 0,
+        "no_match": 645,
+        "within_20m": 0
+      },
+      "date": "2026-07-03",
+      "harbour_after": 64,
+      "harbour_before": 67,
+      "predictions_sha256": "63ee4b6924b0f20921e0ff22d8a31f1b5ec658be37762fa039596d08cffce238",
+      "reasons": {
+        "ambiguous_match": 4,
+        "changed_core": 3,
+        "changed_extent": 5,
+        "changed_peak": 1,
+        "ineligible_reference": 21,
+        "no_repeat": 22,
+        "persistent_infrastructure": 3,
+        "protected_harbour": 8
+      },
+      "references": [
+        {
+          "correlation": 0.9188,
+          "date": "2025-02-25",
+          "reverse_correlation": 0.9188,
+          "reverse_shift_xy": [
+            -2,
+            -1
+          ],
+          "shift_xy": [
+            2,
+            1
+          ],
+          "source": "burin_shelf_winter_coastal",
+          "status": "aligned"
+        }
+      ],
+      "routes": {
+        "harbour_review": 67,
+        "likely_clutter": 72,
+        "open_review": 2,
+        "withheld": 505
+      },
+      "shortlist_after": 66,
+      "shortlist_before": 69,
+      "sigma0_sha256": "b404cae607758100efe4ee60f3a2b81ead1d6009f511e7d4cececd42b4f131ad",
+      "site": "burin_shelf",
+      "split": "train",
+      "suppressed": 3
+    },
+    "burin_shelf_winter_coastal": {
+      "acquisition_group": "S1A_058051_072AD8",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 0,
+          "30": 0
+        },
+        "advisory": 0,
+        "advisory_by_kind": {},
+        "advisory_by_route": {},
+        "candidates": 560,
+        "multiple_markers": 0,
+        "no_match": 560,
+        "within_20m": 0
+      },
+      "date": "2025-02-25",
+      "harbour_after": 59,
+      "harbour_before": 59,
+      "predictions_sha256": "3d7f8032c56061da01921b07b3ab71a32f592df2666b0146be5b5507d5014858",
+      "reasons": {
+        "no_history": 59
+      },
+      "references": [],
+      "routes": {
+        "harbour_review": 59,
+        "likely_clutter": 44,
+        "withheld": 457
+      },
+      "shortlist_after": 59,
+      "shortlist_before": 59,
+      "sigma0_sha256": "e8b8900389f92453df0e97ae99e6bf968976cb740c860fa45d55219b02886256",
+      "site": "burin_shelf",
+      "split": "train",
+      "suppressed": 0
+    },
+    "cartwright_shelf_summer_coastal": {
+      "acquisition_group": "S1D_003493_0062D9",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 1,
+          "10": 1,
+          "20": 1,
+          "30": 2
+        },
+        "advisory": 1,
+        "advisory_by_kind": {
+          "fixed_light": 1
+        },
+        "advisory_by_route": {
+          "harbour_review": 1
+        },
+        "candidates": 290,
+        "multiple_markers": 0,
+        "no_match": 289,
+        "within_20m": 0
+      },
+      "date": "2026-07-02",
+      "harbour_after": 13,
+      "harbour_before": 13,
+      "predictions_sha256": "f1dd89a7d275d71571888584da9dc162b1b5bce7e5c71951d64759b00366362c",
+      "reasons": {
+        "protected_harbour": 4,
+        "unregistered": 9
+      },
+      "references": [
+        {
+          "date": "2025-01-01",
+          "source": "cartwright_shelf_winter_coastal",
+          "status": "unregistered"
+        }
+      ],
+      "routes": {
+        "harbour_review": 13,
+        "likely_clutter": 11,
+        "withheld": 266
+      },
+      "shortlist_after": 13,
+      "shortlist_before": 13,
+      "sigma0_sha256": "9e52b979b6867906b7426a0d3a9380b35425e3d6596f00d1786757fde430da43",
+      "site": "cartwright_shelf",
+      "split": "train",
+      "suppressed": 0
+    },
+    "cartwright_shelf_winter_coastal": {
+      "acquisition_group": "S1A_057249_070AD9",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 0,
+          "30": 0
+        },
+        "advisory": 0,
+        "advisory_by_kind": {},
+        "advisory_by_route": {},
+        "candidates": 267,
+        "multiple_markers": 0,
+        "no_match": 267,
+        "within_20m": 0
+      },
+      "date": "2025-01-01",
+      "harbour_after": 29,
+      "harbour_before": 29,
+      "predictions_sha256": "e0131196e35bad287aaa38b6ed0fff960afa51753e91ccdd9b05e9ff95c2af19",
+      "reasons": {
+        "no_history": 29
+      },
+      "references": [],
+      "routes": {
+        "harbour_review": 29,
+        "likely_clutter": 23,
+        "withheld": 215
+      },
+      "shortlist_after": 29,
+      "shortlist_before": 29,
+      "sigma0_sha256": "610a2f1aeb03ecbbabaa701dfcc1330fe34e76ded02e7ad98b616c7b4834757f",
+      "site": "cartwright_shelf",
+      "split": "train",
+      "suppressed": 0
+    },
+    "december_2023": {
+      "acquisition_group": "S1A_051503_063772",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 1,
+          "30": 1
+        },
+        "advisory": 1,
+        "advisory_by_kind": {
+          "buoy": 1
+        },
+        "advisory_by_route": {
+          "open_priority": 1
+        },
+        "candidates": 441,
+        "multiple_markers": 0,
+        "no_match": 440,
+        "within_20m": 0
+      },
+      "date": "2023-12-04",
+      "harbour_after": 27,
+      "harbour_before": 27,
+      "predictions_sha256": "f03213420a683ae21104545ed58f94e1c1b565d8eaae2e01170d3bd614183acb",
+      "reasons": {
+        "ambiguous_match": 4,
+        "changed_core": 1,
+        "changed_extent": 2,
+        "ineligible_reference": 4,
+        "no_repeat": 8,
+        "protected_harbour": 8
+      },
+      "references": [
+        {
+          "correlation": 0.92,
+          "date": "2022-08-23",
+          "reverse_correlation": 0.92,
+          "reverse_shift_xy": [
+            0,
+            0
+          ],
+          "shift_xy": [
+            0,
+            0
+          ],
+          "source": "A01",
+          "status": "aligned"
+        },
+        {
+          "correlation": 0.9313,
+          "date": "2023-08-18",
+          "reverse_correlation": 0.9313,
+          "reverse_shift_xy": [
+            0,
+            0
+          ],
+          "shift_xy": [
+            0,
+            0
+          ],
+          "source": "summer_2023",
+          "status": "aligned"
+        }
+      ],
+      "routes": {
+        "harbour_review": 27,
+        "likely_clutter": 37,
+        "open_priority": 1,
+        "withheld": 376
+      },
+      "shortlist_after": 28,
+      "shortlist_before": 28,
+      "sigma0_sha256": "f42d392ea111b8769de9b9a880ace6c616da6bc7523085e3c9c106983ef39888",
+      "site": "argentia",
+      "split": "unassigned",
+      "suppressed": 0
+    },
+    "southwest_newfoundland_summer_coastal": {
+      "acquisition_group": "S1C_008348_01084D",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 0,
+          "30": 1
+        },
+        "advisory": 0,
+        "advisory_by_kind": {},
+        "advisory_by_route": {},
+        "candidates": 590,
+        "multiple_markers": 0,
+        "no_match": 588,
+        "within_20m": 2
+      },
+      "date": "2026-07-01",
+      "harbour_after": 48,
+      "harbour_before": 51,
+      "predictions_sha256": "a5fdb3bc4486822f8fa61330e4cbd696afa8fd08008f76733cbb801f98c4afb2",
+      "reasons": {
+        "ambiguous_match": 8,
+        "ineligible_reference": 12,
+        "no_repeat": 4,
+        "persistent_infrastructure": 3,
+        "protected_harbour": 24
+      },
+      "references": [
+        {
+          "correlation": 0.8931,
+          "date": "2025-01-06",
+          "reverse_correlation": 0.8926,
+          "reverse_shift_xy": [
+            -13,
+            0
+          ],
+          "shift_xy": [
+            13,
+            0
+          ],
+          "source": "southwest_newfoundland_winter_coastal",
+          "status": "aligned"
+        }
+      ],
+      "routes": {
+        "harbour_review": 51,
+        "likely_clutter": 83,
+        "navigation_aid": 2,
+        "open_priority": 1,
+        "open_review": 1,
+        "withheld": 452
+      },
+      "shortlist_after": 50,
+      "shortlist_before": 53,
+      "sigma0_sha256": "4aa2fe8d68bf61a11a049a5e29f34fd94cb6b4225f87d9e8b364545ba872fb1a",
+      "site": "southwest_newfoundland",
+      "split": "validation",
+      "suppressed": 3
+    },
+    "southwest_newfoundland_winter_coastal": {
+      "acquisition_group": "S1A_057322_070DB7",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 0,
+          "30": 2
+        },
+        "advisory": 0,
+        "advisory_by_kind": {},
+        "advisory_by_route": {},
+        "candidates": 585,
+        "multiple_markers": 0,
+        "no_match": 585,
+        "within_20m": 0
+      },
+      "date": "2025-01-06",
+      "harbour_after": 44,
+      "harbour_before": 44,
+      "predictions_sha256": "b48e4add5850e5396114d0e62dae995d7d4ffc2c8d4ce6fc34746f9c2a7b01c5",
+      "reasons": {
+        "no_history": 44
+      },
+      "references": [],
+      "routes": {
+        "harbour_review": 44,
+        "likely_clutter": 62,
+        "withheld": 479
+      },
+      "shortlist_after": 44,
+      "shortlist_before": 44,
+      "sigma0_sha256": "ea91d43d45dfbc8b9ba055a790cb1dffa7e82abd49b7d1b63cdd9f2801313084",
+      "site": "southwest_newfoundland",
+      "split": "validation",
+      "suppressed": 0
+    },
+    "st_lewis_shelf_summer_coastal": {
+      "acquisition_group": "S1C_008450_010B92",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 0,
+          "30": 0
+        },
+        "advisory": 0,
+        "advisory_by_kind": {},
+        "advisory_by_route": {},
+        "candidates": 459,
+        "multiple_markers": 0,
+        "no_match": 457,
+        "within_20m": 2
+      },
+      "date": "2026-07-08",
+      "harbour_after": 20,
+      "harbour_before": 20,
+      "predictions_sha256": "8f27da961d1646be25e36dbc508ec9c9d3dbb4f35e793f40aea4db4b916c7d21",
+      "reasons": {
+        "changed_core": 4,
+        "ineligible_reference": 6,
+        "no_repeat": 7,
+        "protected_harbour": 3
+      },
+      "references": [
+        {
+          "correlation": 0.8796,
+          "date": "2025-01-13",
+          "reverse_correlation": 0.8797,
+          "reverse_shift_xy": [
+            -1,
+            1
+          ],
+          "shift_xy": [
+            1,
+            -1
+          ],
+          "source": "st_lewis_shelf_winter_coastal",
+          "status": "aligned"
+        }
+      ],
+      "routes": {
+        "harbour_review": 20,
+        "likely_clutter": 26,
+        "navigation_aid": 2,
+        "withheld": 411
+      },
+      "shortlist_after": 20,
+      "shortlist_before": 20,
+      "sigma0_sha256": "243f64e37eabdf7293d9b33c629979a2b4f1a265d7dafa23db0f82f302ca6679",
+      "site": "st_lewis_shelf",
+      "split": "validation",
+      "suppressed": 0
+    },
+    "st_lewis_shelf_winter_coastal": {
+      "acquisition_group": "S1A_057424_0711C3",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 0,
+          "10": 0,
+          "20": 0,
+          "30": 0
+        },
+        "advisory": 0,
+        "advisory_by_kind": {},
+        "advisory_by_route": {},
+        "candidates": 326,
+        "multiple_markers": 0,
+        "no_match": 326,
+        "within_20m": 0
+      },
+      "date": "2025-01-13",
+      "harbour_after": 24,
+      "harbour_before": 24,
+      "predictions_sha256": "4da8972a45e048bd6ea8116b30356d252537705201377b468bcbe696af232b31",
+      "reasons": {
+        "no_history": 24
+      },
+      "references": [],
+      "routes": {
+        "harbour_review": 24,
+        "likely_clutter": 33,
+        "withheld": 269
+      },
+      "shortlist_after": 24,
+      "shortlist_before": 24,
+      "sigma0_sha256": "89454bd9f180c3e31529d117925265c05b629371a8ad3faccc14408fa8d44947",
+      "site": "st_lewis_shelf",
+      "split": "validation",
+      "suppressed": 0
+    },
+    "summer_2023": {
+      "acquisition_group": "S1A_049928_06017B",
+      "aids": {
+        "additional_by_buoy_swing_m": {
+          "0": 2,
+          "10": 2,
+          "20": 3,
+          "30": 3
+        },
+        "advisory": 3,
+        "advisory_by_kind": {
+          "buoy": 1,
+          "fixed_light": 2
+        },
+        "advisory_by_route": {
+          "open_review": 1,
+          "withheld": 2
+        },
+        "candidates": 437,
+        "multiple_markers": 0,
+        "no_match": 434,
+        "within_20m": 0
+      },
+      "date": "2023-08-18",
+      "harbour_after": 23,
+      "harbour_before": 23,
+      "predictions_sha256": "bb4e2dcb615ac340647edd66c575bbbfa7b6a54a29204fc653230d6cd2a25d86",
+      "reasons": {
+        "ambiguous_match": 2,
+        "changed_extent": 3,
+        "ineligible_reference": 1,
+        "no_repeat": 9,
+        "protected_harbour": 8
+      },
+      "references": [
+        {
+          "correlation": 0.9381,
+          "date": "2022-08-23",
+          "reverse_correlation": 0.9381,
+          "reverse_shift_xy": [
+            1,
+            0
+          ],
+          "shift_xy": [
+            -1,
+            0
+          ],
+          "source": "A01",
+          "status": "aligned"
+        }
+      ],
+      "routes": {
+        "harbour_review": 23,
+        "likely_clutter": 50,
+        "open_review": 3,
+        "withheld": 361
+      },
+      "shortlist_after": 26,
+      "shortlist_before": 26,
+      "sigma0_sha256": "0cd7bc65d1293154d050db162da9feb108c260290145cc575db977597b7cf932",
+      "site": "argentia",
+      "split": "unassigned",
+      "suppressed": 0
+    }
+  }
+}

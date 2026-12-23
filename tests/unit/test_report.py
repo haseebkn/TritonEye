@@ -4,7 +4,11 @@ import json
 import re
 from typing import Any
 
-from agents.report.report_agent import build_html_report, prepare_report_data
+from agents.report.report_agent import (
+    build_html_report,
+    prepare_report_data,
+    public_summary,
+)
 
 
 def feature(
@@ -33,6 +37,55 @@ def collection(*features: dict[str, Any]) -> dict[str, Any]:
     return {"type": "FeatureCollection", "features": list(features)}
 
 
+def test_summary_never_inherits_private_metadata() -> None:
+    private = "316000001"
+    detections = collection(
+        feature(private, association_mmsi=private, state="ais_associated"),
+        feature("b", surface=private, state=private),
+    )
+    summary = public_summary(
+        {
+            "spatial_bounds": {"ais_coverage": "partial"},
+            "processing": {"detector": "mock", "input_paths": {"VV": "private.tif"}},
+            "evaluation": {"reason": "private"},
+        },
+        detections,
+        None,
+    )
+    assert summary == {
+        "schema_version": 1,
+        "scope": "provisional research counts",
+        "synthetic": True,
+        "raw_detections": 2,
+        "review_count": 0,
+        "states": {"unassessable": 1, "excluded_unknown_surface": 1},
+        "operational_alerts": 0,
+        "identity_verified": False,
+        "accuracy_verified": False,
+    }
+
+
+def test_overlay_cannot_move_a_detection_or_invent_coverage() -> None:
+    detections = collection(feature("target", target_lon=-52.2, target_lat=48.0))
+    overlay = collection(
+        feature(
+            "target",
+            target_lon=0,
+            target_lat=0,
+            surface="land",
+            state="ais_associated",
+            association_mmsi="316000001",
+        )
+    )
+    data = prepare_report_data(
+        {"spatial_bounds": {"ais_coverage": "unreadable"}}, detections, overlay
+    )
+    assert data["states"] == {"unassessable": 1}
+    props = data["targets"]["features"][0]["properties"]
+    assert props["target_lon"] == -52.2
+    assert "association_mmsi" not in props
+
+
 def test_no_ais_never_becomes_an_alert_or_false_association() -> None:
     detections = collection(
         feature("a", state="uncorrelated_candidate"),
@@ -51,6 +104,9 @@ def test_no_ais_never_becomes_an_alert_or_false_association() -> None:
 
 def test_mock_report_is_prominently_marked_synthetic() -> None:
     rendered = build_html_report({"mode": "mock"}, collection())
+    assert '<script src="https://' not in rendered
+    assert '<link rel="stylesheet" href="https://' not in rendered
+    assert 'id="load-map"' in rendered and "js.integrity" in rendered
     assert "<strong>SYNTHETIC DEMONSTRATION</strong>" in rendered
     assert "Not real surveillance or accuracy evidence" in rendered
     assert (

@@ -25,7 +25,7 @@ def test_production_artifacts_enforce_datatake_locks(
     empty: bool,
 ) -> None:
     product = "00000000-0000-4000-8000-000000000099"
-    name = "S1A_IW_GRDH_1SDV_20260209T214114_20260209T214138_" "063148_07ED3C_FFFF.SAFE"
+    name = "S1A_IW_GRDH_1SDV_20260209T214114_20260209T214138_063148_07ED3C_FFFF.SAFE"
     if identity == "adjacent_test":
         name = name.replace("214114_20260209T214138", "214139_20260209T214204")
     elif identity == "development":
@@ -84,10 +84,15 @@ def test_production_artifacts_enforce_datatake_locks(
     assert artifacts[0]["scene_footprint"]["type"] == "Polygon"
     if not empty:
         assert artifacts[0]["features"][0]["properties"]["confidence"] == 0.15001
+        props = artifacts[0]["features"][0]["properties"]
+        assert props["target_lon"] == pytest.approx(-55.0955)
+        assert props["target_lat"] == pytest.approx(49.2955)
     expected_group = (
         None
         if identity in {"missing", "malformed"}
-        else "S1A_063149_07ED3D" if identity == "development" else "S1A_063148_07ED3C"
+        else "S1A_063149_07ED3D"
+        if identity == "development"
+        else "S1A_063148_07ED3C"
     )
     for artifact in artifacts:
         assert artifact["sar_product_id"] == product
