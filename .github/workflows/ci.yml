@@ -77,6 +77,29 @@ jobs:
         # deselecting them keeps the intent explicit.
         run: pytest tests/ -q -m "not slow"
 
+  frozen:
+    name: Frozen protocols
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the versions bound by the Phase 8B and 8D protocols
+        run: pip install numpy==2.5.4 scipy==1.18.1 pytest==9.1.1
+
+      - name: Verify the seals
+        # Fails on any other version or any changed frozen file, so the matching
+        # test cannot be skipped here unnoticed.
+        run: python -m agents.phase8d
+
+      - name: Test the frozen code
+        run: >-
+          pytest -q tests/unit/test_phase8b.py tests/unit/test_phase8c.py
+          tests/unit/test_phase8d.py tests/unit/test_phase8d_report.py
+
   docker:
     name: Docker image
     runs-on: ubuntu-latest

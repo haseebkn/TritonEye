@@ -8,6 +8,11 @@ from agents.phase8d_pack import grid
 from agents.phase8d_stress import scene
 
 
+@pytest.mark.skipif(
+    d.b.SCORING_VERSIONS
+    != {"numpy": d.b.numpy.__version__, "scipy": d.b.scipy.__version__},
+    reason="needs the frozen NumPy and SciPy; CI's frozen job installs them",
+)
 def test_seal():
     assert (
         d.lock() == "fd484c3964fc2cdd8b603fd64887c4a0b9c870f1bc91c5b5d4aec62587144e04"
