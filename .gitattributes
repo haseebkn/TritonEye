@@ -169,3 +169,6 @@ docs/evidence/phase7*.json text eol=lf
 docs/evidence/phase8b*.json text eol=lf
 docs/evidence/phase8d*.json text eol=lf
 agents/phase8c.py text eol=lf
+# Phase 7 checks these two receipts byte for byte.
+docs/evidence/navigation_motion_20261212.json text eol=lf
+docs/evidence/m184_validation_20261212.json text eol=lf
