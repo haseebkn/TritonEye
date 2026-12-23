@@ -166,3 +166,6 @@ docs/evidence/targeted_recorder_deployment_v010.json text eol=lf
 docs/evidence/phase5*.json text eol=lf
 docs/evidence/phase6*.json text eol=lf
 docs/evidence/phase7*.json text eol=lf
+docs/evidence/phase8b*.json text eol=lf
+docs/evidence/phase8d*.json text eol=lf
+agents/phase8c.py text eol=lf
