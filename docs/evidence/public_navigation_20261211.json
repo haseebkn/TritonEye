@@ -1,0 +1,258 @@
+{
+  "area_sha256": "9b7824ea2b84bf5e5182cc93cb47da82ca475fb27448e01813a318c2b54f7178",
+  "fix_time_allowance_seconds": 60,
+  "identity_verified": false,
+  "labels_admitted": 0,
+  "max_bracket_seconds": 720,
+  "max_speed_m_s": 15.0,
+  "private_evidence_sha256": "97e92733a3c75a9c20c4903766ad805989d5ceb5fa5cdab49d26de7250eab54c",
+  "satellite_source": "Copernicus Data Space Ecosystem Sentinel-1 IW GRDH",
+  "schema": "tritoneye.public_navigation.v1",
+  "search_margin_m": 15000,
+  "source_type": "ship_navigation",
+  "status": "metadata_only",
+  "totals": {
+    "aliases_removed": 792,
+    "candidate_datatakes": 9,
+    "candidate_datatakes_by_polarization": {
+      "HH/HV": 8,
+      "VV/VH": 1,
+      "single": 0
+    },
+    "candidate_slices": 9,
+    "catalogue_records": 1584,
+    "datatakes": 104,
+    "fixes": 14078,
+    "fixes_in_region": 5799,
+    "interior": 9,
+    "possible_edge": 0,
+    "slices": 792,
+    "uncertain_edge": 0
+  },
+  "training_approved": false,
+  "valid_pixels_verified": false,
+  "voyages": {
+    "M212": {
+      "aliases_removed": 427,
+      "attribution": "Mertens, Christian (2025). Master tracks in different resolutions of METEOR cruise M212, Ponta Delgada - St. John's, 2025-07-30 - 2025-09-02 [dataset]. Institute of Environmental Physics, University of Bremen, PANGAEA, https://doi.org/10.1594/PANGAEA.987138",
+      "by_polarization": {
+        "HH/HV": {
+          "candidate_datatakes": 2,
+          "candidate_slices": 2,
+          "datatakes": 42,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 19,
+            "outside_footprint": 103,
+            "outside_region": 217,
+            "speed": 0
+          },
+          "interior": 2,
+          "possible_edge": 0,
+          "slices": 341,
+          "uncertain_edge": 0
+        },
+        "VV/VH": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 11,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 15,
+            "outside_region": 71,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 86,
+          "uncertain_edge": 0
+        },
+        "single": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 0,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 0,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 0,
+          "uncertain_edge": 0
+        }
+      },
+      "candidate_datatakes": 2,
+      "candidate_slices": 2,
+      "catalogue_records": 854,
+      "datatakes": 53,
+      "doi": "10.1594/PANGAEA.987138",
+      "excluded": {
+        "gap": 0,
+        "no_bracket": 19,
+        "outside_footprint": 118,
+        "outside_region": 288,
+        "speed": 0
+      },
+      "fixes": 4895,
+      "fixes_in_region": 1055,
+      "interior": 2,
+      "license": "CC-BY-4.0",
+      "max_gap_seconds": 600,
+      "possible_edge": 0,
+      "slices": 427,
+      "uncertain_edge": 0
+    },
+    "M213": {
+      "aliases_removed": 54,
+      "attribution": "Zabel, Matthias (2026). Master tracks in different resolutions of METEOR cruise M213, St. John's - Las Palmas, 2025-09-06 - 2025-10-07 [dataset]. MARUM - Center for Marine Environmental Sciences, University Bremen, PANGAEA, https://doi.org/10.1594/PANGAEA.993376",
+      "by_polarization": {
+        "HH/HV": {
+          "candidate_datatakes": 1,
+          "candidate_slices": 1,
+          "datatakes": 5,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 11,
+            "outside_footprint": 13,
+            "outside_region": 13,
+            "speed": 0
+          },
+          "interior": 1,
+          "possible_edge": 0,
+          "slices": 38,
+          "uncertain_edge": 0
+        },
+        "VV/VH": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 2,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 8,
+            "outside_region": 8,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 16,
+          "uncertain_edge": 0
+        },
+        "single": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 0,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 0,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 0,
+          "uncertain_edge": 0
+        }
+      },
+      "candidate_datatakes": 1,
+      "candidate_slices": 1,
+      "catalogue_records": 108,
+      "datatakes": 7,
+      "doi": "10.1594/PANGAEA.993376",
+      "excluded": {
+        "gap": 0,
+        "no_bracket": 11,
+        "outside_footprint": 21,
+        "outside_region": 21,
+        "speed": 0
+      },
+      "fixes": 4466,
+      "fixes_in_region": 212,
+      "interior": 1,
+      "license": "CC-BY-4.0",
+      "max_gap_seconds": 3540,
+      "possible_edge": 0,
+      "slices": 54,
+      "uncertain_edge": 0
+    },
+    "MSM123": {
+      "aliases_removed": 311,
+      "attribution": "Marandino, Christa A (2024). Master tracks in different resolutions of MARIA S. MERIAN cruise MSM123, Halifax - St. John's, 2023-11-24 - 2023-12-27 [dataset]. GEOMAR - Helmholtz Centre for Ocean Research Kiel, PANGAEA, https://doi.org/10.1594/PANGAEA.967497",
+      "by_polarization": {
+        "HH/HV": {
+          "candidate_datatakes": 5,
+          "candidate_slices": 5,
+          "datatakes": 30,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 186,
+            "outside_region": 11,
+            "speed": 0
+          },
+          "interior": 5,
+          "possible_edge": 0,
+          "slices": 202,
+          "uncertain_edge": 0
+        },
+        "VV/VH": {
+          "candidate_datatakes": 1,
+          "candidate_slices": 1,
+          "datatakes": 14,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 8,
+            "outside_footprint": 100,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 1,
+          "possible_edge": 0,
+          "slices": 109,
+          "uncertain_edge": 0
+        },
+        "single": {
+          "candidate_datatakes": 0,
+          "candidate_slices": 0,
+          "datatakes": 0,
+          "excluded": {
+            "gap": 0,
+            "no_bracket": 0,
+            "outside_footprint": 0,
+            "outside_region": 0,
+            "speed": 0
+          },
+          "interior": 0,
+          "possible_edge": 0,
+          "slices": 0,
+          "uncertain_edge": 0
+        }
+      },
+      "candidate_datatakes": 6,
+      "candidate_slices": 6,
+      "catalogue_records": 622,
+      "datatakes": 44,
+      "doi": "10.1594/PANGAEA.967497",
+      "excluded": {
+        "gap": 0,
+        "no_bracket": 8,
+        "outside_footprint": 286,
+        "outside_region": 11,
+        "speed": 0
+      },
+      "fixes": 4717,
+      "fixes_in_region": 4532,
+      "interior": 6,
+      "license": "CC-BY-4.0",
+      "max_gap_seconds": 15960,
+      "possible_edge": 0,
+      "slices": 311,
+      "uncertain_edge": 0
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "development_run": "0147f1f621d9c87e7e5beec196353cf58f0bf6963edd976730aef69e91456de4",
+  "evaluated_pixels": 1634432,
+  "independently_reviewed_windows": 0,
+  "kept_candidates": 91,
+  "match_radius_native_pixels": 10,
+  "operational_alerts": 0,
+  "original_admission_sha256": "8589e80a71a42ec4450cd8dbd4787a0fb7ccee45d3a5e409ad0623bf96532865",
+  "original_ignored_annotations_and_contexts": 21,
+  "paired": null,
+  "promotion_eligible": false,
+  "raw_candidates": 1581,
+  "review_sha256": null,
+  "schema": "tritoneye.hh_hv_metrics.v1",
+  "scope": "HH/HV candidate detection on development validation support",
+  "shoreline_run": "e45d3524c40759ada79c0edf43976b120cdd543735a27a1e40f3ccfbd3b77617",
+  "status": "independent_review_required",
+  "strata": null,
+  "support_xyxy_half_open": [
+    30,
+    30,
+    482,
+    482
+  ],
+  "validation_acquisitions": 4,
+  "validation_windows": 8
+}

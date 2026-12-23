@@ -1,0 +1,19 @@
+{
+  "labels_admitted": 0,
+  "offset_policy": {
+    "chebyshev_min": 60,
+    "per_axis_max": 150,
+    "source": "secrets.randbelow, drawn before any V6 amplitude was decoded",
+    "units": "native pixels"
+  },
+  "offsets_sha256": "79550152bfba4a8af1b6b2b509e1440cd40134383f3a393cff5d7f6c1462a2ca",
+  "plan_sha256": "b439d6c068dd856dc17a6aaa23fa47028050dd268299b85d47c5446e407e4138",
+  "prior_input_hashes": 253,
+  "prior_inputs_sha256": "16039a5750cf78d20c5ed401f31a740abcd578009358bd8d947bc79b8943a119",
+  "ranking_sha256": {
+    "agents/phase75.py": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+    "agents/phase76.py": "4e9d0726462c19cdcf6b5c886ba83355202807ecd2dc86b84b0bf63b19fbeb33"
+  },
+  "schema": "tritoneye.phase76.v6_pack.v2",
+  "shared_vessel_and_voyage": true
+}

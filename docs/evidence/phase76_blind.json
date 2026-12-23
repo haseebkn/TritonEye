@@ -1,0 +1,9 @@
+{
+  "labels_admitted": 0,
+  "manifest": "74bd10f29cd19cb3c31bca40d4b27acd629585063b265d32685ad39670e203a7",
+  "pack_plan_sha256": "69bff3d9277322b03e98a97dbc82669155ddc52ae42c36b4f9c1b01338c5fd67",
+  "plan_sha256": "b439d6c068dd856dc17a6aaa23fa47028050dd268299b85d47c5446e407e4138",
+  "private_sha256": "a222789fc699947e3f528cbb567b0fb31175b10b8a548490f46787e8f8287423",
+  "shared_vessel_and_voyage": true,
+  "windows": 2
+}

@@ -1,0 +1,74 @@
+{
+  "alpha": "1/20",
+  "automatic_promotion": false,
+  "base_commit": "1cf756652f7596067b31ec867472033772910b7b",
+  "counts": {
+    "challenge": 60,
+    "labels_admitted": 0,
+    "offshore_backgrounds": 80,
+    "passes": 20,
+    "track": 20,
+    "verified_empty": 0,
+    "vessels": 7,
+    "voyages": 13,
+    "windows": 160
+  },
+  "inventory": "0ae4fb8762cf26918cabfaf0ffcbdc88925cabcab0b7c90720678ae76d14a64c",
+  "manifests": {
+    "V7-01": "8c640ab21b4cda7d2afa20a808f6d6462cc05e9c1e036fda3ba2a1835854032e",
+    "V7-02": "156a71c48d85b97167b2fb6e0f6937a66693e6d67550eb3b81cd8c2e7b8616c5",
+    "V7-03": "1666ac0e98bbf59ee4ec09b766b90a910fffc6a41f38cbb22ec64cba6d3489af",
+    "V7-04": "fbad4490a21cbd506995e52f7f825d89b818e4b87d6dd55876fdf793fb4269c5"
+  },
+  "match_pixels": 10,
+  "min_discordant": 10,
+  "min_nonzero_vessels": 5,
+  "numeric_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "pack_audit_digest": "7188d031fc09eb0e80837a04dba4e424cbb70801d2a163297115db2022d13a56",
+  "phase8a_receipt_digest": "bfc66c5c972170cdccce82854166d0b0d6b77a87bab5ab839d22ad8cb1000350",
+  "primary_classes": [
+    "Probable vessel",
+    "Possible vessel"
+  ],
+  "private_index": "45c0c9fb09353cd782c5940b4ff02afc0f240f0015897d39a897b36f80697f18",
+  "ranking": {
+    "hh_hv_candidates": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+    "phase75": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+    "phase76": "4e9d0726462c19cdcf6b5c886ba83355202807ecd2dc86b84b0bf63b19fbeb33"
+  },
+  "results_seen": false,
+  "review_count": 4,
+  "roster": "6f075c782e0e8319f0352ba902812af437e1d0fcd55e85c6fbd3c02ab644be57",
+  "schema": "tritoneye.phase8b.preregistration.v1",
+  "source_sha256_lf": {
+    "agents/artifacts.py": "fc5e5d91bc15c09497c0281941b09cd9ee690f17cd912785b8962c3d10360314",
+    "agents/azimuth_motion.py": "dc6a9fcf1959b720ddf7552dd0cf04fd73530361a56b0fe48f78808b6fad1205",
+    "agents/coastal_policy.py": "ca66d89e26fc37a925ad09b03bb2f8dff30a276834837a41d5de65f5bb6ea1bf",
+    "agents/hh_hv_blind_pack.py": "b42b5e8731a5fdba0c56864f0ca396468d4f2f2197773333361d368065e3b5a0",
+    "agents/hh_hv_blind_return.py": "257a27e93702ffea23278e9207d42625be89fc7fab8433a916c6dc7465151b47",
+    "agents/hh_hv_metrics.py": "4a12dff57736abf546f15fa15c1484fdf02ce22a663f9b4168ef917c275d2a2d",
+    "agents/hh_hv_native.py": "d36f1148936560b32d19200042f9bc84e6a47ddcd4a0de22dd262a9f54cec2e0",
+    "agents/hh_hv_shoreline.py": "5141cb16c920f6f68de557913f7fb1cb1635f0f3eaebc1dc17414e4f99ec9006",
+    "agents/infrastructure.py": "0ddb811081687df3939287580b5a34f2fa55d58cddbf1439954bfdae57687a6f",
+    "agents/m184_validation.py": "1ddaa570c67d5a578da1a715b5dc17d42db2ebd38bb5475ab293d23b29dd541a",
+    "agents/navigation_timing.py": "da349bf36a79ade3d76a0abf8be7ca0bf1a56b1e05536ca833b11e9e286546d5",
+    "agents/navigation_water.py": "d2f0ab92766a78d905445781faac3e25c4dd0313985d9d2cceb7d2ad5e20b398",
+    "agents/phase76_collect.py": "fb4314f3686ed5226b90f6d6ba431f2545b7384165c92f06910d08893f87edf3",
+    "agents/phase8a.py": "793ff6e9c421b64129099f24a13c65e927e71d93c2663df655168995bed3c741",
+    "agents/phase8a_sources.py": "32fda5f2e18382bc4602e2884b6cd6a0534701bb1f26bdd26bdff2e9c4e548af",
+    "agents/phase8b.py": "460cab415f66b3f43d3fd9460ad9f4adc9dfe386eafb462ee67acc2561b44e67",
+    "agents/phase8b_score.py": "12a29d01a1c18729f91a3d9704f584d773ff5839b5dccd4e4e483a2cc16e6ce8",
+    "agents/public_cache.py": "7b00b331d833b64837dd0bdc7e4b02984544dd6b357565eec54e410fbec23995",
+    "agents/public_navigation.py": "edf0df146a4936148f27cd7d34c562e8a719330e5145c7a9a8f003e919a76dd1",
+    "agents/track_geometry.py": "3257834d80a40f7f6bf05f09cbb8eced8d05be5da5ffb0e81239bbd983e85efd",
+    "docs/PHASE8B.md": "6384f8215b91b1197d9238d922f33d4ba17f220d8f2bf0fa323b799a76724e0d"
+  },
+  "support_inclusive": [
+    30,
+    481
+  ],
+  "track_metres": 100
+}

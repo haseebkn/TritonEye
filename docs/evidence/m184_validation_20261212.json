@@ -1,0 +1,76 @@
+{
+  "comparison": {
+    "all_peaks": 8,
+    "decision": "unique_peak_in_gate",
+    "excluded_inside_primary": 0,
+    "nearest_open_water_m": 52.6,
+    "open_water_peaks": 8,
+    "open_water_peaks_by_radius_m": {
+      "100": 1,
+      "150": 1,
+      "250": 1,
+      "50": 0
+    },
+    "primary_radius_m": 100,
+    "unique_peak_offset": {
+      "change_m": 0.0,
+      "compensated_m": 52.6,
+      "sensitivity_m": {
+        "10": 52.4,
+        "2": 52.7,
+        "5": 52.6
+      },
+      "uncorrected_m": 52.6
+    }
+  },
+  "detector_config_sha256": "59360b88d1f07056d54e82e3fd6dbc33f6923f31eb6aa9797a1d36b161b5245d",
+  "exhaustive_vessel_inventory": false,
+  "independent_track_observations": 1,
+  "intake": "ffbe5deec8f8da1cc6e55115ff6c932da0c2b3ba4bfc43decf793a18a1796ac4",
+  "labels_admitted": 0,
+  "operational_alerts": 0,
+  "precision": null,
+  "prediction": {
+    "incidence_deg": 41.035,
+    "models": [
+      {
+        "receding_m_s": -0.0034,
+        "shift_m": 0.4,
+        "shift_ms": 0.0601,
+        "shift_rows": 0.04003,
+        "speed_m_s": 0.0779,
+        "straight_path_check_m": 0.36,
+        "velocity_half_window_s": 2
+      },
+      {
+        "receding_m_s": 0.0007,
+        "shift_m": -0.08,
+        "shift_ms": -0.0125,
+        "shift_rows": -0.00831,
+        "speed_m_s": 0.0222,
+        "straight_path_check_m": -0.07,
+        "velocity_half_window_s": 5
+      },
+      {
+        "receding_m_s": 0.0085,
+        "shift_m": -1.0,
+        "shift_ms": -0.1494,
+        "shift_rows": -0.09957,
+        "speed_m_s": 0.0405,
+        "straight_path_check_m": -0.89,
+        "velocity_half_window_s": 10
+      }
+    ],
+    "orbit_speed_m_s": 7589.27,
+    "primary_half_window_s": 5,
+    "range_difference_m": -1.74,
+    "slant_range_m": 900294.2,
+    "stationary_clock_offset_ms": 0.0683
+  },
+  "private_evidence_sha256": "fdd3efa3bfc2c41799442d7058e2795539269dfd4224188b2ddde41ed04a483c",
+  "protocol_sha256": "434197bad8ffbadb0701ad5835b485ece38e2738d124c7e8d84807b0baaef949",
+  "radar_identity_confirmed": false,
+  "recall": null,
+  "schema": "tritoneye.m184_localization.v1",
+  "study": "one_track_selected_window"
+}

@@ -1,0 +1,36 @@
+{
+  "index": "c3f8b308d459a04398efc47277fe91994ea85fe1293e88a483574ddcd4c910dc",
+  "labels_admitted": 0,
+  "old": "b4e15ce284dfc8366aec89f1f8fef1b30af183b9f35b5e2505f978157c8c5552",
+  "passes": {
+    "argentia": {
+      "seconds": 27,
+      "voyage": "M184",
+      "windows": {
+        "outside_15km": 29
+      }
+    },
+    "december_2023": {
+      "seconds": 27,
+      "voyage": "MSM123",
+      "windows": {
+        "outside_15km": 29
+      }
+    },
+    "ocean": {
+      "seconds": 27,
+      "voyage": "M184",
+      "windows": {
+        "outside_15km": 33
+      }
+    },
+    "summer_2023": {
+      "seconds": 27,
+      "voyage": "MSM120",
+      "windows": {
+        "outside_15km": 29
+      }
+    }
+  },
+  "verified_empty": null
+}

@@ -272,7 +272,7 @@ def test_historical_neighbour_release_refuses_changed_overlap_implementation() -
     for reference in (
         list(manifest["inputs"].values()) + manifest["implementation_dependencies"]
     ):
-        if reference["path"] == "agents/overlap_audit.py":
+        if reference["path"] in {"agents/acquisition.py", "agents/overlap_audit.py"}:
             with pytest.raises(ValueError, match="Source artifact hash/path mismatch"):
                 checked(reference)
         else:

@@ -1,0 +1,72 @@
+{
+  "accuracy_truth_admitted": false,
+  "ais_files": 0,
+  "baseline_candidates": 0,
+  "collection": "d7845b99b355cf579c971690e51ce945a6836c7dd67f2d338363e045665db495",
+  "geographic_blocks": 1,
+  "manifest_sha256": "9a59f8f967c5b6d3ae9010f9ba875c460e75f392a777285ea6c43d5fe8171107",
+  "metrics": null,
+  "observations_sha256": "b975bf62ed37931392fce1dee11d1bd4b54fac4a707ef9e6e0a7ee9b0716c5bf",
+  "operational_release": false,
+  "optical_items": 0,
+  "predictions_sha256": "89bf30b97dcaf87934c0a076dae49d2f5b91ba9447c50b95076d32b4a299d6aa",
+  "protocol_sha256": "45aa266ae6e19b962560eb9dee5507344e9f240d789c38fd23d25ca347805e69",
+  "provisional": {
+    "accuracy_truth_admitted": false,
+    "agreement_only": {
+      "empty_status_unknown": 3,
+      "full": 3,
+      "paired_centres": 0,
+      "provisional_centres": 0
+    },
+    "classes": {
+      "Coastal clutter": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Fixed infrastructure": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Ice or natural radar return": {
+        "all": 4,
+        "in_support": 3
+      },
+      "Possible vessel": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Probable vessel": {
+        "all": 0,
+        "in_support": 0
+      },
+      "Speckle or imaging artifact": {
+        "all": 13,
+        "in_support": 8
+      },
+      "Uncertain": {
+        "all": 2,
+        "in_support": 2
+      }
+    },
+    "independent_review": false,
+    "objects": 19,
+    "objects_in_support": 13,
+    "review_sha256": "885cd7d3cc5229ad585c78023f5992475ca97b50a1e2aa9dc9402bf4aaf1bec1"
+  },
+  "public_tracks": {
+    "amundsen": {
+      "no_overlapping_excerpt": 1,
+      "outside_15km": 2
+    },
+    "merian": {
+      "outside_15km": 3
+    }
+  },
+  "regional_accuracy_accepted": false,
+  "schema": "tritoneye.phase6.v1",
+  "status": "withheld_no_exhaustive_reference",
+  "test_windows_opened": 0,
+  "training_approved": false,
+  "windows": 3
+}

@@ -21,6 +21,7 @@ from agents.scene_watch import (  # noqa: E402
     REQUIRED_POLARIZATION,
     ais_observations_near,
     assess,
+    read_ais_window,
     summarize,
 )
 
@@ -94,7 +95,90 @@ def test_vv_vh_without_ais_is_not_scorable(tmp_path: Path) -> None:
     rows = assess([product(VV, "2026-09-03T21:30:23Z")], archive, str(tmp_path))
     assert rows[0]["scorable"] is False
     assert rows[0]["ais_observations"] == 0
+    assert rows[0]["ais_archive_status"] == "empty"
+    assert rows[0]["collection_status"] == "no_reports"
     assert "no recorded AIS" in rows[0]["reason"]
+
+
+def test_detection_and_collection_are_independent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from unittest.mock import Mock
+
+    import agents.scene_watch as sw
+
+    start = "2026-09-15T09:32:43Z"
+    archive = write_archive(tmp_path, "2026-09-15", [obs(start)])
+    read = Mock(wraps=sw._read_day)
+    monkeypatch.setattr(sw, "_read_day", read)
+    monkeypatch.setattr(sw, "water_eligible", lambda positions, _: len(positions))
+    products = [
+        {**product(name, start), "GeoFootprint": covering(-52, 47)} for name in (HH, VV)
+    ]
+    hh, vv = assess(products, archive, str(tmp_path))
+    read.assert_called_once_with(archive, "2026-09-15")
+    for row in (hh, vv):
+        assert row["ais_observations"] == row["ais_in_swath"] == 1
+        assert row["ais_in_water"] == 1
+        assert row["ais_archive_status"] == "readable"
+        assert row["collection_status"] == "open_water_overlap"
+        assert row["shoreline_status"] == "assessed"
+    assert hh["detector_supported"] is hh["eligible"] is hh["scorable"] is False
+    assert vv["detector_supported"] is vv["eligible"] is vv["scorable"] is True
+    assert "SCORABLE" not in hh["reason"]
+    # A subsequent assessment must see changed files.
+    write_archive(tmp_path, "2026-09-15", [])
+    assert assess(products, archive, str(tmp_path))[0]["ais_archive_status"] == "empty"
+    assert read.call_count == 2
+
+
+@pytest.mark.parametrize("case", ["missing", "malformed", "denied", "corrupt"])
+def test_unknown_archive_is_not_empty(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str
+) -> None:
+    import agents.scene_watch as sw
+
+    path = tmp_path / "ais_stream_2026-09-15.csv"
+    if case == "malformed":
+        path.write_text("bad,header\n", encoding="utf-8")
+    elif case == "corrupt":
+        path.write_bytes(b"mmsi,lon,lat,timestamp\n\xff")
+    elif case == "denied":
+        path.touch()
+
+        def denied(*args: Any, **kwargs: Any) -> None:
+            raise PermissionError("denied")
+
+        monkeypatch.setattr(sw, "open", denied, raising=False)
+    p = product(VV, "2026-09-15T09:32:43Z")
+    p["GeoFootprint"] = covering(-52, 47)
+    row = assess([p], str(tmp_path), str(tmp_path))[0]
+    status = "missing" if case == "missing" else "unreadable"
+    assert row["ais_archive_status"] == status
+    assert row["collection_status"] == "archive_" + status
+    assert row["ais_observations"] is row["ais_in_swath"] is None
+    assert row["shoreline_status"] == "not_assessed"
+    assert row["eligible"] is False
+
+
+@pytest.mark.parametrize("cross_midnight", [True, False])
+def test_partial_archive_records_support_but_cannot_schedule(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cross_midnight: bool
+) -> None:
+    import agents.scene_watch as sw
+
+    start = "2026-09-15T23:58:00Z" if cross_midnight else "2026-09-15T09:32:43Z"
+    archive = write_archive(tmp_path, "2026-09-15", [obs(start)])
+    if not cross_midnight:
+        (Path(archive) / "ais_stream_2026-09-15_v2.csv").write_bytes(b"\xff")
+    monkeypatch.setattr(sw, "water_eligible", lambda positions, _: len(positions))
+    p = product(VV, start)
+    p["GeoFootprint"] = covering(-52, 47)
+    row = assess([p], archive, str(tmp_path))[0]
+    assert row["ais_archive_status"] == "partial"
+    assert row["collection_status"] == "archive_partial"
+    assert row["ais_in_water"] == 1
+    assert row["eligible"] is False
 
 
 def test_ais_outside_the_window_does_not_count(tmp_path: Path) -> None:
@@ -124,6 +208,34 @@ def test_window_straddling_midnight_reads_both_days(tmp_path: Path) -> None:
     archive = write_archive(tmp_path, "2026-09-04", [obs("2026-09-04 00:01:00")])
     found = ais_observations_near(archive, "2026-09-03T23:59:00Z")
     assert len(found) == 2
+
+
+def test_archive_window_distinguishes_missing_unreadable_empty_and_partial(
+    tmp_path: Path,
+) -> None:
+    start = "2026-09-15T23:58:00Z"
+    archive = str(tmp_path / "ais_stream")
+    assert read_ais_window(archive, None).status == "not_assessed"
+    assert read_ais_window(archive, start).status == "missing"
+    write_archive(tmp_path, "2026-09-15", [])
+    assert read_ais_window(archive, start).status == "partial"
+    write_archive(tmp_path, "2026-09-16", [])
+    assert read_ais_window(archive, start).status == "empty"
+    early = obs("2026-09-15T23:53:00Z")
+    late = obs("2026-09-16T00:03:00Z")
+    write_archive(tmp_path, "2026-09-15", [early])
+    write_archive(tmp_path, "2026-09-16", [late])
+    window = read_ais_window(archive, start)
+    assert window.status == "readable"
+    assert window.rows == [early, late]
+    # A malformed CSV must not leave its partially parsed rows in the window.
+    with (Path(archive) / "ais_stream_2026-09-15.csv").open("a") as f:
+        f.write('"incomplete\n')
+    partial = read_ais_window(archive, start)
+    assert partial.status == "partial"
+    assert partial.rows == [late]
+    (Path(archive) / "ais_stream_2026-09-16.csv").write_bytes(b"\xff")
+    assert read_ais_window(archive, start).status == "unreadable"
 
 
 def test_ais_present_but_all_on_land_is_not_scorable(
@@ -168,14 +280,21 @@ def test_ais_in_open_water_is_scorable(tmp_path: Path, monkeypatch: Any) -> None
 
 
 def test_missing_coastline_does_not_claim_coverage(tmp_path: Path) -> None:
-    """
-    Without the coastline download, eligibility is unknowable. It must read as
-    zero rather than defaulting to "eligible" and overstating what is scorable.
-    """
+    """A missing coastline and a verified zero must be distinguishable."""
     from agents.scene_watch import water_eligible
 
-    assert water_eligible([(-52.0, 47.0)], str(tmp_path / "absent")) == 0
+    assert water_eligible([(-52.0, 47.0)], str(tmp_path / "absent")) is None
     assert water_eligible([], str(tmp_path)) == 0
+    start = "2026-09-15T09:32:43Z"
+    archive = write_archive(tmp_path, "2026-09-15", [obs(start)])
+    p = product(VV, start)
+    p["GeoFootprint"] = covering(-52, 47)
+    row = assess([p], archive, str(tmp_path / "absent"))[0]
+    assert row["ais_in_water"] is None
+    assert row["ais_in_swath"] == 1
+    assert row["shoreline_status"] == "unavailable"
+    assert row["collection_status"] == "shoreline_unavailable"
+    assert row["eligible"] is False
 
 
 def test_summarize_counts_each_category() -> None:
@@ -325,6 +444,34 @@ def test_catalogue_preserves_same_prefix_products_and_reads_next_page(
     products = sw.search_acquisitions("unused", token="test")
     assert {row["Id"] for row in products} == {first["Id"], second["Id"]}
     assert calls == [sw.CATALOGUE, next_link]
+
+
+def test_public_metadata_never_needs_credentials(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from types import SimpleNamespace
+
+    import requests
+
+    import agents.scene_watch as sw
+
+    monkeypatch.delenv("COPERNICUS_USER", raising=False)
+    monkeypatch.delenv("COPERNICUS_PASS", raising=False)
+    pages = [
+        {"value": [], "@odata.nextLink": sw.CATALOGUE + "?$skip=200"},
+        {"value": [product(HH, "2026-09-15T09:32:43Z")]},
+    ]
+
+    def public_get(url: str, **kwargs: Any) -> SimpleNamespace:
+        assert "Authorization" not in kwargs.get("headers", {})
+        page = pages.pop(0)
+        return SimpleNamespace(status_code=200, json=lambda: page)
+
+    monkeypatch.setattr(sw, "_footprint_wkt", lambda _: "POLYGON EMPTY")
+    monkeypatch.setattr(requests, "get", public_get)
+    monkeypatch.setattr(requests, "post", lambda *a, **kw: pytest.fail("auth call"))
+    assert sw.search_acquisitions("unused")[0]["Name"] == HH
+    assert not pages
 
 
 def test_catalogue_counts_original_and_cog_slice_once_across_pages(

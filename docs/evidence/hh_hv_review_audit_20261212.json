@@ -1,0 +1,72 @@
+{
+  "accuracy_truth_admitted": false,
+  "class_changes": 15,
+  "collection_seal_sha256": "52db14c54ac0fcf3f83187e2dd17d6dfc547ee30b83a9d2c2caac0ccdefe5d57",
+  "development_run": "0147f1f621d9c87e7e5beec196353cf58f0bf6963edd976730aef69e91456de4",
+  "flagged_in_support": 20,
+  "flagged_outside_support": 1,
+  "paired_by_review_class": {
+    "filtered": {
+      "Ice or natural radar return": 1,
+      "Possible vessel": 3,
+      "Speckle or imaging artifact": 73,
+      "Uncertain": 3,
+      "unpaired": 11
+    },
+    "filtered_3px": {
+      "Ice or natural radar return": 1,
+      "Possible vessel": 3,
+      "Speckle or imaging artifact": 73,
+      "Uncertain": 3
+    },
+    "raw": {
+      "Coastal clutter": 182,
+      "Fixed infrastructure": 5,
+      "Ice or natural radar return": 1,
+      "Possible vessel": 3,
+      "Probable vessel": 2,
+      "Speckle or imaging artifact": 78,
+      "Uncertain": 5,
+      "unpaired": 1305
+    },
+    "raw_3px": {
+      "Coastal clutter": 24,
+      "Fixed infrastructure": 2,
+      "Ice or natural radar return": 1,
+      "Possible vessel": 3,
+      "Probable vessel": 2,
+      "Speckle or imaging artifact": 74,
+      "Uncertain": 5
+    }
+  },
+  "precision": null,
+  "promotion_eligible": false,
+  "radius_px": 10,
+  "recall": null,
+  "retained_artifact_rules": {
+    "R5d": 73
+  },
+  "review_in_support": {
+    "Coastal clutter": 339,
+    "Fixed infrastructure": 6,
+    "Ice or natural radar return": 4,
+    "Possible vessel": 5,
+    "Probable vessel": 2,
+    "Speckle or imaging artifact": 180,
+    "Uncertain": 9
+  },
+  "review_objects": 640,
+  "schema": "tritoneye.hh_hv_provisional_comparison.v1",
+  "shoreline_run": "e45d3524c40759ada79c0edf43976b120cdd543735a27a1e40f3ccfbd3b77617",
+  "source_sha256": {
+    "claude_analysis.py": "a6d2a72c0780dea9b904f0a2ea5a9773724d3bd6f6872864ff8a54c6d3bf2e52",
+    "claude_annotations.json": "d6a4f168bb1e7b12a0a92e751be0e071d139b1f7a563202760e3566a02cdb4bf",
+    "claude_candidates.csv": "ae03c4d2f16c32eefde527dcf0e65106463b2a62833538013e2c0e9ec45d5a9d",
+    "claude_review_images.zip": "a8ce1f2df046f03aacaecde1a4e14c6fc9569bb5c74fd34dfe55e1232ea565da",
+    "claude_uncertain_cases.csv": "e9398bc36d801b007d69eac2075a08454b25121a850c77cd5961bf9a40b0ecc5",
+    "claude_validation_report.md": "de7023b23bc353c3638dbf67a0719880358dfc69b38676adcd4c0bd9da7e7524"
+  },
+  "status": "provisional_spatial_agreement_only",
+  "unverified_buoy_proximities": 3,
+  "windows": 8
+}

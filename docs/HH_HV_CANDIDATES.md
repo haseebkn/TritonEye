@@ -14,6 +14,8 @@ Before any new scoring, [eight additional development acquisitions were
 reserved](HH_HV_DEVELOPMENT.md) across four new geographic groups and winter/summer
 epochs; see that document for their current inspection status.
 The original eight exposed areas remain workflow checks.
+The [December native-window replay](POLARIZATION.md) covers the separate
+16-window transfer collection. Keep the candidate populations distinct.
 
 ## Frozen algorithm
 

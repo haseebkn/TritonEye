@@ -1,0 +1,131 @@
+{
+  "bands": [
+    "HH",
+    "HV"
+  ],
+  "by_regime": {
+    "coastal": {
+      "acquisitions": 8,
+      "bright_pixels": 19842,
+      "candidate_count": 2711,
+      "context": {
+        "available": 2588,
+        "component_clipped_by_classifier_chip": 2,
+        "component_exceeds_classifier_chip": 1,
+        "roi_boundary": 120
+      },
+      "evaluated_pixels": 1634432,
+      "roi_pixels": 2097152,
+      "single_pixel_components": 857,
+      "trigger_at_peak": {
+        "HH": 478,
+        "HH+HV": 222,
+        "HV": 2011
+      },
+      "valid_pixels": 2097152,
+      "windows": 8,
+      "windows_with_candidates": 8
+    },
+    "offshore": {
+      "acquisitions": 8,
+      "bright_pixels": 186,
+      "candidate_count": 134,
+      "context": {
+        "available": 119,
+        "roi_boundary": 15
+      },
+      "evaluated_pixels": 1634432,
+      "roi_pixels": 2097152,
+      "single_pixel_components": 101,
+      "trigger_at_peak": {
+        "HH": 47,
+        "HV": 87
+      },
+      "valid_pixels": 2097152,
+      "windows": 8,
+      "windows_with_candidates": 8
+    }
+  },
+  "by_split": {
+    "train": {
+      "acquisitions": 4,
+      "bright_pixels": 10983,
+      "candidate_count": 1264,
+      "context": {
+        "available": 1195,
+        "component_clipped_by_classifier_chip": 2,
+        "component_exceeds_classifier_chip": 1,
+        "roi_boundary": 66
+      },
+      "evaluated_pixels": 1634432,
+      "roi_pixels": 2097152,
+      "single_pixel_components": 406,
+      "trigger_at_peak": {
+        "HH": 238,
+        "HH+HV": 113,
+        "HV": 913
+      },
+      "valid_pixels": 2097152,
+      "windows": 8,
+      "windows_with_candidates": 8
+    },
+    "validation": {
+      "acquisitions": 4,
+      "bright_pixels": 9045,
+      "candidate_count": 1581,
+      "context": {
+        "available": 1512,
+        "roi_boundary": 69
+      },
+      "evaluated_pixels": 1634432,
+      "roi_pixels": 2097152,
+      "single_pixel_components": 552,
+      "trigger_at_peak": {
+        "HH": 287,
+        "HH+HV": 109,
+        "HV": 1185
+      },
+      "valid_pixels": 2097152,
+      "windows": 8,
+      "windows_with_candidates": 8
+    }
+  },
+  "classifier_scored": false,
+  "collection_seal_sha256": "52db14c54ac0fcf3f83187e2dd17d6dfc547ee30b83a9d2c2caac0ccdefe5d57",
+  "generator": "hh_hv_local_contrast_v0.1.0",
+  "generator_config_sha256": "59360b88d1f07056d54e82e3fd6dbc33f6923f31eb6aa9797a1d36b161b5245d",
+  "labels_admitted": 0,
+  "operational_alerts": 0,
+  "private_evidence_sha256": "ced23a1095ca53788a9b74f5921b9704d08df0fda55a6ef16fc8ca031839ca92",
+  "promotion_eligible": false,
+  "raster_digests_sha256": "73c0ecabd0daa8c241b4c199bfe52847a944f654b567ed7e26b5508798997bd5",
+  "schema": "tritoneye.hh_hv_development.v1",
+  "shoreline_filter_applied": false,
+  "status": "candidate_generation_only",
+  "test_windows_read": 0,
+  "totals": {
+    "acquisitions": 8,
+    "bright_pixels": 20028,
+    "candidate_count": 2845,
+    "context": {
+      "available": 2707,
+      "component_clipped_by_classifier_chip": 2,
+      "component_exceeds_classifier_chip": 1,
+      "roi_boundary": 135
+    },
+    "evaluated_pixels": 3268864,
+    "roi_pixels": 4194304,
+    "single_pixel_components": 958,
+    "trigger_at_peak": {
+      "HH": 525,
+      "HH+HV": 222,
+      "HV": 2098
+    },
+    "valid_pixels": 4194304,
+    "windows": 16,
+    "windows_with_candidates": 16
+  },
+  "units": "sigma0_db",
+  "verified_calibrated_bands": 32,
+  "xview3_run": false
+}

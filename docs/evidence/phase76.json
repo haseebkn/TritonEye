@@ -1,0 +1,894 @@
+{
+  "v4": {
+    "cases": {
+      "A01-01": {
+        "contrast_3_db": 4.879898883358631,
+        "contrast_5_db": 2.7221659631024764,
+        "hv_background_db": -28.704848751877925,
+        "hv_margin_db": 0.6259929897675391,
+        "hv_threshold_db": -22.4797737362275,
+        "priority": true,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              -3,
+              0
+            ],
+            "hv_z": 3.4548588658486934,
+            "joint": 0.36290028980041544,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              -3,
+              0
+            ],
+            "hv_z": 4.2549895332812895,
+            "joint": 0.8671310645112951,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              -3,
+              -1
+            ],
+            "hv_z": 3.502950891488568,
+            "joint": 0.63159914551503,
+            "size": 5
+          }
+        ],
+        "score": 1.5549434408271263,
+        "sector_spread_db": 0.42462348937988303,
+        "support": 7,
+        "xy": [
+          478,
+          126
+        ]
+      },
+      "A06-02": {
+        "contrast_3_db": 5.343640265994342,
+        "contrast_5_db": 3.704966972393837,
+        "hv_background_db": -24.62817955874176,
+        "hv_margin_db": 0.32445908449859573,
+        "hv_threshold_db": -18.372962960231018,
+        "priority": true,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              -1,
+              0
+            ],
+            "hv_z": 3.4493363656039544,
+            "joint": 0.6823834349546696,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 4.383402766199199,
+            "joint": -0.1526183009025054,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              2,
+              -3
+            ],
+            "hv_z": 4.875228309931241,
+            "joint": -0.5662328210677936,
+            "size": 5
+          }
+        ],
+        "score": 1.046841391139323,
+        "sector_spread_db": 0.5104331970214824,
+        "support": 9,
+        "xy": [
+          94,
+          254
+        ]
+      },
+      "A08-02": {
+        "contrast_3_db": 0.17018833544291212,
+        "contrast_5_db": 0.6406835891865228,
+        "hv_background_db": -24.104348271228293,
+        "hv_margin_db": -5.641914279125711,
+        "hv_threshold_db": -17.989112942553977,
+        "priority": true,
+        "provisional": "Uncertain",
+        "reason": "hh_only",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.46028509466966183,
+            "joint": 0.46028509466966183,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.26515613825312095,
+            "joint": 0.26515613825312095,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.8656997584118753,
+            "joint": 0.8656997584118753,
+            "size": 5
+          }
+        ],
+        "score": 0.6629754130561075,
+        "sector_spread_db": 0.23047065734863412,
+        "support": 0,
+        "xy": [
+          57,
+          69
+        ]
+      },
+      "A08-03": {
+        "contrast_3_db": -1.0208439054149352,
+        "contrast_5_db": 0.2335197591044178,
+        "hv_background_db": -24.45403374758607,
+        "hv_margin_db": -9.15631495389098,
+        "hv_threshold_db": -18.088065997036754,
+        "priority": true,
+        "provisional": "Ice or natural radar return",
+        "reason": "hh_only",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": -1.2568948784044536,
+            "joint": -1.2568948784044536,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": -0.8398620288406805,
+            "joint": -0.8398620288406805,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.3379847567841385,
+            "joint": 0.3379847567841385,
+            "size": 5
+          }
+        ],
+        "score": -0.7328217293587481,
+        "sector_spread_db": 0.7319355010986319,
+        "support": 0,
+        "xy": [
+          277,
+          449
+        ]
+      },
+      "A08-04": {
+        "contrast_3_db": 1.169605486801938,
+        "contrast_5_db": 0.4959090336814498,
+        "hv_background_db": -24.13699189842553,
+        "hv_margin_db": -3.952549536816168,
+        "hv_threshold_db": -17.780076424487543,
+        "priority": true,
+        "provisional": "Ice or natural radar return",
+        "reason": "hh_only",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 1.2511164255888627,
+            "joint": 1.2511164255888627,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 1.126362105510672,
+            "joint": 1.126362105510672,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.6553822862794597,
+            "joint": 0.6553822862794597,
+            "size": 5
+          }
+        ],
+        "score": 1.2636920072412476,
+        "sector_spread_db": 0.713830947875977,
+        "support": 0,
+        "xy": [
+          96,
+          187
+        ]
+      },
+      "A08-05": {
+        "contrast_3_db": 0.9820741194079723,
+        "contrast_5_db": 0.018090364274332416,
+        "hv_background_db": -24.49564255217251,
+        "hv_margin_db": -3.6893654968387217,
+        "hv_threshold_db": -18.37360371092495,
+        "priority": true,
+        "provisional": "Ice or natural radar return",
+        "reason": "hh_only",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 1.3502506843885913,
+            "joint": 1.3502506843885913,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.9428922163005188,
+            "joint": 0.9428922163005188,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.06993135843094693,
+            "joint": 0.06993135843094693,
+            "size": 5
+          }
+        ],
+        "score": 0.984614274633357,
+        "sector_spread_db": 0.24407768249511655,
+        "support": 0,
+        "xy": [
+          347,
+          405
+        ]
+      },
+      "A11-01": {
+        "contrast_3_db": -1.3212407439457579,
+        "contrast_5_db": -0.8146446929098161,
+        "hv_background_db": -24.21771375318469,
+        "hv_margin_db": -6.701619704762088,
+        "hv_threshold_db": -18.101894775828733,
+        "priority": true,
+        "provisional": "Possible vessel",
+        "reason": "hh_only",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": -0.12362542667370266,
+            "joint": -0.12362542667370266,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": -1.1126270634912483,
+            "joint": -1.1126270634912483,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": -1.0690739955756117,
+            "joint": -1.0690739955756117,
+            "size": 5
+          }
+        ],
+        "score": -0.960552702391901,
+        "sector_spread_db": 0.23163795471191373,
+        "support": 0,
+        "xy": [
+          464,
+          339
+        ]
+      },
+      "A11-02": {
+        "contrast_3_db": 0.10884605783611434,
+        "contrast_5_db": 0.3341625558333874,
+        "hv_background_db": -24.262134163564312,
+        "hv_margin_db": -6.673415572458637,
+        "hv_threshold_db": -17.906570999806988,
+        "priority": true,
+        "provisional": "Possible vessel",
+        "reason": "hh_only",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.0002559965162040625,
+            "joint": 0.0002559965162040625,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.1897620937883457,
+            "joint": 0.1897620937883457,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 0.4702650689299355,
+            "joint": 0.4702650689299355,
+            "size": 5
+          }
+        ],
+        "score": 0.2751179830143689,
+        "sector_spread_db": 0.7111263275146484,
+        "support": 0,
+        "xy": [
+          259,
+          466
+        ]
+      },
+      "A13-01": {
+        "contrast_3_db": 5.366796574547163,
+        "contrast_5_db": 3.2292744905697965,
+        "hv_background_db": -24.79642532735926,
+        "hv_margin_db": 0.5989899483309387,
+        "hv_threshold_db": -18.4077267494784,
+        "priority": false,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              1,
+              -1
+            ],
+            "hv_z": 3.569599359392067,
+            "joint": -0.03273606080664504,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              2,
+              0
+            ],
+            "hv_z": 4.622750807487934,
+            "joint": -0.5660333425307249,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 4.335268221628928,
+            "joint": -0.39100456025667507,
+            "size": 5
+          }
+        ],
+        "score": 0.7140435445110623,
+        "sector_spread_db": 0.777397155761719,
+        "support": 8,
+        "xy": [
+          369,
+          339
+        ]
+      }
+    },
+    "counts": {
+      "baseline": {
+        "Ice or natural radar return": 3,
+        "Possible vessel": 2,
+        "Speckle or imaging artifact": 3,
+        "Uncertain": 1,
+        "candidates": 122,
+        "exact_pixel": 8,
+        "without_annotation": 113
+      },
+      "previous": {
+        "Ice or natural radar return": 3,
+        "Possible vessel": 2,
+        "Speckle or imaging artifact": 3,
+        "Uncertain": 1,
+        "candidates": 70,
+        "exact_pixel": 8,
+        "without_annotation": 61
+      },
+      "priority": {
+        "Ice or natural radar return": 3,
+        "Possible vessel": 2,
+        "Speckle or imaging artifact": 2,
+        "Uncertain": 1,
+        "candidates": 70,
+        "exact_pixel": 7,
+        "without_annotation": 62
+      }
+    },
+    "labels_admitted": 0,
+    "review_sha256": "d6ea551a108fd8a03a9da2f18e2a092171f729140ebb0476a1a79f2d7bf76538"
+  },
+  "v5": {
+    "cases": {
+      "A02-02": {
+        "contrast_3_db": 4.84573023305132,
+        "contrast_5_db": 2.8423879754397845,
+        "hv_background_db": -25.29249684314895,
+        "hv_margin_db": 0.3510581682221918,
+        "hv_threshold_db": -19.15006749134231,
+        "priority": true,
+        "provisional": "Uncertain",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              -1,
+              2
+            ],
+            "hv_z": 3.475223243049806,
+            "joint": 1.2218219122478282,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              -1,
+              2
+            ],
+            "hv_z": 4.517713986331162,
+            "joint": 1.8912120954939784,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              -1,
+              1
+            ],
+            "hv_z": 4.300166874537486,
+            "joint": 2.6786261086657133,
+            "size": 5
+          }
+        ],
+        "score": 2.9549787141290444,
+        "sector_spread_db": 0.2848587036132821,
+        "support": 8,
+        "xy": [
+          416,
+          398
+        ]
+      },
+      "A02-04": {
+        "contrast_3_db": 4.7378961235944,
+        "contrast_5_db": 2.9896583690888683,
+        "hv_background_db": -25.288251299257855,
+        "hv_margin_db": 0.3368305152612727,
+        "hv_threshold_db": -19.008379358645062,
+        "priority": true,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              1
+            ],
+            "hv_z": 3.0157831019794297,
+            "joint": 0.08465987547911813,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              1
+            ],
+            "hv_z": 3.9803242683089866,
+            "joint": -0.1417702548933557,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              -3,
+              -1
+            ],
+            "hv_z": 3.686625895616959,
+            "joint": -0.9672629197432505,
+            "size": 5
+          }
+        ],
+        "score": 0.548770005772952,
+        "sector_spread_db": 0.5597438812255853,
+        "support": 8,
+        "xy": [
+          391,
+          320
+        ]
+      },
+      "A04-05": {
+        "contrast_3_db": 5.166253509276746,
+        "contrast_5_db": 3.016563769071727,
+        "hv_background_db": -24.839935129336766,
+        "hv_margin_db": 0.711780374698094,
+        "hv_threshold_db": -18.58498746698325,
+        "priority": true,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              -1,
+              1
+            ],
+            "hv_z": 3.5226035874613553,
+            "joint": 1.0267075508622847,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 4.425467816786827,
+            "joint": 1.2907697494503076,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 3.6119133464198825,
+            "joint": 1.3385278335406459,
+            "size": 5
+          }
+        ],
+        "score": 2.1820004405067515,
+        "sector_spread_db": 0.5098953247070306,
+        "support": 8,
+        "xy": [
+          450,
+          418
+        ]
+      },
+      "A04-07": {
+        "contrast_3_db": 4.877020566928007,
+        "contrast_5_db": 2.7335116690575205,
+        "hv_background_db": -24.685662634919623,
+        "hv_margin_db": 0.5550397711500921,
+        "hv_threshold_db": -18.43193758303974,
+        "priority": true,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 3.5156332866141757,
+            "joint": 0.3728323176047548,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 4.107317821210924,
+            "joint": 0.34415364642194524,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 3.2818634738772445,
+            "joint": 0.6239823237853587,
+            "size": 5
+          }
+        ],
+        "score": 1.3557239777458818,
+        "sector_spread_db": 0.5074501037597662,
+        "support": 8,
+        "xy": [
+          391,
+          185
+        ]
+      },
+      "A05-03": {
+        "contrast_3_db": 5.438153149822096,
+        "contrast_5_db": 3.8010597505143657,
+        "hv_background_db": -24.41978654564383,
+        "hv_margin_db": 0.3640929192400222,
+        "hv_threshold_db": -18.172288033375764,
+        "priority": false,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              -1
+            ],
+            "hv_z": 3.472803512135694,
+            "joint": 0.7850395286412593,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              -1
+            ],
+            "hv_z": 4.507903604908826,
+            "joint": 0.12603614648711825,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              -2,
+              1
+            ],
+            "hv_z": 4.492192889989419,
+            "joint": -0.4860999056032289,
+            "size": 5
+          }
+        ],
+        "score": 1.1810669237612113,
+        "sector_spread_db": 0.4949970245361299,
+        "support": 9,
+        "xy": [
+          241,
+          252
+        ]
+      },
+      "A06-06": {
+        "contrast_3_db": 5.141130816958071,
+        "contrast_5_db": 3.0497479479764174,
+        "hv_background_db": -26.02505323601862,
+        "hv_margin_db": 0.7824938030352229,
+        "hv_threshold_db": -19.87265417290827,
+        "priority": false,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "supported_hv",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 3.4587800929961543,
+            "joint": 0.9015329233771574,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              2,
+              2
+            ],
+            "hv_z": 4.147772612008508,
+            "joint": 0.21411989918307262,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              2,
+              1
+            ],
+            "hv_z": 3.8951958190629123,
+            "joint": -0.1274516128165899,
+            "size": 5
+          }
+        ],
+        "score": 1.2878794469201778,
+        "sector_spread_db": 0.30479812622070235,
+        "support": 8,
+        "xy": [
+          362,
+          349
+        ]
+      },
+      "A07-04": {
+        "contrast_3_db": 4.1077535326236365,
+        "contrast_5_db": 2.158707500626587,
+        "hv_background_db": -25.74672715181904,
+        "hv_margin_db": -0.23221285825175997,
+        "hv_threshold_db": -19.126317186303904,
+        "priority": true,
+        "provisional": "Speckle or imaging artifact",
+        "reason": "defer",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 3.2924882587587176,
+            "joint": 1.7559522546375284,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              0
+            ],
+            "hv_z": 3.621343999447073,
+            "joint": 2.0034917881704963,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              1
+            ],
+            "hv_z": 2.7379133438117287,
+            "joint": 1.1866988745629488,
+            "size": 5
+          }
+        ],
+        "score": 2.4530264392917847,
+        "sector_spread_db": 1.2408199310302728,
+        "support": 7,
+        "xy": [
+          424,
+          278
+        ]
+      },
+      "A08-01": {
+        "contrast_3_db": 4.07384319475138,
+        "contrast_5_db": 2.9089321412556295,
+        "hv_background_db": -24.62108575254977,
+        "hv_margin_db": -0.09649885743558073,
+        "hv_threshold_db": -18.493770231309536,
+        "priority": true,
+        "provisional": "Uncertain",
+        "reason": "defer",
+        "scales": [
+          {
+            "hh_offset": [
+              2,
+              2
+            ],
+            "hv_z": 3.1577811071965334,
+            "joint": 0.42945511152293037,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              -3,
+              2
+            ],
+            "hv_z": 3.6715262817802072,
+            "joint": 0.47315553166338575,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              3,
+              3
+            ],
+            "hv_z": 3.9172022322879223,
+            "joint": 1.2700859459406288,
+            "size": 5
+          }
+        ],
+        "score": 1.6197746648143703,
+        "sector_spread_db": 0.2546310424804681,
+        "support": 5,
+        "xy": [
+          103,
+          478
+        ]
+      },
+      "A08-02": {
+        "contrast_3_db": 4.235156488556022,
+        "contrast_5_db": 2.4198724636422,
+        "hv_background_db": -24.666424683159107,
+        "hv_margin_db": -0.15950114386726,
+        "hv_threshold_db": -18.418848923271412,
+        "priority": true,
+        "provisional": "Uncertain",
+        "reason": "defer",
+        "scales": [
+          {
+            "hh_offset": [
+              0,
+              -2
+            ],
+            "hv_z": 3.1169157413851263,
+            "joint": 2.2381468404094753,
+            "size": 1
+          },
+          {
+            "hh_offset": [
+              0,
+              -2
+            ],
+            "hv_z": 3.245133851020403,
+            "joint": 2.955056367329722,
+            "size": 3
+          },
+          {
+            "hh_offset": [
+              0,
+              -1
+            ],
+            "hv_z": 2.711707196344397,
+            "joint": 2.6049488403418377,
+            "size": 5
+          }
+        ],
+        "score": 3.355530415089506,
+        "sector_spread_db": 0.4951515197753904,
+        "support": 8,
+        "xy": [
+          292,
+          412
+        ]
+      }
+    },
+    "counts": {
+      "baseline": {
+        "Speckle or imaging artifact": 6,
+        "Uncertain": 3,
+        "candidates": 42,
+        "exact_pixel": 5,
+        "without_annotation": 33
+      },
+      "previous": {
+        "Speckle or imaging artifact": 5,
+        "Uncertain": 1,
+        "candidates": 24,
+        "exact_pixel": 4,
+        "without_annotation": 18
+      },
+      "priority": {
+        "Speckle or imaging artifact": 4,
+        "Uncertain": 3,
+        "candidates": 24,
+        "exact_pixel": 4,
+        "without_annotation": 17
+      }
+    },
+    "labels_admitted": 0,
+    "review_sha256": "e7aa3ffdefdd5626a627ebe92cc8bea311ca4d9c227134888afa02dd90fe4e0d"
+  }
+}

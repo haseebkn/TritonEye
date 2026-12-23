@@ -1,0 +1,134 @@
+{
+  "acquired_passes": 0,
+  "excluded": [
+    {
+      "distance_floor_m": 0,
+      "group": "S1A_044605_0552FF",
+      "status": "prior_pass",
+      "vessel": "Meteor",
+      "voyage": "M184"
+    },
+    {
+      "distance_floor_m": 0,
+      "group": "S1A_044780_0558F0",
+      "status": "prior_pass",
+      "vessel": "Meteor",
+      "voyage": "M184"
+    },
+    {
+      "distance_floor_m": 0,
+      "group": "S1A_051430_0634F0",
+      "status": "prior_pass",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM123"
+    },
+    {
+      "distance_floor_m": 0,
+      "group": "S1A_051474_063678",
+      "status": "prior_pass",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM123"
+    },
+    {
+      "distance_floor_m": 0,
+      "group": "S1A_051576_0639F9",
+      "status": "prior_pass",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM123"
+    },
+    {
+      "distance_floor_m": 40143,
+      "group": "S1A_051678_063D8E",
+      "status": "existing_hold",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM123"
+    },
+    {
+      "distance_floor_m": 45177,
+      "group": "S1A_051751_064014",
+      "status": "existing_hold",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM123"
+    },
+    {
+      "distance_floor_m": 21453,
+      "group": "S1A_054303_069B10",
+      "status": "prior_clearance",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM129_2"
+    },
+    {
+      "distance_floor_m": 74826,
+      "group": "S1A_054376_069D95",
+      "status": "existing_hold",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM129_2"
+    },
+    {
+      "distance_floor_m": 73977,
+      "group": "S1A_054383_069DD9",
+      "status": "existing_hold",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM129_2"
+    },
+    {
+      "distance_floor_m": 106953,
+      "group": "S1A_060676_078CBC",
+      "status": "existing_hold",
+      "vessel": "Meteor",
+      "voyage": "M212"
+    }
+  ],
+  "labels_admitted": 0,
+  "leads": [
+    {
+      "group": "S1A_054478_06A126",
+      "primary_fixes": 47,
+      "track_doi": "10.1594/PANGAEA.972534",
+      "track_sha256": "dfa138871bb5736b6140af710157c4c6044bf1bea1c32aca6078ee36da2036c2",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM129_2"
+    },
+    {
+      "group": "S1A_060880_0794D6",
+      "primary_fixes": 47,
+      "track_doi": "10.1594/PANGAEA.993377",
+      "track_sha256": "7aedcd341e31d705ee85228007ab760e16d351758ed491b47e29e28429c7cb57",
+      "vessel": "Meteor",
+      "voyage": "M213"
+    },
+    {
+      "group": "S1C_003929_007D3B",
+      "primary_fixes": 47,
+      "track_doi": "10.1594/PANGAEA.987139",
+      "track_sha256": "bddfd45e0714fe7fbbdeca4e9f7f3b5ea2aaa2f1f5d2001144224837db3c121e",
+      "vessel": "Meteor",
+      "voyage": "M212"
+    }
+  ],
+  "new_windows": 0,
+  "ranking_sha256": {
+    "hh_hv_candidates": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+    "phase75": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+    "phase76": "4e9d0726462c19cdcf6b5c886ba83355202807ecd2dc86b84b0bf63b19fbeb33"
+  },
+  "scope": "Existing public inventory only. No imagery admitted.",
+  "screen": {
+    "acquisition_approved": false,
+    "groups": 14,
+    "potential_passes": 3,
+    "potential_vessels": 2,
+    "potential_voyages": 3,
+    "status": {
+      "existing_hold": 5,
+      "lead": 3,
+      "prior_clearance": 1,
+      "prior_pass": 5
+    }
+  },
+  "verified_navigation": {
+    "passes": 3,
+    "vessels": 2,
+    "voyages": 3
+  }
+}

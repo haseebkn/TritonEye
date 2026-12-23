@@ -1,0 +1,60 @@
+{
+  "by_category": {
+    "coastal_0_5km": {
+      "max_bound_m": 4946,
+      "min_bound_m": 0,
+      "mismatches": 0,
+      "points": 120,
+      "zero": 91
+    },
+    "envelope_boundary": {
+      "max_bound_m": 0,
+      "min_bound_m": 0,
+      "mismatches": 0,
+      "points": 240,
+      "zero": 240
+    },
+    "near_envelope_0p7_to_11m": {
+      "mismatches": 0,
+      "nonzero": 27,
+      "nonzero_range_m": [
+        1,
+        7
+      ],
+      "points": 176
+    },
+    "randomized_global": {
+      "max_bound_m": 1764849,
+      "min_bound_m": 0,
+      "mismatches": 0,
+      "points": 44,
+      "zero": 11
+    },
+    "randomized_study_area": {
+      "max_bound_m": 611198,
+      "min_bound_m": 0,
+      "mismatches": 0,
+      "points": 100,
+      "zero": 10
+    },
+    "sealed_window_centres": {
+      "max_bound_m": 434502,
+      "min_bound_m": 2135,
+      "mismatches": 0,
+      "points": 160,
+      "zero": 0
+    }
+  },
+  "compared_function": "agents.phase8a.fast_shore_bound",
+  "date": "2026-12-14",
+  "mismatches": 0,
+  "note": "sealed_window_centres are the 160 Phase 8A window centres; no coordinates are recorded here.",
+  "points": 840,
+  "reference_data": "data/reference/land-polygons-split-4326 (pinned SHA-256 in navigation_water; not in Git)",
+  "reference_function": "agents.navigation_water._shore_bound (unchanged original, run in 22 worker processes)",
+  "schema": "tritoneye.phase8a.shoreline_equivalence.v1",
+  "seeds": [
+    20261214,
+    141226
+  ]
+}

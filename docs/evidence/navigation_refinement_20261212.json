@@ -1,0 +1,176 @@
+{
+  "archive_rows": 8466366,
+  "by_polarization": {
+    "HH/HV": {
+      "bracketing_samples": 216,
+      "candidates": 8,
+      "flags": {
+        "1": 216,
+        "2": 0,
+        "3": 0,
+        "GAP": 0,
+        "INTERP": 0
+      },
+      "max_displacement_during_slice_m": 134.4,
+      "max_midpoint_shift_m": 259.1,
+      "median_midpoint_shift_m": 51.7,
+      "outcomes": {
+        "direct_navigation": 8
+      }
+    },
+    "VV/VH": {
+      "bracketing_samples": 30,
+      "candidates": 1,
+      "flags": {
+        "1": 30,
+        "2": 0,
+        "3": 0,
+        "GAP": 0,
+        "INTERP": 0
+      },
+      "max_displacement_during_slice_m": 146.5,
+      "max_midpoint_shift_m": 256.9,
+      "median_midpoint_shift_m": 256.9,
+      "outcomes": {
+        "direct_navigation": 1
+      }
+    }
+  },
+  "identity_verified": false,
+  "labels_admitted": 0,
+  "native_row_time_verified": false,
+  "phase2_run": "147d2c1d1599f9822963ace28408355ee54447edaf91c793ff70f56763b92969",
+  "private_evidence_sha256": "1665fc404c81c1f999e98d2947f3faeb67a042535b71c5f4ea6ba47ababb59c0",
+  "schema": "tritoneye.navigation_refinement.v1",
+  "status": "navigation_only",
+  "totals": {
+    "bracketing_samples": 246,
+    "candidates": 9,
+    "flags": {
+      "1": 246,
+      "2": 0,
+      "3": 0,
+      "GAP": 0,
+      "INTERP": 0
+    },
+    "max_displacement_during_slice_m": 146.5,
+    "max_midpoint_shift_m": 259.1,
+    "median_midpoint_shift_m": 66.5,
+    "outcomes": {
+      "direct_navigation": 9
+    }
+  },
+  "training_approved": false,
+  "valid_pixels_verified": false,
+  "voyages": {
+    "M212": {
+      "archive_bytes": 132205019,
+      "archive_rows": 2937596,
+      "archive_sha256": "bddfd45e0714fe7fbbdeca4e9f7f3b5ea2aaa2f1f5d2001144224837db3c121e",
+      "bracketing_samples": 54,
+      "candidates": 2,
+      "doi": "10.1594/PANGAEA.987139",
+      "flags": {
+        "1": 54,
+        "2": 0,
+        "3": 0,
+        "GAP": 0,
+        "INTERP": 0
+      },
+      "license": "CC-BY-4.0",
+      "max_displacement_during_slice_m": 131.0,
+      "max_midpoint_shift_m": 15.2,
+      "median_midpoint_shift_m": 7.8,
+      "outcomes": {
+        "direct_navigation": 2
+      }
+    },
+    "M213": {
+      "archive_bytes": 120679296,
+      "archive_rows": 2682999,
+      "archive_sha256": "7aedcd341e31d705ee85228007ab760e16d351758ed491b47e29e28429c7cb57",
+      "bracketing_samples": 27,
+      "candidates": 1,
+      "doi": "10.1594/PANGAEA.993377",
+      "flags": {
+        "1": 27,
+        "2": 0,
+        "3": 0,
+        "GAP": 0,
+        "INTERP": 0
+      },
+      "license": "CC-BY-4.0",
+      "max_displacement_during_slice_m": 133.2,
+      "max_midpoint_shift_m": 217.1,
+      "median_midpoint_shift_m": 217.1,
+      "outcomes": {
+        "direct_navigation": 1
+      }
+    },
+    "MSM123": {
+      "archive_bytes": 127757853,
+      "archive_rows": 2845771,
+      "archive_sha256": "3d4e7a74b0fb9232ab8cf4c82855fa0eafb67e3a9b2962b14addd7b9073a2948",
+      "bracketing_samples": 165,
+      "candidates": 6,
+      "doi": "10.1594/PANGAEA.967498",
+      "flags": {
+        "1": 165,
+        "2": 0,
+        "3": 0,
+        "GAP": 0,
+        "INTERP": 0
+      },
+      "license": "CC-BY-4.0",
+      "max_displacement_during_slice_m": 146.5,
+      "max_midpoint_shift_m": 259.1,
+      "median_midpoint_shift_m": 78.5,
+      "outcomes": {
+        "direct_navigation": 6
+      }
+    }
+  },
+  "vv_vh_exposure": {
+    "frozen_exposed_groups": 32,
+    "full_scene_intersects_held_out_scene": true,
+    "full_scene_to_prior_km_floor": {
+      "planned": 542,
+      "quarantine": 579,
+      "test": 43,
+      "train": 29,
+      "validation": 103
+    },
+    "imagery_cleared": false,
+    "known_identity_match": false,
+    "planned_cells": 3,
+    "prior_areas_by_split": {
+      "quarantine": 31,
+      "test": 4,
+      "train": 34,
+      "validation": 32
+    },
+    "prior_metadata_files": 20,
+    "prior_metadata_uuid_match": false,
+    "proposed_roi_conflict": false,
+    "proposed_roi_inside_footprint": true,
+    "proposed_roi_radius_m": 5000,
+    "proposed_roi_to_held_out_scene_km_floor": 214,
+    "proposed_roi_to_prior_km_floor": {
+      "planned": 733,
+      "quarantine": 692,
+      "test": 264,
+      "train": 197,
+      "validation": 312
+    },
+    "raw_native_groups": 15,
+    "separation_guard_m": 10000,
+    "training_cleared": false
+  },
+  "vv_vh_timing": {
+    "difference_from_line_clock_ms": 0.174,
+    "extract_sha256": "367f60d90773edbccda3dd0f27fe401b010ef979bcdcef717b36e5f6a476286e",
+    "movement_from_midpoint_m": 11.6,
+    "offset_from_midpoint_s": 2.224,
+    "status": "estimated_from_annotations"
+  }
+}

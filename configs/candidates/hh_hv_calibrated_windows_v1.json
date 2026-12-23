@@ -1,0 +1,22 @@
+{
+  "collection_seal_sha256": "52db14c54ac0fcf3f83187e2dd17d6dfc547ee30b83a9d2c2caac0ccdefe5d57",
+  "format": "CHW <f4",
+  "windows": {
+    "burin_shelf_summer_coastal": "b404cae607758100efe4ee60f3a2b81ead1d6009f511e7d4cececd42b4f131ad",
+    "burin_shelf_summer_offshore": "e7f582c33f3f919e5f6fd87f3f2bc83d50e95854135ac0f08c89e2afc14c23c7",
+    "burin_shelf_winter_coastal": "e8b8900389f92453df0e97ae99e6bf968976cb740c860fa45d55219b02886256",
+    "burin_shelf_winter_offshore": "f6e85e62f1578d2045878f43f673071b825fbb548808fb39e9167b72216b6401",
+    "cartwright_shelf_summer_coastal": "9e52b979b6867906b7426a0d3a9380b35425e3d6596f00d1786757fde430da43",
+    "cartwright_shelf_summer_offshore": "0758706094a8435693570229570856c32bfe5031ebdb20a28b0d92dc1d0d6a7d",
+    "cartwright_shelf_winter_coastal": "610a2f1aeb03ecbbabaa701dfcc1330fe34e76ded02e7ad98b616c7b4834757f",
+    "cartwright_shelf_winter_offshore": "3935d7a7ddfbed8d8adb035457adc0116c6c187d405790c8ce2b6bf10dbc6498",
+    "southwest_newfoundland_summer_coastal": "4aa2fe8d68bf61a11a049a5e29f34fd94cb6b4225f87d9e8b364545ba872fb1a",
+    "southwest_newfoundland_summer_offshore": "7c48a4b0c17dd10679883ee1fb12b36bb3ad21a0619406ceaabd1b6ed59dd937",
+    "southwest_newfoundland_winter_coastal": "ea91d43d45dfbc8b9ba055a790cb1dffa7e82abd49b7d1b63cdd9f2801313084",
+    "southwest_newfoundland_winter_offshore": "815d8096726ffa723976b27439e4eb46c22184a93330c5b48fc40c72883e5b1e",
+    "st_lewis_shelf_summer_coastal": "243f64e37eabdf7293d9b33c629979a2b4f1a265d7dafa23db0f82f302ca6679",
+    "st_lewis_shelf_summer_offshore": "9ef0c6b0c7d5125d3c89f0ca11487ff68ba0dc5a23ee4ad74ea60358c389fdcc",
+    "st_lewis_shelf_winter_coastal": "89454bd9f180c3e31529d117925265c05b629371a8ad3faccc14408fa8d44947",
+    "st_lewis_shelf_winter_offshore": "6616ce3e6f48bef31a1dbfae60a9454584d314912969bd22cb184a99e693586b"
+  }
+}

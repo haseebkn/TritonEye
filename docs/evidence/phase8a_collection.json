@@ -1,0 +1,552 @@
+{
+  "acquisitions": [
+    {
+      "acquisition_group": "S1A_012930_014720",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2016-09-06",
+      "external_layers": {
+        "ice": true,
+        "waves": false
+      },
+      "navigation": {
+        "doi": "10.7284/602820",
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "db8db4cbd6e7f12075e25125aa3b94c8e6efd9bf86b216551f483d0b2ebb7d1f",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0127/0178424/2.3/data/0-data/AR7-02_602820_r2rnav/data/AR7-02_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20160906T093253_20160906T093318_012930_014720_BFB3.SAFE",
+      "vessel": "Neil Armstrong",
+      "voyage": "AR7-02"
+    },
+    {
+      "acquisition_group": "S1A_018005_01E386",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2017-08-20",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": "10.7284/602811",
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "aefc19f8ac4a2224f80306e12822c2214dda2903cb94b5b4ade47c3c999e65c5",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0117/0171112/3.4/data/0-data/AR21_602811_r2rnav/data/AR21_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20170820T093324_20170820T093349_018005_01E386_297A.SAFE",
+      "vessel": "Neil Armstrong",
+      "voyage": "AR21"
+    },
+    {
+      "acquisition_group": "S1A_022759_027781",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2018-07-12",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": "10.7284/607852",
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "edf19fa5179bde4eb6188b5f0d72768ccea355c6a971e49a300ae2e16fc2df92",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0145/0203963/3.4/data/0-data/AT40-03_607852_r2rnav/data/AT40-03_bestres.geoCSV"
+      },
+      "primary_fixes": 44,
+      "product": "S1A_IW_GRDH_1SDH_20180712T091730_20180712T091752_022759_027781_BB48.SAFE",
+      "vessel": "Atlantis",
+      "voyage": "AT40-03"
+    },
+    {
+      "acquisition_group": "S1A_023124_0282FF",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2018-08-06",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "aea173a43df940566d33f3f5a70f9b7bb6beb518d24d575ab737c0da69e85dc2",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2018-08-06T09:54:25Z&time%3C=2018-08-06T09:55:11Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20180806T095435_20180806T095500_023124_0282FF_9A07.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2018"
+    },
+    {
+      "acquisition_group": "S1A_028899_0346AB",
+      "challenge_strata": [
+        "coast",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2019-09-06",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "0263c511d5033f0ad28bdc5d2bd0f6309c2d850ef7279fd4c80f9c6b478a4515",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2019-09-06T09:56:38Z&time%3C=2019-09-06T09:57:24Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20190906T095648_20190906T095713_028899_0346AB_EF10.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2019"
+    },
+    {
+      "acquisition_group": "S1A_034003_03F240",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2020-08-21",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "f3e5cab694d7f82ea7b51d3d91909c9119ba0469ab38400a870bf8bdbea022b0",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2020-08-21T09:40:20Z&time%3C=2020-08-21T09:41:06Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20200821T094030_20200821T094055_034003_03F240_3FE2.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2020"
+    },
+    {
+      "acquisition_group": "S1A_034805_040E6D",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2020-10-15",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "cfbe8343d1864dd8052b1a9b25f9d90780685692a576a0489e2150e1d8df0577",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0178/0233565/2.3/data/0-data/AR47_611089_r2rnav/data/AR47_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20201015T093345_20201015T093410_034805_040E6D_9A39.SAFE",
+      "vessel": "Neil Armstrong",
+      "voyage": "AR47"
+    },
+    {
+      "acquisition_group": "S1A_050424_06126E",
+      "challenge_strata": [
+        "coast",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2023-09-21",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": "10.7284/614919",
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "065a70a40e63f01d866b57cdd9103b7c30054a561aea50a2d33f215a99f66fb3",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0229/0294690/2.3/data/0-data/EN709_614919_r2rnav/data/EN709_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20230921T095646_20230921T095711_050424_06126E_35AB.SAFE",
+      "vessel": "Endeavor",
+      "voyage": "EN709"
+    },
+    {
+      "acquisition_group": "S1A_054478_06A126",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2024-06-25",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": "10.1594/PANGAEA.972534",
+        "license": "CC-BY-4.0 (PANGAEA, pinned release)",
+        "primary_definition": "PANGAEA master track flag 1 (pinned release)",
+        "sha256": "dfa138871bb5736b6140af710157c4c6044bf1bea1c32aca6078ee36da2036c2",
+        "url": "https://doi.org/10.1594/PANGAEA.972534"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20240625T093930_20240625T093955_054478_06A126_8E7E.SAFE",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM129_2"
+    },
+    {
+      "acquisition_group": "S1A_054653_06A73F",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2024-07-07",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "837f6e3104e381312d5e3a12b5e9a8b1a23c35ec071f6c3cdfa03f990ade83ca",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0001/0319632/1.1/data/0-data/MGL2407_615952_r2rnav/data/MGL2407_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20240707T093954_20240707T094019_054653_06A73F_56E0.SAFE",
+      "vessel": "Marcus G. Langseth",
+      "voyage": "MGL2407"
+    },
+    {
+      "acquisition_group": "S1A_060880_0794D6",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2025-09-07",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": "10.1594/PANGAEA.993377",
+        "license": "CC-BY-4.0 (PANGAEA, pinned release)",
+        "primary_definition": "PANGAEA master track flag 1 (pinned release)",
+        "sha256": "7aedcd341e31d705ee85228007ab760e16d351758ed491b47e29e28429c7cb57",
+        "url": "https://doi.org/10.1594/PANGAEA.993377"
+      },
+      "primary_fixes": 47,
+      "product": "S1A_IW_GRDH_1SDH_20250907T093258_20250907T093323_060880_0794D6_BFEF.SAFE",
+      "vessel": "Meteor",
+      "voyage": "M213"
+    },
+    {
+      "acquisition_group": "S1B_007007_00C586",
+      "challenge_strata": [
+        "rough_water",
+        "rough_water",
+        "incidence"
+      ],
+      "date_utc": "2017-08-19",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": "10.7284/602811",
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "aefc19f8ac4a2224f80306e12822c2214dda2903cb94b5b4ade47c3c999e65c5",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0117/0171112/3.4/data/0-data/AR21_602811_r2rnav/data/AR21_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20170819T093929_20170819T093954_007007_00C586_34DF.SAFE",
+      "vessel": "Neil Armstrong",
+      "voyage": "AR21"
+    },
+    {
+      "acquisition_group": "S1B_016778_01F93B",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2019-06-20",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "b90a06d1264113d0d4aa481797c829cb4e0ccca853f3ff5a27727d2c76772904",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2019-06-20T09:54:50Z&time%3C=2019-06-20T09:55:36Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20190620T095500_20190620T095525_016778_01F93B_674B.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2019"
+    },
+    {
+      "acquisition_group": "S1B_016924_01FD97",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2019-06-30",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "f6fcca53a85d1b248e11604db418988bc87743a7ba2ea52036521093765bb469",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2019-06-30T10:10:39Z&time%3C=2019-06-30T10:11:25Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20190630T101049_20190630T101114_016924_01FD97_F7C4.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2019"
+    },
+    {
+      "acquisition_group": "S1B_022203_02A23C",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2020-06-26",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "7b120950f37e4c788c1ff52161206a15d355ff2cf0a61068a7e0de78252e8296",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0180/0235902/4.5/data/0-data/AR45_611087_r2rnav/data/AR45_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20200626T095802_20200626T095827_022203_02A23C_8FF4.SAFE",
+      "vessel": "Neil Armstrong",
+      "voyage": "AR45"
+    },
+    {
+      "acquisition_group": "S1B_022582_02ADBF",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2020-07-22",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC0-1.0 (R2R/NCEI)",
+        "primary_definition": "R2R bestres row, whole UTC second, finite position, NMEA quality 1 or 2",
+        "sha256": "7b120950f37e4c788c1ff52161206a15d355ff2cf0a61068a7e0de78252e8296",
+        "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0180/0235902/4.5/data/0-data/AR45_611087_r2rnav/data/AR45_bestres.geoCSV"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20200722T093922_20200722T093947_022582_02ADBF_2C1F.SAFE",
+      "vessel": "Neil Armstrong",
+      "voyage": "AR45"
+    },
+    {
+      "acquisition_group": "S1B_022830_02B54D",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2020-08-08",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "5cbb88bd60cce3cb8a3272d1c07c71f3c68b73565ad6f272eef1350939103c8c",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2020-08-08T09:45:54Z&time%3C=2020-08-08T09:46:40Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20200808T094604_20200808T094629_022830_02B54D_FF1A.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2020"
+    },
+    {
+      "acquisition_group": "S1B_022961_02B95C",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2020-08-17",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "5db081e024b45426c39dd1ec4f07bee7caefeca35fdb374a439dc7ca0cc0c84a",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2020-08-17T09:23:38Z&time%3C=2020-08-17T09:24:24Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20200817T092348_20200817T092413_022961_02B95C_DA88.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2020"
+    },
+    {
+      "acquisition_group": "S1B_023253_02C28A",
+      "challenge_strata": [
+        "incidence",
+        "incidence",
+        "incidence"
+      ],
+      "date_utc": "2020-09-06",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": null,
+        "license": "CC BY 4.0",
+        "primary_definition": "POS MV only, GPS=1",
+        "sha256": "ea6b7bb898c44fe563da74dc52f5c520e3903228a9f1fd178f2e1a043d8684cc",
+        "url": "https://erddap.amundsenscience.com/erddap/tabledap/amundsen12447.csv?time,latitude,longitude,Speed,GPS&time%3E=2020-09-06T09:56:16Z&time%3C=2020-09-06T09:57:02Z"
+      },
+      "primary_fixes": 47,
+      "product": "S1B_IW_GRDH_1SDH_20200906T095626_20200906T095651_023253_02C28A_1568.SAFE",
+      "vessel": "CCGS Amundsen",
+      "voyage": "Amundsen-2020"
+    },
+    {
+      "acquisition_group": "S1C_007327_00EDC6",
+      "challenge_strata": [
+        "rough_water",
+        "rough_water",
+        "incidence"
+      ],
+      "date_utc": "2026-04-22",
+      "external_layers": {
+        "ice": true,
+        "waves": true
+      },
+      "navigation": {
+        "doi": "10.1594/PANGAEA.996187",
+        "license": "CC-BY-4.0 (PANGAEA)",
+        "primary_definition": "PANGAEA master track flag 1 (primary position sensor), whole UTC second",
+        "sha256": "ff099589a085fb78add2ca84dc2cdea58d0cc89b26c04add37fff6788740be41",
+        "url": "https://download.pangaea.de/dataset/996187/files/MSM142_mastertrack.zip"
+      },
+      "primary_fixes": 47,
+      "product": "S1C_IW_GRDH_1SDH_20260422T093855_20260422T093920_007327_00EDC6_E24D.SAFE",
+      "vessel": "Maria S. Merian",
+      "voyage": "MSM142"
+    }
+  ],
+  "challenge_strata": {
+    "coast->coast": 2,
+    "coast->incidence": 16,
+    "coast->rough_water": 2,
+    "ice_or_rough->incidence": 18,
+    "ice_or_rough->rough_water": 2,
+    "incidence->incidence": 20
+  },
+  "contexts": {
+    "coastal_candidate": 2,
+    "open_water": 158
+  },
+  "counts": {
+    "challenge": 60,
+    "labels_admitted": 0,
+    "offshore_backgrounds": 80,
+    "passes": 20,
+    "track": 20,
+    "verified_empty": 0,
+    "vessels": 7,
+    "voyages": 13,
+    "windows": 160
+  },
+  "data_root": "G:/My Drive/TritonEye Dataset/phase8a (not in Git)",
+  "discovery": {
+    "candidate_passes": 36,
+    "candidate_slices": 47,
+    "vessels": 7,
+    "voyages": 20
+  },
+  "exclusions": {
+    "Incomplete primary fixes": 5,
+    "Missing or ambiguous interior location": 6,
+    "Original online product required": 12,
+    "Protected or exposed region": 8,
+    "Storage envelope conflicts with another area": 1,
+    "Storage envelope crosses regional or scene boundary": 2,
+    "existing_hold": 5,
+    "prior clearance": 4,
+    "prior_clearance": 6,
+    "prior_pass": 5,
+    "storage clearance": 2
+  },
+  "inventory_sha256": "0ae4fb8762cf26918cabfaf0ffcbdc88925cabcab0b7c90720678ae76d14a64c",
+  "pack_manifest_sha256": [
+    "8c640ab21b4cda7d2afa20a808f6d6462cc05e9c1e036fda3ba2a1835854032e",
+    "156a71c48d85b97167b2fb6e0f6937a66693e6d67550eb3b81cd8c2e7b8616c5",
+    "1666ac0e98bbf59ee4ec09b766b90a910fffc6a41f38cbb22ec64cba6d3489af",
+    "fbad4490a21cbd506995e52f7f825d89b818e4b87d6dd55876fdf793fb4269c5"
+  ],
+  "private_index_sha256": "45c0c9fb09353cd782c5940b4ff02afc0f240f0015897d39a897b36f80697f18",
+  "ranking_fingerprint": {
+    "hh_hv_candidates": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+    "phase75": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+    "phase76": "4e9d0726462c19cdcf6b5c886ba83355202807ecd2dc86b84b0bf63b19fbeb33"
+  },
+  "roster_sha256": "6f075c782e0e8319f0352ba902812af437e1d0fcd55e85c6fbd3c02ab644be57",
+  "schema": "tritoneye.phase8a.public_summary.v1",
+  "status": "collected_sealed_unreviewed",
+  "vessel_passes": {
+    "Atlantis": 1,
+    "CCGS Amundsen": 8,
+    "Endeavor": 1,
+    "Marcus G. Langseth": 1,
+    "Maria S. Merian": 2,
+    "Meteor": 1,
+    "Neil Armstrong": 6
+  }
+}

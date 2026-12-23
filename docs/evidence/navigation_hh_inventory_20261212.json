@@ -1,0 +1,106 @@
+{
+  "archives_probed": 0,
+  "by_vessel_group": {
+    "Maria S. Merian": {
+      "groups": 9,
+      "held": 4,
+      "hold_reasons": {
+        "near_navigation_proposal": 4
+      },
+      "isolated_metadata_proposals": 5,
+      "unverified_archive_prefixes": 5,
+      "voyages": [
+        "MSM111",
+        "MSM120",
+        "MSM123",
+        "MSM129_2"
+      ]
+    },
+    "Meteor": {
+      "groups": 5,
+      "held": 1,
+      "hold_reasons": {
+        "prior_roi_conflict": 1
+      },
+      "isolated_metadata_proposals": 4,
+      "unverified_archive_prefixes": 4,
+      "voyages": [
+        "M184",
+        "M212",
+        "M213"
+      ]
+    }
+  },
+  "by_year_platform": {
+    "2022_S1A": {
+      "groups": 2,
+      "held": 0,
+      "hold_reasons": {},
+      "isolated_metadata_proposals": 2,
+      "unverified_archive_prefixes": 2
+    },
+    "2023_S1A": {
+      "groups": 5,
+      "held": 2,
+      "hold_reasons": {
+        "near_navigation_proposal": 2
+      },
+      "isolated_metadata_proposals": 3,
+      "unverified_archive_prefixes": 3
+    },
+    "2024_S1A": {
+      "groups": 4,
+      "held": 2,
+      "hold_reasons": {
+        "near_navigation_proposal": 2
+      },
+      "isolated_metadata_proposals": 2,
+      "unverified_archive_prefixes": 2
+    },
+    "2025_S1A": {
+      "groups": 2,
+      "held": 1,
+      "hold_reasons": {
+        "prior_roi_conflict": 1
+      },
+      "isolated_metadata_proposals": 1,
+      "unverified_archive_prefixes": 1
+    },
+    "2025_S1C": {
+      "groups": 1,
+      "held": 0,
+      "hold_reasons": {},
+      "isolated_metadata_proposals": 1,
+      "unverified_archive_prefixes": 1
+    }
+  },
+  "detector_run": false,
+  "evaluation_approved": false,
+  "excluded_edge_groups": 1,
+  "identity_verified": false,
+  "imagery_cleared": false,
+  "input_runs": {
+    "expansion": "f911a139ea3a70627ac2962f45f69da888c6a78b3e43abe02635585b370f374b",
+    "phase2": "147d2c1d1599f9822963ace28408355ee54447edaf91c793ff70f56763b92969",
+    "refinement": "84d4b9573b6e84e5fcabafa9e7f6c83ce5a273c039f970cb7a93bd1af49868e6",
+    "review": "9a55755f81ff0ca986e382338c09855a6fc801f4dad75fc840ec38fc5d8b2d7f"
+  },
+  "labels_admitted": 0,
+  "private_evidence_sha256": "abb09023bc2be48b0fadbbbeed9725dc5c2ac02e70f5f472991795c1fb5db7b6",
+  "schema": "tritoneye.navigation_hh_inventory.v1",
+  "separation_guard_m": 10000,
+  "split_assigned": false,
+  "status": "metadata_only",
+  "totals": {
+    "groups": 14,
+    "held": 5,
+    "hold_reasons": {
+      "near_navigation_proposal": 4,
+      "prior_roi_conflict": 1
+    },
+    "isolated_metadata_proposals": 9,
+    "unverified_archive_prefixes": 9
+  },
+  "training_approved": false,
+  "water_verified": false
+}

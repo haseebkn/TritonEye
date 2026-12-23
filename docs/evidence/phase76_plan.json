@@ -1,0 +1,19 @@
+{
+  "doi": "10.1594/PANGAEA.967498",
+  "groups": {
+    "S1A_051430_0634F0": {
+      "fixes_sha256": "b811fa3f4d9c68ab990ccfa61e8f2194e9f818475752519d71865a4e2dbcab5d",
+      "nearest_center_m_floor": 61976,
+      "prefix": "GRD/2023/11/29/IW/DH/S1A_IW_GRDH_1SDH_20231129T093220_20231129T093245_051430_0634F0_A761/",
+      "primary_fixes": 47
+    },
+    "S1A_051576_0639F9": {
+      "fixes_sha256": "bff2366640b6533c98a69d21d89e3b1c1fbed3abef98e1b9436d82e19bc04c79",
+      "nearest_center_m_floor": 124114,
+      "prefix": "GRD/2023/12/9/IW/DH/S1A_IW_GRDH_1SDH_20231209T094754_20231209T094819_051576_0639F9_74F2/",
+      "primary_fixes": 47
+    }
+  },
+  "labels_admitted": 0,
+  "rank_sha256": "4e9d0726462c19cdcf6b5c886ba83355202807ecd2dc86b84b0bf63b19fbeb33"
+}

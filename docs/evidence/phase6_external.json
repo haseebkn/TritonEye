@@ -1,0 +1,162 @@
+{
+  "background_p95_minus_p05": [
+    [
+      7.22,
+      7.22
+    ],
+    [
+      6.42,
+      9.41
+    ],
+    [
+      8.58,
+      7.38
+    ],
+    [
+      7.83,
+      7.66
+    ],
+    [
+      6.26,
+      8.21
+    ],
+    [
+      7.42,
+      7.25
+    ],
+    [
+      7.67,
+      22.23
+    ],
+    [
+      7.07,
+      8.68
+    ],
+    [
+      7.03,
+      6.5
+    ],
+    [
+      6.97,
+      7.17
+    ],
+    [
+      7.52,
+      6.46
+    ],
+    [
+      7.23,
+      6.06
+    ],
+    [
+      6.9,
+      6.22
+    ],
+    [
+      8.7,
+      6.12
+    ]
+  ],
+  "baseline": {
+    "connectivity": 8,
+    "guard": 11,
+    "min_pixels": 3,
+    "outer": 61,
+    "radius_px": 10,
+    "spacing_m": 10,
+    "threshold_db": 10
+  },
+  "by_year": {
+    "2020": 5,
+    "2021": 3,
+    "2022": 3,
+    "2023": 2,
+    "2024": 1
+  },
+  "candidates": 22,
+  "candidates_per_sample": [
+    3,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1
+  ],
+  "csv_sha256": "b2bf00cd93068c45cb02728a96b27f86603634dd72df426c32d5b6624608f6e9",
+  "images_sha256": [
+    "05eec8229d1b40c38f7f62be262bbf7424712e503f3a5d0f696560420967935c",
+    "0ac5515c963974eaee51f912eb4477e724895ec2b9ad066267a5d04a8cf0c923",
+    "eb0d78b8095c9fb8f6bbb450b9366a736a14f58841981c70cae1a1a8f8e61643",
+    "9b8d71160612db3d481720f7e70fef4e21e9bfef26cbccd36ca87f0c6281dbb0",
+    "7a78d537922a4b40dc5436d8e0e9b6d0d80fe09ea4f9d6513f883e07c22fb628",
+    "4073c6058860156680f4e951f30cc4bc3f4a5260d559cc0a8c726ae08367d0d7",
+    "b67fd48ed84dff8c098f8280762d37a43921f0aeaa52d65a49be3ec5711f42d2",
+    "b8ac7ed042b5eddd4afa581bbca7129d9d40830bdd5614ba06a5befd05976814",
+    "cb917362377f6707d200cc5e45fde4c5ef5dba7ce20072ee62ff2eba0608091f",
+    "1470e6172791c9e314b832f08bbbc7e90ab4f31bab93092d6e3aadb4bbb6402d",
+    "c1f6f7950de4ead8fe2167bb69a0b8091eb4366b1c2c72abfa9faf129ad073bd",
+    "aaf724a0ec19066fd62c59bdcc3313b4f986bada17b66ae4922b1da68923f2b0",
+    "fccf9b7ee0a482682cf715e4e39f34def7f0b04c7eee664adb4b4b829b0e68ff",
+    "5f8c98b5f2af9e149f0548d3cb3bfaf06e8e7daea4c4d581179020dfca56fee6"
+  ],
+  "labels_admitted": 0,
+  "max_reference_residual_px": 0.5453,
+  "metrics": null,
+  "nearest_px": [
+    5.385,
+    4.123,
+    2.828,
+    1.414,
+    7.0,
+    1.0,
+    6.325,
+    5.0,
+    2.0,
+    1.0,
+    9.0,
+    1.414,
+    7.28,
+    1.414
+  ],
+  "paired_by_sample": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "paired_windows": 14,
+  "predictions_sha256": "0aad8169070dd57869dc7c880f0942cc741641417cac1507748f830f2045d747",
+  "radiometry_verified": false,
+  "regional_accuracy_accepted": false,
+  "revision": "f72be474b44c339ef9870f4a2641c99589d7c6b9",
+  "schema": "tritoneye.external_positive.v1",
+  "test_windows_opened": 0,
+  "training_approved": false,
+  "utm_zones": [
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "verified_empty_windows": 0,
+  "windows": 14
+}

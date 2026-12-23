@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "google_drive_sync": {
+    "bytes_in_drive_metadata": 39259406888,
+    "bytes_local": 39259406888,
+    "caveat": "The server MD5 comes from Drive's synced metadata, not a fresh Drive API call. Imagery under archive/ and sources/ was matched on file count, size and cloud ID only; it was not re-hashed, to avoid re-downloading about 38 GB.",
+    "files_local": 2943,
+    "files_with_cloud_id": 2943,
+    "files_with_server_md5": 2943,
+    "local_only_items": 0,
+    "method": "Read-only copy of the Drive for desktop metadata database. Each item under phase8a was compared with the file on G:.",
+    "pack_files_md5_compared": 328,
+    "pack_md5_matches": 328,
+    "pending_operations": 0,
+    "size_mismatches": 0,
+    "validation_files_md5_compared": 498,
+    "validation_md5_matches": 498
+  },
+  "images": 160,
+  "leak_findings": [],
+  "leak_terms_checked": 209,
+  "manifest_entries_verified": {
+    "mismatches": 0,
+    "phase8a_audit": 324,
+    "powershell_get_filehash": 324
+  },
+  "packs": {
+    "V7-01": {
+      "findings": [],
+      "manifest_sha256": "8c640ab21b4cda7d2afa20a808f6d6462cc05e9c1e036fda3ba2a1835854032e",
+      "sha256_entries_verified": 81
+    },
+    "V7-02": {
+      "findings": [],
+      "manifest_sha256": "156a71c48d85b97167b2fb6e0f6937a66693e6d67550eb3b81cd8c2e7b8616c5",
+      "sha256_entries_verified": 81
+    },
+    "V7-03": {
+      "findings": [],
+      "manifest_sha256": "1666ac0e98bbf59ee4ec09b766b90a910fffc6a41f38cbb22ec64cba6d3489af",
+      "sha256_entries_verified": 81
+    },
+    "V7-04": {
+      "findings": [],
+      "manifest_sha256": "fbad4490a21cbd506995e52f7f825d89b818e4b87d6dd55876fdf793fb4269c5",
+      "sha256_entries_verified": 81
+    }
+  },
+  "roster_sha256": "6f075c782e0e8319f0352ba902812af437e1d0fcd55e85c6fbd3c02ab644be57",
+  "schema": "tritoneye.phase8a.pack_verification.v1"
+}
