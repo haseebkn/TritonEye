@@ -1,5 +1,13 @@
 # TritonEye
 
+**A Second Look** · 1 min 36 sec · Concept film
+
+https://github.com/user-attachments/assets/b608de0a-a3e7-47ba-8a28-2735193f7f1e
+
+Follow a radar contact off Newfoundland from the first satellite image to a
+request for another pass. The film uses simulated radar and AIS data to show
+a proposed analyst interface.
+
 Newfoundland and Labrador SAR/AIS maritime target research pipeline.
 
 Independent maritime AI research project.
@@ -96,24 +104,6 @@ Two voyages supplied 542 positions. Their only radar overlap failed the
 geographic separation check. Five Amundsen intervals added 1,517 fixes
 without a radar match. A sixth interval had no navigation records.
 No vessel labels were added.
-
-### Watch the 2½-minute walkthrough
-
-https://github.com/user-attachments/assets/73c81c39-3201-4a9f-98bf-ec93632ff434
-
-Press play above to watch in this README · 2:30 · narrated, 1080p.
-[Download the original video](https://github.com/haseebkn/TritonEye/releases/download/walkthrough-v1/TritonEye-walkthrough.mp4)
-or visit the [Release page](https://github.com/haseebkn/TritonEye/releases/tag/walkthrough-v1).
-The walkthrough explains the project purpose, a **saved real Newfoundland SAR
-case**, coastal exclusions and association uncertainty, separately identified
-**synthetic lifecycle tests**, and the **Statoil/Kaggle ship-versus-iceberg
-experiment**. Limited matched AIS and trustworthy NL labels constrain training
-and evaluation; the competition-chip result is not real-NL detection accuracy.
-This is a presentation of recorded evidence, not a new live pipeline run or
-independent validation. Includes synthetic narration. Imagery attribution:
-modified Copernicus Sentinel data (2026); saved shoreline policy derives from
-© OpenStreetMap contributors, ODbL. No AIS tracks or restricted Kaggle chips
-are included.
 
 ## Historical baseline - 15 October 2026
 
