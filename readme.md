@@ -21,18 +21,24 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
-## Phase 8E research update · December 2026
+## Phase 8E closed · December 2026
 
 **Phase 7.5 remains the reference ranking.** The [Phase 8D Arctic pilot](docs/PHASE8D_RESULTS.md)
 found no reviewed vessel where Phase 8C changed the match. The [Phase 8E
-protocol](docs/PHASE8E.md) sets out how to compare the rankings on documented
+protocol](docs/PHASE8E.md) was designed to compare the rankings on documented
 close pairs, weak isolated vessels and independently verified empty water.
+The [public searches](docs/evidence/phase8e_discovery.json) found no qualifying
+real windows, so it was [closed](docs/PHASE8E_CLOSURE.md) without a real comparison.
 
 On [72 synthetic windows](docs/evidence/phase8e_synthetic.json), both rankings
 matched 94 of 108 injected targets and found both vessels in 34 of 48 pairs.
-The [public searches](docs/evidence/phase8e_discovery.json) found no qualifying
-real windows. The [two-reader review](docs/PHASE8E_REVIEW.md) and real-data
-comparison remain pending. These results do not establish accuracy at sea.
+Phase 8C changed no candidate in any of those windows, so this does not show
+that the rankings perform equally. It does not establish accuracy at sea.
+
+A [known-ship detection study](docs/PHASE8F.md) is
+[frozen](docs/evidence/phase8f_preregistration.json) but not yet run. It will
+measure how often the system lists a research ship at its recorded position,
+over 29 Arctic satellite passes. No imagery has been opened for it.
 
 ## Collection update · 13 December 2026
 
