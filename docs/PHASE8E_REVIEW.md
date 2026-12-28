@@ -1,5 +1,8 @@
 # Phase 8E offline review
 
+**Not used. Phase 8E was [closed](PHASE8E_CLOSURE.md) on 28 December 2026 before any
+review. This procedure is kept as a record.**
+
 Use the sealed, anonymous pack produced by the Phase 8E intake. This procedure
 requires two independent readers and an operator who can verify the isolation
 of both sessions. The software does not start a reviewer, contact a provider,
