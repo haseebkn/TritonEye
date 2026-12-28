@@ -19,6 +19,7 @@ from agents.association import (  # noqa: E402
     one_to_one_matches,
     real_ais_source,
 )
+from agents.association_overlay import provenance  # noqa: E402
 from agents.coastal_policy import eligible as policy_eligible  # noqa: E402
 from agents.region import load_region  # noqa: E402
 from agents.sar_support import scene_support  # noqa: E402
@@ -213,14 +214,22 @@ def summarize_correlation(targets: gpd.GeoDataFrame) -> dict[str, Any]:
     }
 
 
-def write_targets(path: str | os.PathLike[str], targets: gpd.GeoDataFrame) -> None:
-    """Write WGS84 features atomically, without inferring field types via GDAL."""
+def write_targets(
+    path: str | os.PathLike[str],
+    targets: gpd.GeoDataFrame,
+    source: dict[str, Any] | None = None,
+) -> None:
+    """Write WGS84 features atomically, without inferring field types via GDAL.
+
+    ``source`` names the mission, product and exact detections that were used.
+    """
     # A string such as "False" is truthy to GeoJSON consumers. Serialize native
     # booleans, nullable numbers and candidate arrays directly, even for subsets.
     write_json(
         os.fspath(path),
         {
             "type": "FeatureCollection",
+            **(source or {}),
             "features": list(targets.iterfeatures(na="null", drop_id=True)),
         },
     )
@@ -233,6 +242,8 @@ def main() -> None:
     if not detections or not ais:
         raise ValueError("Payload requires detections_geojson and ais_telemetry")
     bounds = payload.get("spatial_bounds") or {}
+    with open(detections, encoding="utf-8") as stream:
+        source = provenance(payload, json.load(stream))
     targets = correlate_targets(
         detections,
         ais,
@@ -245,9 +256,9 @@ def main() -> None:
     all_path = os.path.join(directory, "correlation.geojson")
     candidates_path = os.path.join(directory, "review_candidates.geojson")
     coastal_path = os.path.join(directory, "coastal_research.geojson")
-    write_targets(all_path, targets)
-    write_targets(candidates_path, targets.loc[targets.review_required])
-    write_targets(coastal_path, targets.loc[targets.coastal_review_required])
+    write_targets(all_path, targets, source)
+    write_targets(candidates_path, targets.loc[targets.review_required], source)
+    write_targets(coastal_path, targets.loc[targets.coastal_review_required], source)
     payload["correlation_geojson"] = all_path
     payload["candidates_geojson"] = candidates_path
     payload["coastal_research_geojson"] = coastal_path

@@ -14,7 +14,8 @@ from agents import hh_hv_fresh, hh_hv_harbour_controls, hh_hv_repeats
 from agents import hh_hv_persistence as temporal
 from agents import hh_hv_trial as trial
 from agents.artifacts import digest
-from agents.public_cache import publish_once, read_metadata
+from agents.bounded_publication import publish_bounded
+from agents.public_cache import read_metadata
 from agents.public_navigation import _json
 
 controls = hh_hv_harbour_controls
@@ -24,6 +25,9 @@ repeats = hh_hv_repeats
 Row = dict[str, Any]
 SUMMARY = trial.metrics.EVIDENCE / "hh_hv_phase4_20261212.json"
 PRIVATE = trial.OUTPUT / "phase4_v1.json"
+# The private record is about 11 MiB. The summary stays under the shared limit.
+PRIVATE_LIMIT = 32 * 1024**2
+SUMMARY_LIMIT = 8 * 1024**2
 ARGENTIA = ("A01", *repeats.SITES)
 SWING_M = (0, 10, 20, 30)
 
@@ -214,11 +218,14 @@ def main() -> None:
     mode.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     summary, private = assess()
-    for path, record in ((PRIVATE, private), (SUMMARY, summary)):
+    for path, record, limit in (
+        (PRIVATE, private, PRIVATE_LIMIT),
+        (SUMMARY, summary, SUMMARY_LIMIT),
+    ):
         if args.publish:
-            publish_once(path, _json(record))
+            publish_bounded(path, _json(record), limit)
         if (args.publish or args.verify) and json.loads(
-            read_metadata(path, 32 * 1024**2)
+            read_metadata(path, limit)
         ) != record:
             raise ValueError(f"Phase 4 replay mismatch in {path.name}")
     print(json.dumps(summary, sort_keys=True))

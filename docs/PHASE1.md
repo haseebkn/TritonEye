@@ -92,6 +92,48 @@ guessed. Relocation checks paths, identity, original raster hashes and
 the filtered AIS digest from the original evidence. Missing or conflicting
 evidence stops relocation. The original files remain untouched.
 
+Relocation also compares every acquisition time and calibration table digest
+that the mission recorded. It reads each JSON and GeoJSON file in the mission
+folder at every level of nesting, and the watcher record of the product. Their
+mission, product, band paths, radar hashes and AIS hashes must agree as well.
+Times are compared as UTC instants to the microsecond. A time without a UTC
+offset, a repeated JSON key, a contradiction or a changed, swapped or missing
+table stops the replay before inference.
+
+Any of these records can contradict the mission, but only its own processing
+records can verify it. They are `inference.json`, `processing.json` and this
+mission's own attempt in the watcher record. Digests from another run, a stage
+summary or any other file never improve a status. A nested record that names
+another product, mission or input stops the replay. Another run of the same
+product may have its own mission and paths.
+
+The tables are checked again just before and just after inference. A change that
+is undone while inference runs cannot be seen unless the pixel cache is enabled,
+which also compares file times.
+
+In every run, new or replayed, a stage may add its results but may not change
+the acquisition time, mission, product, input paths, AIS coverage or the output
+of an earlier stage. The run stops at the stage that does. A replay also stops
+when its AIS snapshot changes.
+
+Older missions recorded less. They remain usable, but the replay says so in
+`replay_verified_inputs`, and the private report repeats both statuses:
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| `acquisition_time_status` | `verified` | The ingest time matches the processing record |
+| | `historically_unverifiable` | No processing record states a time. Nothing is filled in |
+| `calibration_status` | `verified` | Both tables match digests in the mission's own processing records |
+| | `partially_verified` | Only the bands in `calibration_verified_bands` match |
+| | `historically_unverifiable` | The original run recorded no table digests |
+
+`calibration_current_sha256` records the tables as they are now, to notice later
+changes. For a band outside `calibration_verified_bands` it is **not** evidence
+of what the original mission used. None of the missions in the local archive on
+23 December 2026 recorded table digests, so their replays are all
+`historically_unverifiable` for calibration.
+The [remediation report](PHASE1_4_REMEDIATION.md) explains these rules.
+
 Each replay creates a new execution, retains source IDs and provenance,
 and fingerprints the input manifest and the copied AIS snapshot. For
 xView3, the watcher enables the private pixel cache under
@@ -118,13 +160,33 @@ again. The cache contains no AIS. Keep it private.
   exports. Original local ledgers remain under ignored storage. Replacing
   two tracked ledgers in this checkout does not remove vessel identifiers
   from earlier Git history, releases or previously logged artifacts.
-* GeoJSON review flags are JSON booleans. Missing distances are null.
+* GeoJSON review flags are JSON booleans. Missing distances are null. A number
+  in place of a flag, or a distance that is negative or not finite, refuses the
+  association file. Older files that store distances as text stay readable.
   Use the native detector point for eligibility and both VV and VH for
   pixel support. The private `edge_competitor_count` records nearby aligned
   fixes excluded by the region or pixel mask. They cannot compete for a
-  match or increase the evaluation denominator. Historical geometry without
-  native points is marked separately. Missing completion evidence cannot
-  establish a score.
+  match or increase the evaluation denominator. Association files record
+  their mission, product and digests of the detections, AIS file and study area
+  they used. The report uses such a file completely or refuses it completely.
+  Matching target IDs are not enough, because IDs restart in every mission. A
+  refused file leaves its targets unassessable and the report states the reason.
+* A file that names a ship must have assessed or excluded every detection,
+  because each ship can match only one target. A candidate-only file may omit
+  targets, but then it supplies no selected ship. States, coastal flags and
+  exclusions must follow from the detection's own measurements.
+* The report recomputes associations from the current AIS file and study area,
+  so older files without those digests are checked too. A ship outside the study
+  area is never a candidate. The report cannot repeat an exclusion for missing
+  radar pixels, because it does not open the rasters. If a nearby ship inside
+  the area is not listed, the file must count it and name its study area.
+* `association_ais` reads `confirmed`, `no target was assessed`, `not confirmed`
+  after a refusal, or `not supplied` without an association file or AIS data.
+* The report command writes the private page and `public_summary.json` from one
+  validated result, so both always show the same states. Without an AIS file,
+  both withhold recorded associations.
+* Historical geometry without native points is marked separately. Missing
+  completion evidence cannot establish a score.
 * Use the original code revision to reproduce frozen source hashes. This
   change does not regenerate historical reservations, labels or model locks.
 

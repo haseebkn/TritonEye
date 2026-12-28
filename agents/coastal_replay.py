@@ -12,6 +12,7 @@ from typing import Any
 from agents.acquisition import native_acquisition_group, require_product
 from agents.ais_validation import parse_utc
 from agents.artifacts import sha256_file
+from agents.association_overlay import provenance
 from agents.coastal_benchmark import compare_buffers
 from agents.coastal_policy import annotations
 from agents.correlation.correlation_agent import (
@@ -215,14 +216,17 @@ def replay(root: Path, manifest_path: Path, output_dir: Path) -> dict[str, Any]:
             analysis_region=payload["spatial_bounds"].get("analysis_region"),
             sar_bands=bands,
         )
-        write_targets(directory / "correlation.geojson", targets)
+        source = provenance(payload, detections)
+        write_targets(directory / "correlation.geojson", targets, source)
         write_targets(
             directory / "coastal_research.geojson",
             targets.loc[targets.coastal_review_required],
+            source,
         )
         write_targets(
             directory / "open_water_research.geojson",
             targets.loc[targets.association_eligible],
+            source,
         )
         payload["evaluation"] = evaluation
         payload["correlation_summary"] = summarize_correlation(targets)

@@ -44,6 +44,29 @@ replays retain the original case counts and experiment provenance. They omit
 identity lists, per-target assignments and candidate edges. The field
 `private_source_sha256` identifies each original comparison before redaction.
 These edits do not remove identifiers from earlier Git history.
+
+`private_source_sha256` is the digest of the original file **as checked out on
+Windows, with CRLF line endings**. Git stores the same text with LF line
+endings. Hashing the Git blob directly therefore gives a different digest,
+although the content is the same:
+
+| Ledger | Original commit | CRLF digest (recorded) | LF digest (Git blob) |
+| --- | --- | --- | --- |
+| Shared pool | `548dd39` | `8563d6cbaff79243…` | `eb7bfcc8d2a0ef16…` |
+| Validated | `fa42e8f` | `cef4ab95474c9442…` | `59bc5d5716fbb777…` |
+
+The [provenance note](evidence/association_redaction_provenance.json) holds the
+full digests, sizes, commits and blob IDs. To reproduce both digests:
+
+1. Read the blob with `git cat-file blob <original_git_blob>`. Its SHA-256 is
+   the LF digest. The original names vessels, so do not publish the output.
+2. Replace every LF with CRLF. The SHA-256 of that text is the CRLF digest.
+
+`python -m scripts.redaction_provenance` does both steps and prints digests
+only. It also checks that redaction removed the three identity fields and
+changed no count, aggregate or setting. It needs full Git history. A shallow
+checkout reports the originals as unavailable and exits with status 2.
+
 The [earlier replay](evidence/association_comparison_20261006.json) remains
 historical evidence from before the shared-pool correction. The
 [shared-pool replay](evidence/association_shared_pool_20261006.json) predates the

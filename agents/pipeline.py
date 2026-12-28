@@ -18,6 +18,7 @@ from typing import Any
 
 from agents.acquisition import product_id, require_product
 from agents.artifacts import REPO_ROOT, mission_directory, sha256_file, write_json
+from agents.association_overlay import region_digest
 from agents.ingest.storage import (
     STORAGE_BLOCKED_EXIT,
     StorageBlockedError,
@@ -27,6 +28,54 @@ from agents.run_versions import digest, processing_versions
 from agents.tracking import RunTracker
 
 STAGES = ("ingest", "inference", "correlation", "evaluate", "report")
+AIS_SNAPSHOT = "ais_filtered.csv"
+# Everything a stage after ingest writes. A replay must produce its own.
+STAGE_OUTPUTS = (
+    "pipeline_status",
+    "execution_dir",
+    "processing",
+    "detector",
+    "landmask",
+    "detections_geojson",
+    "outside_study_area_geojson",
+    "outside_study_area_count",
+    "correlation_geojson",
+    "candidates_geojson",
+    "coastal_research_geojson",
+    "dark_vessels_geojson",
+    "correlation_summary",
+    "evaluation",
+    "report_html",
+    "report_visibility",
+    "public_summary_json",
+)
+# What ingest, or the replayed mission, establishes for every later stage.
+MISSION_FACTS = (
+    "mission_id",
+    "source_mission_id",
+    "sar_product_id",
+    "sar_product",
+    "acquisition_time",
+    "catalogue_content_date",
+    "sar_bands",
+    "ais_telemetry",
+    "mode",
+    "replay_verified_inputs",
+)
+
+
+def _facts(payload: dict[str, Any]) -> dict[str, Any]:
+    """Collect what the next stage may read and add to, but never change.
+
+    An absent mission fact stays absent, so no stage can invent one. Finished
+    stage outputs are fixed as well, because later stages build on them.
+    """
+    return {
+        **{key: payload.get(key) for key in MISSION_FACTS},
+        "ais_coverage": (payload.get("spatial_bounds") or {}).get("ais_coverage"),
+        "analysis_region": region_digest(payload),
+        **{key: payload[key] for key in STAGE_OUTPUTS if key in payload},
+    }
 
 
 def _version(env: dict[str, str], dataset: dict[str, Any]) -> dict[str, Any]:
@@ -71,20 +120,14 @@ def run_pipeline(
     history: list[dict[str, Any]] = []
     replay_run_id = None
     verified: dict[str, Any] = {}
+    ais_sha256 = None
     try:
         if payload is not None:
             current["source_mission_id"] = current.get("mission_id")
             current["source_mlflow_run_id"] = current.pop("mlflow_run_id", None)
             current["source_run_provenance"] = current.pop("run_provenance", None)
-            # Replaying a full mission must not retain stale success markers.
-            for key in (
-                "pipeline_status",
-                "execution_dir",
-                "evaluation",
-                "processing",
-                "report_html",
-                "public_summary_json",
-            ):
+            # Replaying a full mission must not retain stale markers or outputs.
+            for key in STAGE_OUTPUTS:
                 current.pop(key, None)
             if selected_id:
                 current["selected_product_id"] = selected_id
@@ -104,9 +147,8 @@ def run_pipeline(
                     }
                 )
             ais_path = current.get("ais_telemetry")
-            ais_sha256 = None
             if ais_path:
-                snapshot = execution_dir / "ais_filtered.csv"
+                snapshot = execution_dir / AIS_SNAPSHOT
                 shutil.copyfile(ais_path, snapshot)
                 current["ais_telemetry"] = str(snapshot)
                 ais_sha256 = sha256_file(snapshot)
@@ -124,6 +166,15 @@ def run_pipeline(
             current["run_provenance"] = provenance
             write_json(execution_dir / "replay_input.json", current)
         for stage in stages:
+            if stage == "inference" and verified:
+                from agents.replay_paths import (
+                    check_calibration,
+                    check_inference,
+                    check_times,
+                )
+
+                check_calibration(verified, current)
+            facts = {} if stage == "ingest" else _facts(current)
             print(f"Running {stage}...", file=sys.stderr, flush=True)
             with open(execution_dir / f"{stage}.log", "w", encoding="utf-8") as log:
                 result = subprocess.run(
@@ -149,11 +200,21 @@ def run_pipeline(
             current = json.loads(result.stdout)
             if not isinstance(current, dict):
                 raise ValueError(f"{stage} did not return a JSON object")
-            if stage == "inference" and payload is not None and verified:
-                if current.get("processing", {}).get("input_sha256") != verified.get(
-                    "input_sha256"
-                ):
-                    raise ValueError("Verified radar input changed before inference")
+            if stage == "inference" and verified:
+                check_inference(verified, current)
+            found = _facts(current)
+            # JSON distinguishes false from 0 even inside earlier stage results.
+            changed = [
+                k
+                for k, v in facts.items()
+                if k not in found or digest(found[k]) != digest(v)
+            ]
+            if changed:
+                raise ValueError(f"{stage} changed {', '.join(changed)}")
+            if verified:
+                check_times(verified, current)
+            if ais_sha256 and sha256_file(execution_dir / AIS_SNAPSHOT) != ais_sha256:
+                raise ValueError("AIS snapshot changed during the replay")
             if selected_id:
                 require_product(current, selected_id)
                 current["selected_product_id"] = selected_id

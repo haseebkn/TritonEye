@@ -23,6 +23,19 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 
 from agents.artifacts import mission_directory, write_json  # noqa: E402
 from agents.association import real_ais_source  # noqa: E402
+from agents.association_overlay import (  # noqa: E402
+    ASSOCIATION_FIELDS,
+    SELECTION_FIELDS,
+    OverlayRefusedError,
+    associations,
+    coastal_review,
+    policy_consistent,
+)
+from agents.association_recheck import (  # noqa: E402
+    NOT_CONFIRMED,
+    NOT_SUPPLIED,
+    confirm,
+)
 from agents.coastal_policy import eligible as policy_eligible  # noqa: E402
 from agents.region import REGION_NAME, load_region  # noqa: E402
 from agents.sar_support import detection_point  # noqa: E402
@@ -109,6 +122,8 @@ def prepare_report_data(
     Legacy candidate-only artifacts cannot establish which remaining detections
     were associated, so unspecified states remain unassessable. Map data never
     contain out-of-area features even when an old payload incorrectly marks them.
+    A supplied association record is the only association source. It is used in
+    full or, when it does not describe these exact detections, not at all.
     """
     spatial = payload.get("spatial_bounds") or {}
     area = load_region(spatial.get("analysis_region"))
@@ -119,29 +134,39 @@ def prepare_report_data(
         or (payload.get("processing") or {}).get("detector") == "mock"
     )
     annotated: dict[str, dict[str, Any]] = {}
-    for feature in (correlations or {}).get("features", []):
-        props = feature.get("properties") or {}
-        if props.get("target_id") is not None:
-            annotated[str(props["target_id"])] = props
+    refusal = None
+    ais_evidence = NOT_SUPPLIED
+    if correlations is not None:
+        try:
+            accepted = associations(payload, detections, correlations)
+            ais_evidence = confirm(
+                payload, detections, correlations, accepted, ais_data
+            )
+            annotated = accepted
+        except OverlayRefusedError as error:
+            refusal = f"Association record refused: {error}"
+            ais_evidence = NOT_CONFIRMED
 
     features = []
     states: Counter[str] = Counter()
     surfaces: Counter[str] = Counter()
     for feature in detections.get("features", []):
-        props = dict(feature.get("properties") or {})
+        feature = feature if isinstance(feature, dict) else {}
+        recorded = feature.get("properties")
+        props = dict(recorded) if isinstance(recorded, dict) else {}
         # An association overlay must never move a target or override its mask.
-        overlay = annotated.get(str(props.get("target_id")), {})
-        for key in (
-            "correlation_status",
-            "correlation_reason",
-            "association_mmsi",
-            "association_distance_m",
-            "association_uncertainty_m",
-            "association_method",
-            "edge_competitor_count",
-        ):
-            if key in overlay:
-                props[key] = overlay[key]
+        if correlations is not None:
+            for key in ASSOCIATION_FIELDS:
+                props.pop(key, None)
+            if annotated:
+                props.update(annotated.get(props["target_id"], {}))
+            if refusal:
+                props["correlation_reason"] = refusal
+        else:
+            # A state alone is a legacy label. Nothing supports a ship identity.
+            for key in (*SELECTION_FIELDS, "candidate_mmsis"):
+                props.pop(key, None)
+        status = props.get("correlation_status")
         try:
             geom = shape(feature.get("geometry"))
             if geom.is_empty or not geom.is_valid:
@@ -160,27 +185,35 @@ def prepare_report_data(
         surface = str(props.get("surface") or "unknown")
         props["surface"] = surface
         surfaces[surface] += 1
-        state = str(props.get("correlation_status") or "unassessable")
+        state = str(status or "unassessable")
         if state == "excluded_invalid_sar":
             props["association_eligible"] = False
         elif surface in {"infrastructure", "infrastructure_proximity"}:
             state = "excluded_infrastructure"
         elif surface in {"land", "coastal"}:
             state = "excluded_" + surface
-        elif not policy_eligible(props):
+        elif not policy_eligible(props) or not policy_consistent(props):
             state = "excluded_unknown_surface"
         elif state not in STATE_LABELS or state.startswith("excluded_"):
             state = "unassessable"
         elif coverage_absent:
             state = "unassessable"
         if state not in {"ais_associated", "ambiguous_association"}:
-            props.pop("association_mmsi", None)
-            props.pop("candidate_mmsis", None)
+            for key in ASSOCIATION_FIELDS:
+                # A nearby fix outside the pixel mask is a warning, not a match.
+                if key.startswith(("association_", "candidate_")) or (
+                    key == "edge_competitor_count" and coverage_absent
+                ):
+                    props.pop(key, None)
+        if status is not None and state != status:
+            props["correlation_reason"] = (
+                "The recorded association status does not apply to this target"
+            )
         props["correlation_status"] = state
         props["state_label"] = STATE_LABELS[state]
         props["review_required"] = state in REVIEW_STATES
         props["operational_alert"] = False
-        props["coastal_review_required"] = surface == "coastal"
+        props["coastal_review_required"] = coastal_review(props, state)
         props["confidence"] = _finite_number(props.get("confidence"))
         # No SAR detector in this project can infer cargo/fishing vessel type.
         props["class_name"] = "unresolved SAR object"
@@ -214,6 +247,10 @@ def prepare_report_data(
         "ais_coverage": coverage,
         "raw_detections": len(detections.get("features", [])),
         "review_count": sum(states[s] for s in REVIEW_STATES),
+        "association_overlay": (
+            "not supplied" if correlations is None else refusal or "accepted"
+        ),
+        "association_ais": ais_evidence,
     }
 
 
@@ -221,9 +258,16 @@ def public_summary(
     payload: dict[str, Any],
     detections: dict[str, Any],
     correlations: dict[str, Any] | None,
+    ais_data: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    """Summarize the same evidence as ``build_html_report`` for release."""
+    return _summarize(
+        payload, prepare_report_data(payload, detections, correlations, ais_data)
+    )
+
+
+def _summarize(payload: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
     """Only release counts and fixed labels. No map, tracks or arbitrary fields."""
-    data = prepare_report_data(payload, detections, correlations)
     return {
         "schema_version": 1,
         "scope": "provisional research counts",
@@ -276,7 +320,12 @@ def build_html_report(
     ais_data: list[dict[str, Any]] | None = None,
 ) -> str:
     """Keep the positional legacy API; third argument should be all correlations."""
-    data = prepare_report_data(payload, detections, dark_vessels, ais_data)
+    return _render(
+        payload, prepare_report_data(payload, detections, dark_vessels, ais_data)
+    )
+
+
+def _render(payload: dict[str, Any], data: dict[str, Any]) -> str:
     features = data["targets"]["features"]
     review = [f for f in features if f["properties"]["review_required"]]
     remaining = [
@@ -289,10 +338,25 @@ def build_html_report(
         f
         for f in features
         if f["properties"]["correlation_status"].startswith("excluded_")
-        and f["properties"]["surface"] != "coastal"
+        and not f["properties"]["coastal_review_required"]
     ]
-    coastal = [f for f in features if f["properties"]["surface"] == "coastal"]
+    coastal = [f for f in features if f["properties"]["coastal_review_required"]]
     states, surfaces = data["states"], data["surfaces"]
+    refused = data["association_overlay"] not in {"accepted", "not supplied"}
+    overlay_notice = (
+        '<div class="notice"><strong>AIS associations withheld</strong><br>'
+        + _text(data["association_overlay"])
+        + ".</div>"
+        if refused
+        else ""
+    )
+    # State what a replay could not verify, without archived paths or digests.
+    verified = payload.get("replay_verified_inputs") or {}
+    replayed = {
+        key: verified.get(key, "not recorded")
+        for key in ("acquisition_time_status", "calibration_status")
+        if verified
+    }
     provenance = {
         "mission_id": payload.get("mission_id", "mission_default"),
         "acquisition_time": payload.get("acquisition_time", "unavailable"),
@@ -301,12 +365,20 @@ def build_html_report(
         "landmask": payload.get("landmask", {"status": "unavailable"}),
         "ais_coverage": data["ais_coverage"],
         "ais_coverage_completeness": "unverified",
-        "correlation_summary": payload.get("correlation_summary", {}),
+        "association_record": data["association_overlay"],
+        "association_ais": data["association_ais"],
+        # Counts from a refused record would contradict the targets shown here.
+        "correlation_summary": (
+            {"status": "withheld"}
+            if refused
+            else payload.get("correlation_summary", {})
+        ),
         "evaluation": payload.get(
             "evaluation",
             {"precision": None, "false_alarms_per_km2": None, "status": "not measured"},
         ),
         "mlflow_run_id": payload.get("mlflow_run_id", "not tracked"),
+        **({"replay_verification": replayed} if replayed else {}),
         "ice_context": payload.get("ice_context", {"status": "unavailable"}),
     }
     model = payload.get("processing") or {}
@@ -358,7 +430,7 @@ color:black}}.card,pre,.notice{{background:#eee;color:black}}.value{{color:black
 </style></head><body><main>
 <div class="eyebrow">Newfoundland and Labrador · Research prototype</div>
 <h1>TritonEye mission review</h1>
-{synthetic_notice}
+{synthetic_notice}{overlay_notice}
 <p class="muted">Mission {_text(provenance["mission_id"])} · Acquisition
 {_text(provenance["acquisition_time"])}<br>{_text(REGION_NAME)}.
 Study boundary is not a legal maritime boundary.</p>
@@ -516,7 +588,9 @@ def main() -> None:
                 ais_data = list(csv.DictReader(stream))
         except (OSError, csv.Error) as exc:
             print(f"AIS observations unavailable to report: {exc}", file=sys.stderr)
-    report = build_html_report(payload, detections, correlations, ais_data)
+    # Both outputs describe this one validated result, so they cannot disagree.
+    data = prepare_report_data(payload, detections, correlations, ais_data)
+    report = _render(payload, data)
     root = Path(__file__).resolve().parents[2]
     directory = mission_directory(
         payload.get("mission_id", "mission_default"), root / "reports"
@@ -526,7 +600,7 @@ def main() -> None:
     payload["report_html"] = str(report_path)
     payload["report_visibility"] = "private"
     summary_path = directory / "public_summary.json"
-    write_json(summary_path, public_summary(payload, detections, correlations))
+    write_json(summary_path, _summarize(payload, data))
     payload["public_summary_json"] = str(summary_path)
     tracker = RunTracker.resume(payload.get("mlflow_run_id"))
     try:

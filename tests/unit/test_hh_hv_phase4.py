@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 from copy import deepcopy
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -239,3 +240,28 @@ def test_advisory_replay_preserves_routes_and_keeps_details_private(
             "20": 1,
             "30": 1,
         }
+
+
+def test_repeat_publication_of_a_large_private_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The private record exceeds the 8 MiB limit shared by small metadata."""
+    folder = tmp_path.resolve()
+    summary: Row = {"schema": "synthetic"}
+    private: Row = {"padding": "x" * 11_751_000}
+    monkeypatch.setattr(phase, "PRIVATE", folder / "private.json")
+    monkeypatch.setattr(phase, "SUMMARY", folder / "summary.json")
+    monkeypatch.setattr(phase, "assess", lambda: (summary, private))
+    for mode in ("--publish", "--publish", "--verify"):
+        monkeypatch.setattr("sys.argv", ["phase4", mode])
+        phase.main()
+        assert json.loads(capsys.readouterr().out) == summary
+    before = {p.name: p.read_bytes() for p in folder.iterdir()}
+    assert sorted(before) == ["private.json", "summary.json"]
+    for changed in (private, summary):
+        changed["extra"] = 1
+        monkeypatch.setattr("sys.argv", ["phase4", "--publish"])
+        with pytest.raises(ValueError, match="Conflicting"):
+            phase.main()
+        del changed["extra"]
+    assert {p.name: p.read_bytes() for p in folder.iterdir()} == before

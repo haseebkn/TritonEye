@@ -246,3 +246,23 @@ def test_infrastructure_proximity_is_uncertain_exclusion_not_association() -> No
     assert data["surfaces"] == {"infrastructure_proximity": 1}
     assert data["review_count"] == 0
     assert "uncertain" in data["targets"]["features"][0]["properties"]["state_label"]
+
+
+def test_report_states_what_a_replay_could_not_verify() -> None:
+    status = {
+        "acquisition_time_status": "verified",
+        "calibration_status": "historically_unverifiable",
+    }
+    private = {
+        "source_root": "E:/private-root",
+        "calibration_current_sha256": {"VV": "c" * 64, "VH": "d" * 64},
+    }
+    detections = collection(feature("a"))
+    page = build_html_report(
+        {"replay_verified_inputs": {**status, **private}}, detections
+    )
+    assert "replay_verification" in page and "historically_unverifiable" in page
+    assert "private-root" not in page and "c" * 64 not in page
+    older = build_html_report({"replay_verified_inputs": private}, detections)
+    assert older.count("not recorded") == 2
+    assert "replay_verification" not in build_html_report({}, detections)
