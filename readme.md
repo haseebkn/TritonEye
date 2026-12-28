@@ -13,6 +13,19 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Phase 8E research update · December 2026
+
+**Phase 7.5 remains the reference ranking.** The [Phase 8D Arctic pilot](docs/PHASE8D_RESULTS.md)
+found no reviewed vessel where Phase 8C changed the match. The [Phase 8E
+protocol](docs/PHASE8E.md) sets out how to compare the rankings on documented
+close pairs, weak isolated vessels and independently verified empty water.
+
+On [72 synthetic windows](docs/evidence/phase8e_synthetic.json), both rankings
+matched 94 of 108 injected targets and found both vessels in 34 of 48 pairs.
+The [public searches](docs/evidence/phase8e_discovery.json) found no qualifying
+real windows. The [two-reader review](docs/PHASE8E_REVIEW.md) and real-data
+comparison remain pending. These results do not establish accuracy at sea.
+
 ## Collection update · 13 December 2026
 
 The [Phase 1 implementation guide](docs/PHASE1.md) covers archive checks,

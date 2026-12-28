@@ -197,7 +197,7 @@ The return, transcript, acceptance record, roster and per-window agreement remai
 
 ## 15. Recommendations for Phase 8E
 
-These are proposals only. Phase 8E has not started.
+These recommendations predate the [Phase 8E implementation and evidence search](PHASE8E.md).
 
 1. Select cases that can separate the queues: documented close pairs, weak isolated vessels and several distinct hulls and voyages. State in advance how many discordant outcomes are needed.
 2. Seek independent evidence for pairs and for vessel-free controls before any accuracy claim.

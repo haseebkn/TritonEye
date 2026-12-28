@@ -1,0 +1,49 @@
+{
+  "admitted_pairs": 0,
+  "catalogue": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+  "event": "MOSAiC Svalbard exchange, June 2020",
+  "imagery_read": false,
+  "labels_admitted": 0,
+  "limitations": "One complete bounded catalogue page. Only PS122/4 ten-minute fixes bracketing a whole native online slice were tested. The published June 4 rendezvous cannot establish spacing on another date. No synchronous second track, motion correction or pixel evidence.",
+  "normalized_inputs_sha256": "34fb9508d7ef29684c8ef1e0799463cf9f922a3fd049cae15985cc57343fe1dd",
+  "partners": {
+    "campaign_query": "https://www.pangaea.de/advanced/search.php?q=campaign:label:%22{}%22&format=json",
+    "decision": "No synchronized second hull established. Catalogue scope only.",
+    "partner_dataset_counts": {
+      "MSM92": 0,
+      "SO275": 0
+    },
+    "positive_control_msm123": 6,
+    "separation_m": null
+  },
+  "query_filter": "Collection/Name eq 'SENTINEL-1' and contains(Name,'_GRD') and OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((11 77.5,17 77.5,17 78.6,11 78.6,11 77.5))') and ContentDate/Start ge 2020-06-01T00:00:00.000Z and ContentDate/Start lt 2020-06-10T00:00:00.000Z",
+  "schema": "phase8e.encounter.v1",
+  "sources": [
+    "https://www.tropos.de/en/current-issues/campaigns/blogs-and-reports/mosaic-2919-2020",
+    "https://www.pangaea.de/expeditions/bybasis/Maria%20S.%20Merian",
+    "https://www.pangaea.de/expeditions/bybasis/Sonne_2",
+    "https://dataspace.copernicus.eu/gallery/2020-6-4-polarstern-resupplied-during-covid-seen-sentinel-1",
+    "Rex, Markus (2021). Master tracks in different resolutions of POLARSTERN cruise PS122/4, Longyearbyen - Arctic Ocean, 2020-06-04 - 2020-08-12 [dataset]. Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research, Bremerhaven, PANGAEA, https://doi.org/10.1594/PANGAEA.926829 (CC BY 4.0).",
+    "Copernicus Sentinel-1 catalogue metadata (2020)."
+  ],
+  "summary": {
+    "by_mode_including_aliases": {
+      "EW_GRDM_1SDH": 102,
+      "IW_GRDH_1SDH": 4,
+      "IW_GRDH_1SDV": 4
+    },
+    "coarse_dates_utc": [
+      "2020-06-06"
+    ],
+    "coarse_single_hull_passes": 1,
+    "iw_grdh_hh_hv_native_slices": 2,
+    "native_record_outcomes": {
+      "both_fixes_inside": 1,
+      "outside": 1
+    },
+    "online_passes": 1,
+    "records_including_aliases": 110
+  },
+  "track": "https://doi.pangaea.de/10.1594/PANGAEA.926829?format=textfile",
+  "track_rows": 9956
+}

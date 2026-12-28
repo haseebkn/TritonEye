@@ -1,0 +1,57 @@
+{
+  "admitted_pairs": 0,
+  "admitted_windows": 0,
+  "encounter": {
+    "by_mode_including_aliases": {
+      "EW_GRDM_1SDH": 102,
+      "IW_GRDH_1SDH": 4,
+      "IW_GRDH_1SDV": 4
+    },
+    "coarse_dates_utc": [
+      "2020-06-06"
+    ],
+    "coarse_single_hull_passes": 1,
+    "iw_grdh_hh_hv_native_slices": 2,
+    "native_record_outcomes": {
+      "both_fixes_inside": 1,
+      "outside": 1
+    },
+    "online_passes": 1,
+    "records_including_aliases": 110
+  },
+  "labels_admitted": 0,
+  "local": {
+    "direct_pass_voyage_intersections": 14,
+    "direct_physical_passes": 14,
+    "new_close_pair_lead_passes": 0,
+    "new_simultaneous_distinct_hull_passes": 0,
+    "new_track_passes": 0,
+    "outcomes": {
+      "existing_hold": 5,
+      "prior_clearance": 1,
+      "prior_pass": 5,
+      "prior_staging": 1,
+      "v7_pass": 2
+    }
+  },
+  "missing": [
+    "close_pairs",
+    "weak",
+    "controls",
+    "diverse",
+    "possible_discordances",
+    "ice",
+    "coast",
+    "rough"
+  ],
+  "partner_datasets": {
+    "MSM92": 0,
+    "SO275": 0
+  },
+  "promoted": false,
+  "protocol": "2a945adc7a110ff1261a282b7227ccf9ddcc2946314c3dafb4bcb5e5598fe6ad",
+  "reference": "7.5",
+  "schema": "phase8e.discovery.v1",
+  "scope": "Two public metadata searches only. No images selected.",
+  "status": "hold_for_independent_evidence"
+}

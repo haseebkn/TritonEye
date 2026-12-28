@@ -1,0 +1,55 @@
+{
+  "attribution": "PANGAEA, Amundsen Science (10.5884/12447), Copernicus Sentinel-1",
+  "catalogue": {
+    "amundsen_intervals": 11,
+    "amundsen_primary_fixes": 0,
+    "catalogue_records": 2622,
+    "catalogue_sha256": "31750e29a3ec96c491994def92093dd371c0387b85e1e769b3613d42ec410126",
+    "coarse_fixes": 542,
+    "coarse_overlap_passes": 0,
+    "coarse_voyages_requiring_primary_navigation": 2,
+    "hh_hv_physical_passes": 121,
+    "hh_hv_variants": 1036,
+    "unique_catalogue_variants": 1531
+  },
+  "imagery_opened": false,
+  "labels_admitted": 0,
+  "method": "Original online HH/HV, full one-second primary coverage with 10 s padding, 15 m/s cap, both polygons. Same orbit and prior voyages excluded. Pairs require distinct hulls within 200 m at a common second in one slice. Leads still require clearance, geometry, selection and independent evidence. No weak or empty inference.",
+  "pangaea_1hz_voyages": 7,
+  "pangaea_primary_fixes_in_padded_intervals": 23794,
+  "pangaea_releases": {
+    "10.1594/PANGAEA.952940": "44aadc21ec05b164b7ee0de5cb35b63ccd483a9f8b4c6037de7124aff6f135f6",
+    "10.1594/PANGAEA.954821": "a59bdd641a5d18547db73e11ad261dc19da7c3c859494d4f95ab39e57ba740ba",
+    "10.1594/PANGAEA.964021": "fef5c22811c8496923ab3d55b70b2d2038eee47318148fdb13487516907ebbc5",
+    "10.1594/PANGAEA.967498": "3d4e7a74b0fb9232ab8cf4c82855fa0eafb67e3a9b2962b14addd7b9073a2948",
+    "10.1594/PANGAEA.972534": "dfa138871bb5736b6140af710157c4c6044bf1bea1c32aca6078ee36da2036c2",
+    "10.1594/PANGAEA.987139": "bddfd45e0714fe7fbbdeca4e9f7f3b5ea2aaa2f1f5d2001144224837db3c121e",
+    "10.1594/PANGAEA.993377": "7aedcd341e31d705ee85228007ab760e16d351758ed491b47e29e28429c7cb57"
+  },
+  "prior_staged_groups": 34,
+  "receipts": {
+    "navigation_amundsen_20261212": "1204ae25a89d48a699f56ee6203cab54e9deecc539f09f04accfd0a910b81d65",
+    "phase5_observations_complete": "47ced176cbff02adc4d86284bd636b35ad3eb5e2ea3aba9c4627a550293e2ef7",
+    "phase8a_collection": "bfc66c5c972170cdccce82854166d0b0d6b77a87bab5ab839d22ad8cb1000350",
+    "phase8a_preflight": "756f8d9878dd1b8aaa54a65762d465aa7d214c2a3e1123d750aac9e4e6bf58b1",
+    "phase8d_preregistration": "e9d56b66c3bfb8d01f5f6d33d6f75c14fdda2a56c579bb8e6bd65ce33421ca26",
+    "phase8e_prior": "cb9097f9b840b13d33dda1ff55e8d3bb40aed75f2d21591397aacc3c4f3ec714"
+  },
+  "results": {
+    "direct_pass_voyage_intersections": 14,
+    "direct_physical_passes": 14,
+    "new_close_pair_lead_passes": 0,
+    "new_simultaneous_distinct_hull_passes": 0,
+    "new_track_passes": 0,
+    "outcomes": {
+      "existing_hold": 5,
+      "prior_clearance": 1,
+      "prior_pass": 5,
+      "prior_staging": 1,
+      "v7_pass": 2
+    }
+  },
+  "schema": "tritoneye.phase8e.cached_navigation.v1",
+  "scope": "Legacy NL cache plus Phase 8A Drive directory exclusions. Prior staging does not establish an amplitude read. No online queries.",
+  "windows_admitted": 0
+}

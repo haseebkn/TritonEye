@@ -182,3 +182,5 @@ docs/evidence/hh_hv_trial_20261212.json text eol=lf
 docs/evidence/hh_hv_trial_fresh_20261212.json text eol=lf
 docs/evidence/hh_hv_trial_return_20261212.json text eol=lf
 docs/evidence/hh_hv_return_context_20261212.json text eol=lf
+agents/phase8e*.py text eol=lf
+docs/evidence/phase8e*.json text eol=lf
