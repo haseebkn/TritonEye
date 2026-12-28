@@ -294,3 +294,55 @@ def test_changed_roster_is_refused(frozen: Row) -> None:
     approve(frozen)
     with pytest.raises(ValueError, match="Changed roster"):
         study.fetch(frozen["root"], frozen["cache"])
+
+
+def test_published_summary() -> None:
+    path = study.SEAL.with_name("phase8f_summary.json")
+    text = path.read_text(encoding="utf-8").lower()
+    assert not any(
+        k in text for k in ("s1a_", "s1b_", "s1c_", "s1d_", "midpoint", "http", ":/")
+    )
+    assert '"lat"' not in text and '"lon"' not in text and ":\\" not in text
+    summary = json.loads(path.read_bytes())
+    counts = json.loads(study.SEAL.read_bytes())["cohort"]["counts"]
+    assert summary["schema"] == "phase8f.summary.v1"
+    assert summary["protocol"] == study.lock()
+    assert summary["automatic_promotion"] is False
+    assert summary["labels_admitted"] == 0
+    assert summary["passes"] == counts["selected"] == 29
+    assert summary["scored"] + summary["technical_failures"] == summary["passes"]
+    assert summary["technical_failures"] == 0
+    assert summary["decision"] == "supported"
+    assert summary["enough_data"] is True and all(summary["tests"].values())
+    assert summary["listed"] == summary["detected"] == summary["scored"]
+    assert summary["dropped_by_ranking"] == 0
+    assert summary["lower_bound_95"] == scoring.lower_bound(
+        summary["scored"], summary["listed"]
+    )
+    assert {r["ship"]: r["scored"] for r in summary["by_ship"]} == counts["by_ship"]
+    assert {r["voyage"]: r["scored"] for r in summary["by_voyage"]} == counts[
+        "by_voyage"
+    ]
+    assert {r["pass"]: r["scored"] for r in summary["by_pass"]} == counts["by_pass"]
+    assert next(r["scored"] for r in summary["by_ice"] if r["ice"]) == counts["ice"]
+    assert (
+        next(r["scored"] for r in summary["by_near_shore"] if r["near_shore"])
+        == counts["near_shore"]
+    )
+    assert (
+        next(r["scored"] for r in summary["by_under_way"] if r["under_way"])
+        == counts["under_way"]
+    )
+    for key in (
+        "by_ship",
+        "by_voyage",
+        "by_ice",
+        "by_near_shore",
+        "by_under_way",
+        "by_ship_in_v7_v8",
+        "by_pass",
+    ):
+        rows = summary[key]
+        assert sum(r["scored"] for r in rows) == summary["scored"]
+        assert sum(r["listed"] for r in rows) == summary["listed"]
+        assert sum(r["detected"] for r in rows) == summary["detected"]

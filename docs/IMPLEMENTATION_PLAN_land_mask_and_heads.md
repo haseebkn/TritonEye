@@ -13,9 +13,12 @@ The [historical review pilot](NL_BENCHMARK.md) provides provisional annotations,
 with independent adjudication still outstanding.
 
 Phase 8E was [closed](PHASE8E_CLOSURE.md) on 28 December 2026 without a real
-comparison. The next step is the frozen [known-ship study](PHASE8F.md), which
-waits for approval to open imagery. It will measure detection of large research
-ships in Arctic waters. It does not satisfy any of the regional requirements below.
+comparison. The frozen [known-ship study](PHASE8F.md) then completed on
+28 December 2026 ([results](PHASE8F_RESULTS.md),
+[summary](evidence/phase8f_summary.json)): Phase 7.5 listed 29 of 29 large
+research-ship passes in Arctic waters (`supported`, 95% lower bound 90.18%,
+0 dropped by ranking). It does not satisfy any of the regional Newfoundland and
+Labrador requirements below.
 
 Still required, in order:
 
