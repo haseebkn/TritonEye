@@ -5,7 +5,20 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
-## Phase 8E review status
+## Phase 8E and 8F status
+
+The [Phase 8F known-ship study](PHASE8F_RESULTS.md) completed on 28 December
+2026 with outcome **`supported`** ([frozen protocol](PHASE8F.md),
+[public summary](evidence/phase8f_summary.json)). On 29 unseen Arctic
+Sentinel-1 HH/HV passes across five research ships and 13 voyages, Phase 7.5
+listed **29 of 29 (100.0%)** ships within 100 m (one-sided 95% exact binomial
+lower bound **90.18%**; chance test **p = 3.19 × 10⁻⁵¹** against 1.63 expected;
+100% leave-one-ship-out; 0 technical failures; 0 dropped by ranking) while
+reducing unverified surrounding candidates (> 500 m) from 959.1 to 204.7 per
+100 km². Proximity is consistent with the ship and does not prove identity;
+surrounding candidates are unverified, not false alarms. This tests large
+research ships in Arctic waters only, does not measure small-boat detection,
+false-alarm rate or Newfoundland and Labrador accuracy, and promotes no model.
 
 Phase 8E was [closed without a real comparison](PHASE8E_CLOSURE.md) on
 28 December 2026 because no eligible evidence was found. Phase 7.5 remains the
@@ -13,9 +26,7 @@ reference. The [frozen design and reproducible checks](PHASE8E.md) are kept.
 The synthetic trial never made the two rankings differ, so its identical
 matches are not evidence of equal performance. The
 [previous Arctic pilot](PHASE8D_RESULTS.md) used provisional reviewer
-observations. A [known-ship detection study](PHASE8F.md) was
-frozen on 28 December 2026. No imagery has been opened for it, so it has no
-result.
+observations.
 
 ## Polarization study on 12 December 2026
 

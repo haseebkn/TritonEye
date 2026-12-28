@@ -1,7 +1,10 @@
 # Phase 8F · Known-ship detection study
 
-**Frozen on 28 December 2026. No radar image has been opened for this study.
-Opening any needs a separate approval from the owner.**
+**Completed on 28 December 2026 — decision: `supported` (29/29 listed). See
+[Phase 8F results](PHASE8F_RESULTS.md) and the
+[public summary](evidence/phase8f_summary.json).** The protocol below was frozen
+before any radar image was opened ([PR #53](https://github.com/haseebkn/TritonEye/pull/53),
+merge commit `c87d039`) and is kept as a record of the pre-imagery design.
 
 Protocol SHA-256 `6f9af5fbf81d6fa0bd0f8719cfcaef63f0811bb553b8458d350596e514f79aae`
 

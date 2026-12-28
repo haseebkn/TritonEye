@@ -1,0 +1,239 @@
+{
+ "ambiguous": 1,
+ "automatic_promotion": false,
+ "away_candidates_per_100_km2": {
+  "detector": 959.1,
+  "ranked": 204.67
+ },
+ "away_km2": 569.7,
+ "by_ice": [
+  {
+   "detected": 20,
+   "ice": false,
+   "listed": 20,
+   "scored": 20
+  },
+  {
+   "detected": 9,
+   "ice": true,
+   "listed": 9,
+   "scored": 9
+  }
+ ],
+ "by_near_shore": [
+  {
+   "detected": 27,
+   "listed": 27,
+   "near_shore": false,
+   "scored": 27
+  },
+  {
+   "detected": 2,
+   "listed": 2,
+   "near_shore": true,
+   "scored": 2
+  }
+ ],
+ "by_pass": [
+  {
+   "detected": 14,
+   "listed": 14,
+   "pass": "Ascending",
+   "scored": 14
+  },
+  {
+   "detected": 15,
+   "listed": 15,
+   "pass": "Descending",
+   "scored": 15
+  }
+ ],
+ "by_ship": [
+  {
+   "detected": 2,
+   "listed": 2,
+   "scored": 2,
+   "ship": "Healy"
+  },
+  {
+   "detected": 4,
+   "listed": 4,
+   "scored": 4,
+   "ship": "Heincke"
+  },
+  {
+   "detected": 12,
+   "listed": 12,
+   "scored": 12,
+   "ship": "Maria S. Merian"
+  },
+  {
+   "detected": 2,
+   "listed": 2,
+   "scored": 2,
+   "ship": "Meteor"
+  },
+  {
+   "detected": 9,
+   "listed": 9,
+   "scored": 9,
+   "ship": "Polarstern"
+  }
+ ],
+ "by_ship_in_v7_v8": [
+  {
+   "detected": 15,
+   "listed": 15,
+   "scored": 15,
+   "ship_in_v7_v8": false
+  },
+  {
+   "detected": 14,
+   "listed": 14,
+   "scored": 14,
+   "ship_in_v7_v8": true
+  }
+ ],
+ "by_under_way": [
+  {
+   "detected": 11,
+   "listed": 11,
+   "scored": 11,
+   "under_way": false
+  },
+  {
+   "detected": 18,
+   "listed": 18,
+   "scored": 18,
+   "under_way": true
+  }
+ ],
+ "by_voyage": [
+  {
+   "detected": 1,
+   "listed": 1,
+   "scored": 1,
+   "ship": "Healy",
+   "voyage": "HLY1802"
+  },
+  {
+   "detected": 1,
+   "listed": 1,
+   "scored": 1,
+   "ship": "Healy",
+   "voyage": "HLY2101"
+  },
+  {
+   "detected": 1,
+   "listed": 1,
+   "scored": 1,
+   "ship": "Heincke",
+   "voyage": "HE560"
+  },
+  {
+   "detected": 1,
+   "listed": 1,
+   "scored": 1,
+   "ship": "Heincke",
+   "voyage": "HE628"
+  },
+  {
+   "detected": 2,
+   "listed": 2,
+   "scored": 2,
+   "ship": "Heincke",
+   "voyage": "HE666"
+  },
+  {
+   "detected": 1,
+   "listed": 1,
+   "scored": 1,
+   "ship": "Maria S. Merian",
+   "voyage": "MSM110"
+  },
+  {
+   "detected": 3,
+   "listed": 3,
+   "scored": 3,
+   "ship": "Maria S. Merian",
+   "voyage": "MSM130"
+  },
+  {
+   "detected": 3,
+   "listed": 3,
+   "scored": 3,
+   "ship": "Maria S. Merian",
+   "voyage": "MSM139"
+  },
+  {
+   "detected": 2,
+   "listed": 2,
+   "scored": 2,
+   "ship": "Maria S. Merian",
+   "voyage": "MSM144"
+  },
+  {
+   "detected": 3,
+   "listed": 3,
+   "scored": 3,
+   "ship": "Maria S. Merian",
+   "voyage": "MSM146"
+  },
+  {
+   "detected": 2,
+   "listed": 2,
+   "scored": 2,
+   "ship": "Meteor",
+   "voyage": "M201"
+  },
+  {
+   "detected": 7,
+   "listed": 7,
+   "scored": 7,
+   "ship": "Polarstern",
+   "voyage": "PS150"
+  },
+  {
+   "detected": 2,
+   "listed": 2,
+   "scored": 2,
+   "ship": "Polarstern",
+   "voyage": "PS156"
+  }
+ ],
+ "chance_expected": 1.6281,
+ "chance_p": 3.19e-51,
+ "decision": "supported",
+ "detected": 29,
+ "dropped_by_ranking": 0,
+ "enough_data": true,
+ "labels_admitted": 0,
+ "leave_one_ship_out": {
+  "Healy": 1.0,
+  "Heincke": 1.0,
+  "Maria S. Merian": 1.0,
+  "Meteor": 1.0,
+  "Polarstern": 1.0
+ },
+ "listed": 29,
+ "listed_by_radius_m": {
+  "100": 29,
+  "150": 29,
+  "250": 29,
+  "50": 24
+ },
+ "listed_share": 1.0,
+ "lower_bound_95": 0.9018,
+ "passes": 29,
+ "protocol": "6f9af5fbf81d6fa0bd0f8719cfcaef63f0811bb553b8458d350596e514f79aae",
+ "schema": "phase8f.summary.v1",
+ "scored": 29,
+ "ships": 5,
+ "technical_failures": 0,
+ "tests": {
+  "chance": true,
+  "leave_one_ship_out": true,
+  "lower_bound": true
+ },
+ "voyages": 13
+}

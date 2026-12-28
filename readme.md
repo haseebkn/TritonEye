@@ -21,24 +21,35 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
-## Phase 8E closed · December 2026
+## Phase 8F known-ship study and Phase 8E closure · December 2026
 
-**Phase 7.5 remains the reference ranking.** The [Phase 8D Arctic pilot](docs/PHASE8D_RESULTS.md)
-found no reviewed vessel where Phase 8C changed the match. The [Phase 8E
-protocol](docs/PHASE8E.md) was designed to compare the rankings on documented
-close pairs, weak isolated vessels and independently verified empty water.
-The [public searches](docs/evidence/phase8e_discovery.json) found no qualifying
-real windows, so it was [closed](docs/PHASE8E_CLOSURE.md) without a real comparison.
+**Phase 7.5 remains the reference ranking.** The [Phase 8F known-ship
+study](docs/PHASE8F_RESULTS.md) tested the frozen HH/HV detector and Phase 7.5
+ranking once on 29 unseen Arctic Sentinel-1 passes across five research ships
+and 13 voyages, under a [preregistered protocol](docs/PHASE8F.md) frozen before
+any imagery was opened ([seal](docs/evidence/phase8f_preregistration.json),
+[public summary](docs/evidence/phase8f_summary.json)). Phase 7.5 listed
+**29 of 29 (100.0%)** known ship positions within 100 m (one-sided 95% exact
+binomial lower bound **90.18%** against the 75% bar; exact Poisson-binomial
+chance test **p = 3.19 × 10⁻⁵¹** against 1.63 expected; 100% leave-one-ship-out
+across all five ships; 0 technical failures; 0 ships dropped by ranking).
+Surrounding unverified candidates (> 500 m from the ship, 569.7 km²) fell from
+959.1 to 204.7 per 100 km² (78.7% reduction); those candidates are unverified,
+not confirmed false alarms. This applies to large research ships in Arctic
+waters only—it does not establish small-boat detection, precision/false-alarm
+rates, dark-vessel identity, or Newfoundland and Labrador accuracy, and promotes
+no model.
 
-On [72 synthetic windows](docs/evidence/phase8e_synthetic.json), both rankings
-matched 94 of 108 injected targets and found both vessels in 34 of 48 pairs.
-Phase 8C changed no candidate in any of those windows, so this does not show
-that the rankings perform equally. It does not establish accuracy at sea.
-
-A [known-ship detection study](docs/PHASE8F.md) is
-[frozen](docs/evidence/phase8f_preregistration.json) but not yet run. It will
-measure how often the system lists a research ship at its recorded position,
-over 29 Arctic satellite passes. No imagery has been opened for it.
+Earlier, the [Phase 8D Arctic pilot](docs/PHASE8D_RESULTS.md) found no reviewed
+vessel where Phase 8C changed the match, and the [Phase 8E
+protocol](docs/PHASE8E.md) was [closed](docs/PHASE8E_CLOSURE.md) without a real
+comparison after [public searches](docs/evidence/phase8e_discovery.json) found
+no qualifying real windows. On [72 synthetic
+windows](docs/evidence/phase8e_synthetic.json), both rankings matched 94 of 108
+injected targets and found both vessels in 34 of 48 pairs because Phase 8C
+changed no candidate in any window; that tie does not show equivalence or
+accuracy at sea. With zero ranking drops across Phase 8F, V7 and V8, ranking
+changes remain paused.
 
 ## Collection update · 13 December 2026
 
