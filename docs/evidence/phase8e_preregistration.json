@@ -1,0 +1,80 @@
+{
+  "alternative": "Phase 8C",
+  "analysis": {
+    "alpha": 0.05,
+    "chance": "Per window and queue, count support lattice sites covered by the union of radius 10 discs. Multiply fraction by each in-support reference count and sum over windows, including ice separately. Uniform-location exposure before assignment competition. Also report each reader's objects separately. No false alarm inference.",
+    "companion": "Always report the second member. Only label a member weaker when separate pre-existing evidence specifies which one before inspection.",
+    "guards": "Positive pooled net and mean after every hull omission. Preserve each 7.5 pair-member match and unique first-target track peak within 10 px (no shoreline mask). Include pairs, weak targets and documented controls, with equal control workload. For each reader, no probable vessel loss or net extra artifact match. Replication only, no promotion.",
+    "matching": "Closed 10 pixel gate, support 30..481. Maximize one-to-one cardinality then minimize distance. Match documented centers separately from each reader's all-class objects. Compare readers by position before class.",
+    "minimum_discordant": 10,
+    "minimum_nonzero_hulls": 5,
+    "primary": "Documented targets gained or lost by 8C against 7.5. Sum within pass, average target-bearing passes per primary hull. Count a pair's two members separately in the same cluster. Never pool reader observations.",
+    "queues": {
+      "baseline": "detector",
+      "previous": "7.5",
+      "priority": "8C"
+    },
+    "test": "One-sided exact binomial sign test of nonzero hull means, null p=1/2. Sensitivity analysis assumes independent symmetric hull signs."
+  },
+  "automatic_promotion": false,
+  "parent": "fd484c3964fc2cdd8b603fd64887c4a0b9c870f1bc91c5b5d4aec62587144e04",
+  "reference": "Phase 7.5",
+  "review": {
+    "both_bands_each_pass": [
+      "valid_count",
+      "min",
+      "median",
+      "p99",
+      "max"
+    ],
+    "decision": "Two complete first returns and a separate manual audit required",
+    "isolation": "Distinct offline OS sandboxes or accounts, operator verified",
+    "max_reply_bytes": 24576,
+    "max_session_event_bytes": 36864,
+    "passes": 2,
+    "procedure": "This addendum fixes the method and replaces the file-handling steps above. The reader verifies the inputs and writes the final return. Use only the supplied material. Inspect both complete panels twice. On pass two reconsider ambiguous and closely spaced objects. Both passes use the same full-band statistics in hundredths of dB, excluding nodata. Read local dB values on the native array as needed. Use only the supplied numerical method. No other tools or context. Return one JSON object per view with coverage, limitations and objects as in REVIEW.md. Keep each reply under 24 KiB, use unique JSON keys, and avoid heavy escaping. Report any incomplete coverage. If exposed to personal information or outside context, stop immediately. The reader creates review.json once after all second-pass responses.",
+    "reviewers": 2
+  },
+  "sampling": {
+    "balance": "Within-pass contrast matched on both other factors per factor",
+    "coast_below_m": 4000,
+    "control": "Independent exhaustive absence evidence, never AIS silence",
+    "limits": "99 windows maximum. No replacement or prior pass reuse.",
+    "minimum_hulls_and_voyages": 5,
+    "minimum_targets": 10,
+    "pair": "Distinct hulls with synchronized reference positions 0 < d <= 20 px",
+    "rough_min_m": 2.5,
+    "sensor": "Original Sentinel-1 IW GRDH HH/HV, 10 m, calibrated 512x512",
+    "spacing_m": {
+      "other_pass": 50000,
+      "same_pass": 7000
+    },
+    "unit": "One focal window per pass. Independent documents before pixels.",
+    "weak": "Independent low-return evidence plus documented isolated position"
+  },
+  "schema": "phase8e.preregistration.v1",
+  "sha256_lf": {
+    "agents/hh_hv_candidates.py": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+    "agents/navigation_archive.py": "620f3cb8bc93d8b376e821786b5338bf810efef9110ab353b094dca3a77c5192",
+    "agents/navigation_exposure.py": "f1590e7f05454edc7d299e912bfd5c8d98507092ad2926e34be16e71116714b4",
+    "agents/navigation_intake.py": "e0080114204bad4d0c9d5031a23e5f54d2afc64495ab6f88d43fa90da0b6e564",
+    "agents/navigation_measurements.py": "14da3ee7650f42aa56a02a0d65a3f7e9bda4ebdfaf1c26efc8be963a9ee4adf1",
+    "agents/navigation_raster.py": "24401f572675dd93f7f2281b45dd3298b323116742302261663efc1d6d4a371f",
+    "agents/navigation_window.py": "8a0def20e9685b6a29fba25bc0cedfd4fc930b571544bd6e9d2968a9095a7e04",
+    "agents/phase5_hh.py": "44b56241052b7272d46327aab1dc329d055d21a0c60202e814a7eace0b349851",
+    "agents/phase8a_audit.py": "a860deeaf75bf77faa26e25b7a85e0b38ffdba23695aac8f6b4337cacb502309",
+    "agents/phase8d_review.py": "c9db48156218148d0e9786180a844cf6d87f582661a818301c6a6e37109de396",
+    "agents/phase8d_stress.py": "c650a45ff1e9a6d55f7e8ef5d48fdf2940cc5ca73cf97ca5970a6b11606d3cfa",
+    "agents/phase8e.py": "3af9da97297b36b0ae694f0a259a9b12e04bdb71052e542310ea16d0372c58ae",
+    "agents/phase8e_cohort.py": "aa924de0b86243d5416b3ad8d9dae14b757b1ffeb651e3d11f90c2044dd77c4e",
+    "agents/phase8e_encounter.py": "7180f45b98c0626918226ff00f4f08431fbd8bf118eab3f75c4d269cc23be2fa",
+    "agents/phase8e_review.py": "ff160e919f76d1732029b11ab0f267ab5b0e0d5596a3216f52ff54b3829aadd5",
+    "agents/phase8e_score.py": "71ecac7d173d4d160bd3736c86a950821a0c640e74ccb4d9d84c26f8880bdca2",
+    "agents/phase8e_screen.py": "d9fe823f08cb9847e6dead80f339b215a23c5da8722a32f49329ddc85b55f46c",
+    "agents/phase8e_stress.py": "5c0f255557e9eb3d4d45e342942357c42b77ae739c2ff62176bd31b05afffdd3",
+    "docs/evidence/phase8e_encounter.json": "5cd9d0057450217374e09bb70a1aaa1c9f157a3d1da3b7ca2535b2dba01dced7",
+    "docs/evidence/phase8e_prior.json": "e28d917a5a1a8d5a8a694b88543a326a6f769aaac58d167b2edeb111e27f1c3d",
+    "docs/evidence/phase8e_screen.json": "9611ff4355c44c194c30b60b1f780a80b2c207c240e0407acb53e2ebf70082c1"
+  },
+  "synthetic": "Seeds 12..23, weak, blank, 6/10/15/20 px pairs. Keep separate."
+}
