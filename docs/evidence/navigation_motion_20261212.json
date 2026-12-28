@@ -1,0 +1,68 @@
+{
+  "evaluation_approved": false,
+  "independent_identity_verified": false,
+  "labels_admitted": 0,
+  "navigation_prediction": {
+    "incidence_deg": 43.653,
+    "models": [
+      {
+        "receding_m_s": 2.3603,
+        "shift_m": -286.97,
+        "shift_ms": -43.0202,
+        "shift_rows": -28.69732,
+        "speed_m_s": 5.1449,
+        "straight_path_check_m": -255.07,
+        "velocity_half_window_s": 2
+      },
+      {
+        "receding_m_s": 2.4157,
+        "shift_m": -293.7,
+        "shift_ms": -44.0292,
+        "shift_rows": -29.37035,
+        "speed_m_s": 5.2656,
+        "straight_path_check_m": -261.06,
+        "velocity_half_window_s": 5
+      },
+      {
+        "receding_m_s": 2.4561,
+        "shift_m": -298.6,
+        "shift_ms": -44.7636,
+        "shift_rows": -29.86027,
+        "speed_m_s": 5.4044,
+        "straight_path_check_m": -265.42,
+        "velocity_half_window_s": 10
+      }
+    ],
+    "orbit_speed_m_s": 7588.57,
+    "primary_half_window_s": 5,
+    "range_difference_m": -4.16,
+    "slant_range_m": 932906.8,
+    "stationary_clock_offset_ms": -0.1392
+  },
+  "orbit_sha256": "937262805257d76173444ee97c95230e1655df8e28b9ccb808ee19c2fd39ecd5",
+  "original_peak": {
+    "change_m": -289.2,
+    "compensated_m": 41.2,
+    "sensitivity_m": {
+      "10": 36.9,
+      "2": 47.2,
+      "5": 41.2
+    },
+    "uncorrected_m": 330.4
+  },
+  "phase3_review": "9a55755f81ff0ca986e382338c09855a6fc801f4dad75fc840ec38fc5d8b2d7f",
+  "private_evidence_sha256": "e84eddfff8534aa8720163fa1a95cb5a653e3407e31868ced55f546c3c509592",
+  "schema": "tritoneye.navigation_motion.v1",
+  "second_screen": {
+    "independent_observation": false,
+    "method": "local_annulus_v1",
+    "paired_components": 0,
+    "status": "abstain_extended_or_clipped",
+    "vh_count": 0,
+    "vh_extended_count": 1,
+    "vv_count": 1,
+    "vv_extended_count": 0
+  },
+  "status": "retrospective_single_window",
+  "training_approved": false
+}

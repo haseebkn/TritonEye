@@ -1,0 +1,44 @@
+{
+  "schema": "tritoneye.association_redaction_provenance.v1",
+  "digest_convention": "private_source_sha256 is the SHA-256 of the original's Windows checkout, with CRLF line endings. Git stores the same text with LF line endings, so hashing the Git blob directly gives lf_sha256 instead.",
+  "removed_fields": [
+    "validation_cases[].assignments",
+    "validation_cases[].candidate_pool.mmsis",
+    "validation_cases[].uncertainty_edges"
+  ],
+  "added_fields": [
+    "export_note",
+    "export_scope",
+    "private_source_sha256"
+  ],
+  "ledgers": [
+    {
+      "ledger": "docs/evidence/association_shared_pool_20261006.json",
+      "ledger_lf_sha256": "13dbd40da43157909c566b42802876bb91ce8e52d7e29c11b07921bc02d812de",
+      "original_git_commit": "548dd3940ca55f323982a2154224d1192c46a388",
+      "original_git_blob": "98ffa2e0660cf728e0fb37317520bc02e2ea1c72",
+      "original": {
+        "lf_sha256": "eb7bfcc8d2a0ef16f36ef8ccfe23cd62572675c056dba6868866bdcf6d4e41c1",
+        "crlf_sha256": "8563d6cbaff7924317654b4163aea322bfc59c37b79833687fc6e9202776c6e8"
+      },
+      "original_bytes": {
+        "lf": 13252,
+        "crlf": 13716
+      }
+    },
+    {
+      "ledger": "docs/evidence/association_validated_20261006.json",
+      "ledger_lf_sha256": "60efc81929ec3ab1130f71867e46078dca216ebe8852b301ee0e5b5c836c29ef",
+      "original_git_commit": "fa42e8f0fccbe25cd1cccd600dbe27d984b98540",
+      "original_git_blob": "0839ed6e93acb2658038212a21a3a8584b3906f1",
+      "original": {
+        "lf_sha256": "59bc5d5716fbb777ceed3f250ff5bdcc03e09128f72a0e6b136c8b477abf76b4",
+        "crlf_sha256": "cef4ab95474c9442dd04fa07b713d34a6df4207018fe9f10866c3a98ac019a47"
+      },
+      "original_bytes": {
+        "lf": 13252,
+        "crlf": 13716
+      }
+    }
+  ]
+}

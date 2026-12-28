@@ -1,0 +1,161 @@
+{
+  "accuracy_truth_admitted": false,
+  "operational_alerts": 0,
+  "policy": {
+    "change_db": 6.0,
+    "core_db": 3.0,
+    "earlier_dates_only": true,
+    "match_px": 3,
+    "maximum_area_ratio": 2,
+    "minimum_component_pixels": 3,
+    "minimum_correlation": 0.65
+  },
+  "promotion_eligible": false,
+  "queues_sha256": "e8fa2a4b2fa626ec1bc18ec3f68c2c81e3e8a6fd9b6485acbe958917f672c21f",
+  "schema": "tritoneye.hh_hv_persistence.v1",
+  "sources": {
+    "development": "040dcb1e1502b00f26f2fab8b7082e57cfac4505b05276441c7a4ee8cfd3a37e",
+    "fresh": "b7d9d3d259805027df1baad4a21828d5dcb0bb5b25fa1e939cbecb7e58007c2d"
+  },
+  "windows": {
+    "A01": {
+      "harbour_after": 25,
+      "harbour_before": 25,
+      "reasons": {
+        "no_history": 25
+      },
+      "references": [],
+      "shortlist_after": 26,
+      "shortlist_before": 26,
+      "suppressed": 0
+    },
+    "A02": {
+      "harbour_after": 0,
+      "harbour_before": 0,
+      "reasons": {},
+      "references": [],
+      "shortlist_after": 4,
+      "shortlist_before": 4,
+      "suppressed": 0
+    },
+    "southwest_newfoundland_summer_coastal": {
+      "harbour_after": 48,
+      "harbour_before": 51,
+      "reasons": {
+        "ambiguous_match": 8,
+        "ineligible_reference": 12,
+        "no_repeat": 4,
+        "persistent_infrastructure": 3,
+        "protected_harbour": 24
+      },
+      "references": [
+        {
+          "correlation": 0.8931,
+          "date": "2025-01-06",
+          "reverse_correlation": 0.8926,
+          "reverse_shift_xy": [
+            -13,
+            0
+          ],
+          "shift_xy": [
+            13,
+            0
+          ],
+          "source": "southwest_newfoundland_winter_coastal",
+          "status": "aligned"
+        }
+      ],
+      "shortlist_after": 50,
+      "shortlist_before": 53,
+      "suppressed": 3
+    },
+    "southwest_newfoundland_summer_offshore": {
+      "harbour_after": 0,
+      "harbour_before": 0,
+      "reasons": {},
+      "references": [],
+      "shortlist_after": 3,
+      "shortlist_before": 3,
+      "suppressed": 0
+    },
+    "southwest_newfoundland_winter_coastal": {
+      "harbour_after": 44,
+      "harbour_before": 44,
+      "reasons": {
+        "no_history": 44
+      },
+      "references": [],
+      "shortlist_after": 44,
+      "shortlist_before": 44,
+      "suppressed": 0
+    },
+    "southwest_newfoundland_winter_offshore": {
+      "harbour_after": 0,
+      "harbour_before": 0,
+      "reasons": {},
+      "references": [],
+      "shortlist_after": 22,
+      "shortlist_before": 22,
+      "suppressed": 0
+    },
+    "st_lewis_shelf_summer_coastal": {
+      "harbour_after": 20,
+      "harbour_before": 20,
+      "reasons": {
+        "changed_core": 4,
+        "ineligible_reference": 6,
+        "no_repeat": 7,
+        "protected_harbour": 3
+      },
+      "references": [
+        {
+          "correlation": 0.8796,
+          "date": "2025-01-13",
+          "reverse_correlation": 0.8797,
+          "reverse_shift_xy": [
+            -1,
+            1
+          ],
+          "shift_xy": [
+            1,
+            -1
+          ],
+          "source": "st_lewis_shelf_winter_coastal",
+          "status": "aligned"
+        }
+      ],
+      "shortlist_after": 20,
+      "shortlist_before": 20,
+      "suppressed": 0
+    },
+    "st_lewis_shelf_summer_offshore": {
+      "harbour_after": 0,
+      "harbour_before": 0,
+      "reasons": {},
+      "references": [],
+      "shortlist_after": 7,
+      "shortlist_before": 7,
+      "suppressed": 0
+    },
+    "st_lewis_shelf_winter_coastal": {
+      "harbour_after": 24,
+      "harbour_before": 24,
+      "reasons": {
+        "no_history": 24
+      },
+      "references": [],
+      "shortlist_after": 24,
+      "shortlist_before": 24,
+      "suppressed": 0
+    },
+    "st_lewis_shelf_winter_offshore": {
+      "harbour_after": 0,
+      "harbour_before": 0,
+      "reasons": {},
+      "references": [],
+      "shortlist_after": 6,
+      "shortlist_before": 6,
+      "suppressed": 0
+    }
+  }
+}

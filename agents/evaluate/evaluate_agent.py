@@ -29,14 +29,14 @@ try:
     import pandas as pd
     import rasterio
     from pyproj import Transformer
-    from rasterio.transform import GCPTransformer, rowcol
-    from rasterio.windows import Window
     from shapely.geometry import MultiPoint, Point, Polygon
     from shapely.ops import transform
 
     from agents.association import aligned_ais, one_to_one_matches, real_ais_source
     from agents.coastal_policy import eligible as policy_eligible
-    from agents.region import contains_points, load_region
+    from agents.region import load_region
+    from agents.sar_support import scene_support
+    from agents.sar_support import valid_sar_points as valid_sar_points
     from agents.tracking import RunTracker
 except ImportError as e:
     print(f"Dependency missing during startup: {e}", file=sys.stderr)
@@ -110,43 +110,6 @@ def swath_hull(vv_path: str) -> Any:
         return transform(project.transform, hull)
 
 
-def valid_sar_points(vv_path: str, points: list[Point]) -> list[bool]:
-    """Test actual SAR pixels, excluding mask/nodata, NaN, and zero DN padding.
-
-    Georeferencing uses the GCP CRS and TPS inverse for unwarped Sentinel GRD,
-    or the affine transform for projected products. Read one pixel at a time so
-    full scenes and their validity masks never need to fit in memory.
-    """
-    if not points:
-        return []
-    with rasterio.open(vv_path) as src:
-        gcps, gcp_crs = src.gcps
-        crs = gcp_crs if gcps else src.crs
-        if crs is None:
-            raise ValueError("SAR raster has no georeferencing CRS")
-        project = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
-        xs, ys = project.transform([p.x for p in points], [p.y for p in points])
-        if gcps:
-            with GCPTransformer(gcps, tps=True) as converter:
-                rows, cols = converter.rowcol(xs, ys)
-        else:
-            rows, cols = rowcol(src.transform, xs, ys)
-        valid = []
-        for row, col in zip(rows, cols):
-            if not (0 <= row < src.height and 0 <= col < src.width):
-                valid.append(False)
-                continue
-            pixel = src.read(1, window=Window(int(col), int(row), 1, 1), masked=True)
-            valid.append(
-                bool(
-                    not bool(np.asarray(pixel.mask).any())
-                    and np.isfinite(pixel[0, 0])
-                    and pixel[0, 0] != 0
-                )
-            )
-        return valid
-
-
 def vessel_lengths(ais_dir_hint: str, mmsis: List[int]) -> Dict[int, float]:
     """
     Pulls self-reported vessel length from a raw AIS daily archive.
@@ -183,7 +146,7 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Score one-to-one proximity recall on the observed, time-aligned AIS subset."""
     detections_path = payload.get("detections_geojson")
     ais_path = payload.get("ais_telemetry")
-    vv_path = (payload.get("sar_bands") or {}).get("VV")
+    sar_bands = payload.get("sar_bands") or {}
     acq = payload.get("acquisition_time", "")
     coverage = (payload.get("spatial_bounds") or {}).get("ais_coverage", "unknown")
 
@@ -216,13 +179,20 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
         result["reason"] = f"no real AIS observations (coverage={coverage})"
         return result
 
-    processing = payload.get("processing") or payload.get("processing_manifest") or {}
-    if processing.get("complete") is False or processing.get("detector") == "mock":
-        result["reason"] = "incomplete processing or synthetic detector output"
+    processing = payload.get("processing", payload.get("processing_manifest"))
+    if (
+        not isinstance(processing, dict)
+        or processing.get("complete") is not True
+        or processing.get("detector") not in ("xview3", "yolov8")
+        or payload.get("detector", processing["detector"]) != processing["detector"]
+        or payload.get("mode") in ("mock", "synthetic")
+        or processing.get("tiles_failed", 0) != 0
+    ):
+        result["reason"] = "missing, incomplete or synthetic detector processing"
         return result
 
-    if not detections_path or not ais_path or not vv_path:
-        result["reason"] = "payload missing detections, AIS, or VV band"
+    if not detections_path or not ais_path or not isinstance(sar_bands, dict):
+        result["reason"] = "payload missing detections, AIS, or SAR bands"
         return result
 
     detections = gpd.read_file(detections_path)
@@ -241,15 +211,17 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
         result["reason"] = diagnostics.get("reason", "no usable AIS positions")
         return result
     region = load_region((payload.get("spatial_bounds") or {}).get("analysis_region"))
-    truth = truth.loc[
-        contains_points(list(truth.lon), list(truth.lat), region=region)
-    ].copy()
+    if detections.crs is None:
+        result["reason"] = "detections have no CRS"
+        return result
+    detections = detections.to_crs("EPSG:4326").reset_index(drop=True)
     try:
-        truth = truth.loc[valid_sar_points(vv_path, list(truth.geometry))].copy()
-    except (ValueError, rasterio.errors.RasterioError) as error:
+        support = scene_support(detections, truth, region, sar_bands)
+    except (ValueError, OSError, rasterio.errors.RasterioError) as error:
         result["reason"] = f"SAR validity/georeferencing unavailable: {error}"
         return result
-    truth = truth.reset_index(drop=True)
+    result["scene_support"] = support.diagnostics
+    truth = support.positions
     result["ais_vessels_in_swath"] = int(len(truth))
     result["detections"] = int(len(detections))
 
@@ -257,23 +229,7 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
         result["reason"] = "no AIS vessels on valid SAR pixels inside the NL study area"
         return result
 
-    if detections.crs is None:
-        result["reason"] = "detections have no CRS"
-        return result
-    detections = detections.to_crs("EPSG:4326")
-    detections = detections.loc[
-        detections.geometry.notna()
-        & ~detections.geometry.is_empty
-        & detections.geometry.is_valid
-    ].copy()
-    detections = detections.loc[
-        [region.covers(geometry) for geometry in detections.geometry]
-    ].copy()
-    detections = detections.loc[
-        valid_sar_points(
-            vv_path, [geometry.centroid for geometry in detections.geometry]
-        )
-    ].reset_index(drop=True)
+    detections = detections.loc[list(support.points)].copy()
 
     # attach length where the raw archive is still available
     base = os.path.dirname(os.path.abspath(ais_path))
@@ -286,7 +242,7 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
         truth.mmsi.astype(int).map(lengths)
     )
     raw_pairs, _, raw_ambiguous = one_to_one_matches(
-        [geometry.centroid for geometry in detections.geometry],
+        list(support.points.values()),
         list(truth.geometry),
         MATCH_RADIUS_M,
     )
@@ -294,7 +250,7 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
         [policy_eligible(row) for _, row in detections.iterrows()]
     ]
     eligible_pairs, _, eligible_ambiguous = one_to_one_matches(
-        [geometry.centroid for geometry in eligible.geometry],
+        [support.points[int(i)] for i in eligible.index],
         list(truth.geometry),
         MATCH_RADIUS_M,
     )
@@ -323,7 +279,7 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
         if not np.isfinite(buffer) or buffer < 0:
             raise ValueError("Invalid coastal buffer")
         mask = LandMask.for_footprint(
-            swath_hull(vv_path).bounds,
+            swath_hull(sar_bands["VV"]).bounds,
             source=landmask.get("source", "osm"),
             cache_dir=resolve_cache_dir(
                 os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")),

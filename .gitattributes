@@ -169,3 +169,16 @@ docs/evidence/phase7*.json text eol=lf
 docs/evidence/phase8b*.json text eol=lf
 docs/evidence/phase8d*.json text eol=lf
 agents/phase8c.py text eol=lf
+# Phase 7 checks these two receipts byte for byte.
+docs/evidence/navigation_motion_20261212.json text eol=lf
+docs/evidence/m184_validation_20261212.json text eol=lf
+# The station check and Phase 4 publishers compare these files byte for byte.
+docs/evidence/m184_station_20261212.json text eol=lf
+docs/evidence/hh_hv_phase4_20261212.json text eol=lf
+docs/evidence/hh_hv_persistence_20261212.json text eol=lf
+docs/evidence/hh_hv_berth_20261212.json text eol=lf
+# publish_once also refuses a converted copy of these older trial summaries.
+docs/evidence/hh_hv_trial_20261212.json text eol=lf
+docs/evidence/hh_hv_trial_fresh_20261212.json text eol=lf
+docs/evidence/hh_hv_trial_return_20261212.json text eol=lf
+docs/evidence/hh_hv_return_context_20261212.json text eol=lf

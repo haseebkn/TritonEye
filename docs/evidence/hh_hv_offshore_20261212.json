@@ -1,0 +1,39 @@
+{
+  "amundsen_intervals_checked": 5,
+  "amundsen_run": "1204ae25a89d48a699f56ee6203cab54e9deecc539f09f04accfd0a910b81d65",
+  "candidate_outcomes": {
+    "no_local_observation": 61,
+    "no_time_source": 73
+  },
+  "coincident_daily_ais_files": 2,
+  "coincident_navigation_intervals": 0,
+  "coincident_receiver_days": 0,
+  "daily_ais": {
+    "file_rows": 13790395,
+    "invalid_time_window_fixes": 0,
+    "regional_fixes": 0,
+    "time_window_rows": 98357
+  },
+  "daily_ais_publisher_verified": false,
+  "development_run": "0147f1f621d9c87e7e5beec196353cf58f0bf6963edd976730aef69e91456de4",
+  "labels_admitted": 0,
+  "mastertracks_checked": 7,
+  "offshore_candidates": 134,
+  "offshore_windows": 8,
+  "operational_alerts": 0,
+  "policy": {
+    "half_window_s": 300,
+    "motion_speed_m_s": 30,
+    "radar_margin_m": 6000
+  },
+  "precision": null,
+  "private_evidence_sha256": "494003144e42ec1b5175c7ef9b62cf7daeb51f723ff93b67b259ea6831aa27a3",
+  "promotion_eligible": false,
+  "recall": null,
+  "region_sha256": "9b7824ea2b84bf5e5182cc93cb47da82ca475fb27448e01813a318c2b54f7178",
+  "schema": "tritoneye.hh_hv_offshore.v1",
+  "status": "coverage_audit_only",
+  "verified_negatives": 0,
+  "verified_vessels": 0,
+  "with_motion_compatible_brackets": 0
+}

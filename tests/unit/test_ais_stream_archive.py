@@ -7,6 +7,7 @@ import pytest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 from agents.ingest.ingest_agent import (
+    AISArchiveError,
     archive_coverage_details,
     filter_ais_stream_archive,
 )
@@ -181,3 +182,35 @@ def test_filter_rejects_source_overwrite(archive_dir: str) -> None:
             [-53, 47, -52, 48],
             os.path.join(archive_dir, "ais_stream_2026-08-18.csv"),
         )
+
+
+def test_corrupt_second_day_preserves_existing_snapshot(tmp_path: Path) -> None:
+    write_day_file(
+        str(tmp_path),
+        "2026-08-17",
+        "316000001,47.5,-52.7,2026-08-17T23:58:00Z,10,90\n",
+    )
+    (tmp_path / "ais_stream_2026-08-18.csv").write_text("wrong_header\nvalue\n")
+    target = tmp_path / "previous.csv"
+    target.write_bytes(b"prior snapshot")
+    with pytest.raises(AISArchiveError, match="missing identity"):
+        filter_ais_stream_archive(
+            str(tmp_path), "2026-08-18T00:02:00Z", [-53, 47, -52, 48], str(target)
+        )
+    assert target.read_bytes() == b"prior snapshot"
+    assert not list(tmp_path.glob("*.csv.tmp"))
+
+
+def test_unreadable_archive_is_not_a_zero_observation_window(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def denied(directory: Path) -> None:
+        raise PermissionError("cannot read local archive")
+
+    monkeypatch.setattr(Path, "iterdir", denied)
+    target = tmp_path / "filtered.csv"
+    with pytest.raises(AISArchiveError, match="Cannot list AIS archive"):
+        filter_ais_stream_archive(
+            str(tmp_path), "2026-08-18T00:02:00Z", [-53, 47, -52, 48], str(target)
+        )
+    assert not target.exists()

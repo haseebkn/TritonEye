@@ -32,8 +32,7 @@
       "targets": 2,
       "candidate_pool": {
         "scope": "scene-time-aligned NL identities; full report histories retained",
-        "count": 0,
-        "mmsis": []
+        "count": 0
       },
       "aligned_ais": 0,
       "aligned_ais_in_roi": 0,
@@ -50,24 +49,7 @@
       "descriptive_assignments": {
         "geometric": 0,
         "uncertainty": 0
-      },
-      "assignments": [
-        {
-          "target_id": "bonavista_coast_001",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "bonavista_coast_002",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        }
-      ],
-      "uncertainty_edges": []
+      }
     },
     {
       "id": "bonavista_offshore",
@@ -82,8 +64,7 @@
       "targets": 0,
       "candidate_pool": {
         "scope": "scene-time-aligned NL identities; full report histories retained",
-        "count": 0,
-        "mmsis": []
+        "count": 0
       },
       "aligned_ais": 0,
       "aligned_ais_in_roi": 0,
@@ -100,9 +81,7 @@
       "descriptive_assignments": {
         "geometric": 0,
         "uncertainty": 0
-      },
-      "assignments": [],
-      "uncertainty_edges": []
+      }
     },
     {
       "id": "lewisporte_coast",
@@ -117,35 +96,7 @@
       "targets": 3,
       "candidate_pool": {
         "scope": "scene-time-aligned NL identities; full report histories retained",
-        "count": 26,
-        "mmsis": [
-          "244693000",
-          "245347000",
-          "255806393",
-          "316001067",
-          "316001288",
-          "316001340",
-          "316001380",
-          "316002590",
-          "316003000",
-          "316004070",
-          "316004890",
-          "316005402",
-          "316009908",
-          "316013000",
-          "316014210",
-          "316018710",
-          "316020186",
-          "316021844",
-          "316031783",
-          "316038993",
-          "316041123",
-          "316041841",
-          "316050726",
-          "316054877",
-          "331168000",
-          "352006537"
-        ]
+        "count": 26
       },
       "aligned_ais": 26,
       "aligned_ais_in_roi": 0,
@@ -164,31 +115,7 @@
       "descriptive_assignments": {
         "geometric": 0,
         "uncertainty": 0
-      },
-      "assignments": [
-        {
-          "target_id": "lewisporte_coast_001",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "lewisporte_coast_002",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "lewisporte_coast_003",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        }
-      ],
-      "uncertainty_edges": []
+      }
     },
     {
       "id": "bay_of_exploits_water",
@@ -203,35 +130,7 @@
       "targets": 5,
       "candidate_pool": {
         "scope": "scene-time-aligned NL identities; full report histories retained",
-        "count": 26,
-        "mmsis": [
-          "244693000",
-          "245347000",
-          "255806393",
-          "316001067",
-          "316001288",
-          "316001340",
-          "316001380",
-          "316002590",
-          "316003000",
-          "316004070",
-          "316004890",
-          "316005402",
-          "316009908",
-          "316013000",
-          "316014210",
-          "316018710",
-          "316020186",
-          "316021844",
-          "316031783",
-          "316038993",
-          "316041123",
-          "316041841",
-          "316050726",
-          "316054877",
-          "331168000",
-          "352006537"
-        ]
+        "count": 26
       },
       "aligned_ais": 26,
       "aligned_ais_in_roi": 0,
@@ -250,45 +149,7 @@
       "descriptive_assignments": {
         "geometric": 0,
         "uncertainty": 0
-      },
-      "assignments": [
-        {
-          "target_id": "bay_of_exploits_water_001",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "bay_of_exploits_water_002",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "bay_of_exploits_water_003",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "bay_of_exploits_water_004",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "bay_of_exploits_water_005",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        }
-      ],
-      "uncertainty_edges": []
+      }
     },
     {
       "id": "makkovik_coast",
@@ -303,8 +164,7 @@
       "targets": 2,
       "candidate_pool": {
         "scope": "scene-time-aligned NL identities; full report histories retained",
-        "count": 0,
-        "mmsis": []
+        "count": 0
       },
       "aligned_ais": 0,
       "aligned_ais_in_roi": 0,
@@ -321,24 +181,7 @@
       "descriptive_assignments": {
         "geometric": 0,
         "uncertainty": 0
-      },
-      "assignments": [
-        {
-          "target_id": "makkovik_coast_001",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        },
-        {
-          "target_id": "makkovik_coast_002",
-          "geometric_mmsi": null,
-          "geometric_ambiguous": false,
-          "uncertainty_mmsi": null,
-          "uncertainty_ambiguous": false
-        }
-      ],
-      "uncertainty_edges": []
+      }
     },
     {
       "id": "makkovik_offshore",
@@ -353,8 +196,7 @@
       "targets": 0,
       "candidate_pool": {
         "scope": "scene-time-aligned NL identities; full report histories retained",
-        "count": 0,
-        "mmsis": []
+        "count": 0
       },
       "aligned_ais": 0,
       "aligned_ais_in_roi": 0,
@@ -371,9 +213,7 @@
       "descriptive_assignments": {
         "geometric": 0,
         "uncertainty": 0
-      },
-      "assignments": [],
-      "uncertainty_edges": []
+      }
     }
   ],
   "error_rate_intervals": {
@@ -460,5 +300,8 @@
     "association.py": "b4962bcc44f51b182f0dcc9b345bb97b8dab8e39fc170075cce9f281d8e66584",
     "association_study.py": "42b8f03a144d12bb8a504d2424588d82838b2a95721b77708bc157f981e4937e",
     "uncertainty_association.py": "69a9aa09725e0d8799cc717566eb353cd3303ebe2422b28b43538a868fcd22ee"
-  }
+  },
+  "export_scope": "aggregate",
+  "private_source_sha256": "cef4ab95474c9442dd04fa07b713d34a6df4207018fe9f10866c3a98ac019a47",
+  "export_note": "Identity lists, individual assignments and edges withheld. Counts, metrics and original experiment hashes are unchanged."
 }

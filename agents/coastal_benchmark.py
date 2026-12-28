@@ -18,6 +18,7 @@ from agents.coastal_policy import annotations
 from agents.nl_benchmark import require_development_scene
 from agents.region import load_region
 from agents.run_versions import digest
+from agents.sar_support import detection_point
 
 DEFAULT_BUFFERS_M = (0.0, 100.0, 300.0, 500.0, 1000.0)
 
@@ -56,10 +57,12 @@ def compare_buffers(
     points, properties = [], []
     for feature in features:
         geometry = shape(feature["geometry"])
-        if geometry.is_empty or not geometry.is_valid or not region.covers(geometry):
+        props = feature.get("properties") or {}
+        point = detection_point(geometry, props)
+        if not region.covers(point) or props.get("in_study_area") is False:
             raise ValueError("Benchmark detections must be valid and inside NL")
-        points.append(geometry.centroid)
-        properties.append(feature.get("properties") or {})
+        points.append(point)
+        properties.append(props)
 
     roi = None
     truth: list[Point] = []

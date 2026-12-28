@@ -13,6 +13,77 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Collection update · 13 December 2026
+
+The [Phase 1 implementation guide](docs/PHASE1.md) covers archive checks,
+recovery, private mission outputs and replay. The [open data guide](docs/OPEN_DATA.md)
+lists self-service alternatives to access requests. The three
+[October collection windows](docs/evidence/collection_receipt_20261211.json)
+yielded 3, 74 and 0 reports in their chosen cells. None met the 1-knot
+movement rule. The third datatake remains on hold. These are collection
+diagnostics and provide no additional accuracy measurements.
+
+[Phase 2](docs/PHASE2.md) adds public navigation collection and offline
+replay. The [first screen](docs/evidence/public_navigation_20261211.json)
+compared 14,078 navigation fixes from three voyages with 792 unique
+Sentinel-1 slices. Nine distinct acquisitions cover estimated ship positions
+in the study area. Only one uses the detector's VV/VH polarization.
+Run `python -m agents.public_navigation` for a fresh checkout or follow
+the Phase 2 guide to verify the saved inputs offline.
+
+[Phase 3](docs/PHASE3.md) checks those nine acquisitions against one-second
+navigation. A bounded [radar review](docs/evidence/navigation_review_20261212.json)
+found one bright return in both VV and VH about 330 m from the estimated
+position. The vessel identity remains unconfirmed. The eight HH/HV cases
+remain separate. No training or evaluation labels were added.
+
+[Motion compensation and open-data expansion](docs/NAVIGATION_MOTION.md)
+reduced the separation in that one case from 330.4 m to 41.2 m. A second
+algorithm could not confirm a compact return in both bands. Four more
+voyages added six HH/HV acquisition groups with one-second navigation
+support. The combined inventory covers 15 groups across seven voyages
+on two ships. Only the original VV/VH window from this set has been inspected.
+
+[HH/HV detection and VV/VH discovery](docs/POLARIZATION.md) adds an offline
+research detector for the separate 16-window development collection.
+All 32 calibrated bands matched the reference rasters. The detector found
+2,711 coastal and 134 offshore radar candidates. Vessel accuracy remains
+unmeasured. The catalogue search found 48 additional VV/VH acquisitions
+across three survey sites, with no new verified vessel matches.
+
+[New imagery and independent checks](docs/M184_VALIDATION.md) cover two
+calibrated Sentinel-1 windows. One of eight HH/HV peaks was 52.6 m from
+the predicted position of RV METEOR during cruise M184. On the separate
+16-window development collection, [shoreline filtering](docs/HH_HV_SHORELINE.md)
+retained 142 of 2,845 peaks for review. [Precision and recall](docs/HH_HV_METRICS.md)
+remain unmeasured pending complete independent vessel labels.
+
+The [HH/HV harbour and offshore trial](docs/HH_HV_TRIAL.md) keeps a separate
+waterfront queue, tests seasonal change and adaptive background estimates,
+and flags sea clutter and charted aids. The [second blind AI review](docs/HH_HV_TRIAL.md#second-blind-review)
+located two vessel-like returns within three pixels of peaks in both the
+earlier and updated queues. A [multi-temporal harbour filter](docs/HH_HV_TRIAL.md#multi-temporal-harbour-suppression)
+set aside 3 of 71 harbour peaks with earlier coverage for separate review.
+These research outputs do not trigger alerts.
+
+[Phase 4](docs/PHASE4.md) compared 11 coastal windows at five sites.
+The possible vessel at Argentia had a nearby radar peak on two later dates.
+All three were 31–41 m from the charted position of buoy A10. The wider
+aid check flagged them for review without assigning an identity. The
+seasonal filter set aside three harbour peaks at Port aux Basques and
+three in the separate Burin training control.
+
+[Phase 5](docs/PHASE5.md) completed the 47-window VV/VH survey and added
+20 HH/HV windows from four earlier acquisitions. Five VV/VH acquisitions
+had whole-object checks. The other 42 used verified TIFF ranges. The
+[final collection receipt](docs/evidence/phase5_complete.json) records
+nine training, three validation and three test reservations. The other
+32 VV/VH windows and all 20 HH/HV contexts remain outside the splits.
+Two voyages supplied 542 positions. Their only radar overlap failed the
+geographic separation check. Five Amundsen intervals added 1,517 fixes
+without a radar match. A sixth interval had no navigation records.
+No vessel labels were added.
+
 ### Watch the 2½-minute walkthrough
 
 https://github.com/user-attachments/assets/73c81c39-3201-4a9f-98bf-ec93632ff434
@@ -31,7 +102,7 @@ modified Copernicus Sentinel data (2026); saved shoreline policy derives from
 © OpenStreetMap contributors, ODbL. No AIS tracks or restricted Kaggle chips
 are included.
 
-## Current status — 15 October 2026
+## Historical baseline - 15 October 2026
 
 Engineering baseline: `259d592` ([PR #44](https://github.com/haseebkn/TritonEye/pull/44)).
 [Main CI passed](https://github.com/haseebkn/TritonEye/actions/runs/38810857035):

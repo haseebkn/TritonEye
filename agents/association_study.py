@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import re
 from collections import Counter
 from dataclasses import asdict
 from importlib.metadata import version
@@ -478,9 +479,30 @@ def compare_matchers(
     }
 
 
+def _public_case(row: dict[str, Any], number: int) -> dict[str, Any]:
+    """Allow only computed summaries and validated polarizations into exports.
+
+    Source case names and geography labels are free text. Use local ordinals
+    instead. Never include assignment edges, target IDs or individual tracks.
+    """
+    return {
+        "id": f"validation_{number:04d}",
+        "polarizations": row["polarizations"],
+        "targets": row["targets"],
+        "candidate_pool": {"count": row["candidate_pool"]["count"]},
+        "aligned_ais": row["aligned_ais"],
+        "aligned_ais_in_roi": row["aligned_ais_in_roi"],
+        "measured": row["measured"],
+        "geometric": row["geometric"],
+        "uncertainty": row["uncertainty"],
+        "descriptive_assignments": row["descriptive_assignments"],
+    }
+
+
 def compare_bundle(
-    bundle: dict[str, Any], *, artifact_root: Path = REPO_ROOT
+    bundle: dict[str, Any], *, artifact_root: Path = REPO_ROOT, private: bool = False
 ) -> dict[str, Any]:
+    """Compute on the whole private pool. Default to aggregate output."""
     cases = validate_bundle(bundle, artifact_root=artifact_root)
     rows = []
     for case in cases:
@@ -561,8 +583,20 @@ def compare_bundle(
         and len({c["geographic_group"] for c in training}) >= 5
         and len({c["acquisition_group"] for c in training}) >= 5
     )
+    # Project after grouping, so case anonymization cannot affect statistics.
+    dataset_version = bundle["dataset_version"]
+    if not private:
+        rows = [_public_case(row, n) for n, row in enumerate(rows, 1)]
+        # Do not pass through paths, raw identifiers or arbitrary metadata.
+        if (
+            not isinstance(dataset_version, str)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", dataset_version)
+            or re.search(r"\d{9}", dataset_version)
+        ):
+            dataset_version = "withheld"
     return {
-        "dataset_version": bundle["dataset_version"],
+        "export_scope": "private" if private else "aggregate",
+        "dataset_version": dataset_version,
         "dataset_sha256": digest(bundle),
         "step_6_complete": False,
         "improvement_demonstrated": False,
@@ -619,18 +653,28 @@ def main() -> None:
     parser.add_argument("command", choices=["pilot", "compare"])
     parser.add_argument("--bundle", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--private",
+        action="store_true",
+        help="Include private identity details in a local comparison under data/.",
+    )
     args = parser.parse_args()
     if args.output.exists():
         raise ValueError(
             "Choose a new output; previous review/evaluation artifacts are immutable"
         )
+    if args.command == "pilot" or args.private:
+        if not args.output.resolve().is_relative_to(REPO_ROOT / "data"):
+            raise ValueError("Private AIS exports must stay under ignored data/")
     if args.command == "pilot":
         result = pilot_bundle()
         validate_bundle(result)
     else:
         if args.bundle is None:
             raise ValueError("Comparison requires --bundle")
-        result = compare_bundle(json.loads(args.bundle.read_text(encoding="utf-8")))
+        result = compare_bundle(
+            json.loads(args.bundle.read_text(encoding="utf-8")), private=args.private
+        )
         result["bundle_file_sha256"] = sha256_file(args.bundle)
     result["runtime"] = {
         "python": platform.python_version(),
