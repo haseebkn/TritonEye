@@ -87,7 +87,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install the versions bound by the Phase 8B, 8D and 8E protocols
+      - name: Install the versions bound by the Phase 8B and 8D to 8F protocols
         run: pip install numpy==2.5.4 scipy==1.18.1 pytest==9.1.1
 
       - name: Verify the seals
@@ -96,12 +96,13 @@ jobs:
         run: |
           python -m agents.phase8d
           python -m agents.phase8e verify
+          python -m agents.phase8f verify
 
       - name: Test the frozen code
         run: >-
           pytest -q tests/unit/test_phase8b.py tests/unit/test_phase8c.py
           tests/unit/test_phase8d.py tests/unit/test_phase8d_report.py
-          tests/unit/test_phase8e*.py
+          tests/unit/test_phase8e*.py tests/unit/test_phase8f*.py
 
   docker:
     name: Docker image

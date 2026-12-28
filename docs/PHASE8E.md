@@ -1,6 +1,8 @@
 # Phase 8E | Close pairs, weak returns and independent controls
 
-**26 December 2026. The protocol is frozen. No real comparison has been run.**
+**Closed on 28 December 2026 without a real comparison. See the [closure note](PHASE8E_CLOSURE.md).**
+The protocol was frozen on 26 December 2026 and is kept unchanged. The procedures
+below are a record of the design. Do not start intake from them.
 
 [Discovery status](evidence/phase8e_discovery.json) · [Synthetic results](evidence/phase8e_synthetic.json)
 

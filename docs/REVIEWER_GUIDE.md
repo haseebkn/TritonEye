@@ -7,11 +7,15 @@ is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
 ## Phase 8E review status
 
-Start with the [frozen design and reproducible checks](PHASE8E.md).
-The synthetic trial found identical target matches for the two rankings.
-The [previous Arctic pilot](PHASE8D_RESULTS.md) used provisional reviewer
-observations. The independent Phase 8E comparison needs new evidence before
-the [two-reader procedure](PHASE8E_REVIEW.md) can begin.
+Phase 8E was [closed without a real comparison](PHASE8E_CLOSURE.md) on
+28 December 2026 because no eligible evidence was found. Phase 7.5 remains the
+reference. The [frozen design and reproducible checks](PHASE8E.md) are kept.
+The synthetic trial never made the two rankings differ, so its identical
+matches are not evidence of equal performance. The
+[previous Arctic pilot](PHASE8D_RESULTS.md) used provisional reviewer
+observations. A [known-ship detection study](PHASE8F.md) was
+frozen on 28 December 2026. No imagery has been opened for it, so it has no
+result.
 
 ## Polarization study on 12 December 2026
 
