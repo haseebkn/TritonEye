@@ -37,7 +37,7 @@ def supported(valid: Mask) -> Mask:
     """
     if valid.dtype != np.bool_ or valid.shape != (2, READ, READ):
         raise ValueError("Expected dual-band context validity")
-    both = valid.all(axis=0)
+    both = np.asarray(valid.all(axis=0), dtype=np.bool_)
     # Integral image of missing locations. The zero origin is a count sentinel.
     integral = np.zeros((READ + 1, READ + 1), dtype=np.int32)
     integral[1:, 1:] = (~both).cumsum(0).cumsum(1)

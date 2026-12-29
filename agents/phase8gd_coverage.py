@@ -131,7 +131,7 @@ def measure(rows: list[Row], land: STRtree) -> Row:
         seen.add(key)
         valid: Mask = row["valid"]
         coverage = supported(valid)
-        both = valid.all(axis=0)
+        both = np.asarray(valid.all(axis=0), dtype=np.bool_)
         valid_pixels += int(both[RADIUS:-RADIUS, RADIUS:-RADIUS].sum())
         valid_context += int(both.sum())
         original += int(coverage[RADIUS:-RADIUS, RADIUS:-RADIUS].sum())
