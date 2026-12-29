@@ -1,0 +1,142 @@
+{
+  "local": {
+    "archive": {
+      "annotation_and_calibration_files": 16,
+      "catalogue_matches": 4,
+      "directory_ranges": 40,
+      "full_measurement_bytes": 4538490916,
+      "imagery_authorized": false,
+      "local_exposure_scan": {
+        "exhaustive_clearance": false,
+        "inaccessible_directories": {
+          "orbit_visible": 16,
+          "unknown_contents": 66
+        }
+      },
+      "mapped_inner_water_km2": 82.5127,
+      "mapped_water_km2": 105.507,
+      "max_context_bound_m": 4051,
+      "max_midpoint_to_center_line_s": 10.7349,
+      "max_storage_bound_m": 14441,
+      "measurement_tiles_requested": 0,
+      "min_storage_to_protected_m_floor": 29962,
+      "minimum_site_spacing_m_floor": 56218,
+      "passes_by_direction": {
+        "Descending": 4
+      },
+      "planned_compressed_tile_bytes": 11356428,
+      "planned_tiles": 12,
+      "pretraining_overlap": "unknown",
+      "private_plan_sha256": "b5f9170779d3480f60f67cac084e852ac7d560f3df70326954a05f49c8d59c1d",
+      "shortlist_sha256": "e45f5a564d3e2d41afe71d8e39691864288c623c941afde22b2475289f15f7ec",
+      "split_assignments": 0,
+      "validated_radar_water_km2": null,
+      "verified_directories": 8,
+      "windows_by_zone": {
+        "coastal": 2,
+        "offshore": 2
+      }
+    },
+    "halo": {
+      "acquisitions": 4,
+      "additional_km2_for_overall_90pct": 20.4581,
+      "context_each_side_px": 30,
+      "current_supported_pixels": 1634432,
+      "current_supported_water_km2": 121.4238,
+      "estimated_full_strip_bytes_separate": 473620576,
+      "estimated_full_strip_bytes_shared_rows": 372556004,
+      "evaluation_side_px": 512,
+      "extended_support_verified": false,
+      "independently_measured_water_km2": 0,
+      "missing_dual_band_locations": 520320,
+      "missing_uint16_sample_bytes": 2081280,
+      "new_measurement_reads": 0,
+      "original_mapped_water_km2": 157.6466,
+      "original_screen_sha256": "b14faca66bf1ed15db653978f2f667e4104c2d595ed07fc1a570a8655235657e",
+      "planned_extents_sha256": "91d26f4f65558dd1eaddcaeaf857f69fc6feba060ef632b078dfa4a7c934903f",
+      "planned_single_band_windows": 16,
+      "read_side_px": 572,
+      "supported_pixels_if_all_context_valid": 2097152,
+      "supported_water_upper_bound_km2": 157.6466,
+      "validation_windows": 8
+    },
+    "reader_package": {
+      "archive_bytes": 20180311,
+      "handoff_sha256": "2fd7cdbe96ef398bc2368bdb6ffd6f1cb25dfdf3148a011f0e773832ac032658",
+      "reader_files": 19,
+      "roles_required": 2
+    },
+    "size": {
+      "brackets": 85,
+      "brackets_with_historical_length": 4,
+      "daily_rows": 66652353,
+      "daily_rows_matching_token": 5028,
+      "daily_sha256": {
+        "2025-01-01": "1bf26826751fe3e148df55c74566eafc6dd1b20a47b7810995909de88702a268",
+        "2025-01-02": "a9bdd0ab13bded2ec28a6505969e8c662a8e8e110675f44710e51eeb13585af1",
+        "2025-01-03": "ffa6d52e0deb242674701fee85dd8eac17844f170e5b5a6416fd3324ceca9075",
+        "2025-01-04": "aa865996ef9581cc5647a5b680150b241eae0bd817f54bd16039c04b604f11b9",
+        "2025-01-05": "45d5d07fdbc5a6eb8fac49734876e4f183039952f08b935817a52c1e56d84baa",
+        "2025-01-06": "2ede8e007abfb8d90793932241fed4d482c729b63a8aaed1645130dd2a8be7f6",
+        "2025-01-07": "5ab6574c9bd9f59a2a400e95a0d6224fba0c77c271c981e84e7188d7132977ec",
+        "2025-01-08": "65d6de6f545e3c4f68f6de7526ddc34411fe73ef866679a77327be158b6add3a",
+        "2025-01-09": "e9ad9eee07f3275e3f3da0d465004ed27ed5baef29074da47cd39efa9c80384b",
+        "2025-01-10": "d0fafcdd0198fc241940e7c8145535582dd326873143cd575be38b0b0fc8c8ff"
+      },
+      "external_metadata_sha256": "b2bf00cd93068c45cb02728a96b27f86603634dd72df426c32d5b6624608f6e9",
+      "external_rows": 2010,
+      "external_rows_matching_token": 1,
+      "historical_token_matches": 4,
+      "identities": 55,
+      "independently_verified_hull_lengths": 0,
+      "labels_admitted": 0,
+      "motion_brackets_with_historical_length": 1,
+      "motion_qualified_brackets": 6,
+      "motion_qualified_identities": 5,
+      "new_eligible_passes": 0,
+      "overlapping_length_source_dates": 0,
+      "phase8gb_sha256": "b14faca66bf1ed15db653978f2f667e4104c2d595ed07fc1a570a8655235657e",
+      "size_threshold_m": null,
+      "tokens_with_conflicting_lengths": 0,
+      "tokens_with_historical_length": 4
+    }
+  },
+  "public": {
+    "coverage_denominator_side_px": 512,
+    "current_water_fraction": 0.770228,
+    "frozen_support_xyxy_exclusive": [
+      30,
+      30,
+      482,
+      482
+    ],
+    "imagery_authorized": false,
+    "new_labels": 0,
+    "new_test_access": false,
+    "prior_sha256": "b14faca66bf1ed15db653978f2f667e4104c2d595ed07fc1a570a8655235657e",
+    "proposed_context_side_px": 572,
+    "reading_comparison_radius_px": 10,
+    "regional_scoring": false,
+    "regional_targets": {
+      "family_alpha": 0.05,
+      "max_false_alarms_per_km2": 0.1,
+      "min_coverage": 0.9,
+      "min_independent_blocks": 5,
+      "min_recall": 0.7,
+      "min_vessels": 30,
+      "status": "provisional research targets, not C-CORE requirements"
+    },
+    "review_roles": [
+      "annotator",
+      "reviewer"
+    ],
+    "review_windows": 8,
+    "selected_by_zone": {
+      "coastal": 2,
+      "offshore": 2
+    },
+    "shortlist_sha256": "e45f5a564d3e2d41afe71d8e39691864288c623c941afde22b2475289f15f7ec",
+    "threshold_selection": false
+  },
+  "schema": "tritoneye.phase8gc.v1"
+}

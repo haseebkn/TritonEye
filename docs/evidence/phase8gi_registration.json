@@ -1,0 +1,207 @@
+{
+  "local": {
+    "ais": {
+      "comparison": {
+        "all_three_rows": 0,
+        "call_sign_with_other_mmsi": 0,
+        "distinct_radio_numbers": 0,
+        "exact_call_sign_rows": 0,
+        "exact_imo_rows": 0,
+        "imo_with_other_mmsi": 0,
+        "matching_rows": 0,
+        "mmsi_or_call_with_other_imo": 0,
+        "mmsi_or_imo_with_other_call": 0,
+        "original_mmsi_rows": 0
+      },
+      "daily_counts_sha256": "dc96f1581ae2517a59ab0d33080e78de4d2a7660a7211731b4011d51503c3c47",
+      "files": 8,
+      "independently_measured_lengths": 0,
+      "labels_admitted": 0,
+      "rows": 69980522,
+      "verified_assignments": 0
+    },
+    "flight_discovery": {
+      "ati": {
+        "agency": 1,
+        "agency_budget": 1,
+        "ice": 14,
+        "ice_and_air": 0,
+        "icebergs": 0,
+        "summaries": 13658
+      },
+      "corrected_tracks_received": 0,
+      "documented_masks_received": 0,
+      "flight_occurrence": "unknown",
+      "srrs": {
+        "choices": 324,
+        "distinct_codes": 239,
+        "ibcn_or_ibus_choices": 0,
+        "iceberg_choices": 0
+      }
+    },
+    "october": {
+      "brackets_listed_by_both": 0,
+      "conflicting_days": 0,
+      "index_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+      "listing_sha256": "eab6cc0527efeda72c6d27e2f2474e62064df2f9960068c8f749f2ac2bf3eedd",
+      "october_brackets_evaluated": 0,
+      "october_index_files": 0,
+      "october_listing_files": 0,
+      "october_matching_brackets": null,
+      "pending_october_brackets": 3,
+      "required_october_days": 3,
+      "status": "awaiting_october_files"
+    },
+    "registry": {
+      "confirmed_by_registrar": false,
+      "independently_authenticated_copy": false,
+      "independently_measured_lengths": 0,
+      "labels_admitted": 0,
+      "nafo": {
+        "call_sign_matches": 0,
+        "imo_matches": 0,
+        "name_matches": 0,
+        "rows": 99
+      },
+      "pacific": {
+        "distinct_names": 1853,
+        "distinct_vrns": 1878,
+        "name_matches": 0,
+        "numeric_join_used": false,
+        "rows": 3810,
+        "source_sha256": "9507a8716d520dbda75a75565fcdb2143dbd44dc765f61b569f909aad0e5379b"
+      },
+      "portal_bytes": 5992667,
+      "portal_size_matches": false,
+      "registration": {
+        "certificate_or_registration_before_september_2026": true,
+        "distinct_official_numbers": 27665,
+        "exact_number_matches": 1,
+        "hull_field_present": true,
+        "joint_matches": 1,
+        "normalized_name_matches": 1,
+        "positive_register_length": true,
+        "repeated_numbers": 2,
+        "rows": 27667,
+        "unique_imo_with_valid_check_digit": true
+      },
+      "verified_assignments": 0,
+      "workbook_bytes": 3581373,
+      "workbook_modified_utc": "2026-06-30T23:01:28Z"
+    },
+    "station": {
+      "administration_matches_radio_prefix": true,
+      "administration_of_registered_entry": "Canada",
+      "appearances": 4,
+      "distinct_motion_identifiers": 2,
+      "entries_with_registration": 1,
+      "independently_measured_lengths": 0,
+      "labels_admitted": 0,
+      "registration_digits": 6,
+      "registration_first_compilation": "December 2026",
+      "separate_flag_field": false,
+      "verified_assignments": 0
+    }
+  },
+  "public": {
+    "ais": {
+      "archive_sha256": "8125f569c652fbd66ae266864686fe5951394e5a66821cdbfd0bde126ae075cd",
+      "days": [
+        "2026-02-05",
+        "2026-02-06",
+        "2026-02-07",
+        "2026-02-22",
+        "2026-07-01",
+        "2026-07-08",
+        "2026-09-18",
+        "2026-09-22"
+      ],
+      "diagnostic_sha256": "2c387672083ddea65c7c408a3f5d2818948e15c42ffc88de2dd85d24a2e6cc7f",
+      "identity_sha256": "3d141909b473346d0f09aa58ae6528dd5098418f3f02acbe699a76a8fdd59381",
+      "index_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+      "inventory_sha256": "9a14b0653ac04e9bcfb43e1615a7f2b5a7dc83a1741b08a2dfed363f5b873983",
+      "rows": 69980522
+    },
+    "detector_run": false,
+    "external_inquiries_sent": 0,
+    "flight_discovery": {
+      "bulletin_url": "https://www.ncei.noaa.gov/has/HAS.StationYearSelect?applname=SRRSBTNSEL&datasetname=9957ANX&dtypesort=dtypeord&outdest=APPS&stationsort=state&subqueryby=STATION",
+      "keywords": {
+        "agency": "\\b(?:canadian ice service|service canadien des glaces)\\b",
+        "air": "\\b(?:aircraft|flights?|survols?|vols?|reconnaissance|patrol|patrouille|a[e\u00e9]rien\\w*|avion\\w*)\\b",
+        "budget": "\\bbudget\\w*",
+        "ice": "\\b(?:ice|icebergs?|glaces?|banquise)\\b",
+        "icebergs": "\\bicebergs?\\b"
+      },
+      "projection_sha256": "97821ca3adb280ee1bab0479cbade3289c59afb4e01c5a706ee817b24376a976",
+      "request_queries_sha256": "19fe9312f8a60e9ec5430b86198233388bf22c0b8c9b380a664da5b78a9128a0"
+    },
+    "independent_water_km2": 0,
+    "new_reference_labels": 0,
+    "new_split_assignments": 0,
+    "october": {
+      "index_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+      "index_url": "https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/index.html",
+      "listing_sha256": "eab6cc0527efeda72c6d27e2f2474e62064df2f9960068c8f749f2ac2bf3eedd",
+      "listing_url": "https://noaaocm.blob.core.windows.net/ais/?restype=container&comp=list&prefix=csv2/csv2026/ais-2026-10-"
+    },
+    "prior_sha256": "a1eec93e25ec3bb4e4fd18b412eb4e2548865acd633f7e9d8b796e869048f9b5",
+    "reader_status_at_freeze": "pending",
+    "regional_scoring": false,
+    "registry": {
+      "catalogue_resource": "0b5a739d-b01e-43df-8757-7fc1453baec5",
+      "catalogue_sha256": "08b9bad93ef4abce2c1fe97ee4a66bf4d3ee265a6f7a4e879dd8258ec6185057",
+      "fields": {
+        "date": "Certificate Issuing date or Registration date",
+        "hull": "Hull Number",
+        "imo": "IMO Vessel Number",
+        "length": "Length",
+        "name": "Vessel Name",
+        "number": "Official Number"
+      },
+      "nafo_sha256": "0e439e2633ad330a942a1c6c83592bac00d1240942f0334cdfc2c89833fa34ac",
+      "pacific_metadata_sha256": "b3e79eaadde87aeca511cc63ad7d24eb227cd8250378d52c8e5b59d8f30a65e8",
+      "pacific_projection_sha256": "4b0f706f03ce5ffbe75801e91a9876d1c96eb97f8afc320ed91327307bc53c85",
+      "workbook_sha256": "a8c4f9edde5b53d2d01c2e1d0873c7f477b6b8779788faa949ea78bc5f903e95"
+    },
+    "reinstated_passes": 0,
+    "station": {
+      "column_bounds_pt": [
+        [
+          14,
+          54
+        ],
+        [
+          55,
+          89
+        ],
+        [
+          120,
+          243
+        ],
+        [
+          244,
+          262
+        ],
+        [
+          365,
+          416
+        ]
+      ],
+      "columns": [
+        1,
+        2,
+        4,
+        5,
+        10
+      ],
+      "evidence": "notification_amendments_only",
+      "reader": "pypdfium2 5.13.0",
+      "roster_sha256": "396622ef2baa9c85ab85f49e11003da15ab03b878043e843c7a1e0453c859715",
+      "source": "https://www.itu.int/en/ITU-R/terrestrial/mars/Pages/UpdatesListV.aspx",
+      "station_sha256": "4ff4688d71e790cc0575e1b020af90507d6ebf9433013a4454f4cc5040a13bfb"
+    },
+    "test_access": false
+  },
+  "schema": "tritoneye.phase8gi.v1"
+}

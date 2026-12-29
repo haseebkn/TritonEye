@@ -1,0 +1,158 @@
+{
+  "local": {
+    "flights": {
+      "corrected_tracks_received": 0,
+      "flight_occurrence": "unknown",
+      "polar": {
+        "chart_distribution_listed": false,
+        "chart_last_modified": "2015-02-19",
+        "chart_record": "CCIN11838",
+        "ended_before_search": 5,
+        "known_date_overlaps": 0,
+        "records": 6,
+        "unknown_end": 1
+      },
+      "visibility_masks_received": 0,
+      "wis2_query_counts": {
+        "IBCN1": 0,
+        "IBUS1": 0,
+        "MANICE": 0,
+        "ice reconnaissance": 29,
+        "iceberg": 0,
+        "icebergs": 0
+      },
+      "wis2_title_or_description_hits": 0
+    },
+    "october": {
+      "brackets_listed_by_both": 0,
+      "conflicting_days": 0,
+      "index_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+      "listing_sha256": "eab6cc0527efeda72c6d27e2f2474e62064df2f9960068c8f749f2ac2bf3eedd",
+      "october_brackets_evaluated": 0,
+      "october_index_files": 0,
+      "october_listing_files": 0,
+      "october_matching_brackets": null,
+      "pending_october_brackets": 3,
+      "required_october_days": 3,
+      "status": "awaiting_october_files"
+    },
+    "scope": {
+      "distinct_radio_identities": 5,
+      "intervals_overlapping_existing_windows": 0,
+      "motion_intervals": 6,
+      "reference_windows": 12
+    },
+    "station_amendments": {
+      "by_compilation": {
+        "1st": {
+          "column_tokens": 128499,
+          "distinct_tokens": 128499,
+          "matching_motion_tokens": 1,
+          "matching_tokens": 6,
+          "motion_brackets_with_token": 1
+        },
+        "2d": {
+          "column_tokens": 168223,
+          "distinct_tokens": 168223,
+          "matching_motion_tokens": 1,
+          "matching_tokens": 6,
+          "motion_brackets_with_token": 1
+        },
+        "3rd": {
+          "column_tokens": 232284,
+          "distinct_tokens": 232284,
+          "matching_motion_tokens": 2,
+          "matching_tokens": 45,
+          "motion_brackets_with_token": 2
+        }
+      },
+      "combined": {
+        "column_tokens": 529006,
+        "distinct_tokens": 236918,
+        "matching_motion_tokens": 2,
+        "matching_tokens": 45,
+        "motion_brackets_with_token": 2
+      },
+      "content_pages": 12992,
+      "identities_checked": 55,
+      "independently_measured_lengths": 0,
+      "labels_admitted": 0,
+      "motion_brackets": 6,
+      "verified_assignments": 0
+    }
+  },
+  "public": {
+    "detector_run": false,
+    "flight_queries_sha256": "d9c385be56febf9102469a0ab8c801e55e174794fe84f817eb9b995c9495a336",
+    "flight_sources_sha256": "2a446461d2cb401a80e960fb9955f05c5323445262c1323ac5ca99622eedcb26",
+    "independent_water_km2": 0,
+    "new_reference_labels": 0,
+    "new_split_assignments": 0,
+    "october": {
+      "index_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+      "index_url": "https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/index.html",
+      "listing_sha256": "eab6cc0527efeda72c6d27e2f2474e62064df2f9960068c8f749f2ac2bf3eedd",
+      "listing_url": "https://noaaocm.blob.core.windows.net/ais/?restype=container&comp=list&prefix=csv2/csv2026/ais-2026-10-"
+    },
+    "prior_sha256": "40cc89c9988cb719f2e66ded88ab318200b1e62df8701ef34c4fc57fa065b6b8",
+    "reader_status_at_freeze": "pending",
+    "reference_protocol": {
+      "automatic_credits": false,
+      "bracket_roster_sha256": "396622ef2baa9c85ab85f49e11003da15ab03b878043e843c7a1e0453c859715",
+      "history_end_exclusive": true,
+      "history_interval": "full closed acquisition interval plus clock uncertainty",
+      "leg_fields": [
+        "flight",
+        "revision",
+        "corrections_verified",
+        "start_utc",
+        "end_utc",
+        "from_lon_lat",
+        "to_lon_lat",
+        "visual_nm",
+        "radar_nm",
+        "conditions"
+      ],
+      "mask_check": "WGS84 straight leg, side and range at all mask vertices",
+      "mask_fields": [
+        "mask_source_sha256",
+        "method",
+        "side",
+        "documented_mask"
+      ],
+      "reference_schema": "tritoneye.phase8gf.references.v1",
+      "track_buffer_allowed": false
+    },
+    "regional_scoring": false,
+    "reinstated_passes": 0,
+    "station_amendments": {
+      "first_column_box_pt": [
+        14,
+        12,
+        54,
+        542
+      ],
+      "introductory_pages_skipped": 2,
+      "pages": {
+        "1st": 3173,
+        "2d": 4151,
+        "3rd": 5674
+      },
+      "pdf_sha256": {
+        "1st": "4c250ed46082f205d556d73fc97f731eebad32a6f81b71c38c4661c9131ee4af",
+        "2d": "d9b9f09b947450ab7fddfc51283d1849fbe31e7fe42ed221401a8d3e8ec4a0b6",
+        "3rd": "a7ab95a4c38dba8252e31471957029c1f27349216dfbbcc25bc791d35a85050e"
+      },
+      "projection_sha256": {
+        "1st": "b5f3b826fda186bbb7bb5017cc34aad719d966bd21e049a4135ff80ac62c7203",
+        "2d": "ad7944778d490c0dec1e60d6a981cedfa26fb2bfde3a722720d962caceb65d0f",
+        "3rd": "d4dbd9351c7a21153152e926b540b129dc3f94442f4618ddb9cff9eb9ef41ea6"
+      },
+      "reader": "pypdfium2 5.13.0",
+      "source": "https://www.itu.int/en/ITU-R/terrestrial/mars/Pages/UpdatesListV.aspx",
+      "source_scope": "2026_amendments_only"
+    },
+    "test_access": false
+  },
+  "schema": "tritoneye.phase8gh.v1"
+}

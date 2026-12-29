@@ -20,7 +20,100 @@ research-ship passes in Arctic waters (`supported`, 95% lower bound 90.18%,
 0 dropped by ranking). It does not satisfy any of the regional Newfoundland and
 Labrador requirements below.
 
-Still required, in order:
+**Phase 8G-A completed on 28 December 2026.** The [readiness audit](PHASE8G_A.md)
+found three potential validation blocks in the benchmark, below the provisional
+minimum of five. None has complete independent review.
+The [inventory](evidence/phase8ga_readiness.json) admits no labels.
+
+**Phase 8G-B screening completed on 28 December 2026.** The
+[collection screen](PHASE8G_B.md) found two additional development groups,
+four potential HH/HV groups in total and five only across both band pairs.
+The eight transfer windows have an estimated 77.0% water coverage under
+the existing support rule. A clean review packet is prepared. Four disjoint
+Labrador ice-context passes are frozen as metadata leads. No new vessel
+lead survived the screen. [Evidence](evidence/phase8gb_screen.json)
+records zero new labels or assignments.
+
+**Phase 8G-C preparation completed on 28 December 2026. Human review did
+not start.** The [preparation report](PHASE8G_C.md) covers the anonymous
+reader archive, independent intake, the 572 × 572 read plan for all eight
+existing validation areas and the four new Labrador passes. Historical
+length matches yielded no verified size at acquisition time. The
+[preparation record](evidence/phase8gc_preparation.json) grants no
+imagery access or new split.
+
+**Phase 8G-D processing coverage completed on 28 December 2026.** The
+[bounded reads](evidence/phase8gd_read_plan.json) reproduced all eight
+original centres byte for byte. [Processing support](PHASE8G_D.md)
+reached 100% of 157.6466 km² of mapped water in the existing windows,
+up from 77.02%, with every represented stratum above 90%. The four
+unassigned Labrador passes separately supported 105.5070 km². Exposure
+history remains incomplete for 82 directories. Keep the new passes for
+development only. [Independent coverage](evidence/phase8gd_coverage.json)
+remains 0 km².
+
+**Phase 8G-E protocol and reference search completed on 28 December 2026.**
+The [border protocol](PHASE8G_E.md) preserves the original reader packet
+and requires 72 separate checks after two independent readings. The
+[search evidence](evidence/phase8ge_references.json) covers 145 optical
+catalogue items, 16,713 distinct Ice Patrol rows and the available AIS
+archives. No source established independent area coverage or a verified
+vessel length at radar line time. No real worklist was created.
+
+**Phase 8G-F collection screen completed on 28 December 2026.** The
+[survey and vessel search](PHASE8G_F.md) checked 107 sea-ice swaths,
+69,980,522 AIS records and 99 NAFO registry entries. No swath matched
+the radar time. None of five identity matches supplied a verified
+observation-time length. The [aggregate](evidence/phase8gf_collection.json)
+records 0 km² independently measured. The offline intake now checks
+source commitments, visible area and conflicting effective dates.
+
+**Phase 8G-G collection screen completed on 28 December 2026.** The
+[Canadian survey and vessel search](PHASE8G_G.md) checked 78 public
+RADARSAT records. Two covered the right windows, with a minimum gap of
+603.847668 seconds. Flight occurrence remains unknown. Twelve historical
+registry identifiers matched, none in the motion-qualified group. The
+[frozen results](evidence/phase8gg_collection.json) record 0 km² of
+independently measured water and three untested October intervals.
+
+**Phase 8G-H record search completed on 28 December 2026.** The
+[station and flight search](PHASE8G_H.md) found 45 of 55 radio identifiers
+in ITU amendments, including two of the five motion-qualified identifiers.
+One December registration entry warrants follow-up. Neither assignment
+was verified at observation time. No corrected track or visible-area mask
+was received. The [frozen evidence](evidence/phase8gh_records.json) retains
+0 km² independently measured and three untested October intervals.
+The offline intake now checks documented flight masks and all six
+motion intervals separately from the twelve prior image windows.
+
+**Phase 8G-I registration check completed on 28 December 2026.** The
+[Canadian register comparison](PHASE8G_I.md) found one row matching the
+December official number and vessel name in a private workbook. The
+issuing authorities have yet to confirm the hull, dated radio assignment
+and measurement. Eight archived AIS days supplied no match for this lead.
+The [frozen results](evidence/phase8gi_registration.json) retain unknown
+flight occurrence, 0 km² independently measured and three untested
+October intervals.
+
+**Phase 8G-J feasibility check completed on 28 December 2026.** The
+[best-case test](PHASE8G_J.md) found that full answers to all three
+inquiries and the October AIS files would leave regional scoring blocked.
+The eight-window packet can supply two of five blocks. All 18 validation
+areas could supply five, but 30 of 32 recorded entries would have to be
+vessels and processing covers 80% of the water. Canadian radar passed within
+15 minutes of eleven areas, none at the same time. The
+[frozen evidence](evidence/phase8gj_feasibility.json) retains 0 km²
+independently measured.
+
+**Phase 8G closed on 28 December 2026 without a regional result.** The
+[closure note](PHASE8G_CLOSURE.md) records the decision, the final status and
+what a new study would need before it starts. Regional accuracy remains
+unmeasured. No inquiry was sent and no reading took place. Both test
+reservations and all prior exclusions still stand. No further record search
+or NOAA check is planned.
+
+Still required before any regional accuracy claim, in order. None of this
+is in progress:
 
 1. Build independently adjudicated, co-temporal NL vessel/ice/structure/clutter
    labels, including Labrador and ice-season scenes, with clear data licences.

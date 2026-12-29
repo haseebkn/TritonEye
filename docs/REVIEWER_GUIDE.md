@@ -5,6 +5,117 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 8G closed without a regional result
+
+Phase 8G was [closed](PHASE8G_CLOSURE.md) on 28 December 2026. Regional
+precision, recall and false-alarm rate remain unmeasured, and independently
+measured water is 0 km². The reader packet was never sent and no inquiry was
+made. The coordinator steps below apply only if a new, versioned protocol
+reopens this work. Until then, keep the packet unsent and the test sets sealed.
+
+### Phase 8G-J feasibility of regional scoring
+
+The [best-case test](PHASE8G_J.md) shows that no outstanding record can
+unblock regional scoring. The eight-window packet covers two of the five
+required blocks. A full review needs all 18 validation areas, and ten of
+them have no clean blind packet. Do not use the existing benchmark reader
+files for a blind reading, since they include first-pass decisions.
+The [frozen evidence](evidence/phase8gj_feasibility.json) admits no labels.
+
+### Phase 8G-I Canadian registration check
+
+The [register comparison](PHASE8G_I.md) found one match by official
+number and vessel name. The workbook lacks independent authentication,
+and no dated radio assignment or measured length was established.
+The [frozen evidence](evidence/phase8gi_registration.json) retains all
+six exclusions, three unevaluated October intervals and 0 km² independently
+measured. No inquiry was sent.
+
+### Phase 8G-H flight tracks and dated vessel evidence
+
+The [record search](PHASE8G_H.md) found two motion-qualified identifiers
+in ITU amendments. Neither provides a verified hull assignment or length.
+The [frozen results](evidence/phase8gh_records.json) retain unknown flight
+occurrence and three untested October intervals. Keep the
+[request drafts](PHASE8G_H_REQUESTS.md) and any replies separate from
+readers. The [private intake](PHASE8G_H.md#private-intake) can screen
+records for review. It cannot reinstate a pass or admit a label.
+
+### Phase 8G-G Canadian surveys and vessel histories
+
+The [collection report](PHASE8G_G.md) explains the two RADARSAT-2
+footprints that missed the radar times. No independently measured area or
+new label was admitted. The [frozen results](evidence/phase8gg_collection.json)
+distinguish missing October data from a search with zero matches. Keep
+the reader packet unsent and the test sets sealed. Follow the
+[coordinator checklist](PHASE8G_G.md#coordinator-follow-up) for new sources.
+
+### Phase 8G-F independent survey and hull evidence
+
+The [collection report](PHASE8G_F.md) distinguishes spatial overlap,
+simultaneous observation and independently verified visibility.
+The [frozen search](evidence/phase8gf_collection.json) admitted no labels.
+Use the [separate private intake](PHASE8G_F.md#future-reference-submissions)
+to screen future evidence. A candidate still needs human source and
+association checks. Keep the packet unsent and all records and search
+results away from any future reader.
+
+### Phase 8G-E border protocol and independent references
+
+The [coordinator protocol](PHASE8G_E.md#border-protocol-v1) preserves the
+original reader form and separates the central area from four edge strips
+and four corners. The [reference searches](evidence/phase8ge_references.json)
+admit no labels. Keep the packet unsent, the search results away from
+readers and the two test reservations closed. After review resumes, both
+independent commitments and the 8G-C comparison queue must exist before
+the coordinator can generate the separate worklist.
+
+### Phase 8G-D processing coverage
+
+The [coverage study](PHASE8G_D.md) verified all eight original centres and
+found full radar support across their 157.6466 km² of mapped water.
+The [evidence](evidence/phase8gd_coverage.json) reports four unassigned
+Labrador windows separately. Prior use remains uncertain. Independent
+measurement is still 0 km² and no detector ran. Keep all coverage results
+outside the anonymous reader packet. Its original border flags remain
+unchanged under the 8G-E protocol.
+
+### Phase 8G-C preparation
+
+No reading took place. The [coordinator instructions](PHASE8G_C.md#independent-readings)
+cover packet verification, separate submissions, comparison and adjudication.
+Use the local archive only when review resumes. Keep the report, keys and
+previous interpretations away from both readers. The [aggregate receipt](evidence/phase8gc_preparation.json)
+records planned storage and conditional support before the 8G-D reads.
+No verified vessel sizes or regional scores are established.
+
+### Phase 8G-B collection and independent review
+
+The [screen](PHASE8G_B.md) and [aggregate evidence](evidence/phase8gb_screen.json)
+are for coordinators. Keep them outside the anonymous review packet.
+The two additional geographic groups have prior development exposure.
+They supply zero independently measured areas so far. The four selected
+ice-context passes still lack independent object labels.
+
+For the two independent readings, follow the [handoff](PHASE8G_B.md#independent-review).
+Do not distribute the old working folder, keys, vessel tracks or earlier
+interpretations. No admission, operating point or test release has been made.
+
+### Phase 8G-A regional readiness
+
+The [regional audit](PHASE8G_A.md) separates 54 area records across five
+collections from 29 distinct native acquisitions. One validation crop and
+its provisional vessel box are nested inside another collection's crop
+and box on the same product. Count that evidence once. The local metadata
+check found no cross-split footprint overlap in these five collections.
+
+The ten benchmark validation areas form three potential blocks, with zero
+independently measured. The [review priorities](PHASE8G_A.md#proposed-handoff-to-phase-8g-b)
+explain which existing windows could add two blocks and what still requires
+external adjudication. The [audit receipt](evidence/phase8ga_readiness.json)
+separates public replay from local metadata checks. Keep this report and
+earlier decisions out of blind review packages.
+
 ## Phase 8E and 8F status
 
 The [Phase 8F known-ship study](PHASE8F_RESULTS.md) completed on 28 December

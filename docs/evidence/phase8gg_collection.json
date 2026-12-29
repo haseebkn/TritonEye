@@ -1,0 +1,188 @@
+{
+  "local": {
+    "flights": {
+      "catalogue": {
+        "counts": {
+          "aerial": 0,
+          "flight": 0,
+          "frberg": 6,
+          "frrecon": 0,
+          "frservice": 21,
+          "icebergs": 6,
+          "recon": 0,
+          "service": 21,
+          "tracks": 0
+        },
+        "datasets": 25,
+        "distinct_urls": 104,
+        "resource_names_or_urls_matching_keywords": 0,
+        "resources": 110,
+        "titles_matching_keywords": 1
+      },
+      "cv580": {
+        "broad_box_intersections": 0,
+        "footprints": 9
+      },
+      "east_coast": {
+        "distinct_selected_timestamps": 1,
+        "latest_product_rows": 44,
+        "selected_cabot_strait_variants": 4,
+        "selected_rows": 4
+      },
+      "flight_logs_obtained": 0,
+      "flight_occurrence": "unknown",
+      "ice_patrol": {
+        "days_with_sightings": 2,
+        "february_methods": {
+          "R/V": 1,
+          "SAT-HIGH": 26,
+          "SAT-LOW": 38
+        },
+        "selected_days": 4,
+        "selected_methods": {
+          "SAT-HIGH": 1,
+          "SAT-LOW": 7
+        }
+      },
+      "independently_measured_water_km2": 0,
+      "labels_admitted": 0,
+      "snapshot_sha256": "53c9c3a5d58dee78d34da8ce05b5f4d0e600ac8d8c2b718cf1ce3d1d75ebe4fb"
+    },
+    "historical_lengths": {
+      "doi": "10.5281/zenodo.14982712",
+      "first_year": 2012,
+      "identities_checked": 55,
+      "identities_with_named_registry_and_length": 5,
+      "identities_with_registry_length": 5,
+      "independently_measured_lengths": 0,
+      "labels_admitted": 0,
+      "last_year": 2024,
+      "licence": "cc-by-nc-4.0",
+      "matching_identities": 12,
+      "matching_motion_identities": 0,
+      "matching_rows": 87,
+      "motion_identities_with_registry_length": 0,
+      "multiple_registry_lengths": 0,
+      "rows": 773165,
+      "sha256": {
+        "14982712.json": "560e857a564802c597e015c3b9d8b7fb1d836547eabc32024e138a9a26d19f1d",
+        "fishing-vessels-v3.csv": "3c62c6be482c4525cd8e187349ee27216b93d0b95d54f234e192c11733dc2c55",
+        "schema.json": "ff1a69f252afd358b353f19c4964ddebefedb688955d43c79a8672fdcd2a5f4b"
+      },
+      "verified_assignments": 0
+    },
+    "october": {
+      "daily_files_listed": 273,
+      "last_listed_day": "2026-09-30",
+      "motion_brackets": 6,
+      "october_brackets_evaluated": 0,
+      "october_files_listed": 0,
+      "october_matching_brackets": null,
+      "pending_october_brackets": 3,
+      "pending_october_days": 3,
+      "previously_screened": 3,
+      "status": "awaiting_october_files"
+    },
+    "radar": {
+      "by_collection": {
+        "RCMImageProducts": {
+          "closest_gap_s": null,
+          "distinct_time_intervals": 34,
+          "intersecting_pairs": 0,
+          "pairs_overlapping_in_time_and_area": 0,
+          "products": 64,
+          "windows_fully_enclosed": 0,
+          "windows_intersected": 0
+        },
+        "Radarsat2RawProducts": {
+          "closest_gap_s": 603.847668,
+          "distinct_time_intervals": 10,
+          "intersecting_pairs": 2,
+          "pairs_overlapping_in_time_and_area": 0,
+          "products": 10,
+          "windows_fully_enclosed": 2,
+          "windows_intersected": 2
+        },
+        "rcm-ard": {
+          "closest_gap_s": null,
+          "distinct_time_intervals": 4,
+          "intersecting_pairs": 0,
+          "pairs_overlapping_in_time_and_area": 0,
+          "products": 4,
+          "windows_fully_enclosed": 0,
+          "windows_intersected": 0
+        }
+      },
+      "combined": {
+        "closest_gap_s": 603.847668,
+        "distinct_time_intervals": 48,
+        "intersecting_pairs": 2,
+        "pairs_overlapping_in_time_and_area": 0,
+        "products": 78,
+        "windows_fully_enclosed": 2,
+        "windows_intersected": 2
+      },
+      "images_opened": 0,
+      "pages": 21,
+      "past_plans": {
+        "first_day": "2026-09-01",
+        "last_day": "2026-10-01",
+        "records": 26424,
+        "records_spanning_target_days": 0
+      },
+      "verified_visibility_masks": 0
+    }
+  },
+  "public": {
+    "detector_run": false,
+    "flight_queries_sha256": "1815d1c1959233ae1e9d75298b4ae4a3ff0b1b2b8ec0d7dd363e2b4d6a1d3ead",
+    "flight_sources_sha256": "53c9c3a5d58dee78d34da8ce05b5f4d0e600ac8d8c2b718cf1ce3d1d75ebe4fb",
+    "independent_water_km2": 0,
+    "new_reference_labels": 0,
+    "new_split_assignments": 0,
+    "october": {
+      "index_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+      "index_url": "https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/index.html",
+      "listing_sha256": "eab6cc0527efeda72c6d27e2f2474e62064df2f9960068c8f749f2ac2bf3eedd",
+      "listing_url": "https://noaaocm.blob.core.windows.net/ais/?restype=container&comp=list&prefix=csv2/csv2026/ais-2026-10-"
+    },
+    "prior_sha256": "a50faca96e11436706c058d29054ae5d87f8b2fce3260e502ef276b6b980f36d",
+    "radar": {
+      "bounds": [
+        -62,
+        51,
+        -50,
+        60
+      ],
+      "collections": [
+        "RCMImageProducts",
+        "rcm-ard",
+        "Radarsat2RawProducts"
+      ],
+      "days": [
+        "2026-02-05",
+        "2026-02-06",
+        "2026-02-07",
+        "2026-02-22"
+      ],
+      "plan_sha256": "6d078e11112b53438777234025e3bd7e8edacbfb60549df189410eff9ea7de87",
+      "plan_url": "https://ftp.maps.canada.ca/pub/csa_asc/Space-technology_Technologie-spatiale/radarsat_constellation_mission_plan/radarsat_constellation_mission_past.csv",
+      "queries_sha256": "79cc3ed3d22ce87b43134a3c54160d042798251d3b5480e11b040eb4fda49ac7",
+      "stac_sha256": "828e327045826d3a3535ead64ce5da6b9327f572921caa68fdd410de32f21eae",
+      "windows_sha256": "40099fe230582ff6206dcc4ecae929ae91a64a2c8c2a24a44bfa05972159bc86"
+    },
+    "reader_status_at_freeze": "pending",
+    "regional_scoring": false,
+    "registry": {
+      "doi": "10.5281/zenodo.14982712",
+      "files": {
+        "14982712.json": "560e857a564802c597e015c3b9d8b7fb1d836547eabc32024e138a9a26d19f1d",
+        "fishing-vessels-v3.csv": "3c62c6be482c4525cd8e187349ee27216b93d0b95d54f234e192c11733dc2c55",
+        "schema.json": "ff1a69f252afd358b353f19c4964ddebefedb688955d43c79a8672fdcd2a5f4b"
+      },
+      "licence": "cc-by-nc-4.0"
+    },
+    "test_access": false
+  },
+  "schema": "tritoneye.phase8gg.v1"
+}
