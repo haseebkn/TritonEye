@@ -1,0 +1,289 @@
+{
+  "local_metadata": {
+    "footprints": {
+      "areas": 54,
+      "cross_split_pairs": 780,
+      "minimum_cross_split_distance_m_floor": 26910,
+      "overlapping_pairs_between_collections": 3,
+      "overlapping_pairs_other_acquisitions": 16,
+      "overlapping_pairs_same_acquisition": 1,
+      "provisional_vessel_boxes_nested_on_same_grid": 1,
+      "source_crops_inside_benchmark": 1
+    },
+    "windows": {
+      "distinct_acquisitions_by_pool": {
+        "development_hh_hv": 4,
+        "five_area_collections": 29,
+        "quarantine": 3,
+        "survey_vv_vh": 47,
+        "v7": 20
+      },
+      "groups_shared_between_pools": 0,
+      "hh_hv_by_region_and_season": {
+        "Avalon summer": 58,
+        "Avalon winter": 29,
+        "Labrador Sea summer": 33
+      }
+    }
+  },
+  "public": {
+    "additional_areas": {
+      "additional_training_hypotheses": {
+        "plausible_iceberg": 1
+      },
+      "collections": {
+        "hh_hv_transfer/v0.1.0": {
+          "acquisitions": 8,
+          "splits": {
+            "train": 8,
+            "validation": 8
+          }
+        },
+        "native_training/v0.1.0": {
+          "acquisitions": 2,
+          "splits": {
+            "train": 2
+          }
+        },
+        "source_supported/v0.1.0": {
+          "acquisitions": 5,
+          "splits": {
+            "train": 6,
+            "validation": 3
+          }
+        },
+        "source_supported/v0.2.0": {
+          "acquisitions": 5,
+          "splits": {
+            "train": 1,
+            "validation": 5
+          }
+        }
+      },
+      "register_only": {
+        "accuracy_truth_admitted": 0,
+        "annotations_and_contexts": 58,
+        "areas": 31,
+        "interpretations": {
+          "clutter": 10,
+          "coastal_structure": 8,
+          "plausible_iceberg": 4,
+          "provisional_vessel": 2,
+          "unresolved": 34
+        },
+        "source_supported_roles": {
+          "plausible_iceberg:train": 1,
+          "plausible_iceberg:validation": 3,
+          "provisional_vessel:validation": 2
+        },
+        "training_admitted": 0,
+        "verified_negatives": 0
+      },
+      "transfer_validation": {
+        "independently_reviewed_windows": 0,
+        "original_ignored_annotations_and_contexts": 21,
+        "validation_acquisitions": 4,
+        "validation_windows": 8
+      }
+    },
+    "benchmark": {
+      "additional_blocks_if_all_qualify": 2,
+      "areas_by_region_role_season_bands": {
+        "Labrador test winter vv/vh": 2,
+        "Labrador validation summer hh/hv": 2,
+        "Newfoundland train autumn hh/hv": 2,
+        "Newfoundland train autumn vv/vh": 3,
+        "Newfoundland train summer vv/vh": 2,
+        "Newfoundland train winter hh/hv": 2,
+        "Newfoundland validation autumn hh/hv": 2,
+        "Newfoundland validation autumn vv/vh": 4,
+        "Newfoundland validation summer vv/vh": 2
+      },
+      "blocked_thresholds": 9,
+      "first_pass_only": {
+        "clutter": 7,
+        "fixed_structure": 0,
+        "ice": 0,
+        "unresolved": 40,
+        "vessel": 5
+      },
+      "measured_areas": 0,
+      "measured_blocks": 0,
+      "potential_validation_block_sizes": [
+        2,
+        2,
+        6
+      ],
+      "provisional_targets": {
+        "family_alpha": 0.05,
+        "max_false_alarms_per_km2": 0.1,
+        "min_coverage": 0.9,
+        "min_independent_blocks": 5,
+        "min_recall": 0.7,
+        "min_vessels": 30,
+        "status": "provisional research targets, not C-CORE requirements"
+      },
+      "splits": {
+        "test": 2,
+        "train": 9,
+        "validation": 10
+      },
+      "validation_acquisitions": 4,
+      "validation_water": {
+        "measured": 0.0,
+        "processing": 0.6223210270465533,
+        "water_km2": 178.81944250669417
+      },
+      "vv_vh_only_blocks": 2
+    },
+    "canonical_input_sha256": {
+      "configs/reservations/label_admission_v010.lock.json": "8cdf713e613cd546e1552b6d9bec5771a2a4fe93a1bf7c9da3461c90c173036e",
+      "datasets/allenai_nl/v0.1.0/manifest.json": "9811cc1e27551ff499c1b18c1c558d1a05e96707493158192acda8d6dbf85566",
+      "datasets/hh_hv_transfer/v0.1.0/collection.json": "7ffb096dbdef4e9b28d5797b1213b362afa6007264a010ddd1ea3f343ec3f5ab",
+      "datasets/native_training/v0.1.0/collection.json": "b55c7570a50bba6188d384a6f117f2537a52a8b36df09ffbecefeb4f53715e04",
+      "datasets/nl_benchmark/v0.2.0/annotations.json": "c87a7c31eaf23ace8ff62170b6f974d5934bc4e9cad5478e16aa51ac0b2210b9",
+      "datasets/nl_benchmark/v0.2.0/manifest.json": "cd9f9258f5c9acda26d65b710d51acb072fb2a8cc379fafe39b8eeae69640f5c",
+      "datasets/nl_benchmark/v0.2.0/release.json": "960fae0182002e8bbab21042982cbd310221728ac56cb614af0b8b9dddf05455",
+      "datasets/nl_benchmark/v0.2.0/split_lock.json": "a01b04dcba3c4c9114dd5e6dc66c4551ce41662e20f62e0e0ba61ee69c7209fe",
+      "datasets/nl_benchmark/v0.2.0/status.json": "c8754757a3214a7e06f3725d35a5d23482a12dcc898244e11c43a766014e31f5",
+      "datasets/source_supported/v0.1.0/collection.json": "c47910565304842a7eb8abce9efb1738a9553d91a002e1e2abdd2543b37ce006",
+      "datasets/source_supported/v0.2.0/collection.json": "3f8b3d093ff4c3d4385bf5b7aaf72fa83b6639cbd91897c19f7a5c564483cfeb",
+      "docs/evidence/ais_subset_20261011.json": "9b7aea677c2fc6eccaea0e95537dd30944e72520e529a948205d18df4848310f",
+      "docs/evidence/collection_receipt_20261211.json": "29715a5dfa95894bb12cdd02ee1512b28e0a09c55ecb2988f70b25ac55d49586",
+      "docs/evidence/hh_hv_metrics_20261212.json": "75aea81e8c8cffdc76e9e566adb0c958daff29f48c875016c8b8c7eb1bbde862",
+      "docs/evidence/label_admission_v010.json": "22ff780cc3cab632fb73e55d78a253b62e41fd3934c9c691040b82d8fef6828e",
+      "docs/evidence/nl_baseline_v020_20261011.json": "70af152f3c4e7737b83ba5353732823a6ed63414c493e218a78e358c3d26d21d",
+      "docs/evidence/phase5_complete.json": "d7845b99b355cf579c971690e51ce945a6836c7dd67f2d338363e045665db495",
+      "docs/evidence/phase5_hh_20261212.json": "ca95d5484a3c4ea7c4f52dc9906ba5f03b724468934dbd0ec11f21266be41c13",
+      "docs/evidence/phase5_observations_complete.json": "47ced176cbff02adc4d86284bd636b35ad3eb5e2ea3aba9c4627a550293e2ef7",
+      "docs/evidence/phase6_blind_v3.json": "54af0fa0f46ed6f4913251423e589c920d3a86d00ebb77e46c2a0b6138e04421",
+      "docs/evidence/phase6_validation.json": "8e0c015b791cbc19bf589376b08cebcc99827eae9445ceca2c62c7bcacee93a8",
+      "docs/evidence/phase7.json": "b36c309cd98f95fc0d448a457803a3cd6471983c140d670e204ed4e2c7b4f4db",
+      "docs/evidence/phase7_blind_v4.json": "d9b89dd352ae8505d3d0aea0418002c500d25e6cfe8d61429ff72fe0272c44f3",
+      "docs/evidence/phase7_tracks.json": "324f072d98fbe8d580b7216cc2eebd5f57c9b420a50e634f4c41fbef19d8d949",
+      "docs/evidence/phase8a_collection.json": "bfc66c5c972170cdccce82854166d0b0d6b77a87bab5ab839d22ad8cb1000350",
+      "docs/evidence/phase8b_preregistration.json": "13ada6fa6abb70f10743534faaf51cdeabd9cda7034bcbaad7e94c62a529ebea",
+      "docs/evidence/phase8f_summary.json": "4cfe421ba09377da3b6f08a1f1214a53bc2f611613e889b58268aa091609b0f8",
+      "docs/evidence/shoreline_coverage_20261011.json": "b04c604035bc6fe4c400a7291bdfdfc8b556ed3a73bf381461e1828518b5faa9",
+      "docs/evidence/snap_corroboration_20261014.json": "c3e3a7674639bcad67c78b63aed18f14fb71b3558dd0028759a69cef42c50fc8",
+      "docs/evidence/training_ais_coverage_v010.json": "17e4fb06c6e2697d411c8a74457c17d0a6d7f7a821d139b7b413c63314579e04",
+      "reservations/hh_hv/v0.1.0/manifest.json": "8c8d30426a13a60599c69467083a7a210d69d29862951cd5a660352344da2deb",
+      "reservations/native_training/v0.1.0/manifest.json": "f22fc1b335aeb8d4988ab0ca7c597df2b883aa98ecca37343526a7e7f70429fb",
+      "reservations/source_supported/v0.1.0/manifest.json": "28e6b23dd04f4f94943899c7c2090d637a35d5af215050d64a0b6852ee8cd657",
+      "reservations/source_supported/v0.2.0/manifest.json": "d9fd23fefc678b06d8a60db39400062bf1cef8077b641d29ff997bd548ca997b"
+    },
+    "five_collections": {
+      "acquisition_roles": {
+        "test": 1,
+        "train": 15,
+        "validation": 13
+      },
+      "area_records": 54,
+      "area_roles": {
+        "test": 2,
+        "train": 26,
+        "validation": 26
+      },
+      "benchmark_plus_transfer_design_only_blocks": 5,
+      "native_acquisitions": 29,
+      "product_ids": 30,
+      "products_in_multiple_collections": 1,
+      "transfer_validation_block_sizes": [
+        4,
+        4
+      ]
+    },
+    "supporting_evidence": {
+      "ais_subset_slices_shared_with_benchmark": 1,
+      "allenai_quarantine": {
+        "empty_windows_not_confirmed_negative": 12,
+        "prepared_points": 23,
+        "prepared_windows": 31
+      },
+      "arctic_8f_passes_excluded": 29,
+      "benchmark_areas_on_shared_slices": 2,
+      "confirmed_icebergs_in_snap_study": 0,
+      "historical_ais_subset_scenes": 2,
+      "shoreline_controls_in_pilot": 32,
+      "targeted_cell_moving_reports": [
+        0,
+        0,
+        0
+      ],
+      "training_regions_with_new_tight_cd_support": 0
+    },
+    "windows": {
+      "phase5_vv_vh": {
+        "observation_screen_including_earlier_crop": {
+          "ais_tracks_reviewed": 0,
+          "calendar_days": 48,
+          "groups_with_daily_ais_file": 0,
+          "groups_with_optical_coverage": 0,
+          "optical_pixels_checked": false,
+          "optical_queries_executed": 48,
+          "optical_queries_prepared": 48,
+          "vv_vh_groups": 48
+        },
+        "phase6_empty_status_unknown": 3,
+        "phase6_subset": 3,
+        "roles": {
+          "excluded": 32,
+          "test": 3,
+          "train": 9,
+          "validation": 3
+        },
+        "sites": {
+          "central": 19,
+          "east": 9,
+          "west": 19
+        },
+        "verification": {
+          "conditional_ranges": 42,
+          "whole_objects": 5
+        },
+        "windows": 47
+      },
+      "phase7_hh_hv": {
+        "additional_crops": 100,
+        "included_phase5": 20,
+        "parent_passes": 4,
+        "seasons_and_setting": {
+          "season/summer": 91,
+          "season/winter": 29,
+          "setting/mixed": 3,
+          "setting/water_sampled": 117
+        },
+        "v4_subset": 17,
+        "windows": 120
+      },
+      "phase8a_and_8b_same_collection": {
+        "challenge_assignment": {
+          "coast->coast": 2,
+          "coast->incidence": 16,
+          "coast->rough_water": 2,
+          "ice_or_rough->incidence": 18,
+          "ice_or_rough->rough_water": 2,
+          "incidence->incidence": 20
+        },
+        "counts": {
+          "challenge": 60,
+          "labels_admitted": 0,
+          "offshore_backgrounds": 80,
+          "passes": 20,
+          "track": 20,
+          "verified_empty": 0,
+          "vessels": 7,
+          "voyages": 13,
+          "windows": 160
+        },
+        "passes_by_recorded_licence": {
+          "CC BY 4.0": 8,
+          "CC-BY-4.0 (PANGAEA)": 1,
+          "CC-BY-4.0 (PANGAEA, pinned release)": 2,
+          "CC0-1.0 (R2R/NCEI)": 9
+        }
+      }
+    }
+  },
+  "schema": "tritoneye.phase8ga.v1"
+}

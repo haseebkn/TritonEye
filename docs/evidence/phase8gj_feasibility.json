@@ -1,0 +1,323 @@
+{
+  "local": {
+    "contacts": {
+      "inside_test": {
+        "contacts": 0,
+        "identities": 0
+      },
+      "inside_training": {
+        "all": {
+          "contacts": 32,
+          "identities": 24
+        },
+        "moving": {
+          "contacts": 2,
+          "identities": 2
+        }
+      },
+      "inside_validation": {
+        "all": {
+          "contacts": 3,
+          "identities": 3
+        },
+        "moving": {
+          "contacts": 0,
+          "identities": 0
+        }
+      },
+      "motion_identities": 5,
+      "motion_identities_with_canadian_prefix": 2,
+      "motion_qualified": 6,
+      "timed_contacts": 85
+    },
+    "noaa_uploads": [
+      {
+        "days_after_last": 148,
+        "files": 90,
+        "first_day": "2026-01-01",
+        "last_day": "2026-03-31",
+        "uploaded": "2026-08-26"
+      },
+      {
+        "days_after_last": 80,
+        "files": 91,
+        "first_day": "2026-04-01",
+        "last_day": "2026-06-30",
+        "uploaded": "2026-09-18"
+      },
+      {
+        "days_after_last": 68,
+        "files": 92,
+        "first_day": "2026-07-01",
+        "last_day": "2026-09-30",
+        "uploaded": "2026-12-07"
+      }
+    ],
+    "october": {
+      "brackets_listed_by_both": 0,
+      "conflicting_days": 0,
+      "index_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+      "listing_sha256": "eab6cc0527efeda72c6d27e2f2474e62064df2f9960068c8f749f2ac2bf3eedd",
+      "october_brackets_evaluated": 0,
+      "october_index_files": 0,
+      "october_listing_files": 0,
+      "october_matching_brackets": null,
+      "pending_october_brackets": 3,
+      "required_october_days": 3,
+      "status": "awaiting_october_files"
+    },
+    "pool_search": {
+      "ice_patrol_benchmark": {
+        "distinct_rows": 16713,
+        "inside_matching_minute_pairs": 0,
+        "nearest_same_day_approx_m": 251191,
+        "same_day_inside_pairs": 0,
+        "same_day_pairs": 70,
+        "visual_or_radar_visual_subset": 0,
+        "windows": 10,
+        "within_hour_and_3900m_pairs": 0
+      },
+      "images_opened": 0,
+      "labels_admitted": 0,
+      "optical": {
+        "benchmark": {
+          "areas_enclosed": 6,
+          "areas_touched": 6,
+          "closest_gap_s": 16782.931618,
+          "overlapping_pairs": 14,
+          "pairs_within_15_min": 0,
+          "products": 518,
+          "simultaneous_pairs": 0
+        },
+        "by_collection": {
+          "landsat-c2-l2": {
+            "areas_enclosed": 7,
+            "areas_touched": 8,
+            "closest_gap_s": 16782.931618,
+            "overlapping_pairs": 12,
+            "pairs_within_15_min": 0,
+            "products": 39,
+            "simultaneous_pairs": 0
+          },
+          "sentinel-2-l2a": {
+            "areas_enclosed": 9,
+            "areas_touched": 9,
+            "closest_gap_s": 17435.902,
+            "overlapping_pairs": 11,
+            "pairs_within_15_min": 0,
+            "products": 479,
+            "simultaneous_pairs": 0
+          }
+        },
+        "transfer": {
+          "areas_enclosed": 4,
+          "areas_touched": 5,
+          "closest_gap_s": 17016.488063,
+          "overlapping_pairs": 9,
+          "pairs_within_15_min": 0,
+          "products": 518,
+          "simultaneous_pairs": 0
+        }
+      },
+      "pages": 58,
+      "radar": {
+        "benchmark": {
+          "areas_enclosed": 8,
+          "areas_touched": 8,
+          "closest_gap_s": 262.227,
+          "overlapping_pairs": 46,
+          "pairs_within_15_min": 14,
+          "products": 338,
+          "simultaneous_pairs": 0
+        },
+        "by_collection": {
+          "RCMImageProducts": {
+            "areas_enclosed": 15,
+            "areas_touched": 16,
+            "closest_gap_s": 262.227,
+            "overlapping_pairs": 71,
+            "pairs_within_15_min": 23,
+            "products": 306,
+            "simultaneous_pairs": 0
+          },
+          "Radarsat2RawProducts": {
+            "areas_enclosed": 12,
+            "areas_touched": 12,
+            "closest_gap_s": 640.0,
+            "overlapping_pairs": 12,
+            "pairs_within_15_min": 8,
+            "products": 24,
+            "simultaneous_pairs": 0
+          },
+          "rcm-ard": {
+            "areas_enclosed": 0,
+            "areas_touched": 0,
+            "closest_gap_s": null,
+            "overlapping_pairs": 0,
+            "pairs_within_15_min": 0,
+            "products": 8,
+            "simultaneous_pairs": 0
+          }
+        },
+        "transfer": {
+          "areas_enclosed": 8,
+          "areas_touched": 8,
+          "closest_gap_s": 311.994,
+          "overlapping_pairs": 37,
+          "pairs_within_15_min": 17,
+          "products": 338,
+          "simultaneous_pairs": 0
+        }
+      },
+      "radar_near": {
+        "areas": 11,
+        "areas_by_product": {
+          "RADARSAT-2 raw": 8,
+          "RCM 100 m": 2,
+          "RCM 50 m": 2
+        },
+        "limit_s": 900
+      },
+      "verified_visibility_masks": 0
+    }
+  },
+  "public": {
+    "detector_run": false,
+    "external_inquiries_sent": 0,
+    "feasibility": {
+      "areas_without_clean_reader_packet": 10,
+      "best_case": {
+        "all_eighteen_read": {
+          "areas_reviewed": 18,
+          "entries_that_could_be_vessels": 32,
+          "independent_blocks": 5,
+          "measured_water_fraction": 1.0,
+          "processed_water_fraction": 0.7993,
+          "unmet": [
+            "processed_water"
+          ]
+        },
+        "benchmark_ten_read": {
+          "areas_reviewed": 10,
+          "entries_that_could_be_vessels": 19,
+          "independent_blocks": 3,
+          "measured_water_fraction": 1.0,
+          "processed_water_fraction": 0.6223,
+          "unmet": [
+            "independent_blocks",
+            "labelled_vessels",
+            "processed_water"
+          ]
+        },
+        "packet_of_eight_read": {
+          "areas_reviewed": 8,
+          "entries_that_could_be_vessels": 13,
+          "independent_blocks": 2,
+          "measured_water_fraction": 1.0,
+          "processed_water_fraction": 1.0,
+          "unmet": [
+            "independent_blocks",
+            "labelled_vessels"
+          ]
+        },
+        "records_alone": {
+          "areas_reviewed": 0,
+          "entries_that_could_be_vessels": 0,
+          "independent_blocks": 0,
+          "measured_water_fraction": 0.0,
+          "processed_water_fraction": 0.7993,
+          "unmet": [
+            "independent_blocks",
+            "labelled_vessels",
+            "measured_water",
+            "processed_water"
+          ]
+        }
+      },
+      "clean_reader_packet_areas": 8,
+      "flight_inquiry": {
+        "days": [
+          "2026-02-05",
+          "2026-02-06",
+          "2026-02-07",
+          "2026-02-22"
+        ],
+        "days_shared_with_pool": 0
+      },
+      "hh_hv_candidates_kept_in_packet": 91,
+      "margins": {
+        "adjusted_alpha": 0.00277778,
+        "detections_needed_by_vessels": {
+          "100": 84,
+          "30": 29,
+          "50": 45
+        },
+        "most_false_alarms_by_water": {
+          "all_eighteen": 17,
+          "packet": 4
+        }
+      },
+      "pool": {
+        "areas": 18,
+        "benchmark_water_km2": 178.8194,
+        "entries": {
+          "benchmark": {
+            "unresolved": 16,
+            "vessel": 3
+          },
+          "transfer": {
+            "unresolved": 13
+          }
+        },
+        "entries_that_could_be_vessels": 32,
+        "fraction_that_must_be_vessels": 0.9375,
+        "transfer_water_km2": 157.6466,
+        "water_km2": 336.466
+      },
+      "targets": {
+        "family_alpha": 0.05,
+        "max_false_alarms_per_km2": 0.1,
+        "min_coverage": 0.9,
+        "min_independent_blocks": 5,
+        "min_recall": 0.7,
+        "min_vessels": 30
+      }
+    },
+    "independent_water_km2": 0,
+    "new_reference_labels": 0,
+    "new_split_assignments": 0,
+    "pool_search": {
+      "area_roster_sha256": "990d3c2e7d70719d52b11b8d33552567df4073ba021352be16b729579425e6d9",
+      "areas": 18,
+      "bounds": [
+        -61,
+        46,
+        -51,
+        57
+      ],
+      "days": [
+        "2025-01-06",
+        "2025-01-13",
+        "2026-07-01",
+        "2026-07-06",
+        "2026-07-08",
+        "2026-08-17",
+        "2026-09-18",
+        "2026-09-27"
+      ],
+      "ice_patrol_sha256": {
+        "2025": "bb394ece1e947be7adede5b85a3df5e1f044abf1948d7a7092b1512120893a4f",
+        "2026": "aa516c8305045f144d92592c9ff6e0739968693c7c0f4a3d1eceb882b1f6dd88"
+      },
+      "queries_sha256": "32704a27b9301d591577f45e412c74a35aa69dbc7c98ad4f8e1f65d46451794e",
+      "raw_pages_sha256": "00595aae881c8c0b500f778155ae59d7fae1669512d6f7970741394f76133fab",
+      "time_rule": "whole_product_interval"
+    },
+    "prior_sha256": "ee7181e5e4dc05f73ebcb73952cc97019ee8f0623212483cf589f1a19f168cd4",
+    "reader_status_at_freeze": "pending",
+    "regional_scoring": false,
+    "reinstated_passes": 0,
+    "test_access": false
+  },
+  "schema": "tritoneye.phase8gj.v1"
+}

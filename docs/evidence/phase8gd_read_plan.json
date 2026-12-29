@@ -1,0 +1,60 @@
+{
+  "exposure": {
+    "by_visible_name": {
+      "adoption_pytest": 1,
+      "cd_rehearsal": 2,
+      "hh_hv_tests": 5,
+      "presentation": 4,
+      "registered_other_safe": 16,
+      "statoil_tests_and_guards": 11,
+      "validation": 43
+    },
+    "catalogue_uuids_checked": 8,
+    "checked_orbits": 4,
+    "contents_inspected": 0,
+    "directory_metadata_sha256": "523b20e9954fec9a58341e50a2fe97edaa384e6304fe517b1ab4b1e1c8cf3437",
+    "earliest_directory_date_utc": "2026-09-23",
+    "exhaustive_clearance": false,
+    "external_named_conflicts": 0,
+    "fresh_test_eligible": false,
+    "inaccessible_directories": 82,
+    "latest_directory_date_utc": "2026-10-16",
+    "other_registered_groups": 12,
+    "paths_with_documented_role": 2,
+    "scope": "development_coverage_only",
+    "unnamed_contents_without_direct_documentation": 64,
+    "verified_metadata_trees": 4
+  },
+  "labrador": {
+    "compressed_bytes": 11356428,
+    "largest_storage_radius_m": 14441,
+    "passes": 4,
+    "ranges_sha256": "d15e98fa3fb18d280c7cde0f42f00b72b1c04cf2398a89cdb3d78e5dd87a0dc0",
+    "storage_clearance_m_floor": 29962,
+    "tiles": 12,
+    "windows": 4
+  },
+  "public": {
+    "context_side_px": 572,
+    "detector_run": false,
+    "evaluation_side_px": 512,
+    "independent_readings": "pending",
+    "labrador_plan_sha256": "b5f9170779d3480f60f67cac084e852ac7d560f3df70326954a05f49c8d59c1d",
+    "minimum_processing_fraction": 0.9,
+    "new_split_assignments": 0,
+    "prior_sha256": "a560a1b2c39b747677b6b7d73945e8ce8c6a8aafa2444bd1dd7c8045fa5c22bb",
+    "schema": "tritoneye.phase8gd.plan.v1",
+    "scope": "development_coverage_only",
+    "test_access": false,
+    "transfer_plan_sha256": "7aa072c57ea3b34142db2c9789da9a83d0bc23b0b21bf0dfc676a5cc51bd1fc7"
+  },
+  "transfer": {
+    "compressed_bytes": 41786625,
+    "largest_storage_radius_m": 17838,
+    "passes": 4,
+    "ranges_sha256": "8315ee2e299a4fd6ceee02c60cafb7ca5e9df2590984955f45e3089dfeaa4000",
+    "storage_clearance_m_floor": 13669,
+    "tiles": 42,
+    "windows": 8
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "local": {
+    "ice_patrol": {
+      "database": "G00807 v1",
+      "distinct_rows": 16713,
+      "independently_measured_water_km2": 0,
+      "labels_admitted": 0,
+      "labrador": {
+        "inside_matching_minute_pairs": 0,
+        "nearest_same_day_approx_m": 118347,
+        "same_day_inside_pairs": 0,
+        "same_day_pairs": 8,
+        "visual_or_radar_visual_subset": 0,
+        "windows": 4,
+        "within_hour_and_3900m_pairs": 0
+      },
+      "reference_windows_sha256": "a16dc719af7f894bd736f290a26ca70259d583164fd322a187dc2f56e297cd92",
+      "seasons": {
+        "2025": {
+          "exact_duplicates": 1,
+          "input_rows": 9229,
+          "sha256": "bb394ece1e947be7adede5b85a3df5e1f044abf1948d7a7092b1512120893a4f"
+        },
+        "2026": {
+          "exact_duplicates": 62,
+          "input_rows": 7547,
+          "sha256": "aa516c8305045f144d92592c9ff6e0739968693c7c0f4a3d1eceb882b1f6dd88"
+        }
+      },
+      "transfer": {
+        "inside_matching_minute_pairs": 0,
+        "nearest_same_day_approx_m": 34788,
+        "same_day_inside_pairs": 0,
+        "same_day_pairs": 20,
+        "visual_or_radar_visual_subset": 0,
+        "windows": 8,
+        "within_hour_and_3900m_pairs": 0
+      }
+    },
+    "optical": {
+      "by_collection": {
+        "landsat-c2-l2": {
+          "closest_time_gap_seconds": null,
+          "items": 13,
+          "largest_single_item_footprint_fraction": null,
+          "nominal_times_inside_radar_interval": 0,
+          "overlapping_item_window_pairs": 0,
+          "platforms": {
+            "landsat-8": 6,
+            "landsat-9": 7
+          },
+          "windows_intersected": 0,
+          "windows_with_full_footprint": 0
+        },
+        "sentinel-2-l2a": {
+          "closest_time_gap_seconds": 18759.981179,
+          "items": 132,
+          "largest_single_item_footprint_fraction": 0.017918,
+          "nominal_times_inside_radar_interval": 0,
+          "overlapping_item_window_pairs": 1,
+          "platforms": {
+            "sentinel-2b": 60,
+            "sentinel-2c": 72
+          },
+          "windows_intersected": 1,
+          "windows_with_full_footprint": 0
+        }
+      },
+      "collections": [
+        "sentinel-2-l2a",
+        "landsat-c2-l2"
+      ],
+      "combined": {
+        "closest_time_gap_seconds": 18759.981179,
+        "items": 145,
+        "largest_single_item_footprint_fraction": 0.017918,
+        "nominal_times_inside_radar_interval": 0,
+        "overlapping_item_window_pairs": 1,
+        "platforms": {
+          "landsat-8": 6,
+          "landsat-9": 7,
+          "sentinel-2b": 60,
+          "sentinel-2c": 72
+        },
+        "windows_intersected": 1,
+        "windows_with_full_footprint": 0
+      },
+      "days_utc": [
+        "2026-02-05",
+        "2026-02-06",
+        "2026-02-07",
+        "2026-02-22"
+      ],
+      "images_opened": 0,
+      "independent_area_references": 0,
+      "labels_admitted": 0,
+      "pages": 8,
+      "queries_sha256": "c0c0ddf354752c02ec512e6ac216289f1cc9500d52ff715d793441966b675c30",
+      "query_bounds": [
+        -62,
+        51,
+        -50,
+        60
+      ],
+      "raw_pages_sha256": "fd5512f3ee2da0f804c09e2569a0d3303ea75b627a0d3dba49c14c5e39d8cce5",
+      "search_url": "https://earth-search.aws.element84.com/v1/search"
+    },
+    "timing": {
+      "center_row_index": 256,
+      "evaluation_rows": 512,
+      "labrador": {
+        "acquisitions": 4,
+        "max_first_to_last_us": 766865,
+        "min_first_to_last_us": 765978,
+        "months_utc": [
+          "2026-02"
+        ],
+        "private_windows_sha256": "40099fe230582ff6206dcc4ecae929ae91a64a2c8c2a24a44bfa05972159bc86",
+        "windows": 4
+      },
+      "read_plan_sha256": "35b4702558b11cc96c8f8b92fa54e7b8229af957dfc7603b1dfd0d19e251d3f4",
+      "transfer": {
+        "acquisitions": 4,
+        "max_first_to_last_us": 767418,
+        "min_first_to_last_us": 765983,
+        "months_utc": [
+          "2025-01",
+          "2026-07"
+        ],
+        "private_windows_sha256": "cacd82680276facc8659de3073478110f17f3349f06647f7e77a83d89b6885ca",
+        "windows": 8
+      }
+    },
+    "vessel_size": {
+      "distinct_recorded_identities_with_brackets": 55,
+      "historical_ais": {
+        "assumed_max_speed_m_s": 30,
+        "bracketing_track_window_pairs": 0,
+        "file_rows": 6453187,
+        "groups": 1,
+        "invalid_time_window_fixes": 0,
+        "nearby_report_window_pairs": 0,
+        "padding_seconds": 300,
+        "search_margin_m": 6000,
+        "sha256": "2ede8e007abfb8d90793932241fed4d482c729b63a8aaed1645130dd2a8be7f6",
+        "time_window_rows": 48643,
+        "windows": 2
+      },
+      "historical_replay_sha256": "19fcedb4b94be3ae85a2346f844c95c56710035b9b87c07159076a7de08f6b3b",
+      "older_matches": 4,
+      "overlap_with_recorded_ais_windows": 0,
+      "recorded_brackets": 85,
+      "reinstated_passes": 0,
+      "size_threshold_m": null,
+      "verified_lengths_at_radar_line_time": 0
+    }
+  },
+  "public": {
+    "border": {
+      "absence_transfers_to_border": false,
+      "automatic_label_admission": false,
+      "border_pixels": 462720,
+      "core_pixels": 1634432,
+      "independent_evidence_required_per_zone": true,
+      "original_support_flags_preserved": true,
+      "pair_before_partition": true,
+      "pairing_radius_px": 10,
+      "regional_scoring": false,
+      "required_area_checks": 72,
+      "required_readings": 2,
+      "schema": "tritoneye.phase8ge.border.v1",
+      "windows": 8,
+      "withhold_unresolved": true,
+      "zones_xyxy_half_open": {
+        "bottom": [
+          30,
+          482,
+          482,
+          512
+        ],
+        "bottom_left": [
+          0,
+          482,
+          30,
+          512
+        ],
+        "bottom_right": [
+          482,
+          482,
+          512,
+          512
+        ],
+        "core": [
+          30,
+          30,
+          482,
+          482
+        ],
+        "left": [
+          0,
+          30,
+          30,
+          482
+        ],
+        "right": [
+          482,
+          30,
+          512,
+          482
+        ],
+        "top": [
+          30,
+          0,
+          482,
+          30
+        ],
+        "top_left": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "top_right": [
+          482,
+          0,
+          512,
+          30
+        ]
+      }
+    },
+    "border_protocol_sha256": "e77f22be10efce296a4344b932d0b7f1b5666c636370863ab6b6dccf6099aedc",
+    "detector_run": false,
+    "human_review": "pending",
+    "iip_seasons_sha256": {
+      "2025": "bb394ece1e947be7adede5b85a3df5e1f044abf1948d7a7092b1512120893a4f",
+      "2026": "aa516c8305045f144d92592c9ff6e0739968693c7c0f4a3d1eceb882b1f6dd88"
+    },
+    "independently_measured_water_km2": 0,
+    "new_split_assignments": 0,
+    "optics_queries_sha256": "c0c0ddf354752c02ec512e6ac216289f1cc9500d52ff715d793441966b675c30",
+    "prior_sha256": "4323ae20515d02ebd9a3e39fc01e54369bcf01394979665d289849cd72990346",
+    "reference_labels_admitted": 0,
+    "regional_scoring": false,
+    "test_access": false
+  },
+  "schema": "tritoneye.phase8ge.v1"
+}

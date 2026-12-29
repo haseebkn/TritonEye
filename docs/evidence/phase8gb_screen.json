@@ -1,0 +1,394 @@
+{
+  "local": {
+    "review_packet": {
+      "files_verified": 19,
+      "labels_admitted": 0,
+      "required_independent_readers": 2,
+      "windows": 8
+    },
+    "search": {
+      "catalogue": {
+        "area_sha256": "9b7824ea2b84bf5e5182cc93cb47da82ca475fb27448e01813a318c2b54f7178",
+        "date_ranges_inclusive": [
+          [
+            "2026-02-01",
+            "2026-02-28"
+          ],
+          [
+            "2026-08-18",
+            "2026-09-15"
+          ],
+          [
+            "2026-09-16",
+            "2026-10-14"
+          ],
+          [
+            "2026-10-15",
+            "2026-11-04"
+          ]
+        ],
+        "native_groups": 206,
+        "offline_slices": 0,
+        "online_by_mode": {
+          "1SDH": 1413,
+          "1SDV": 343
+        },
+        "page_sha256": [
+          "c3b2edbc3dfb860a051e0327fb084472bf6075529b7e4db34394ffef21e91c28",
+          "2fab75418004bcabdb27443bbef080a38f88c2891d92f2b9d09e632c3a4929bc",
+          "c18d8e05d54c8884a11a02d41e835212e422e057eabc50a511cbdba54523a6cd",
+          "732941a0b5d8ad9bdca5bfff9f367a71fa20c27bf395936955c0eaa065233ea6",
+          "c87cbbdcd72933e8e19f2cb44cf924a0ee2b1a8cd217cad24c25c925b6a113db"
+        ],
+        "pages": 5,
+        "physical_slices": 1756,
+        "records": 3496
+      },
+      "ice": {
+        "all_leads_sha256": "7feea41ad3d6199313c5c1dc24354114be88d5eb84a4c96fc0a5a2af394e0818",
+        "area_reference_complete": false,
+        "confirmed_ice_objects": 0,
+        "grid_points": 841,
+        "lead_passes": 16,
+        "lead_slices": 28,
+        "lead_zones": {
+          "coastal": 34,
+          "offshore": 84,
+          "water_within_500m": 2
+        },
+        "masie_daily_sha256": {
+          "2026-02-02": "06a7297843737a172a6b1115ec370c3c77e461c4c55b4cdc39477d40a8e24f7d",
+          "2026-02-03": "b552a4b088f03dfe145ccf0e434bf52a7374654cdd872031cbaf744dd0f123f3",
+          "2026-02-04": "39dccfde84510d4753c68e8bb7d4a008cf258230e8fe34cc113dd13d4d263565",
+          "2026-02-05": "8254c31c050925110eeb02a2190e5664c307906a78222fe77e017d20bb78e243",
+          "2026-02-06": "25bb0e37605337118c5ec22310c863b3830992e5a00a31154f985d6c520b3735",
+          "2026-02-07": "8fac6b00a632f86877c40d5eadf0636f12cf782c972c89e6fa91a8d91ce8f055",
+          "2026-02-08": "56b55a0e58f98af3a9d7a3e8117f9c21c770c0284c18251826f2c9d265b925fe",
+          "2026-02-09": "1dbe1861727ee8d0d5d254ac71bd23c86c6b05d7f5bdda5a2b3201d0102669a1",
+          "2026-02-10": "2c2472fbf7f7b4e48d3ee97a7bdf950d91dc9d65b4b6b4ac293e23d4e0e8d4bb",
+          "2026-02-11": "3ef0cb229195f45317bb60e10494e310358f877bb51703944fd7d8c6313eaf81",
+          "2026-02-12": "f0429784f4c5ff90f22f49523aafad2f616a8b04a54444966625050137997f09",
+          "2026-02-13": "7639c1d43173cb16c997ae5ffe082eb086710570c3387709bfdab7549244c651",
+          "2026-02-14": "bab7a8d8bbacdfa7dc5d244dde3ad7dd32c90ab532e20c8ad3e645e9bba6fa6c",
+          "2026-02-15": "8aaf4971b2f08633d9608033757913549d5bf4861b83c53b4239cd0e53228444",
+          "2026-02-16": "4223f7a1522b9ef4ab85299ed2bac2ff7c3c30724f8d9f5835193211d9987231",
+          "2026-02-17": "49dd856571cd6d6535053442888637627af20c369c31a6af690284f64f4f90c2",
+          "2026-02-18": "ed397053776870d58bf804011c10ca8fa9b1db24fbdd1f5128f48eb00c0c74db",
+          "2026-02-19": "998b972cadc8c409d8a51c85274d345383adad41c6e079072359d35f82314aa1",
+          "2026-02-20": "8d95d40befff0768755c1aa898af5bec3c4121149149d51a5dc7c010e103d3ea",
+          "2026-02-21": "66ad9f47e814fa62464854f34cc187064d476ce370de743b86c2838c272a9c8c",
+          "2026-02-22": "d753e9da438810de71cc2314c8ac32ed9ec27ec1873a443dffaa117f67a534b2",
+          "2026-02-23": "0bc84b385f68c362ae6e00f58894f2e56b5645740be13924b87371c81e55400b",
+          "2026-02-24": "0c5dcbc234cca59ebc68f26dd3cb19369bf6132961893a9a68d1d2ac80704d08",
+          "2026-02-25": "280fd5dbacae7d34860e6ece6a2bffc47555ea57fa81edb974c383bc762b7bd2",
+          "2026-02-27": "62161a6eebab44f9006981a4c5afbb17fbffeef6d92f78a4dfff02d438d579e0",
+          "2026-02-28": "3e81c5635023154a4468fd4b3338e50a3720a1e5d876a20e5e371eb39287b470"
+        },
+        "point_slice_outcomes": {
+          "ice_context": 120,
+          "mapped_land": 530,
+          "no_mapped_ice": 1626,
+          "previous_window": 518,
+          "protected_area": 184,
+          "swath_edge": 1759
+        },
+        "selected_by_zone": {
+          "coastal": 2,
+          "offshore": 2
+        },
+        "selected_mapped_nonland_fractions": [
+          0.97756,
+          0.99755,
+          1.0,
+          1.0
+        ],
+        "slice_rejections": {
+          "held_scene_overlap": 16,
+          "outside_extent_or_mode": 297
+        },
+        "slices": 423,
+        "slices_screened": 110,
+        "valid_radar_water_km2": null
+      },
+      "new_sar_downloads": 0,
+      "protection": {
+        "anchors": 212,
+        "blocked_orbits": 169,
+        "blocked_orbits_sha256": "88662b07492abd2eff97ff19a16fd429c745c4af69606af1cdeeac62879aa766",
+        "held_scenes": 2,
+        "prior_anchors_sha256": "94baf069d86355f1e0650a6fbb9ccdbb62b54f94daa8e76b81eca278ac066874",
+        "prior_metadata_files": 20,
+        "registered_and_planned_areas": 104,
+        "separation_m": 10000,
+        "storage_radius_m": 20000
+      },
+      "shortlist_sha256": "e45f5a564d3e2d41afe71d8e39691864288c623c941afde22b2475289f15f7ec",
+      "traffic": {
+        "archive": {
+          "class_b_reports": 44720,
+          "daily_csv_files": 61,
+          "daily_csv_sha256": "12e855e5b55a64f7077b1e93f1303de1741faa458410f1b399e7b26e12d3eebe",
+          "distinct_identities": 417,
+          "first_day_utc": "2026-08-18",
+          "last_day_utc": "2026-11-04",
+          "legacy_naive_utc_reports": 19621,
+          "reports": 321714,
+          "reports_with_positive_length": 0
+        },
+        "area_reference_complete": false,
+        "both_endpoints_at_least_1kn": 12,
+        "bracketed_supports": 85,
+        "class_b_on_either_endpoint": 8,
+        "displacement_at_least_1kn": 13,
+        "distinct_group_identity_pairs": 85,
+        "distinct_supported_identities": 55,
+        "first_rejections": {
+          "motion_or_timing": 79,
+          "prior_metadata": 1,
+          "prior_pass": 5
+        },
+        "groups_with_support": 20,
+        "identities_in_multiple_groups": 14,
+        "identity_verified": false,
+        "isolated_motion_leads": 0,
+        "labels_admitted": 0,
+        "moving_and_spanning": 6,
+        "positive_length_on_either_endpoint": 0,
+        "slices_screened": 1333,
+        "slices_with_support": 22,
+        "small_vessel_confirmations": 0,
+        "spanning_whole_slice": 62,
+        "supports_by_mode": {
+          "1SDH": 41,
+          "1SDV": 44
+        },
+        "supports_with_competitor_1km": 60,
+        "zones": {
+          "also_near_harbour_controls": 49,
+          "coastal": 5,
+          "mapped_land": 12,
+          "offshore": 6,
+          "water_within_500m": 62
+        }
+      }
+    },
+    "transfer": {
+      "estimated_water": {
+        "Labrador": {
+          "cells": 66,
+          "fraction": 0.765953,
+          "ice_cells": 0,
+          "supported_water_km2": 55.1821,
+          "water_km2": 72.0437,
+          "windows": 4
+        },
+        "Labrador summer coastal": {
+          "cells": 16,
+          "fraction": 0.727596,
+          "ice_cells": 0,
+          "supported_water_km2": 6.8217,
+          "water_km2": 9.3756,
+          "windows": 1
+        },
+        "Labrador summer offshore": {
+          "cells": 17,
+          "fraction": 0.779378,
+          "ice_cells": 0,
+          "supported_water_km2": 20.7543,
+          "water_km2": 26.6293,
+          "windows": 1
+        },
+        "Labrador winter coastal": {
+          "cells": 16,
+          "fraction": 0.72818,
+          "ice_cells": 0,
+          "supported_water_km2": 6.8509,
+          "water_km2": 9.4082,
+          "windows": 1
+        },
+        "Labrador winter offshore": {
+          "cells": 17,
+          "fraction": 0.779377,
+          "ice_cells": 0,
+          "supported_water_km2": 20.7553,
+          "water_km2": 26.6306,
+          "windows": 1
+        },
+        "Newfoundland": {
+          "cells": 64,
+          "fraction": 0.773825,
+          "ice_cells": 0,
+          "supported_water_km2": 66.2417,
+          "water_km2": 85.6029,
+          "windows": 4
+        },
+        "Newfoundland summer coastal": {
+          "cells": 16,
+          "fraction": 0.764061,
+          "ice_cells": 0,
+          "supported_water_km2": 12.3332,
+          "water_km2": 16.1417,
+          "windows": 1
+        },
+        "Newfoundland summer offshore": {
+          "cells": 16,
+          "fraction": 0.779358,
+          "ice_cells": 0,
+          "supported_water_km2": 20.7726,
+          "water_km2": 26.6535,
+          "windows": 1
+        },
+        "Newfoundland winter coastal": {
+          "cells": 16,
+          "fraction": 0.765383,
+          "ice_cells": 0,
+          "supported_water_km2": 12.4034,
+          "water_km2": 16.2054,
+          "windows": 1
+        },
+        "Newfoundland winter offshore": {
+          "cells": 16,
+          "fraction": 0.77935,
+          "ice_cells": 0,
+          "supported_water_km2": 20.7324,
+          "water_km2": 26.6022,
+          "windows": 1
+        },
+        "coastal": {
+          "cells": 64,
+          "fraction": 0.751191,
+          "ice_cells": 0,
+          "supported_water_km2": 38.4091,
+          "water_km2": 51.131,
+          "windows": 4
+        },
+        "offshore": {
+          "cells": 66,
+          "fraction": 0.779366,
+          "ice_cells": 0,
+          "supported_water_km2": 83.0146,
+          "water_km2": 106.5156,
+          "windows": 4
+        },
+        "overall": {
+          "cells": 130,
+          "fraction": 0.770228,
+          "ice_cells": 0,
+          "supported_water_km2": 121.4238,
+          "water_km2": 157.6466,
+          "windows": 8
+        },
+        "summer": {
+          "cells": 65,
+          "fraction": 0.770073,
+          "ice_cells": 0,
+          "supported_water_km2": 60.6818,
+          "water_km2": 78.8001,
+          "windows": 4
+        },
+        "winter": {
+          "cells": 65,
+          "fraction": 0.770383,
+          "ice_cells": 0,
+          "supported_water_km2": 60.742,
+          "water_km2": 78.8465,
+          "windows": 4
+        }
+      },
+      "independently_measured_water_km2": 0,
+      "land_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+      "masie_daily_sha256": {
+        "2025-01-06": "86fa3a02c86e8fca933b44e1a3ab9ae73ab7b0f955b5f774612b445d64cd5368",
+        "2025-01-13": "dd1b545e977ad265cfccc364e3599d968c71681242d64b111596e94e94fc8393",
+        "2026-07-01": "4c7d6a8c1749a7688c5475454094ac48c5568fb874276f4d92d730a38547cd6f",
+        "2026-07-08": "c47651e798c2f4db1c9c7d3ed7641c97492acd5c7949b3d35111ceeba6844758"
+      },
+      "supported_pixels": 1634432,
+      "valid_dual_band_pixels": 2097152
+    }
+  },
+  "public": {
+    "design": {
+      "benchmark_only": {
+        "areas": 10,
+        "block_sizes": [
+          2,
+          2,
+          6
+        ],
+        "short_of_five": 2
+      },
+      "by_band_pair": {
+        "hh/hv": {
+          "areas": 12,
+          "block_sizes": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "short_of_five": 1
+        },
+        "vv/vh": {
+          "areas": 6,
+          "block_sizes": [
+            2,
+            4
+          ],
+          "short_of_five": 3
+        }
+      },
+      "closest_footprint_m_floor": {
+        "benchmark_test": 372195,
+        "benchmark_train": 446838,
+        "benchmark_validation": 105871,
+        "transfer_train": 130266,
+        "transfer_validation": 579671
+      },
+      "combined": {
+        "areas": 18,
+        "block_sizes": [
+          2,
+          2,
+          4,
+          4,
+          6
+        ],
+        "short_of_five": 0
+      },
+      "minimum_separation_m": 10000,
+      "transfer_only": {
+        "areas": 8,
+        "block_sizes": [
+          4,
+          4
+        ],
+        "short_of_five": 3
+      }
+    },
+    "development_exposed_windows": 8,
+    "eligible_for_fresh_test": false,
+    "ignored_annotations_and_contexts": 21,
+    "independently_reviewed": 0,
+    "matching_radius_pixels": 10,
+    "native_support_xyxy_exclusive": [
+      30,
+      30,
+      482,
+      482
+    ],
+    "new_labels": 0,
+    "new_split_assignments": 0,
+    "original_pack_manifest_sha256": "da481aea22361091a80bf6755a6f2d0187da100ce5d01cd58c908494d9323176",
+    "readiness_sha256": "ec1543462808c9254ac53448a817b5ae83ae88c5d98e68d1180491770f2b586b",
+    "regional_scoring": false,
+    "trial_sha256": "040dcb1e1502b00f26f2fab8b7082e57cfac4505b05276441c7a4ee8cfd3a37e",
+    "validation_scene_counts": {
+      "Labrador summer S1C DESCENDING 127": 1,
+      "Labrador winter S1A DESCENDING 127": 1,
+      "Newfoundland summer S1C DESCENDING 25": 1,
+      "Newfoundland winter S1A DESCENDING 25": 1
+    }
+  },
+  "schema": "tritoneye.phase8gb.v1"
+}

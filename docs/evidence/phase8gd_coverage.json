@@ -1,0 +1,250 @@
+{
+  "local": {
+    "centres_verified_dn_and_sigma": 8,
+    "compressed_bytes": 53143053,
+    "labrador": {
+      "acquisitions": 4,
+      "all_strata_meet_processing_target": true,
+      "context_pixels": 1308736,
+      "estimated_water": {
+        "Labrador": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.782059,
+          "original_supported_water_km2": 82.5127,
+          "supported_water_km2": 105.507,
+          "water_km2": 105.507,
+          "windows": 4
+        },
+        "Labrador winter coastal": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.7848,
+          "original_supported_water_km2": 41.1895,
+          "supported_water_km2": 52.484,
+          "water_km2": 52.484,
+          "windows": 2
+        },
+        "Labrador winter offshore": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.779345,
+          "original_supported_water_km2": 41.3232,
+          "supported_water_km2": 53.023,
+          "water_km2": 53.023,
+          "windows": 2
+        },
+        "coastal": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.7848,
+          "original_supported_water_km2": 41.1895,
+          "supported_water_km2": 52.484,
+          "water_km2": 52.484,
+          "windows": 2
+        },
+        "offshore": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.779345,
+          "original_supported_water_km2": 41.3232,
+          "supported_water_km2": 53.023,
+          "water_km2": 53.023,
+          "windows": 2
+        },
+        "overall": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.782059,
+          "original_supported_water_km2": 82.5127,
+          "supported_water_km2": 105.507,
+          "water_km2": 105.507,
+          "windows": 4
+        },
+        "winter": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.782059,
+          "original_supported_water_km2": 82.5127,
+          "supported_water_km2": 105.507,
+          "water_km2": 105.507,
+          "windows": 4
+        }
+      },
+      "evaluation_pixels": 1048576,
+      "independently_measured_water_km2": 0,
+      "original_supported_pixels": 817216,
+      "processing_target": 0.9,
+      "regional_scoring": false,
+      "supported_pixels": 1048576,
+      "valid_context_pixels": 1308736,
+      "valid_dual_band_pixels": 1048576,
+      "windows": 4
+    },
+    "private_manifest_sha256": "6c65143c4e194033406b27c26b3147169b46a048e991010debc23e1b494abb6c",
+    "tiles": 54,
+    "transfer": {
+      "acquisitions": 4,
+      "all_strata_meet_processing_target": true,
+      "context_pixels": 2617472,
+      "estimated_water": {
+        "Labrador": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.765953,
+          "original_supported_water_km2": 55.1821,
+          "supported_water_km2": 72.0437,
+          "water_km2": 72.0437,
+          "windows": 4
+        },
+        "Labrador summer coastal": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.727596,
+          "original_supported_water_km2": 6.8217,
+          "supported_water_km2": 9.3756,
+          "water_km2": 9.3756,
+          "windows": 1
+        },
+        "Labrador summer offshore": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.779378,
+          "original_supported_water_km2": 20.7543,
+          "supported_water_km2": 26.6293,
+          "water_km2": 26.6293,
+          "windows": 1
+        },
+        "Labrador winter coastal": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.72818,
+          "original_supported_water_km2": 6.8509,
+          "supported_water_km2": 9.4082,
+          "water_km2": 9.4082,
+          "windows": 1
+        },
+        "Labrador winter offshore": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.779377,
+          "original_supported_water_km2": 20.7553,
+          "supported_water_km2": 26.6306,
+          "water_km2": 26.6306,
+          "windows": 1
+        },
+        "Newfoundland": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.773825,
+          "original_supported_water_km2": 66.2417,
+          "supported_water_km2": 85.6029,
+          "water_km2": 85.6029,
+          "windows": 4
+        },
+        "Newfoundland summer coastal": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.764061,
+          "original_supported_water_km2": 12.3332,
+          "supported_water_km2": 16.1417,
+          "water_km2": 16.1417,
+          "windows": 1
+        },
+        "Newfoundland summer offshore": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.779358,
+          "original_supported_water_km2": 20.7726,
+          "supported_water_km2": 26.6535,
+          "water_km2": 26.6535,
+          "windows": 1
+        },
+        "Newfoundland winter coastal": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.765383,
+          "original_supported_water_km2": 12.4034,
+          "supported_water_km2": 16.2054,
+          "water_km2": 16.2054,
+          "windows": 1
+        },
+        "Newfoundland winter offshore": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.77935,
+          "original_supported_water_km2": 20.7324,
+          "supported_water_km2": 26.6022,
+          "water_km2": 26.6022,
+          "windows": 1
+        },
+        "coastal": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.751191,
+          "original_supported_water_km2": 38.4091,
+          "supported_water_km2": 51.131,
+          "water_km2": 51.131,
+          "windows": 4
+        },
+        "offshore": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.779366,
+          "original_supported_water_km2": 83.0146,
+          "supported_water_km2": 106.5156,
+          "water_km2": 106.5156,
+          "windows": 4
+        },
+        "overall": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.770228,
+          "original_supported_water_km2": 121.4238,
+          "supported_water_km2": 157.6466,
+          "water_km2": 157.6466,
+          "windows": 8
+        },
+        "summer": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.770073,
+          "original_supported_water_km2": 60.6818,
+          "supported_water_km2": 78.8001,
+          "water_km2": 78.8001,
+          "windows": 4
+        },
+        "winter": {
+          "fraction": 1.0,
+          "meets_processing_target": true,
+          "original_fraction": 0.770383,
+          "original_supported_water_km2": 60.742,
+          "supported_water_km2": 78.8465,
+          "water_km2": 78.8465,
+          "windows": 4
+        }
+      },
+      "evaluation_pixels": 2097152,
+      "independently_measured_water_km2": 0,
+      "original_supported_pixels": 1634432,
+      "processing_target": 0.9,
+      "regional_scoring": false,
+      "supported_pixels": 2097152,
+      "valid_context_pixels": 2617472,
+      "valid_dual_band_pixels": 2097152,
+      "windows": 8
+    }
+  },
+  "public": {
+    "detector_run": false,
+    "independent_readings": "pending",
+    "new_reference_labels": 0,
+    "new_split_assignments": 0,
+    "pretraining_overlap": "unknown",
+    "read_plan_sha256": "35b4702558b11cc96c8f8b92fa54e7b8229af957dfc7603b1dfd0d19e251d3f4",
+    "regional_scoring": false,
+    "scope": "development_coverage_only",
+    "test_access": false
+  },
+  "schema": "tritoneye.phase8gd.v1"
+}

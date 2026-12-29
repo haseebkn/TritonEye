@@ -1,0 +1,228 @@
+{
+  "local": {
+    "ais": {
+      "archive_days": 273,
+      "available_through": "2026-09-30",
+      "comparisons": {
+        "conflicting_lengths": 0,
+        "identities_with_both_on_one_row": 5,
+        "identities_with_imo_format": 5,
+        "identities_with_length": 5,
+        "matching_identities": 5,
+        "matching_rows": 2849,
+        "motion_brackets_matched_same_day": 0,
+        "motion_brackets_matched_within_padding": 0,
+        "motion_identities_matching_any_day": 0,
+        "multiple_imo_tokens": 0
+      },
+      "compressed_bytes": 2040576026,
+      "compressed_sha256": {
+        "2026-02-05": "0c1bda841a811429b422729be304f6bfe3a689eb8a96338c873bcdbeed344e17",
+        "2026-02-06": "4e4941af20b3a8e4aa54354f312f26340aa84933cbaefd7ded52a24e572bfce2",
+        "2026-02-07": "d44d2bc3062e1efd3ec94a600e8bee5f10a5b74dc5f13fb3ed98d8422392e252",
+        "2026-02-22": "2e87847b3fe6b5301ab3c33327253730586684190f42aa8f8ca434ee39deb224",
+        "2026-07-01": "a039304ea6975d9723bf01f0d5b462fea2efb85b93725e26666abecdd84bc8fe",
+        "2026-07-08": "ef734c81b7d4f0ee46dad07dc48b66c7a8fc798f7b76357ba352168a9bb82972",
+        "2026-09-18": "2b635b1366fda2d2b2618ceb33c71068d664cc4f7d96aa3fc778412cf1bb1417",
+        "2026-09-22": "cb7c7148acbc95337e5c01363809a9d7486210b6c250bddcbda050ecc23a8b88"
+      },
+      "file_counts_sha256": "e0156c157d38175c3f12df4a792f8150cd4566dc995b51508974ffccd21e7d9e",
+      "files": 8,
+      "identities_checked": 55,
+      "independently_measured_lengths": 0,
+      "labels_admitted": 0,
+      "motion_brackets": 6,
+      "motion_brackets_on_available_days": 3,
+      "nafo": {
+        "dated_mmsi_assignments": 0,
+        "matching_rows": 0,
+        "matching_rows_with_length": 0,
+        "rows": 99,
+        "rows_with_imo": 81
+      },
+      "radar_window_totals": {
+        "2026-02": {
+          "bracketing_pairs": 0,
+          "nearby_pairs": 0,
+          "time_local_fixes": 228034,
+          "windows": 4
+        },
+        "2026-07": {
+          "bracketing_pairs": 0,
+          "nearby_pairs": 0,
+          "time_local_fixes": 138255,
+          "windows": 4
+        }
+      },
+      "total": {
+        "bracketing_pairs": 0,
+        "nearby_pairs": 0,
+        "rows": 69980522,
+        "time_local_fixes": 366289,
+        "windows": 8
+      },
+      "verified_assignments": 0
+    },
+    "nasa": {
+      "by_product": {
+        "MOD29": {
+          "fully_enclosed_windows": 4,
+          "intersected_windows": 4,
+          "intersecting_pairs": 13,
+          "minimum_interval_gap_s": 7831.56147,
+          "queried_pairs": 28,
+          "windows_with_full_space_and_time_envelope": 0,
+          "windows_with_overlapping_intervals": 0,
+          "windows_without_intersection": 0
+        },
+        "MYD29": {
+          "fully_enclosed_windows": 4,
+          "intersected_windows": 4,
+          "intersecting_pairs": 15,
+          "minimum_interval_gap_s": 2768.69934,
+          "queried_pairs": 29,
+          "windows_with_full_space_and_time_envelope": 0,
+          "windows_with_overlapping_intervals": 0,
+          "windows_without_intersection": 0
+        },
+        "VJ129": {
+          "fully_enclosed_windows": 4,
+          "intersected_windows": 4,
+          "intersecting_pairs": 10,
+          "minimum_interval_gap_s": 15751.56147,
+          "queried_pairs": 16,
+          "windows_with_full_space_and_time_envelope": 0,
+          "windows_with_overlapping_intervals": 0,
+          "windows_without_intersection": 0
+        },
+        "VJ229": {
+          "fully_enclosed_windows": 4,
+          "intersected_windows": 4,
+          "intersecting_pairs": 9,
+          "minimum_interval_gap_s": 14450.534266,
+          "queried_pairs": 17,
+          "windows_with_full_space_and_time_envelope": 0,
+          "windows_with_overlapping_intervals": 0,
+          "windows_without_intersection": 0
+        },
+        "VNP29": {
+          "fully_enclosed_windows": 4,
+          "intersected_windows": 4,
+          "intersecting_pairs": 10,
+          "minimum_interval_gap_s": 14671.56147,
+          "queried_pairs": 17,
+          "windows_with_full_space_and_time_envelope": 0,
+          "windows_with_overlapping_intervals": 0,
+          "windows_without_intersection": 0
+        }
+      },
+      "catalogue_sha256": "e1ab57eb29adc7d6872e1f89a08e82816b9a943956b91179090d2156a5f1485a",
+      "combined": {
+        "fully_enclosed_windows": 4,
+        "intersected_windows": 4,
+        "intersecting_pairs": 57,
+        "minimum_interval_gap_s": 2768.69934,
+        "queried_pairs": 107,
+        "windows_with_full_space_and_time_envelope": 0,
+        "windows_with_overlapping_intervals": 0,
+        "windows_without_intersection": 0
+      },
+      "images_opened": 0,
+      "pages": 20,
+      "verified_area_surveys": 0,
+      "verified_visibility_masks": 0
+    },
+    "survey": {
+      "candidate_fraction": 0.0,
+      "candidate_water_km2": 0.0,
+      "independently_measured_water_km2": 0,
+      "labels_admitted": 0,
+      "records": 0,
+      "regional_scoring": false,
+      "usable_masks": 0,
+      "water_km2": 105.507,
+      "windows": 4,
+      "windows_with_candidate_water": 0
+    }
+  },
+  "public": {
+    "ais_days": [
+      "2026-02-05",
+      "2026-02-06",
+      "2026-02-07",
+      "2026-02-22",
+      "2026-07-01",
+      "2026-07-08",
+      "2026-09-18",
+      "2026-09-22"
+    ],
+    "ais_files_sha256": "8125f569c652fbd66ae266864686fe5951394e5a66821cdbfd0bde126ae075cd",
+    "ais_inventory_sha256": "9a14b0653ac04e9bcfb43e1615a7f2b5a7dc83a1741b08a2dfed363f5b873983",
+    "ais_listing_sha256": "97127d72fd5935feadc5d8fe099d883211b2b465eec3ae9b11765d90467f9ad1",
+    "detector_run": false,
+    "identity": {
+      "complete_assignment_and_length_intervals_required": true,
+      "evidence_interval": "inclusive_start_exclusive_end_utc",
+      "independently_measured_length_required": true,
+      "labels_admitted": 0,
+      "length_definition": "length_overall",
+      "maximum_status": "candidate_for_human_review",
+      "observation_interval": "closed_line_time_plus_or_minus_uncertainty",
+      "overlapping_conflicts": "withhold",
+      "reinstated_passes": 0,
+      "schema": "tritoneye.phase8gf.identity.v1",
+      "split_assignments": 0,
+      "units_to_metres": {
+        "cm": "1/100",
+        "ft": "381/1250",
+        "m": "1",
+        "mm": "1/1000"
+      },
+      "verified_source_lineage_and_research_rights_required": true
+    },
+    "independent_water_km2": 0,
+    "nafo_response_sha256": "0e439e2633ad330a942a1c6c83592bac00d1240942f0334cdfc2c89833fa34ac",
+    "new_reference_labels": 0,
+    "new_split_assignments": 0,
+    "nsidc_collections": {
+      "MOD29": "C3835769115-NSIDC_CPRD",
+      "MYD29": "C3835769321-NSIDC_CPRD",
+      "VJ129": "C3173455803-NSIDC_CPRD",
+      "VJ229": "C3824915327-NSIDC_CPRD",
+      "VNP29": "C3173445758-NSIDC_CPRD"
+    },
+    "prior_sha256": "df1d272f70912333b1a446ec01255c373d8ff51cbfcd77b2d26339dc3bdf7c64",
+    "reader_status_at_freeze": "pending",
+    "reference_schema": "tritoneye.phase8gf.references.v1",
+    "regional_scoring": false,
+    "survey": {
+      "aggregation": "Union visible masks per visit and intersect mapped water",
+      "automatic_label_admission": false,
+      "geography": "WGS84 Polygon or MultiPolygon, longitude then latitude",
+      "independent_verification_required": true,
+      "labrador_windows_sha256": "40099fe230582ff6206dcc4ecae929ae91a64a2c8c2a24a44bfa05972159bc86",
+      "regional_scoring": false,
+      "required_fields": [
+        "source",
+        "source_sha256",
+        "licence",
+        "permitted",
+        "lineage",
+        "independent",
+        "independence_basis",
+        "start_utc",
+        "end_utc",
+        "uncertainty_s",
+        "footprint",
+        "visible",
+        "visibility_limits"
+      ],
+      "schema": "tritoneye.phase8gf.survey.v1",
+      "time": "Continuous visibility from first through last radar row, padded on both sides by the combined worst-case clock uncertainty",
+      "water_km2": 105.507
+    },
+    "swaths_sha256": "e1ab57eb29adc7d6872e1f89a08e82816b9a943956b91179090d2156a5f1485a",
+    "test_access": false
+  },
+  "schema": "tritoneye.phase8gf.v1"
+}

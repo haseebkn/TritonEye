@@ -21,6 +21,115 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Phase 8G closed without a regional result · December 2026
+
+**Detection accuracy in Newfoundland and Labrador waters remains
+unmeasured.** Phase 8G was [closed](docs/PHASE8G_CLOSURE.md) on 28 December
+2026 after a feasibility check found that no remaining record could meet
+the regional targets. No independent reading took place, no label was
+admitted and both test sets stay sealed. The closure note lists what a new
+study would need. The steps below are kept as a record.
+
+### Can regional scoring be unblocked? · Phase 8G-J
+
+**Not by further record searches.** The [feasibility check](docs/PHASE8G_J.md)
+gave every outstanding source its best outcome. None met the regional
+targets. Within the current pool, only independent readings of all 18
+validation areas could supply enough separate blocks, and the vessel count
+could still fall short.
+Independent coverage remains **0 km²**.
+Run `python -m agents.phase8gj --verify` to check the
+[frozen evidence](docs/evidence/phase8gj_feasibility.json).
+
+### Canadian registration check · Phase 8G-I
+
+The [December registration lead](docs/PHASE8G_I.md) matched one register
+row by number and name. No dated assignment or independent measurement
+was verified. All six intervals remain excluded, independent coverage
+remains **0 km²**.
+Run `python -m agents.phase8gi --verify` to check the
+[frozen evidence](docs/evidence/phase8gi_registration.json).
+
+### Flight tracks and dated vessel evidence · Phase 8G-H
+
+The [record search](docs/PHASE8G_H.md) found two motion-qualified
+identifiers in ITU station amendments. Both remain unverified at the
+observation times. Three October intervals were never checked
+because the AIS files were unpublished. Independent coverage remains **0 km²**.
+Run `python -m agents.phase8gh --verify` to check the
+[public evidence](docs/evidence/phase8gh_records.json).
+
+### Canadian survey records and vessel histories · Phase 8G-G
+
+Two of 78 public RADARSAT records covered the right Labrador windows.
+The closest missed the observation time by about ten minutes. The
+[search](docs/PHASE8G_G.md) found no verified flight coverage or vessel
+lengths at acquisition time. Three October AIS intervals remain untested.
+Independent coverage remains **0 km²**.
+Run `python -m agents.phase8gg --verify` to check the
+[public evidence](docs/evidence/phase8gg_collection.json).
+
+### Independent survey and hull evidence · Phase 8G-F
+
+The [collection screen](docs/PHASE8G_F.md) found no sea-ice swath at the
+four Labrador radar times and no verified vessel length for the tracked
+observations. Independent coverage remains **0 km²**. An offline
+intake can check future survey and hull records.
+Run `python -m agents.phase8gf --verify` to check the
+[public evidence](docs/evidence/phase8gf_collection.json).
+
+### Regional review protocol · Phase 8G-E
+
+The [border protocol](docs/PHASE8G_E.md) defines 72 area checks across
+the eight original windows. The search of optical catalogues, Ice Patrol
+sightings and AIS archives found no independent area reference or verified
+vessel length at radar line time. The reader packet
+was never sent. Run `python -m agents.phase8ge --verify` to check the
+[public evidence](docs/evidence/phase8ge_references.json) offline.
+
+### Regional radar coverage · Phase 8G-D
+
+Adding 30 pixels of radar context on each side brought processing support
+from **77.02% to 100%** of the same 157.6466 km² of mapped water across
+eight HH/HV windows. All eight centres matched byte for byte. Four separate
+Labrador winter passes covered 105.5070 km² and remain development-only.
+**Independently measured water remains 0 km².**
+See the [coverage report](docs/PHASE8G_D.md) and
+[aggregate evidence](docs/evidence/phase8gd_coverage.json). Run
+`python -m agents.phase8gd --verify` to check the public records offline.
+
+### Regional validation preparation · Phase 8G-C
+
+**No independent reading took place.** The [preparation report](docs/PHASE8G_C.md)
+documents the isolated review package and the planned radar reads for eight
+existing windows and four new Labrador passes. The larger reads fit the
+native grids. Phase 8G-C stopped before pixel acquisition and left labels,
+splits and thresholds unchanged. Run `python -m agents.phase8gc --verify` to check the public
+portion of the [preparation record](docs/evidence/phase8gc_preparation.json).
+
+### Regional collection screen · Phase 8G-B
+
+The [28 December screen](docs/PHASE8G_B.md) found two geographically
+separate HH/HV development groups. Their original central processing region covered
+an estimated **77.0% of mapped water**, below the 90% research target.
+An anonymous eight-window packet was prepared but never sent.
+The screen selected four February Labrador passes near mapped sea ice.
+No vessel lead cleared the timing and prior-use checks.
+Regional scoring, test access and threshold selection did not go ahead.
+Run `python -m agents.phase8gb --verify` to check the public portion of
+the [evidence](docs/evidence/phase8gb_screen.json) offline.
+
+### Regional validation readiness · Phase 8G-A
+
+The [28 December audit](docs/PHASE8G_A.md) found that the ten NL benchmark
+validation areas form three groups when shared acquisitions and locations
+are counted together. None has independent, complete-area labels. Eight
+existing HH/HV validation windows cover two more locations, including
+winter Labrador. [Aggregate evidence and input hashes](docs/evidence/phase8ga_readiness.json)
+can be checked offline with `python -m agents.phase8ga --verify` for the
+public section. The [local check](docs/PHASE8G_A.md#reproduction) also needs
+six private metadata files.
+
 ## Phase 8F known-ship study and Phase 8E closure · December 2026
 
 **Phase 7.5 remains the reference ranking.** The [Phase 8F known-ship
