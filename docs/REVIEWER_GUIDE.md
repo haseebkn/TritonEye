@@ -5,6 +5,20 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 HV margin
+
+The [margin comparison](PHASE9D1_MARGIN.md) retained 29/32 small-vessel
+matches on reused data and 27/32 when rule selection excluded each pass
+in turn. Both the held-out retention and bootstrap lower bound missed the
+[development criteria](PHASE9D1_MARGIN_PLAN.md). Phase 7.5 remains the
+reference. The NL counts measure review workload. False alarms remain
+unmeasured.
+
+Run `python -m agents.phase9d1_margin_run --verify` to check the
+[aggregate results](evidence/phase9d1_margin.json). The private
+`--local` replay also checks the five starting lists against the original
+rankings and recomputes the comparison without reading radar measurements.
+
 ## Phase 9D.1 spatial support and background variation
 
 The [second development comparison](PHASE9D1_SUPPORT.md) retained 24 of

@@ -142,9 +142,15 @@ met the density criteria and retained 17 of 32 small-vessel matches.
 The [second comparison](PHASE9D1_SUPPORT.md) used the same saved data.
 Limiting local HV background variation improved retention to 24/32 at
 the same NL water candidate count. The 85% target and both lower limits
-were missed. Keep Phase 7.5 as the reference and independent testing on
-hold. Further development must account for the extra Labrador winter
-candidates seen in every row reaching 85%.
+were missed.
+
+The [HV margin comparison](PHASE9D1_MARGIN.md) retained 29/32 with nine
+NL water candidates. Leaving each pass out of selection gave 27/32,
+below 85%. The one-sided bootstrap lower bound was 68.4%, below 75%.
+Both extra HH-only matches depended on one pass. Further margin tuning
+within the five starting lists cannot improve full-sample retention.
+Keep Phase 7.5 as the reference and independent testing on hold. Address
+pass-to-pass stability before considering a new study.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve

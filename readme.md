@@ -27,9 +27,11 @@ The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 found that every contrast-only addition exceeded the coastal limit.
 The [spatial support and background study](docs/PHASE9D1_SUPPORT.md)
 recovered seven additional 5–24 m matches by limiting local HV background
-variation. The companion list retained 24/32 (75%) and kept the same
-eight NL water candidates as the strict list on reused data. It missed
-the 85% retention target. Independent testing remains on hold.
+variation. The [HV margin study](docs/PHASE9D1_MARGIN.md) improved that
+companion list from 24/32 to 29/32 matches with one additional winter
+water candidate. Repeating selection with each pass withheld gave
+27/32 (84.4%), one match short of the target. The bootstrap lower bound
+also fell short. Independent testing remains on hold.
 
 ## Phase 9D vessel-size retention · December 2026
 
