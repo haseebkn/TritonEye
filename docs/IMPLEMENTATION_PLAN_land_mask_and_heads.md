@@ -129,12 +129,16 @@ is inconclusive. All four priority matches survived on a single ship.
 Separate diagnostics retained 12 of 12 repeat-area matches and 23 of
 25 AIS matches. Phase 7.5 stays the reference.
 
-**Phase 9D test plan written on 30 December 2026 (not yet approved).** The
-[vessel-size retention protocol](PHASE9D.md) plans a 20-pass stratified draw
-(16 `Apr–Sep`, 4 `Oct–Mar`) from 89 preliminary cleared New England HH/HV
-orbits paired with NOAA AccessAIS, keeping ~69 orbits unopened as a holdout
-reserve for any intermediate rule. No Phase 9D AIS files (~5 GB) or radar
-measurements have been downloaded or opened. Ice and coastal follow-up moves
+**Phase 9D Gate 1 frozen on 30 December 2026 (awaiting Gate 2 radar approval).**
+Under the [vessel-size retention protocol](PHASE9D.md), live clearance found
+89 cleared New England HH/HV orbits, drew 20 passes (16 `Apr–Sep`, 4 `Oct–Mar`)
+and kept 69 orbits unopened in reserve. All 20 daily NOAA AccessAIS archives
+(5.30 GB compressed, 178.1M rows) were verified and screened into **88 distinct
+transmitters** across 11 contributing passes (`5–14 m`: 20, `15–24 m`: 16,
+`25–49 m`: 25, `50–400 m`: 27; 372 ranges, 312.5 MB compressed). See the
+[Gate 1 freeze record](PHASE9D_FREEZE.md) (`plan_sha256`
+`d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3`). Zero
+Sentinel-1 measurement tiles have been opened. Ice and coastal follow-up moves
 to Phase 9E and human-reader accuracy testing to Phase 9F. Exclude all
 Phase 9B and 9C orbits and storage footprints.
 

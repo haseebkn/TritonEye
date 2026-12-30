@@ -21,14 +21,17 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
-## Phase 9D vessel-size retention plan · December 2026
+## Phase 9D vessel-size retention (Gate 1 frozen) · December 2026
 
-The [Phase 9D test plan](docs/PHASE9D.md) is written and awaiting approval
-before downloading NOAA AIS archives (~5 GB) or opening any radar imagery.
-It proposes a deterministic 20-pass New England HH/HV study across vessel
-length bands (`5–14 m`, `15–24 m`, `25–49 m`, `50–400 m`), leaving ~69
-cleared orbits unopened as a reserve for evaluating any future intermediate
-rule. Phase 7.5 remains the reference.
+Under the [Phase 9D test plan](docs/PHASE9D.md), Gate 1 clearance and NOAA
+AIS staging are complete and frozen ([freeze record](docs/PHASE9D_FREEZE.md),
+[preregistration](docs/evidence/phase9d_preregistration.json), `plan_sha256`
+`d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3`). The
+sample contains **88 distinct transmitters** across 11 contributing passes
+(`5–14 m`: 20, `15–24 m`: 16, `25–49 m`: 25, `50–400 m`: 27; 372 ranges,
+312.5 MB compressed), keeping **69 cleared orbits unopened** in reserve.
+**No Sentinel-1 measurement tiles have been opened**; Gate 2 awaits separate
+owner approval of the frozen digest. Phase 7.5 remains the reference.
 
 ## Phase 9C known-vessel retention · December 2026
 

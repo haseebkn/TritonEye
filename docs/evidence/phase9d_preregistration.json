@@ -1,0 +1,326 @@
+{
+  "plan": {
+    "ais": {
+      "download": {
+        "acquired_days": 20,
+        "daily_compressed_bytes": 5302212111,
+        "extract_bytes_total": 7197932,
+        "extract_rows_total": 74058,
+        "extracts_sha256": "0976840fc2d684a4ace4f9086495c7e18594426b1b3c21a0cfcb09551c09d5cf",
+        "failed_days": 0,
+        "failure_reasons": {},
+        "receipts_sha256": "950ae28883f8982bc14e8374c56f9baba387b8ec31b7cde8e2b8b8f9040dbd3d",
+        "selected_days": 20,
+        "total_rows_scanned": 178090735
+      },
+      "permits": {
+        "by_length_band": {
+          "15_to_25m": 670,
+          "25m_and_over": 234,
+          "under_15m": 2973
+        },
+        "bytes": 1036540,
+        "distinct_hulls_with_length": 3877,
+        "sha256": "777e2b49760f1a4aeef9bf7d0e8d456f2b78df3b8a438f5e48f1eae899321129",
+        "unique_normalized_names": 3155,
+        "url": "https://apps-garfo.fisheries.noaa.gov/permits/data/permits_2026.csv"
+      },
+      "screening": {
+        "pre_shore_isolated": 119,
+        "qualified_by_size_bin": {
+          "15to24": 20,
+          "25to49": 29,
+          "50plus": 30,
+          "5to14": 22
+        },
+        "qualified_pre_cap": 101,
+        "qualified_sha256": "22ef3c6c8f173667332a4f8e95f8a9b6445ab2623b0207bc4f26b676679cc994",
+        "rejections": {
+          "bracket_gap": 38049,
+          "competitor": 20,
+          "inconsistent_length": 242,
+          "inconsistent_transceiver": 10,
+          "inconsistent_vessel_name": 24,
+          "length_out_of_range": 5,
+          "missing_kinematics": 15,
+          "no_bracket": 16986,
+          "outside_box": 383,
+          "outside_footprint": 1621,
+          "shore": 18,
+          "slice_edge": 85,
+          "speed_out_of_range": 3279,
+          "velocity_error": 928
+        },
+        "stable_tracks": 139
+      },
+      "selection_dropped": {
+        "same_transmitter": 7,
+        "spacing": 6
+      }
+    },
+    "automatic_promotion": false,
+    "binding": {
+      "code_sha256_lf": {
+        "phase8f_forecast": "96cb6f40b06db32158a07f46b537a9e910667bd321804c20fceca7359ef11c96",
+        "phase8f_geoid": "6eab58282c2926fb84c36a51ce0b4f2cc682fc5867c8eb7626bc1faf662aee3a",
+        "phase8f_shore": "d2605f47e7fcf8b352cb4e2d0ac9302670d0e89ae80a8a32766ecd4bee6a465f",
+        "phase8gf_ais": "3f657a35b6585e99522e6602291ffc71c139932d2cbd0b6cacf5f9f7c782d5d5",
+        "phase9c_ais": "3bcbf6ab2dcc94c4f0b4fba83a68c0b81ff1e668522ea2548d71f9c16c47b75c",
+        "phase9c_native": "43505e50358df3d22c4b256fbe3c1146ab682aa7a101cbeda78a6af7bee8ce01",
+        "phase9d": "ef7b1559678d198dbf47979fb8fd66700e2901dd727f344d9539b834f56b62f3",
+        "phase9d_ais": "cadb0f2b7e67d29df7c1a76fa9179dec70934c4cad7b970d39ab683ee993be85",
+        "phase9d_native": "597459c729cb56d0aad765b40c5597fc23b288eaef9a02af8c8cf2537fb21af1",
+        "phase9d_sources": "b21e4e299655d6cd856e64437e70d851fbe6adbe83614227bdb824777befa7a3"
+      },
+      "phase9b_results_sha256": "c274058a70806758b7ac68bb0771540995d30c62441c84e04d70b33ffff336f2",
+      "phase9c_plan_sha256": "c0419bead8abe4b0ce4fac855395390e56aa802b08c16351dc4836e1350f5a91",
+      "phase9c_results_sha256": "d920cb268052233261fb44fc57e0e6ca1d7e875b80ddea36eee0aeda851aa377",
+      "protocol_sha256_lf": "c8960c56ed7bc69db199185554238070def0b1d29408017ab345de75bcff145b",
+      "reference": {
+        "code_sha256_lf": {
+          "acquisition.py": "e57aff63c03b45ecc1bcd3caed0688afeda0718711baaa452eb0f52e727a1ef8",
+          "ais_validation.py": "2cd08ed51358dab2e30b77bb449f51a1b1699bd4393622523cf33c20757639e4",
+          "artifacts.py": "fc5e5d91bc15c09497c0281941b09cd9ee690f17cd912785b8962c3d10360314",
+          "baseline_statistics.py": "a37c91255ace0b8555e25fa6474ddcb00714c56af3e6c3ef1e0bf0906b2f3940",
+          "calibration.py": "03cbe4be08fd95dda87dd155d9c3e41e97aac96ad60d4a4c37291ae6ba60c5d6",
+          "hh_hv_candidates.py": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+          "hh_hv_shoreline.py": "5141cb16c920f6f68de557913f7fb1cb1635f0f3eaebc1dc17414e4f99ec9006",
+          "historical_catalogue.py": "081bd18aa58fe63c857b0d0b764b21ae1054be518fa2b71d5cf437f1098a4b3b",
+          "infrastructure.py": "0ddb811081687df3939287580b5a34f2fa55d58cddbf1439954bfdae57687a6f",
+          "navigation_annotation.py": "43040a29470489d3cd128c44d03be5a5b7b21a998ed57890983deda9c902a62a",
+          "navigation_archive.py": "620f3cb8bc93d8b376e821786b5338bf810efef9110ab353b094dca3a77c5192",
+          "navigation_exposure.py": "f1590e7f05454edc7d299e912bfd5c8d98507092ad2926e34be16e71116714b4",
+          "navigation_intake.py": "e0080114204bad4d0c9d5031a23e5f54d2afc64495ab6f88d43fa90da0b6e564",
+          "navigation_measurements.py": "14da3ee7650f42aa56a02a0d65a3f7e9bda4ebdfaf1c26efc8be963a9ee4adf1",
+          "navigation_raster.py": "24401f572675dd93f7f2281b45dd3298b323116742302261663efc1d6d4a371f",
+          "navigation_timing.py": "da349bf36a79ade3d76a0abf8be7ca0bf1a56b1e05536ca833b11e9e286546d5",
+          "navigation_water.py": "d2f0ab92766a78d905445781faac3e25c4dd0313985d9d2cceb7d2ad5e20b398",
+          "navigation_window.py": "8a0def20e9685b6a29fba25bc0cedfd4fc930b571544bd6e9d2968a9095a7e04",
+          "phase5_hh.py": "44b56241052b7272d46327aab1dc329d055d21a0c60202e814a7eace0b349851",
+          "phase5_vv.py": "d00c039c51cae8df0b8388cb455d9f2a4c7f556891303376a5bb4ac513b081bd",
+          "phase7.py": "81a26c56b117caf293f8a5a614544575a47cc9f21b268dbbe0a5726146ee3e66",
+          "phase75.py": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+          "phase7_collect.py": "05ba3774caa37cf693ae10d43cce96ac76bb7a2f774f289c0886da7e7a8fefd5",
+          "phase8a_context.py": "e0c16dbe0882fdecac9ea7f5e8c5afbc869de3578dafad54f387eba1d368ea58",
+          "phase8a_sources.py": "32fda5f2e18382bc4602e2884b6cd6a0534701bb1f26bdd26bdff2e9c4e548af",
+          "phase8e_cohort.py": "aa924de0b86243d5416b3ad8d9dae14b757b1ffeb651e3d11f90c2044dd77c4e",
+          "phase8e_screen.py": "d9fe823f08cb9847e6dead80f339b215a23c5da8722a32f49329ddc85b55f46c",
+          "phase8f.py": "177e445ff466f84c0978a7590b857d0f2a6f51761eec287cd22ff4536039126e",
+          "phase8f_sources.py": "97d3904d697dc949b8a7d7c72770189d35b31f526f3344502650c939320efbc4",
+          "phase8ga.py": "c040c89c18e232e02fa739bb01836921f53df50526758aa6ef2dea5b3010c4d3",
+          "phase8gb.py": "8692efa2e9d9dac7c7c9aad632c36f87e85fd2d4bde125a4dce0b6756c62709d",
+          "phase8gb_screen.py": "68229841c87dff5dca3e81ebd7321c8f7460b5ce790b3372fafd10cf99af6631",
+          "phase8gc_archive.py": "7dd1f36a48ed88ce16a73fa019ef442689dee3681bec8e8d7c6f2bdb7566c1bf",
+          "phase8gd_exposure.py": "b2fda9887a52de8916d6722069328e603c2631374220d25457ac191d66c0c872",
+          "phase8gd_plan.py": "0fe5d1292a992e0fb06d3f2da105956a5683536295016cdbbf44e6ae102e2d7a",
+          "phase9a.py": "b3cf86558575a34f9e2e433136c4df5adda40a4e6f700a4a2a0486ba3603f40a",
+          "phase9a_replay.py": "168f84cd08094a93693efd082847a4cf6b4f410f3a61fa7faee8d11786a97cb0",
+          "phase9b.py": "9264088ff51ab9a1e915cbb23763c8d0a118a62fa8d6872c09f5d6a909f95bf2",
+          "phase9b_inventory.py": "5d3625601fbc673b0eef51ab89a0019161a48fa92fc138733c898e528749dbaa",
+          "phase9b_native.py": "7461b978060f421b4a13221a0970a12bf5d7f2dde410d2b5357d19981aafc2bf",
+          "phase9b_sample.py": "7fd718793ec3189b855830a4f07576470820e3703f8bbf8c87d8e4f997a19868",
+          "public_cache.py": "7b00b331d833b64837dd0bdc7e4b02984544dd6b357565eec54e410fbec23995",
+          "public_navigation.py": "edf0df146a4936148f27cd7d34c562e8a719330e5145c7a9a8f003e919a76dd1",
+          "track_geometry.py": "3257834d80a40f7f6bf05f09cbb8eced8d05be5da5ffb0e81239bbd983e85efd"
+        },
+        "detector_config_sha256": "59360b88d1f07056d54e82e3fd6dbc33f6923f31eb6aa9797a1d36b161b5245d",
+        "development_sha256_lf": "32ccab60aa833a111f608948cd13a0ce1e2f39850e3a9ec0f0eedd1a7b3f45b1",
+        "hh_cutoff_db": 8.293354823142675,
+        "land_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+        "phase75_sha256": "9abba194fee51c525dbeaa1c486f413cfb2b05cde992796fb46955a6c0224ee9",
+        "projection_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+        "protocol_sha256_lf": "5b90d539ec5cd74ceddedc9462342f86871e6fb747b5a2f8d37a5897cf260510",
+        "rule": "phase9a.dual_hh3.v1"
+      }
+    },
+    "clearance": {
+      "catalogue": {
+        "box": [
+          -73.0,
+          40.1,
+          -68.0,
+          44.0
+        ],
+        "online_non_cog_slices": 378,
+        "page_sha256": [
+          "b39393bd722a7c203463182f083c5e92e127d08bffa240ad9a4500d53aa3aa7d",
+          "7d4038afcadfb29c0599a60fd4759d66d8870bc3793b6550f358794a131aefae",
+          "1410665e4c5fea8e38053c18ce3620fab7fd1a3f43a7d39f6b694e305a8e1968",
+          "928867da49686eb7f1ff249381b03b6a87d63cefe09690b0654cd3608e42528e",
+          "504a417e22a3a3904bcb017b120fdb43a342869fa731c6bd46c76ea3273f4876",
+          "74d50bb810e5b06a587b09487a3dd224b8d0ba0d46fec31438a53075c97f356d",
+          "7ce983b5841ffccce2f5be2599acc9b74f3eb1545511744a7625d51c64bc18c9"
+        ],
+        "pages": 7,
+        "quarters": [
+          [
+            "2025-01-01",
+            "2025-04-01"
+          ],
+          [
+            "2025-04-01",
+            "2025-07-01"
+          ],
+          [
+            "2025-07-01",
+            "2025-10-01"
+          ],
+          [
+            "2025-10-01",
+            "2026-01-01"
+          ],
+          [
+            "2026-01-01",
+            "2026-04-01"
+          ],
+          [
+            "2026-04-01",
+            "2026-07-01"
+          ],
+          [
+            "2026-07-01",
+            "2026-10-01"
+          ]
+        ],
+        "raw_records": 378
+      },
+      "cleared_by_platform": {
+        "S1C": 57,
+        "S1D": 32
+      },
+      "cleared_by_season": {
+        "apr_sep": 72,
+        "oct_mar": 17
+      },
+      "cleared_orbits": 89,
+      "exclusions": {
+        "below_1000_km2": 102,
+        "prior_use_orbit": 5
+      },
+      "inventory": {
+        "directory_inventory_sha256": "4c14347a8546a08d28e075074e1a5ea7b7a53b8b55f84809bb4499236446bf51",
+        "directory_roots": 7,
+        "prior_anchors_count": 393,
+        "prior_anchors_sha256": "42cac3e20cf66cf9df92e0f11af6dd4863f84178c9ca46d5d8cc508c03732f43",
+        "prior_protection": {
+          "anchors": 212,
+          "blocked_orbits": 169,
+          "blocked_orbits_sha256": "88662b07492abd2eff97ff19a16fd429c745c4af69606af1cdeeac62879aa766",
+          "held_scenes": 2,
+          "prior_anchors_sha256": "94baf069d86355f1e0650a6fbb9ccdbb62b54f94daa8e76b81eca278ac066874",
+          "prior_metadata_files": 20,
+          "registered_and_planned_areas": 104,
+          "separation_m": 10000,
+          "storage_radius_m": 20000
+        },
+        "remaining_access_gaps": 0,
+        "supplemented_directories": 91,
+        "supplemented_entries": 65931,
+        "watch_attempted_records": 7,
+        "watch_records": 1288,
+        "watch_sha256": "46fa306635b907d240e8faae48859d0ab3b49803f6a5dd876674c0e0cb5e2010"
+      },
+      "noaa_available_days": 638,
+      "noaa_index_sha256": {
+        "2025": "36222d8446a0f1b2d718d0a04ef765ca04a6ab1d251cb593211e4e37201debb5",
+        "2026": "230fba540e8c38b1d306318afc3d8bdea16af5b7d2766d7ff55773189801bfe6"
+      },
+      "prior_overlap_by_source": {
+        "phase1_8g_guards": 0,
+        "phase8f_examined": 0,
+        "phase8gc_winter": 0,
+        "phase9b_exposed": 1,
+        "phase9c_exposed": 3,
+        "roots_and_supplement": 5,
+        "watch_attempts": 0
+      },
+      "safe_checks_sha256": "62ccffcd4fb7fbe5c7ed22fa98739f2e312555bc7ae5bab8f4d174672c810a04",
+      "safe_exclusions": {},
+      "selected_by_platform": {
+        "S1C": 11,
+        "S1D": 9
+      },
+      "selected_by_season": {
+        "apr_sep": 16,
+        "oct_mar": 4
+      },
+      "selected_distinct_days": 20,
+      "selected_orbits": 20,
+      "total_box_orbits": 196,
+      "unopened_reserve_by_season": {
+        "apr_sep": 56,
+        "oct_mar": 13
+      },
+      "unopened_reserve_orbits": 69,
+      "unopened_reserve_sha256": "ff11327353ea7a17b1212e5d6500f27cd34f19b4033b31872ab07ddf0dfd8e44"
+    },
+    "environment": {
+      "geopandas": "1.1.4",
+      "numpy": "2.5.4",
+      "pyogrio": "0.13.0",
+      "pyproj": "3.7.2",
+      "python": "3.14.10",
+      "scipy": "1.18.1",
+      "shapely": "2.1.2"
+    },
+    "imagery_authorized": false,
+    "labels_admitted": 0,
+    "layout": {
+      "annotation_files": 84,
+      "by_permit_corroborated": {
+        "corroborated": 13,
+        "uncorroborated": 75
+      },
+      "by_platform": {
+        "S1C": 35,
+        "S1D": 53
+      },
+      "by_season": {
+        "apr_sep": 88
+      },
+      "by_size_bin": {
+        "15to24": 16,
+        "25to49": 25,
+        "50plus": 27,
+        "5to14": 20
+      },
+      "by_subregion": {
+        "gulf_of_maine": 2,
+        "other_in_box": 54,
+        "south_of_new_england": 32
+      },
+      "by_transceiver": {
+        "A": 45,
+        "B": 43
+      },
+      "compressed_bytes": 312512460,
+      "directory_ranges": 210,
+      "distinct_orbits": 11,
+      "distinct_products": 21,
+      "distinct_transmitters": 88,
+      "orbits_by_size_bin": {
+        "15to24": 6,
+        "25to49": 8,
+        "50plus": 10,
+        "5to14": 5
+      },
+      "ranges": 372,
+      "ranges_sha256": "dda28dfeb4a525108aa626262947a32c42f6e3eec240161202b33ff96bd4c2f7",
+      "storage_radius_m_max": 17776,
+      "under25_rollup": {
+        "distinct_orbits": 7,
+        "windows": 36
+      },
+      "windows": 88
+    },
+    "measurements_opened": 0,
+    "precision": null,
+    "pretraining_overlap": "unknown",
+    "recall": null,
+    "registered_utc": "2026-12-30T06:37:06.892312+00:00",
+    "roster_sha256": "5ac462da9bd3cf756725379135679fb3178930ccf7787193665da3b9f22e92a7",
+    "schema": "phase9d.preregistration.v1",
+    "scored_windows": 0
+  },
+  "plan_sha256": "d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3"
+}
