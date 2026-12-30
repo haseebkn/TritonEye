@@ -5,18 +5,26 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
-## Phase 9D vessel-size retention sample frozen (Gate 1 complete)
+## Phase 9D vessel-size retention
 
-The [Phase 9D test plan](PHASE9D.md) and [Gate 1 freeze](PHASE9D_FREEZE.md)
-([preregistration record](evidence/phase9d_preregistration.json),
-`plan_sha256` `d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3`)
-freeze 88 distinct New England AIS transmitters across 11 contributing passes
-drawn from 20 cleared orbits (`5–14 m`: 20, `15–24 m`: 16, `25–49 m`: 25,
-`50–400 m`: 27; 69 cleared orbits kept unopened in reserve). Run
-`python -m agents.phase9d verify` to check the public record, or
-`python -m agents.phase9d verify --local` on the staging machine to replay
-offline. **Zero Sentinel-1 measurement tiles have been requested or opened;**
-Gate 2 requires separate owner approval for the exact frozen digest.
+Read the [results](PHASE9D_RESULTS.md) alongside the [protocol](PHASE9D.md)
+and [Gate 1 freeze](PHASE9D_FREEZE.md). Both planning documents preserve
+the status at registration. The owner approved
+the [frozen digest](evidence/phase9d_preregistration.json) for Gate 2.
+All 372 registered ranges were retrieved after [PR #57](https://github.com/haseebkn/TritonEye/pull/57)
+merged. Keep all 11 contributing passes and their storage footprints out
+of future unseen samples. The 69 reserve orbits remain unopened.
+
+The [aggregate report](evidence/phase9d_results.json) separates the share
+of all forecasts with a match from the share of Phase 7.5 matches retained.
+Each pass can contribute several forecasts. Read the pass-level intervals
+and the small-sample flags before comparing reported lengths.
+
+Run `python -m agents.phase9d verify` and `python -m agents.phase9d_run --verify`
+to check public records. With the original private files, use
+`python -m agents.phase9d_run --local` to verify the acquisition, recalibrate
+the windows and recount saved peaks. The original Gate 1 local check expects
+an unopened study directory and applies only before acquisition.
 
 ## Phase 9C known-vessel retention
 

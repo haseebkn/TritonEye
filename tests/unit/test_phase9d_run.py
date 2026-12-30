@@ -224,3 +224,83 @@ def test_replay_never_reranks(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -
     monkeypatch.setattr(windows, "decode", lambda *_: (None, {"changed": True}))
     with pytest.raises(ValueError, match="differs"):
         run.visit(ENTRY, {}, score=False)
+
+
+def test_published_gate2_bound_to_approved_plan_and_private_keys_absent() -> None:
+    report = run.verify()
+    assert (
+        digest(report)
+        == "dee7bf1aee6c4a6e1b74e63e7b67e1d5d0090c0d5b0c67ff9b4cd920e33faf42"
+    )
+    assert report["plan_sha256"] == acq.APPROVED
+    assert report["acquired_bytes"] == 312_512_460
+    assert report["attempted_ranges"] == report["acquired_ranges"] == 372
+    assert report["exposed_orbits"] == 11
+    assert report["exposed_products"] == 21
+    groups = report["bins"]
+    assert groups["all"]["planned"] == report["exposed_windows"] == 88
+    for group in groups.values():
+        for mode, metric in group["metrics"].items():
+            num = metric["hits"]
+            den = metric["denominator"]
+            assert metric["rate"] == (num / den if den else None)
+            if metric["passes"] < 5 or num in (0, den):
+                assert metric["bootstrap_95"] is None
+                assert metric["bootstrap_lower_95"] is None
+            if mode != "retention":
+                assert den == group["scored"]
+                assert num == group["primary"]["hits"][mode]
+        eligible = group["metrics"]["retention"]
+        assert (group["adequacy"] == "adequately_powered") == (
+            eligible["passes"] >= 5 and eligible["denominator"] >= 20
+        )
+    for band, parts in (
+        ("all", ("5to14", "15to24", "25to49", "50plus")),
+        ("under25", ("5to14", "15to24")),
+    ):
+        for mode in stats.MODES:
+            for radius in stats.RADII:
+                hits = sum(
+                    groups[k]["by_radius_m"][radius]["hits"][mode] for k in parts
+                )
+                assert groups[band]["by_radius_m"][radius]["hits"][mode] == hits
+    for groups_for_key in report["diagnostics"].values():
+        assert sum(v["planned"] for v in groups_for_key.values()) == 88
+        for key in ("dual_trigger", "contrast"):
+            assert (
+                sum(v["losses"][key] for v in groups_for_key.values())
+                == groups["all"]["losses"][key]
+            )
+    body = run.REPORT.read_text(encoding="utf8")
+    for key in (
+        "mmsi",
+        "ship",
+        "token",
+        "vessel_name",
+        "product_id",
+        "product_name",
+        "lon",
+        "lat",
+        "orbit",
+        "xy",
+        "start_utc",
+        "storage_xywh",
+        "ranking",
+    ):
+        assert f'"{key}":' not in body
+
+
+def test_changed_published_results_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    changed = phase9d._load(run.REPORT)
+    changed["report"]["automatic_promotion"] = True
+    file = tmp_path / "edited.json"
+    file.write_bytes(_json(changed))
+    monkeypatch.setattr(run, "REPORT", file)
+    with pytest.raises(ValueError, match="digest"):
+        run.verify()
+    changed["report_sha256"] = digest(changed["report"])
+    file.write_bytes(_json(changed))
+    with pytest.raises(ValueError, match="scope"):
+        run.verify()
