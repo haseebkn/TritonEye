@@ -5,6 +5,20 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 pass consistency
+
+The [analysis](PHASE9D1_PASSES.md) follows a [plan](PHASE9D1_PASSES_PLAN.md)
+recorded first and tests no new thresholds. HV-only additions recovered
+matches on three passes. HH-only additions did so on one, the largest of
+seven. The development candidate is now margin row 2 at 27/32. The report
+also estimates how many passes a later test would need. Phase 7.5 remains
+the reference and all 69 reserve passes stay sealed.
+
+Run `python -m agents.phase9d1_passes_run --verify` to reconcile the
+[aggregate results](evidence/phase9d1_passes.json) with the margin study
+and published 9B ranges. The private `--local` replay repeats every
+calculation from saved rankings.
+
 ## Phase 9D.1 HV margin
 
 The [margin comparison](PHASE9D1_MARGIN.md) retained 29/32 small-vessel

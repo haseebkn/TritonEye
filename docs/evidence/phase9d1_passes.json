@@ -1,0 +1,1124 @@
+{
+  "report": {
+    "binding": {
+      "automatic_promotion": false,
+      "code_sha256_lf": {
+        "phase9d1_passes.py": "f32f0ed7806d5a15a8484b3e54f87dd9de52e69eeada923f144cc6f5825069e9",
+        "phase9d1_passes_run.py": "2770e94d1bd5b99d1e167220356de1425d85dbc3d0f2c0c07175078e4d8dfb28"
+      },
+      "development_only": true,
+      "false_alarms_per_water_km2": null,
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "margin_report_sha256": "9b575ba9b192937f500f42f1870e2593a4f84a6456b05aed19a5a4431ea39f72",
+      "plan_sha256_lf": "4fd0deb5ba1f7637c9623558e0e13205221861cf3272253647f6e08c274cc443",
+      "precision": null,
+      "recall": null,
+      "reference": "phase75",
+      "schema": "phase9d1.passes.v1"
+    },
+    "conditions": {
+      "hh_db": {
+        "exact_p": 0.10793650793650794,
+        "hh_gain_ranks": [
+          1.0
+        ],
+        "range_db": [
+          -28.585,
+          -17.403
+        ],
+        "spearman": -0.6728384948943098
+      },
+      "hv_db": {
+        "exact_p": 0.9555555555555556,
+        "hh_gain_ranks": [
+          3.0
+        ],
+        "range_db": [
+          -31.648,
+          -26.585
+        ],
+        "spearman": 0.036369648372665396
+      }
+    },
+    "decision": {
+      "carried": [
+        "hv"
+      ],
+      "contributing_passes_needed": 15,
+      "development_row": 2,
+      "held": [
+        "hh"
+      ],
+      "opens_independent_test": false,
+      "passes_to_draw": 35,
+      "reserve_contributing": {
+        "expected": 24.5,
+        "interval": [
+          11.061911869829402,
+          39.26849365134204
+        ]
+      },
+      "reserve_sufficient": true,
+      "workload_consistent": true,
+      "yield_interval": [
+        0.19753414053266788,
+        0.7012231009168222
+      ]
+    },
+    "design": {
+      "density": {
+        "coastal": {
+          "density": 0.042639281967429325,
+          "km2_per_window": 17.589414394287857,
+          "variation": {
+            "0.0": {
+              "at_current_size": 0.6063027824125914,
+              "windows": 12
+            },
+            "0.5": {
+              "at_current_size": 0.6066983096076367,
+              "windows": 14
+            },
+            "1.0": {
+              "at_current_size": 0.6105199304008173,
+              "windows": 14
+            }
+          }
+        },
+        "ice_context": {
+          "density": 0.02436550891854894,
+          "km2_per_window": 20.52081085896633,
+          "variation": {
+            "0.0": {
+              "at_current_size": 0.8152632445237722,
+              "windows": 6
+            },
+            "0.5": {
+              "at_current_size": 0.805851324952091,
+              "windows": 6
+            },
+            "1.0": {
+              "at_current_size": 0.7868719199309048,
+              "windows": 7
+            }
+          }
+        }
+      },
+      "retention": {
+        "contributing_passes": [
+          5,
+          7,
+          10,
+          15,
+          20,
+          25,
+          30,
+          40,
+          50
+        ],
+        "model": {
+          "0.75": {
+            "0.0": {
+              "passes": null,
+              "power": [
+                0.03675,
+                0.0435,
+                0.04975,
+                0.027,
+                0.01375,
+                0.0095,
+                0.00475,
+                0.00075,
+                0.00025
+              ],
+              "unavailable": [
+                0.0,
+                0.0,
+                0.00025,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "passes": null,
+              "power": [
+                0.06175,
+                0.07325,
+                0.09375,
+                0.06675,
+                0.05075,
+                0.033,
+                0.0195,
+                0.00775,
+                0.00425
+              ],
+              "unavailable": [
+                0.00325,
+                0.00075,
+                0.0005,
+                0.00025,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "passes": null,
+              "power": [
+                0.08125,
+                0.09975,
+                0.114,
+                0.08875,
+                0.08375,
+                0.06875,
+                0.05,
+                0.03025,
+                0.01625
+              ],
+              "unavailable": [
+                0.0055,
+                0.00425,
+                0.00125,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "0.80": {
+            "0.0": {
+              "passes": null,
+              "power": [
+                0.09575,
+                0.12925,
+                0.18425,
+                0.15225,
+                0.11625,
+                0.09775,
+                0.07075,
+                0.04475,
+                0.02675
+              ],
+              "unavailable": [
+                0.001,
+                0.0005,
+                0.00075,
+                0.00025,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "passes": null,
+              "power": [
+                0.12325,
+                0.15925,
+                0.228,
+                0.21775,
+                0.20375,
+                0.165,
+                0.15175,
+                0.10725,
+                0.088
+              ],
+              "unavailable": [
+                0.00775,
+                0.0045,
+                0.00325,
+                0.00025,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "passes": null,
+              "power": [
+                0.1145,
+                0.17325,
+                0.22575,
+                0.24225,
+                0.2445,
+                0.2195,
+                0.21075,
+                0.168,
+                0.145
+              ],
+              "unavailable": [
+                0.01725,
+                0.009,
+                0.0045,
+                0.00075,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "0.85": {
+            "0.0": {
+              "passes": null,
+              "power": [
+                0.22825,
+                0.32175,
+                0.44425,
+                0.49925,
+                0.511,
+                0.50725,
+                0.513,
+                0.51375,
+                0.51
+              ],
+              "unavailable": [
+                0.00475,
+                0.004,
+                0.00525,
+                0.00025,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "passes": null,
+              "power": [
+                0.195,
+                0.29225,
+                0.4175,
+                0.49875,
+                0.5115,
+                0.52775,
+                0.516,
+                0.52225,
+                0.5145
+              ],
+              "unavailable": [
+                0.02475,
+                0.013,
+                0.01075,
+                0.00225,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "passes": null,
+              "power": [
+                0.17875,
+                0.2685,
+                0.4225,
+                0.49175,
+                0.51475,
+                0.521,
+                0.524,
+                0.527,
+                0.52925
+              ],
+              "unavailable": [
+                0.03675,
+                0.033,
+                0.0185,
+                0.002,
+                0.001,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "0.90": {
+            "0.0": {
+              "passes": 15,
+              "power": [
+                0.3585,
+                0.526,
+                0.7675,
+                0.887,
+                0.932,
+                0.95275,
+                0.96325,
+                0.98025,
+                0.98975
+              ],
+              "unavailable": [
+                0.02675,
+                0.024,
+                0.021,
+                0.00525,
+                0.00075,
+                0.00025,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "passes": 15,
+              "power": [
+                0.27825,
+                0.41875,
+                0.66,
+                0.80875,
+                0.84475,
+                0.88375,
+                0.9065,
+                0.9345,
+                0.9505
+              ],
+              "unavailable": [
+                0.068,
+                0.05225,
+                0.045,
+                0.01,
+                0.00175,
+                0.0015,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "passes": 25,
+              "power": [
+                0.23425,
+                0.37125,
+                0.606,
+                0.72325,
+                0.7915,
+                0.832,
+                0.8485,
+                0.886,
+                0.915
+              ],
+              "unavailable": [
+                0.098,
+                0.08525,
+                0.0695,
+                0.01775,
+                0.006,
+                0.00125,
+                0.0005,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "0.95": {
+            "0.0": {
+              "passes": 10,
+              "power": [
+                0.38625,
+                0.56625,
+                0.843,
+                0.94675,
+                0.9785,
+                0.9925,
+                0.99725,
+                0.99975,
+                1.0
+              ],
+              "unavailable": [
+                0.10625,
+                0.1155,
+                0.11175,
+                0.05,
+                0.02125,
+                0.00725,
+                0.00275,
+                0.00025,
+                0.0
+              ]
+            },
+            "0.1": {
+              "passes": 15,
+              "power": [
+                0.281,
+                0.4535,
+                0.723,
+                0.88525,
+                0.93875,
+                0.97175,
+                0.98975,
+                0.99825,
+                0.99975
+              ],
+              "unavailable": [
+                0.1775,
+                0.1885,
+                0.186,
+                0.08675,
+                0.04825,
+                0.0195,
+                0.0075,
+                0.0015,
+                0.00025
+              ]
+            },
+            "0.2": {
+              "passes": 15,
+              "power": [
+                0.2055,
+                0.3605,
+                0.61975,
+                0.80825,
+                0.89325,
+                0.9385,
+                0.96275,
+                0.9905,
+                0.99575
+              ],
+              "unavailable": [
+                0.23075,
+                0.24125,
+                0.24975,
+                0.12775,
+                0.066,
+                0.0325,
+                0.0175,
+                0.00375,
+                0.00175
+              ]
+            }
+          }
+        },
+        "observed_passes": {
+          "2": {
+            "passes": null,
+            "power": [
+              0.2185,
+              0.31125,
+              0.39375,
+              0.4445,
+              0.4455,
+              0.43625,
+              0.45225,
+              0.4085,
+              0.40275
+            ],
+            "unavailable": [
+              0.0,
+              0.0,
+              0.00225,
+              0.00025,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "20": {
+            "passes": 25,
+            "power": [
+              0.11425,
+              0.246,
+              0.42325,
+              0.6055,
+              0.72625,
+              0.819,
+              0.86525,
+              0.9245,
+              0.9445
+            ],
+            "unavailable": [
+              0.11225,
+              0.07675,
+              0.032,
+              0.006,
+              0.00125,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "trials": 4000
+      }
+    },
+    "passes_with_missed_forecasts": 6,
+    "paths": {
+      "hh": {
+        "any_single_band": {
+          "forecasts": 4,
+          "largest": 2,
+          "passes": 3
+        },
+        "gains": {
+          "forecasts": 2,
+          "largest": 2,
+          "passes": 1
+        },
+        "support_row_85": {
+          "forecasts": 2,
+          "largest": 2,
+          "passes": 1
+        },
+        "verdict": "did_not_repeat"
+      },
+      "hv": {
+        "any_single_band": {
+          "forecasts": 4,
+          "largest": 1,
+          "passes": 4
+        },
+        "gains": {
+          "forecasts": 3,
+          "largest": 1,
+          "passes": 3
+        },
+        "support_row_85": {
+          "forecasts": 3,
+          "largest": 1,
+          "passes": 3
+        },
+        "verdict": "repeats"
+      }
+    },
+    "retention": {
+      "all": {
+        "0": {
+          "common_rate_p": 0.4918064022751461,
+          "denominator": 81,
+          "effective_passes": 5.8113374667847655,
+          "hits": 71,
+          "largest": {
+            "denominator": 26,
+            "hits": 24,
+            "passes": 1
+          },
+          "mean_of_passes": 0.8715784215784216,
+          "others": {
+            "denominator": 55,
+            "hits": 47,
+            "passes": 10
+          },
+          "passes": 11,
+          "passes_keeping_all": 5,
+          "pooled": 0.8765432098765432
+        },
+        "18": {
+          "common_rate_p": 0.20442169872771693,
+          "denominator": 81,
+          "effective_passes": 5.8113374667847655,
+          "hits": 73,
+          "largest": {
+            "denominator": 26,
+            "hits": 26,
+            "passes": 1
+          },
+          "mean_of_passes": 0.8785714285714286,
+          "others": {
+            "denominator": 55,
+            "hits": 47,
+            "passes": 10
+          },
+          "passes": 11,
+          "passes_keeping_all": 6,
+          "pooled": 0.9012345679012346
+        },
+        "2": {
+          "common_rate_p": 0.45464110288671694,
+          "denominator": 81,
+          "effective_passes": 5.8113374667847655,
+          "hits": 74,
+          "largest": {
+            "denominator": 26,
+            "hits": 24,
+            "passes": 1
+          },
+          "mean_of_passes": 0.9352147852147852,
+          "others": {
+            "denominator": 55,
+            "hits": 50,
+            "passes": 10
+          },
+          "passes": 11,
+          "passes_keeping_all": 7,
+          "pooled": 0.9135802469135802
+        },
+        "20": {
+          "common_rate_p": 0.18650395549129725,
+          "denominator": 81,
+          "effective_passes": 5.8113374667847655,
+          "hits": 76,
+          "largest": {
+            "denominator": 26,
+            "hits": 26,
+            "passes": 1
+          },
+          "mean_of_passes": 0.9422077922077922,
+          "others": {
+            "denominator": 55,
+            "hits": 50,
+            "passes": 10
+          },
+          "passes": 11,
+          "passes_keeping_all": 8,
+          "pooled": 0.9382716049382716
+        }
+      },
+      "under25": {
+        "0": {
+          "common_rate_p": 0.08596332106899404,
+          "denominator": 32,
+          "effective_passes": 2.8131868131868134,
+          "hits": 24,
+          "largest": {
+            "denominator": 18,
+            "hits": 16,
+            "passes": 1
+          },
+          "mean_of_passes": 0.5079365079365079,
+          "others": {
+            "denominator": 14,
+            "hits": 8,
+            "passes": 6
+          },
+          "passes": 7,
+          "passes_keeping_all": 1,
+          "pooled": 0.75
+        },
+        "18": {
+          "common_rate_p": 0.005538561364479051,
+          "denominator": 32,
+          "effective_passes": 2.8131868131868134,
+          "hits": 26,
+          "largest": {
+            "denominator": 18,
+            "hits": 18,
+            "passes": 1
+          },
+          "mean_of_passes": 0.5238095238095238,
+          "others": {
+            "denominator": 14,
+            "hits": 8,
+            "passes": 6
+          },
+          "passes": 7,
+          "passes_keeping_all": 2,
+          "pooled": 0.8125
+        },
+        "2": {
+          "common_rate_p": 0.424747735579215,
+          "denominator": 32,
+          "effective_passes": 2.8131868131868134,
+          "hits": 27,
+          "largest": {
+            "denominator": 18,
+            "hits": 16,
+            "passes": 1
+          },
+          "mean_of_passes": 0.8412698412698413,
+          "others": {
+            "denominator": 14,
+            "hits": 11,
+            "passes": 6
+          },
+          "passes": 7,
+          "passes_keeping_all": 4,
+          "pooled": 0.84375
+        },
+        "20": {
+          "common_rate_p": 0.06733870967741935,
+          "denominator": 32,
+          "effective_passes": 2.8131868131868134,
+          "hits": 29,
+          "largest": {
+            "denominator": 18,
+            "hits": 18,
+            "passes": 1
+          },
+          "mean_of_passes": 0.8571428571428571,
+          "others": {
+            "denominator": 14,
+            "hits": 11,
+            "passes": 6
+          },
+          "passes": 7,
+          "passes_keeping_all": 5,
+          "pooled": 0.90625
+        }
+      }
+    },
+    "stability": {
+      "1": {
+        "choices": {
+          "0": 3,
+          "18": 1,
+          "2": 3
+        },
+        "denominator": 192,
+        "fixed_hits": {
+          "0": 144,
+          "2": 162,
+          "20": 174
+        },
+        "hits": 150,
+        "lowest_split": 0.5714285714285714,
+        "splits": 7,
+        "splits_at_target": 0
+      },
+      "2": {
+        "choices": {
+          "0": 3,
+          "18": 3,
+          "2": 12,
+          "20": 3
+        },
+        "denominator": 480,
+        "fixed_hits": {
+          "0": 360,
+          "2": 405,
+          "20": 435
+        },
+        "hits": 387,
+        "lowest_split": 0.45454545454545453,
+        "splits": 21,
+        "splits_at_target": 6
+      },
+      "3": {
+        "choices": {
+          "0": 1,
+          "18": 3,
+          "2": 19,
+          "20": 12
+        },
+        "denominator": 640,
+        "fixed_hits": {
+          "0": 480,
+          "2": 540,
+          "20": 580
+        },
+        "hits": 528,
+        "lowest_split": 0.42857142857142855,
+        "splits": 35,
+        "splits_at_target": 13
+      },
+      "4": {
+        "choices": {
+          "18": 1,
+          "2": 15,
+          "20": 19
+        },
+        "denominator": 480,
+        "fixed_hits": {
+          "0": 360,
+          "2": 405,
+          "20": 435
+        },
+        "hits": 402,
+        "lowest_split": 0.4,
+        "splits": 35,
+        "splits_at_target": 14
+      },
+      "5": {
+        "choices": {
+          "2": 6,
+          "20": 15
+        },
+        "denominator": 192,
+        "fixed_hits": {
+          "0": 144,
+          "2": 162,
+          "20": 174
+        },
+        "hits": 162,
+        "lowest_split": 0.5,
+        "splits": 21,
+        "splits_at_target": 11
+      },
+      "6": {
+        "choices": {
+          "2": 1,
+          "20": 6
+        },
+        "denominator": 32,
+        "fixed_hits": {
+          "0": 24,
+          "2": 27,
+          "20": 29
+        },
+        "hits": 27,
+        "lowest_split": 0.5,
+        "splits": 7,
+        "splits_at_target": 5
+      }
+    },
+    "workload": {
+      "coastal": {
+        "0": {
+          "area_p": 0.32736010674326677,
+          "bootstrap": [
+            0.007649179063325702,
+            0.08102620005911583
+          ],
+          "consistent": true,
+          "count": 6,
+          "deletion_density": [
+            0.03171271307100868,
+            0.050003237470858976
+          ],
+          "density": 0.042639281967429325,
+          "largest": 2,
+          "limit_per_km2": 0.09764246659393708,
+          "limits_above_after_removing_empty_pass": 4,
+          "limits_above_target": 5,
+          "passes": 8,
+          "passes_with_candidates": 4
+        },
+        "18": {
+          "area_p": 0.32736010674326677,
+          "bootstrap": [
+            0.007649179063325702,
+            0.08102620005911583
+          ],
+          "consistent": true,
+          "count": 6,
+          "deletion_density": [
+            0.03171271307100868,
+            0.050003237470858976
+          ],
+          "density": 0.042639281967429325,
+          "largest": 2,
+          "limit_per_km2": 0.09764246659393708,
+          "limits_above_after_removing_empty_pass": 4,
+          "limits_above_target": 5,
+          "passes": 8,
+          "passes_with_candidates": 4
+        },
+        "2": {
+          "area_p": 0.32736010674326677,
+          "bootstrap": [
+            0.007649179063325702,
+            0.08102620005911583
+          ],
+          "consistent": true,
+          "count": 6,
+          "deletion_density": [
+            0.03171271307100868,
+            0.050003237470858976
+          ],
+          "density": 0.042639281967429325,
+          "largest": 2,
+          "limit_per_km2": 0.09764246659393708,
+          "limits_above_after_removing_empty_pass": 4,
+          "limits_above_target": 5,
+          "passes": 8,
+          "passes_with_candidates": 4
+        },
+        "20": {
+          "area_p": 0.32736010674326677,
+          "bootstrap": [
+            0.007649179063325702,
+            0.08102620005911583
+          ],
+          "consistent": true,
+          "count": 6,
+          "deletion_density": [
+            0.03171271307100868,
+            0.050003237470858976
+          ],
+          "density": 0.042639281967429325,
+          "largest": 2,
+          "limit_per_km2": 0.09764246659393708,
+          "limits_above_after_removing_empty_pass": 4,
+          "limits_above_target": 5,
+          "passes": 8,
+          "passes_with_candidates": 4
+        },
+        "priority": {
+          "count": 69,
+          "dispersion": 3.484074344754571,
+          "tail": 0.000973310425553608
+        }
+      },
+      "ice_context": {
+        "0": {
+          "area_p": 0.3828498093131861,
+          "bootstrap": [
+            0.0,
+            0.04060227775185317
+          ],
+          "consistent": true,
+          "count": 2,
+          "deletion_density": [
+            0.009684496492914111,
+            0.019543947679872144
+          ],
+          "density": 0.01624367261236596,
+          "largest": 1,
+          "limit_per_km2": 0.0629681585691184,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 6,
+          "passes_with_candidates": 2
+        },
+        "18": {
+          "area_p": 0.6073837970228524,
+          "bootstrap": [
+            0.008034269442175489,
+            0.0484252883110853
+          ],
+          "consistent": true,
+          "count": 3,
+          "deletion_density": [
+            0.019368992985828223,
+            0.02931592151980822
+          ],
+          "density": 0.02436550891854894,
+          "largest": 1,
+          "limit_per_km2": 0.07585881317432762,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 6,
+          "passes_with_candidates": 3
+        },
+        "2": {
+          "area_p": 0.3828498093131861,
+          "bootstrap": [
+            0.0,
+            0.04060227775185317
+          ],
+          "consistent": true,
+          "count": 2,
+          "deletion_density": [
+            0.009684496492914111,
+            0.019543947679872144
+          ],
+          "density": 0.01624367261236596,
+          "largest": 1,
+          "limit_per_km2": 0.0629681585691184,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 6,
+          "passes_with_candidates": 2
+        },
+        "20": {
+          "area_p": 0.6073837970228524,
+          "bootstrap": [
+            0.008034269442175489,
+            0.0484252883110853
+          ],
+          "consistent": true,
+          "count": 3,
+          "deletion_density": [
+            0.019368992985828223,
+            0.02931592151980822
+          ],
+          "density": 0.02436550891854894,
+          "largest": 1,
+          "limit_per_km2": 0.07585881317432762,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 6,
+          "passes_with_candidates": 3
+        },
+        "priority": {
+          "count": 327,
+          "dispersion": 7.117812025688946,
+          "tail": 1.1476199422307256e-06
+        }
+      },
+      "offshore": {
+        "0": {
+          "area_p": null,
+          "bootstrap": null,
+          "consistent": true,
+          "count": 0,
+          "deletion_density": [
+            0.0,
+            0.0
+          ],
+          "density": 0.0,
+          "largest": 0,
+          "limit_per_km2": 0.019761753755560052,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 10,
+          "passes_with_candidates": 0
+        },
+        "18": {
+          "area_p": null,
+          "bootstrap": null,
+          "consistent": true,
+          "count": 0,
+          "deletion_density": [
+            0.0,
+            0.0
+          ],
+          "density": 0.0,
+          "largest": 0,
+          "limit_per_km2": 0.019761753755560052,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 10,
+          "passes_with_candidates": 0
+        },
+        "2": {
+          "area_p": null,
+          "bootstrap": null,
+          "consistent": true,
+          "count": 0,
+          "deletion_density": [
+            0.0,
+            0.0
+          ],
+          "density": 0.0,
+          "largest": 0,
+          "limit_per_km2": 0.019761753755560052,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 10,
+          "passes_with_candidates": 0
+        },
+        "20": {
+          "area_p": null,
+          "bootstrap": null,
+          "consistent": true,
+          "count": 0,
+          "deletion_density": [
+            0.0,
+            0.0
+          ],
+          "density": 0.0,
+          "largest": 0,
+          "limit_per_km2": 0.019761753755560052,
+          "limits_above_after_removing_empty_pass": 0,
+          "limits_above_target": 0,
+          "passes": 10,
+          "passes_with_candidates": 0
+        },
+        "priority": {
+          "count": 145,
+          "dispersion": 6.724904282255253,
+          "tail": 1.0623579656722827e-09
+        }
+      }
+    }
+  },
+  "report_sha256": "79de2467f054f6baa86f62f22b728a0b4889cb5ce2a6a50edd19fd6e76f3d7cf"
+}

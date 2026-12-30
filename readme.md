@@ -31,7 +31,10 @@ variation. The [HV margin study](docs/PHASE9D1_MARGIN.md) improved that
 companion list from 24/32 to 29/32 matches with one additional winter
 water candidate. Repeating selection with each pass withheld gave
 27/32 (84.4%), one match short of the target. The bootstrap lower bound
-also fell short. Independent testing remains on hold.
+also fell short. The [pass consistency analysis](docs/PHASE9D1_PASSES.md)
+then showed that the HV-only addition repeats on three passes. The HH-only
+gains came from one. The development candidate is now the simpler HV-only
+rule at 27/32. Independent testing remains on hold.
 
 ## Phase 9D vessel-size retention · December 2026
 

@@ -149,8 +149,15 @@ NL water candidates. Leaving each pass out of selection gave 27/32,
 below 85%. The one-sided bootstrap lower bound was 68.4%, below 75%.
 Both extra HH-only matches depended on one pass. Further margin tuning
 within the five starting lists cannot improve full-sample retention.
-Keep Phase 7.5 as the reference and independent testing on hold. Address
-pass-to-pass stability before considering a new study.
+Keep Phase 7.5 as the reference and independent testing on hold.
+
+The [pass consistency analysis](PHASE9D1_PASSES.md) found that the HV-only
+addition recovered matches on three passes. Both HH-only gains came from
+the largest pass, and that path added nothing on the other six. Carry
+margin row 2, which retained 27/32, and hold the HH-only path. At its
+observed rate row 2 would pass the registered criteria less than half the
+time. Add development passes before writing a 9D.2 protocol. Using part of
+the April–September reserve for this needs separate approval.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve
