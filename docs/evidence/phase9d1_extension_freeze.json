@@ -1,0 +1,97 @@
+{
+  "plan": {
+    "ais": {
+      "acquired_days": 16,
+      "daily_compressed_bytes": 4279160882,
+      "extract_bytes_total": 7280862,
+      "extract_rows_total": 75719,
+      "extracts_sha256": "0064b3a1aa14c0298167b839f0a478ce74c706dfe6a34a2cb75eed393858f5fd",
+      "failed_days": 0,
+      "failure_reasons": {},
+      "receipts_sha256": "0c2cf7db56ac137ba80273e8132736dad6a8a1bdead4861c47d8236a5bcc95ac",
+      "selected_days": 16,
+      "total_rows_scanned": 142941092
+    },
+    "binding": {
+      "allocation_sha256": "d04c30c4dbdb3280b85b46b2b73e2a51562e6d2d19bddca92c3134ea7959cf81",
+      "automatic_promotion": false,
+      "code_sha256_lf": {
+        "baseline_statistics": "a37c91255ace0b8555e25fa6474ddcb00714c56af3e6c3ef1e0bf0906b2f3940",
+        "phase8f_score": "cf0110dd00e1f311feeb88e8f3ff61e4f9d0d21680af3c221f307eff3d7ee6a5",
+        "phase8gd_labrador": "b13fb91799656e14a9d6c513726c77bb6baec2c89db4a778a33a7ef9076b62e2",
+        "phase9b_acquire": "caf7498f3e53f410126c328fc85ca2e94da4af3334d2e17c14716efc75c4d87c",
+        "phase9b_windows": "2cccc5a3c6371eacbc33f70d8933a7abf9fe5d819d8e3a8def5c84910174085e",
+        "phase9c_counts": "00c625b981aac555876271fa40ceb944bb0ff2f3436140277ac788ea5a47b6f3",
+        "phase9c_run": "cc5d1f1b635adc37fee569560f95fc75509ed9ae80a2a35db92139d53b5bb4c1",
+        "phase9d1_extension": "7057106bce79816564d1ab2945999538eae9e4b5baf7a95077eb5b6a3514459f",
+        "phase9d1_extension_freeze": "7679639aa695a5ec77942d509ac3074953e004f2e19a1df71b109edadac50676",
+        "phase9d1_extension_run": "4ccd86fb5c6a7ede8d37cbea3cdfa9ba819e79c9b2f9058a55de31150a248581",
+        "phase9d_acquire": "7c5b1f6432f56ddf75cb4f4621324ebcebbda19fc252b249c98403b6e518d9de",
+        "phase9d_counts": "f16c0f16507dfbc8e8fb046238a01bdacd2c21a1efebff32b1f765be6b104142",
+        "phase9d_run": "ce65fe41e1e612f88b463e351bf9c9ba626b6638cc4672d9ffdf98fc5677dd30",
+        "phase9d_windows": "b8e6d20a11c6018eef26388669e561967183aae741a735c83f1064fe04db4200"
+      },
+      "development_only": true,
+      "gate_m": 100,
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "previous_report_sha256": "79de2467f054f6baa86f62f22b728a0b4889cb5ce2a6a50edd19fd6e76f3d7cf",
+      "reference": "phase75",
+      "rows": [
+        0,
+        2,
+        20
+      ],
+      "schema": "phase9d1.extension.freeze.v1"
+    },
+    "cleared": 16,
+    "dropped": {
+      "same_transmitter": 5,
+      "spacing": 2
+    },
+    "environment": {
+      "geopandas": "1.1.4",
+      "numpy": "2.5.4",
+      "pyogrio": "0.13.0",
+      "pyproj": "3.7.2",
+      "python": "3.14.10",
+      "scipy": "1.18.1",
+      "shapely": "2.1.2"
+    },
+    "excluded_prior_candidates": 13,
+    "inventory_gaps": 0,
+    "layout": {
+      "annotation_files": 80,
+      "by_size_bin": {
+        "15to24": 20,
+        "25to49": 22,
+        "50plus": 25,
+        "5to14": 11
+      },
+      "compressed_bytes": 291956208,
+      "directory_ranges": 200,
+      "distinct_orbits": 9,
+      "distinct_products": 20,
+      "distinct_transmitters": 78,
+      "orbits_by_size_bin": {
+        "15to24": 7,
+        "25to49": 7,
+        "50plus": 8,
+        "5to14": 7
+      },
+      "ranges": 346,
+      "ranges_sha256": "4b79678df281f5cee8974ad4c77beb0c8bae82e7f7182515712d8c4dff9ce53f",
+      "storage_radius_m_max": 17923,
+      "under25_rollup": {
+        "distinct_orbits": 8,
+        "windows": 31
+      },
+      "windows": 78
+    },
+    "measurements_at_freeze": 0,
+    "qualified": 98,
+    "roster_sha256": "04faeb57193f3ac8bd69a4fde269bb43a39938b37682bac8c3ed02827e622b54",
+    "safe_passes": 16
+  },
+  "plan_sha256": "146563aa94248235104d1c564416ef0bd820f5d0a875635c72c88d3955396dc7"
+}
