@@ -1,0 +1,1115 @@
+{
+  "report": {
+    "acquired_compressed_bytes": 114735351,
+    "acquired_tiles": 118,
+    "acquisition_sha256": "25de822653496acb0b51158f9e7cd9b6d2102202cde4f043e505a033fd3dc323",
+    "approved_plan_sha256": "5fd31b2f9e8bd54d9717f5234c76107d48e8436886728fedc65c98a055cd9c1b",
+    "code_sha256_lf": {
+      "phase8gd_labrador": "b13fb91799656e14a9d6c513726c77bb6baec2c89db4a778a33a7ef9076b62e2",
+      "phase9b_acquire": "caf7498f3e53f410126c328fc85ca2e94da4af3334d2e17c14716efc75c4d87c",
+      "phase9b_counts": "30b9cce0b5514c2a9b2949dacfe9342f2285cc617b8387a8742a5f9f8e822c23",
+      "phase9b_test": "27bd813ef9dfae75c3b964e274c7808c5b5ffa4489f2ccf68cd37e8835a49a5d",
+      "phase9b_windows": "2cccc5a3c6371eacbc33f70d8933a7abf9fe5d819d8e3a8def5c84910174085e"
+    },
+    "decoded_pairs": 24,
+    "evaluated_water_km2": 471.0254642088344,
+    "existing_test_access": false,
+    "false_alarms_per_water_km2": null,
+    "grid_sha256": "0b99125639c770faf54d6df89734cf31b2bb09a0baa0c711fadeb0edb0df14e4",
+    "labels_admitted": 0,
+    "max_calibration_difference_db": 1e-06,
+    "operational_alerts": 0,
+    "per_stratum_alpha": 0.016666666666666666,
+    "planned_core_km2": 471.0254642088344,
+    "precision": null,
+    "pretraining_overlap": "unknown",
+    "private_results_sha256": "77dc08e9cbae9c4d55f361d907a6ae7a5bee3cfe73ee5c76600481536819e2c4",
+    "processed_windows": 24,
+    "recall": null,
+    "reference": "phase75",
+    "roster_sha256": "6f497d57968735010812f1fc023531ae54071f3ae65b692db3691192487b0abc",
+    "samples_checked": 12336,
+    "schema": "phase9b.results.v1",
+    "scored_windows": 24,
+    "strata": {
+      "coastal": {
+        "blocks": [
+          {
+            "block": 6,
+            "core_fraction_of_full": 0.7758766889991485,
+            "counts": {
+              "priority": {
+                "land": 37,
+                "water": 15,
+                "water_within_500m": 13
+              },
+              "raw": {
+                "land": 138,
+                "water": 37,
+                "water_within_500m": 35
+              },
+              "strict": {
+                "land": 2,
+                "water": 2,
+                "water_within_500m": 2
+              }
+            },
+            "evaluated_water_km2": 19.069261084845635,
+            "failures": {},
+            "full_water_km2": 24.577695599341,
+            "per_water_km2": {
+              "priority": 0.786606252505532,
+              "raw": 1.9402954228469789,
+              "strict": 0.10488083366740426
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 19.069261084845635,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 7,
+            "core_fraction_of_full": 0.8130224370395923,
+            "counts": {
+              "priority": {
+                "land": 57,
+                "water": 13,
+                "water_within_500m": 11
+              },
+              "raw": {
+                "land": 217,
+                "water": 29,
+                "water_within_500m": 24
+              },
+              "strict": {
+                "land": 7,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 12.492395017306533,
+            "failures": {},
+            "full_water_km2": 15.365375478190133,
+            "per_water_km2": {
+              "priority": 1.0406331197492753,
+              "raw": 2.3214123440560757,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 12.492395017306533,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 8,
+            "core_fraction_of_full": 0.8173569540579354,
+            "counts": {
+              "priority": {
+                "land": 17,
+                "water": 7,
+                "water_within_500m": 3
+              },
+              "raw": {
+                "land": 117,
+                "water": 10,
+                "water_within_500m": 4
+              },
+              "strict": {
+                "land": 2,
+                "water": 2,
+                "water_within_500m": 2
+              }
+            },
+            "evaluated_water_km2": 14.582934394463546,
+            "failures": {},
+            "full_water_km2": 17.84157377271166,
+            "per_water_km2": {
+              "priority": 0.4800131311471559,
+              "raw": 0.685733044495937,
+              "strict": 0.1371466088991874
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 14.582934394463546,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 9,
+            "core_fraction_of_full": 0.7790954457271496,
+            "counts": {
+              "priority": {
+                "land": 2,
+                "water": 3,
+                "water_within_500m": 2
+              },
+              "raw": {
+                "land": 2,
+                "water": 8,
+                "water_within_500m": 4
+              },
+              "strict": {
+                "land": 2,
+                "water": 1,
+                "water_within_500m": 1
+              }
+            },
+            "evaluated_water_km2": 20.64357882514443,
+            "failures": {},
+            "full_water_km2": 26.496854702927,
+            "per_water_km2": {
+              "priority": 0.14532363915242835,
+              "raw": 0.3875297044064756,
+              "strict": 0.04844121305080945
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.64357882514443,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 10,
+            "core_fraction_of_full": 0.7793579252879499,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 5,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 10,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.72308458129853,
+            "failures": {},
+            "full_water_km2": 26.58994527276021,
+            "per_water_km2": {
+              "priority": 0.24127682249158175,
+              "raw": 0.4825536449831635,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.72308458129853,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 11,
+            "core_fraction_of_full": 0.7923237425868732,
+            "counts": {
+              "priority": {
+                "land": 30,
+                "water": 12,
+                "water_within_500m": 9
+              },
+              "raw": {
+                "land": 121,
+                "water": 33,
+                "water_within_500m": 27
+              },
+              "strict": {
+                "land": 9,
+                "water": 1,
+                "water_within_500m": 1
+              }
+            },
+            "evaluated_water_km2": 15.8736018702277,
+            "failures": {},
+            "full_water_km2": 20.03423729093573,
+            "per_water_km2": {
+              "priority": 0.7559720911551289,
+              "raw": 2.0789232506766044,
+              "strict": 0.0629976742629274
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 15.8736018702277,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 12,
+            "core_fraction_of_full": 0.7967406064929713,
+            "counts": {
+              "priority": {
+                "land": 93,
+                "water": 10,
+                "water_within_500m": 6
+              },
+              "raw": {
+                "land": 196,
+                "water": 14,
+                "water_within_500m": 10
+              },
+              "strict": {
+                "land": 14,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 17.968013689697486,
+            "failures": {},
+            "full_water_km2": 22.55189900360124,
+            "per_water_km2": {
+              "priority": 0.556544544805963,
+              "raw": 0.7791623627283483,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 17.968013689697486,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 13,
+            "core_fraction_of_full": 0.8150482562797506,
+            "counts": {
+              "priority": {
+                "land": 12,
+                "water": 4,
+                "water_within_500m": 1
+              },
+              "raw": {
+                "land": 72,
+                "water": 11,
+                "water_within_500m": 8
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 19.362445691319007,
+            "failures": {},
+            "full_water_km2": 23.756195467122375,
+            "per_water_km2": {
+              "priority": 0.20658547291850465,
+              "raw": 0.5681100505258878,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 19.362445691319007,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          }
+        ],
+        "bootstrap": {
+          "blocks": 8,
+          "interval": [
+            0.007649179063325702,
+            0.08102620005911583
+          ],
+          "method": "paired connected acquisition/geography block percentile bootstrap",
+          "reason": null,
+          "resamples": 10000,
+          "seed": 20261230,
+          "valid_resamples": 10000
+        },
+        "core_fraction_of_full": 0.7940427536950163,
+        "counts": {
+          "priority": {
+            "land": 248,
+            "water": 69,
+            "water_within_500m": 45
+          },
+          "raw": {
+            "land": 863,
+            "water": 152,
+            "water_within_500m": 112
+          },
+          "strict": {
+            "land": 36,
+            "water": 6,
+            "water_within_500m": 6
+          }
+        },
+        "evaluated_water_km2": 140.71531515430286,
+        "failures": {},
+        "full_water_km2": 177.21377658758936,
+        "leave_one_block_out_range": [
+          0.03171271307100868,
+          0.050003237470858976
+        ],
+        "outcome": "conditional_screen_met",
+        "per_water_km2": {
+          "priority": 0.49035174262543724,
+          "raw": 1.0801951431748762,
+          "strict": 0.042639281967429325
+        },
+        "planned_blocks": 8,
+        "planned_core_km2": 140.71531515430286,
+        "planned_visits": 8,
+        "processed_blocks": 8,
+        "processed_visits": 8,
+        "processing_coverage": 1.0,
+        "sensitivity_flag": false,
+        "strict_observed_ceiling": 0.042639281967429325,
+        "strict_poisson_upper": 0.09764246659393708
+      },
+      "ice_context": {
+        "blocks": [
+          {
+            "block": 0,
+            "core_fraction_of_full": 0.7793481510779283,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 83,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 93,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.646522017732956,
+            "failures": {},
+            "full_water_km2": 26.492039519406617,
+            "per_water_km2": {
+              "priority": 4.020047537726338,
+              "raw": 4.504390614560837,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.646522017732956,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 1,
+            "core_fraction_of_full": 0.7793579753328416,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 40,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 195,
+                "water_within_500m": 1
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.518657449852704,
+            "failures": {},
+            "full_water_km2": 26.327641596391917,
+            "per_water_km2": {
+              "priority": 1.9494452840181873,
+              "raw": 9.503545759588663,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.518657449852704,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 2,
+            "core_fraction_of_full": 0.7793579359796273,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 65,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 150,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 1,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.658058469653362,
+            "failures": {},
+            "full_water_km2": 26.506509417507708,
+            "per_water_km2": {
+              "priority": 3.14647187660374,
+              "raw": 7.2610889460086305,
+              "strict": 0.048407259640057536
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.658058469653362,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 3,
+            "core_fraction_of_full": 0.7883311782308744,
+            "counts": {
+              "priority": {
+                "land": 25,
+                "water": 25,
+                "water_within_500m": 13
+              },
+              "raw": {
+                "land": 103,
+                "water": 91,
+                "water_within_500m": 68
+              },
+              "strict": {
+                "land": 2,
+                "water": 1,
+                "water_within_500m": 1
+              }
+            },
+            "evaluated_water_km2": 19.86704470524152,
+            "failures": {},
+            "full_water_km2": 25.201394101684464,
+            "per_water_km2": {
+              "priority": 1.2583653165789803,
+              "raw": 4.580449752347489,
+              "strict": 0.050334612663159216
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 19.86704470524152,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 4,
+            "core_fraction_of_full": 0.7793579335019372,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 61,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 225,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.643188197689234,
+            "failures": {},
+            "full_water_km2": 26.487429344475807,
+            "per_water_km2": {
+              "priority": 2.9549699114223182,
+              "raw": 10.899479181475764,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.643188197689234,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 5,
+            "core_fraction_of_full": 0.7793561689456374,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 53,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 77,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.791394313628203,
+            "failures": {},
+            "full_water_km2": 26.67765412283337,
+            "per_water_km2": {
+              "priority": 2.5491315878348724,
+              "raw": 3.703455325722362,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.791394313628203,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          }
+        ],
+        "bootstrap": {
+          "blocks": 6,
+          "interval": [
+            0.0,
+            0.04060227775185317
+          ],
+          "method": "paired connected acquisition/geography block percentile bootstrap",
+          "reason": null,
+          "resamples": 10000,
+          "seed": 20261230,
+          "valid_resamples": 10000
+        },
+        "core_fraction_of_full": 0.7807900432880194,
+        "counts": {
+          "priority": {
+            "land": 25,
+            "water": 327,
+            "water_within_500m": 13
+          },
+          "raw": {
+            "land": 103,
+            "water": 831,
+            "water_within_500m": 69
+          },
+          "strict": {
+            "land": 2,
+            "water": 2,
+            "water_within_500m": 1
+          }
+        },
+        "descriptive_by_zone": {
+          "coastal": {
+            "core_fraction_of_full": 0.782248892119275,
+            "counts": {
+              "priority": {
+                "land": 25,
+                "water": 118,
+                "water_within_500m": 13
+              },
+              "raw": {
+                "land": 103,
+                "water": 363,
+                "water_within_500m": 69
+              },
+              "strict": {
+                "land": 2,
+                "water": 1,
+                "water_within_500m": 1
+              }
+            },
+            "evaluated_water_km2": 61.17709646872243,
+            "failures": {},
+            "full_water_km2": 78.20668982090976,
+            "per_water_km2": {
+              "priority": 1.9288264205269858,
+              "raw": 5.933593141112677,
+              "strict": 0.016345986614635474
+            },
+            "planned_blocks": 3,
+            "planned_core_km2": 61.17709646872243,
+            "planned_visits": 3,
+            "processed_blocks": 3,
+            "processed_visits": 3,
+            "processing_coverage": 1.0
+          },
+          "offshore": {
+            "core_fraction_of_full": 0.7793546739246617,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 209,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 468,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 1,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 61.94776868507555,
+            "failures": {},
+            "full_water_km2": 79.48597828139013,
+            "per_water_km2": {
+              "priority": 3.3738099763123874,
+              "raw": 7.5547515259052505,
+              "strict": 0.01614263146560951
+            },
+            "planned_blocks": 3,
+            "planned_core_km2": 61.94776868507555,
+            "planned_visits": 3,
+            "processed_blocks": 3,
+            "processed_visits": 3,
+            "processing_coverage": 1.0
+          }
+        },
+        "evaluated_water_km2": 123.12486515379798,
+        "failures": {},
+        "full_water_km2": 157.69266810229988,
+        "leave_one_block_out_range": [
+          0.009684496492914111,
+          0.019543947679872144
+        ],
+        "outcome": "conditional_screen_met",
+        "per_water_km2": {
+          "priority": 2.655840472121834,
+          "raw": 6.749245970438055,
+          "strict": 0.016243672612365957
+        },
+        "planned_blocks": 6,
+        "planned_core_km2": 123.12486515379798,
+        "planned_visits": 6,
+        "processed_blocks": 6,
+        "processed_visits": 6,
+        "processing_coverage": 1.0,
+        "sensitivity_flag": false,
+        "strict_observed_ceiling": 0.016243672612365957,
+        "strict_poisson_upper": 0.06296815856911839
+      },
+      "offshore": {
+        "blocks": [
+          {
+            "block": 14,
+            "core_fraction_of_full": 0.7793623605238423,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 8,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 13,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.68295832911399,
+            "failures": {},
+            "full_water_km2": 26.538307951146244,
+            "per_water_km2": {
+              "priority": 0.3867918637508903,
+              "raw": 0.6285367785951967,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.68295832911399,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 15,
+            "core_fraction_of_full": 0.7793579323657809,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 9,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 14,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.713700168045207,
+            "failures": {},
+            "full_water_km2": 26.577903820350826,
+            "per_water_km2": {
+              "priority": 0.4344950408176806,
+              "raw": 0.675881174605281,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.713700168045207,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 16,
+            "core_fraction_of_full": 0.7793698296607242,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 6,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 10,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.727474040812343,
+            "failures": {},
+            "full_water_km2": 26.595171190852284,
+            "per_water_km2": {
+              "priority": 0.2894708727260261,
+              "raw": 0.48245145454337685,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.727474040812343,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 17,
+            "core_fraction_of_full": 0.7793541936507792,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 5,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 11,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.641582222976535,
+            "failures": {},
+            "full_water_km2": 26.485495800418853,
+            "per_water_km2": {
+              "priority": 0.24222949316522865,
+              "raw": 0.5329048849635031,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.641582222976535,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 18,
+            "core_fraction_of_full": 0.779383901661493,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 15,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 24,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.716610497535854,
+            "failures": {},
+            "full_water_km2": 26.580752378092647,
+            "per_water_km2": {
+              "priority": 0.7240566694915744,
+              "raw": 1.1584906711865193,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.716610497535854,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 19,
+            "core_fraction_of_full": 0.7793318188374203,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 17,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 21,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.713772688119604,
+            "failures": {},
+            "full_water_km2": 26.578887435931563,
+            "per_water_km2": {
+              "priority": 0.8207099815163251,
+              "raw": 1.0138182124613428,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.713772688119604,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 20,
+            "core_fraction_of_full": 0.7793579338958114,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 30,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 34,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.748038013931023,
+            "failures": {},
+            "full_water_km2": 26.62196291531527,
+            "per_water_km2": {
+              "priority": 1.4459198493783778,
+              "raw": 1.6387091626288282,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.748038013931023,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 21,
+            "core_fraction_of_full": 0.779355539225864,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 3,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 6,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.74000334203443,
+            "failures": {},
+            "full_water_km2": 26.611735335371495,
+            "per_water_km2": {
+              "priority": 0.14464799983516896,
+              "raw": 0.2892959996703379,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.74000334203443,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 22,
+            "core_fraction_of_full": 0.7793579252235782,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 25,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 33,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.78700892813953,
+            "failures": {},
+            "full_water_km2": 26.671967083899556,
+            "per_water_km2": {
+              "priority": 1.2026742320852766,
+              "raw": 1.5875299863525651,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.78700892813953,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          },
+          {
+            "block": 23,
+            "core_fraction_of_full": 0.7793579433716641,
+            "counts": {
+              "priority": {
+                "land": 0,
+                "water": 27,
+                "water_within_500m": 0
+              },
+              "raw": {
+                "land": 0,
+                "water": 31,
+                "water_within_500m": 0
+              },
+              "strict": {
+                "land": 0,
+                "water": 0,
+                "water_within_500m": 0
+              }
+            },
+            "evaluated_water_km2": 20.714135670025037,
+            "failures": {},
+            "full_water_km2": 26.578462240868927,
+            "per_water_km2": {
+              "priority": 1.3034577174789435,
+              "raw": 1.496562564512861,
+              "strict": 0.0
+            },
+            "planned_blocks": 1,
+            "planned_core_km2": 20.714135670025037,
+            "planned_visits": 1,
+            "processed_blocks": 1,
+            "processed_visits": 1,
+            "processing_coverage": 1.0
+          }
+        ],
+        "bootstrap": {
+          "blocks": 10,
+          "interval": null,
+          "method": "paired connected acquisition/geography block percentile bootstrap",
+          "reason": "degenerate empirical distribution; no uncertainty claim",
+          "resamples": 10000,
+          "seed": 20261230,
+          "valid_resamples": 10000
+        },
+        "core_fraction_of_full": 0.7793589388963416,
+        "counts": {
+          "priority": {
+            "land": 0,
+            "water": 145,
+            "water_within_500m": 0
+          },
+          "raw": {
+            "land": 0,
+            "water": 197,
+            "water_within_500m": 0
+          },
+          "strict": {
+            "land": 0,
+            "water": 0,
+            "water_within_500m": 0
+          }
+        },
+        "evaluated_water_km2": 207.18528390073357,
+        "failures": {},
+        "full_water_km2": 265.84064615224764,
+        "leave_one_block_out_range": [
+          0.0,
+          0.0
+        ],
+        "outcome": "conditional_screen_met",
+        "per_water_km2": {
+          "priority": 0.6998566561777249,
+          "raw": 0.9508397328759434,
+          "strict": 0.0
+        },
+        "planned_blocks": 10,
+        "planned_core_km2": 207.18528390073357,
+        "planned_visits": 10,
+        "processed_blocks": 10,
+        "processed_visits": 10,
+        "processing_coverage": 1.0,
+        "sensitivity_flag": false,
+        "strict_observed_ceiling": 0.0,
+        "strict_poisson_upper": 0.019761753755560052
+      }
+    },
+    "target_per_water_km2": 0.1,
+    "visits_exposed": 24
+  },
+  "report_sha256": "c274058a70806758b7ac68bb0771540995d30c62441c84e04d70b33ffff336f2"
+}

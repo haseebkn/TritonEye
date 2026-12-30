@@ -1,0 +1,260 @@
+{
+  "approval_digest": "5fd31b2f9e8bd54d9717f5234c76107d48e8436886728fedc65c98a055cd9c1b",
+  "plan": {
+    "environment": {
+      "geopandas": "1.1.4",
+      "numpy": "2.5.4",
+      "pyogrio": "0.13.0",
+      "pyproj": "3.7.2",
+      "python": "3.14.10",
+      "scipy": "1.18.1",
+      "shapely": "2.1.2"
+    },
+    "false_alarms_per_water_km2": null,
+    "imagery_authorized": false,
+    "inputs": {
+      "code_sha256_lf": {
+        "acquisition.py": "e57aff63c03b45ecc1bcd3caed0688afeda0718711baaa452eb0f52e727a1ef8",
+        "ais_validation.py": "2cd08ed51358dab2e30b77bb449f51a1b1699bd4393622523cf33c20757639e4",
+        "artifacts.py": "fc5e5d91bc15c09497c0281941b09cd9ee690f17cd912785b8962c3d10360314",
+        "baseline_statistics.py": "a37c91255ace0b8555e25fa6474ddcb00714c56af3e6c3ef1e0bf0906b2f3940",
+        "calibration.py": "03cbe4be08fd95dda87dd155d9c3e41e97aac96ad60d4a4c37291ae6ba60c5d6",
+        "hh_hv_candidates.py": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+        "hh_hv_shoreline.py": "5141cb16c920f6f68de557913f7fb1cb1635f0f3eaebc1dc17414e4f99ec9006",
+        "historical_catalogue.py": "081bd18aa58fe63c857b0d0b764b21ae1054be518fa2b71d5cf437f1098a4b3b",
+        "infrastructure.py": "0ddb811081687df3939287580b5a34f2fa55d58cddbf1439954bfdae57687a6f",
+        "navigation_annotation.py": "43040a29470489d3cd128c44d03be5a5b7b21a998ed57890983deda9c902a62a",
+        "navigation_archive.py": "620f3cb8bc93d8b376e821786b5338bf810efef9110ab353b094dca3a77c5192",
+        "navigation_exposure.py": "f1590e7f05454edc7d299e912bfd5c8d98507092ad2926e34be16e71116714b4",
+        "navigation_intake.py": "e0080114204bad4d0c9d5031a23e5f54d2afc64495ab6f88d43fa90da0b6e564",
+        "navigation_measurements.py": "14da3ee7650f42aa56a02a0d65a3f7e9bda4ebdfaf1c26efc8be963a9ee4adf1",
+        "navigation_raster.py": "24401f572675dd93f7f2281b45dd3298b323116742302261663efc1d6d4a371f",
+        "navigation_timing.py": "da349bf36a79ade3d76a0abf8be7ca0bf1a56b1e05536ca833b11e9e286546d5",
+        "navigation_water.py": "d2f0ab92766a78d905445781faac3e25c4dd0313985d9d2cceb7d2ad5e20b398",
+        "navigation_window.py": "8a0def20e9685b6a29fba25bc0cedfd4fc930b571544bd6e9d2968a9095a7e04",
+        "phase5_hh.py": "44b56241052b7272d46327aab1dc329d055d21a0c60202e814a7eace0b349851",
+        "phase5_vv.py": "d00c039c51cae8df0b8388cb455d9f2a4c7f556891303376a5bb4ac513b081bd",
+        "phase7.py": "81a26c56b117caf293f8a5a614544575a47cc9f21b268dbbe0a5726146ee3e66",
+        "phase75.py": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+        "phase7_collect.py": "05ba3774caa37cf693ae10d43cce96ac76bb7a2f774f289c0886da7e7a8fefd5",
+        "phase8a_context.py": "e0c16dbe0882fdecac9ea7f5e8c5afbc869de3578dafad54f387eba1d368ea58",
+        "phase8a_sources.py": "32fda5f2e18382bc4602e2884b6cd6a0534701bb1f26bdd26bdff2e9c4e548af",
+        "phase8e_cohort.py": "aa924de0b86243d5416b3ad8d9dae14b757b1ffeb651e3d11f90c2044dd77c4e",
+        "phase8e_screen.py": "d9fe823f08cb9847e6dead80f339b215a23c5da8722a32f49329ddc85b55f46c",
+        "phase8f.py": "177e445ff466f84c0978a7590b857d0f2a6f51761eec287cd22ff4536039126e",
+        "phase8f_sources.py": "97d3904d697dc949b8a7d7c72770189d35b31f526f3344502650c939320efbc4",
+        "phase8ga.py": "c040c89c18e232e02fa739bb01836921f53df50526758aa6ef2dea5b3010c4d3",
+        "phase8gb.py": "8692efa2e9d9dac7c7c9aad632c36f87e85fd2d4bde125a4dce0b6756c62709d",
+        "phase8gb_screen.py": "68229841c87dff5dca3e81ebd7321c8f7460b5ce790b3372fafd10cf99af6631",
+        "phase8gc_archive.py": "7dd1f36a48ed88ce16a73fa019ef442689dee3681bec8e8d7c6f2bdb7566c1bf",
+        "phase8gd_exposure.py": "b2fda9887a52de8916d6722069328e603c2631374220d25457ac191d66c0c872",
+        "phase8gd_plan.py": "0fe5d1292a992e0fb06d3f2da105956a5683536295016cdbbf44e6ae102e2d7a",
+        "phase9a.py": "b3cf86558575a34f9e2e433136c4df5adda40a4e6f700a4a2a0486ba3603f40a",
+        "phase9a_replay.py": "168f84cd08094a93693efd082847a4cf6b4f410f3a61fa7faee8d11786a97cb0",
+        "phase9b.py": "9264088ff51ab9a1e915cbb23763c8d0a118a62fa8d6872c09f5d6a909f95bf2",
+        "phase9b_inventory.py": "5d3625601fbc673b0eef51ab89a0019161a48fa92fc138733c898e528749dbaa",
+        "phase9b_native.py": "7461b978060f421b4a13221a0970a12bf5d7f2dde410d2b5357d19981aafc2bf",
+        "phase9b_sample.py": "7fd718793ec3189b855830a4f07576470820e3703f8bbf8c87d8e4f997a19868",
+        "public_cache.py": "7b00b331d833b64837dd0bdc7e4b02984544dd6b357565eec54e410fbec23995",
+        "public_navigation.py": "edf0df146a4936148f27cd7d34c562e8a719330e5145c7a9a8f003e919a76dd1",
+        "track_geometry.py": "3257834d80a40f7f6bf05f09cbb8eced8d05be5da5ffb0e81239bbd983e85efd"
+      },
+      "detector_config_sha256": "59360b88d1f07056d54e82e3fd6dbc33f6923f31eb6aa9797a1d36b161b5245d",
+      "development_sha256_lf": "32ccab60aa833a111f608948cd13a0ce1e2f39850e3a9ec0f0eedd1a7b3f45b1",
+      "hh_cutoff_db": 8.293354823142675,
+      "land_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+      "phase75_sha256": "9abba194fee51c525dbeaa1c486f413cfb2b05cde992796fb46955a6c0224ee9",
+      "projection_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+      "protocol_sha256_lf": "5b90d539ec5cd74ceddedc9462342f86871e6fb747b5a2f8d37a5897cf260510",
+      "rule": "phase9a.dual_hh3.v1"
+    },
+    "labels_admitted": 0,
+    "layout": {
+      "annotation_files": 96,
+      "blocks": 24,
+      "directory_ranges": 240,
+      "max_storage_radius_m": 16662,
+      "minimum_clearance_m_floor": 18039,
+      "minimum_spacing_m_floor": 55461,
+      "native_metadata_sha256": "43a5f396a3dc60388114f274246f941941b9cb9a482f2906383d385fbe3faa16",
+      "passes": 24,
+      "planned_compressed_bytes": 114735351,
+      "planned_tiles": 118,
+      "ranges_sha256": "cd8ce9816a3c3c7a86ec6ac227e4dc26949620f7a1cd1eb5c5286099b5dad627",
+      "selected_ice_maps_sha256": "4c04d5f2bb7f653e5211e2200f99f382d17944496b1a88a8319c4b2bf672a654"
+    },
+    "measurement_tiles_requested": 0,
+    "pretraining_overlap": "unknown",
+    "roster_sha256": "6f497d57968735010812f1fc023531ae54071f3ae65b692db3691192487b0abc",
+    "schema": "phase9b.freeze.v1",
+    "scored_windows": 0,
+    "selection": {
+      "exclusions": {
+        "held_scene_overlap": 98,
+        "mapped_land": 2007,
+        "no_mapped_ice": 997,
+        "no_original_safe": 6,
+        "previous_window": 4923,
+        "prior_metadata": 73,
+        "prior_pass": 178,
+        "protected_area": 1288,
+        "quota": 8831,
+        "same_pass": 30,
+        "study_edge": 316,
+        "swath_edge": 10373,
+        "water_within_500m": 51,
+        "within_50_km": 101
+      },
+      "exclusions_sha256": "feb986ef12ae4504b009618b1867a3702a8d6dc3e2f71c1728a4b887f87bc47b",
+      "history": {
+        "additional_anchors": 124,
+        "additional_anchors_sha256": "0073683d5bf59a5efe655438e3eeb40efeb76bf5169c1046e4e798d28fd606ed",
+        "blocked_orbits": 180,
+        "blocked_orbits_sha256": "0129f23fb356b308c7849abdf7df271ee7c6c74e2e9b293673623d8f401b90c9",
+        "catalogue": {
+          "area_sha256": "9b7824ea2b84bf5e5182cc93cb47da82ca475fb27448e01813a318c2b54f7178",
+          "date_ranges_inclusive": [
+            [
+              "2026-02-01",
+              "2026-02-28"
+            ],
+            [
+              "2026-08-18",
+              "2026-09-15"
+            ],
+            [
+              "2026-09-16",
+              "2026-10-14"
+            ],
+            [
+              "2026-10-15",
+              "2026-11-04"
+            ]
+          ],
+          "native_groups": 206,
+          "offline_slices": 0,
+          "online_by_mode": {
+            "1SDH": 1413,
+            "1SDV": 343
+          },
+          "page_sha256": [
+            "c3b2edbc3dfb860a051e0327fb084472bf6075529b7e4db34394ffef21e91c28",
+            "2fab75418004bcabdb27443bbef080a38f88c2891d92f2b9d09e632c3a4929bc",
+            "c18d8e05d54c8884a11a02d41e835212e422e057eabc50a511cbdba54523a6cd",
+            "732941a0b5d8ad9bdca5bfff9f367a71fa20c27bf395936955c0eaa065233ea6",
+            "c87cbbdcd72933e8e19f2cb44cf924a0ee2b1a8cd217cad24c25c925b6a113db"
+          ],
+          "pages": 5,
+          "physical_slices": 1756,
+          "records": 3496
+        },
+        "catalogue_ids_checked": 3496,
+        "ice_map_hashes": {
+          "2026-02-02": "06a7297843737a172a6b1115ec370c3c77e461c4c55b4cdc39477d40a8e24f7d",
+          "2026-02-03": "b552a4b088f03dfe145ccf0e434bf52a7374654cdd872031cbaf744dd0f123f3",
+          "2026-02-04": "39dccfde84510d4753c68e8bb7d4a008cf258230e8fe34cc113dd13d4d263565",
+          "2026-02-05": "8254c31c050925110eeb02a2190e5664c307906a78222fe77e017d20bb78e243",
+          "2026-02-06": "25bb0e37605337118c5ec22310c863b3830992e5a00a31154f985d6c520b3735",
+          "2026-02-07": "8fac6b00a632f86877c40d5eadf0636f12cf782c972c89e6fa91a8d91ce8f055",
+          "2026-02-08": "56b55a0e58f98af3a9d7a3e8117f9c21c770c0284c18251826f2c9d265b925fe",
+          "2026-02-09": "1dbe1861727ee8d0d5d254ac71bd23c86c6b05d7f5bdda5a2b3201d0102669a1",
+          "2026-02-10": "2c2472fbf7f7b4e48d3ee97a7bdf950d91dc9d65b4b6b4ac293e23d4e0e8d4bb",
+          "2026-02-11": "3ef0cb229195f45317bb60e10494e310358f877bb51703944fd7d8c6313eaf81",
+          "2026-02-12": "f0429784f4c5ff90f22f49523aafad2f616a8b04a54444966625050137997f09",
+          "2026-02-13": "7639c1d43173cb16c997ae5ffe082eb086710570c3387709bfdab7549244c651",
+          "2026-02-14": "bab7a8d8bbacdfa7dc5d244dde3ad7dd32c90ab532e20c8ad3e645e9bba6fa6c",
+          "2026-02-15": "8aaf4971b2f08633d9608033757913549d5bf4861b83c53b4239cd0e53228444",
+          "2026-02-16": "4223f7a1522b9ef4ab85299ed2bac2ff7c3c30724f8d9f5835193211d9987231",
+          "2026-02-17": "49dd856571cd6d6535053442888637627af20c369c31a6af690284f64f4f90c2",
+          "2026-02-18": "ed397053776870d58bf804011c10ca8fa9b1db24fbdd1f5128f48eb00c0c74db",
+          "2026-02-19": "998b972cadc8c409d8a51c85274d345383adad41c6e079072359d35f82314aa1",
+          "2026-02-20": "8d95d40befff0768755c1aa898af5bec3c4121149149d51a5dc7c010e103d3ea",
+          "2026-02-21": "66ad9f47e814fa62464854f34cc187064d476ce370de743b86c2838c272a9c8c",
+          "2026-02-22": "d753e9da438810de71cc2314c8ac32ed9ec27ec1873a443dffaa117f67a534b2",
+          "2026-02-23": "0bc84b385f68c362ae6e00f58894f2e56b5645740be13924b87371c81e55400b",
+          "2026-02-24": "0c5dcbc234cca59ebc68f26dd3cb19369bf6132961893a9a68d1d2ac80704d08",
+          "2026-02-25": "280fd5dbacae7d34860e6ece6a2bffc47555ea57fa81edb974c383bc762b7bd2",
+          "2026-02-27": "62161a6eebab44f9006981a4c5afbb17fbffeef6d92f78a4dfff02d438d579e0",
+          "2026-02-28": "3e81c5635023154a4468fd4b3338e50a3720a1e5d876a20e5e371eb39287b470"
+        },
+        "inventory": {
+          "additional_named_orbits": 7,
+          "directory_inventory_sha256": "4c14347a8546a08d28e075074e1a5ea7b7a53b8b55f84809bb4499236446bf51",
+          "directory_roots": 7,
+          "matches_sha256": "909cdc6bbb590f1dbaef99a234025979e11ab908f0b64bdbe31cfbc280d68218",
+          "matching_aliases": 27,
+          "matching_orbits": 22,
+          "remaining_access_gaps": 0,
+          "supplemented_directories": 91,
+          "supplemented_entries": 65931,
+          "watch_attempted_records": 7,
+          "watch_records": 1288,
+          "watch_sha256": "46fa306635b907d240e8faae48859d0ab3b49803f6a5dd876674c0e0cb5e2010"
+        },
+        "prior": {
+          "anchors": 212,
+          "blocked_orbits": 169,
+          "blocked_orbits_sha256": "88662b07492abd2eff97ff19a16fd429c745c4af69606af1cdeeac62879aa766",
+          "held_scenes": 2,
+          "prior_anchors_sha256": "94baf069d86355f1e0650a6fbb9ccdbb62b54f94daa8e76b81eca278ac066874",
+          "prior_metadata_files": 20,
+          "registered_and_planned_areas": 104,
+          "separation_m": 10000,
+          "storage_radius_m": 20000
+        },
+        "scene_outcomes": {
+          "eligible": 1064,
+          "held_scene_overlap": 98,
+          "prior_metadata": 73,
+          "prior_pass": 178
+        },
+        "screen_sha256": "b14faca66bf1ed15db653978f2f667e4104c2d595ed07fc1a570a8655235657e"
+      },
+      "pool_sha256": "7111c33788da6a93723f2feb1c67509103c3a54d24eaf36b07f16b5f86ff6e2c",
+      "pool_sizes": {
+        "coastal": 116,
+        "ice_context": 25,
+        "offshore": 8845
+      },
+      "strata": {
+        "coastal": {
+          "blocks": 8,
+          "by_zone": {
+            "coastal": 8
+          },
+          "core_water_km2": 140.71531515430286,
+          "full_water_km2": 177.21377658758936,
+          "nearby_ice": 0,
+          "planned_windows": 8,
+          "qualified_windows": 8,
+          "status": "eligible"
+        },
+        "ice_context": {
+          "blocks": 6,
+          "by_zone": {
+            "coastal": 3,
+            "offshore": 3
+          },
+          "core_water_km2": 123.12486515379798,
+          "full_water_km2": 157.69266810229988,
+          "nearby_ice": 6,
+          "planned_windows": 6,
+          "qualified_windows": 6,
+          "status": "eligible"
+        },
+        "offshore": {
+          "blocks": 10,
+          "by_zone": {
+            "offshore": 10
+          },
+          "core_water_km2": 207.18528390073357,
+          "full_water_km2": 265.84064615224764,
+          "nearby_ice": 0,
+          "planned_windows": 10,
+          "qualified_windows": 10,
+          "status": "eligible"
+        }
+      }
+    }
+  }
+}

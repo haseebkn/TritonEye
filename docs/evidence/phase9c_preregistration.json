@@ -1,0 +1,148 @@
+{
+  "plan": {
+    "audit_sha256": "74442a493a985d6bd9f3217bbb12774d0983b74da705897e2029481f97f7ad1e",
+    "automatic_promotion": false,
+    "binding": {
+      "code_sha256_lf": {
+        "phase8a_amundsen": "44de6d51548aa5bff7101be07d60fcc22c298f86cd5b450ea8e1406529a965a4",
+        "phase8gd_labrador": "b13fb91799656e14a9d6c513726c77bb6baec2c89db4a778a33a7ef9076b62e2",
+        "phase8gf_ais": "3f657a35b6585e99522e6602291ffc71c139932d2cbd0b6cacf5f9f7c782d5d5",
+        "phase9b_acquire": "caf7498f3e53f410126c328fc85ca2e94da4af3334d2e17c14716efc75c4d87c",
+        "phase9b_counts": "30b9cce0b5514c2a9b2949dacfe9342f2285cc617b8387a8742a5f9f8e822c23",
+        "phase9b_test": "27bd813ef9dfae75c3b964e274c7808c5b5ffa4489f2ccf68cd37e8835a49a5d",
+        "phase9b_windows": "2cccc5a3c6371eacbc33f70d8933a7abf9fe5d819d8e3a8def5c84910174085e",
+        "phase9c": "06895de844b8f10a019c1e4ce722c78d4cf95c399700ebe27c81ef8b08514c81",
+        "phase9c_ais": "3bcbf6ab2dcc94c4f0b4fba83a68c0b81ff1e668522ea2548d71f9c16c47b75c",
+        "phase9c_cohort": "0e48055784fd9d5f9aed84550ba247e123cabb74cf5c1d74942671850df9b3de",
+        "phase9c_counts": "00c625b981aac555876271fa40ceb944bb0ff2f3436140277ac788ea5a47b6f3",
+        "phase9c_exposure": "3938c88caa071f5d16c225bd976232597d78b787f8de6c4b528b543f51e64a49",
+        "phase9c_native": "43505e50358df3d22c4b256fbe3c1146ab682aa7a101cbeda78a6af7bee8ce01",
+        "phase9c_prepare": "9dfb3db739819a5fe4fd077634c6253d1e1e6ffc7fa2564678544fdcaaff0106",
+        "phase9c_replay": "a005e0ae32f4f2baffff86724e0ab5db4cec57aaaedef0b6c9c3c6ac2fcda04f",
+        "phase9c_run": "cc5d1f1b635adc37fee569560f95fc75509ed9ae80a2a35db92139d53b5bb4c1",
+        "phase9c_sources": "27f0c4d9b565f4015a702d2b60c0bb64bd27d6e5eb8411420da04d12a3141bd2"
+      },
+      "prior_results_sha256": "c274058a70806758b7ac68bb0771540995d30c62441c84e04d70b33ffff336f2",
+      "prior_survey": "6f9af5fbf81d6fa0bd0f8719cfcaef63f0811bb553b8458d350596e514f79aae",
+      "protocol_sha256_lf": "fabd47a6ccbffda8e7c7eaa0603561dcb29a3a20c55d700eaa13afe7b8d785c2",
+      "reference": {
+        "code_sha256_lf": {
+          "acquisition.py": "e57aff63c03b45ecc1bcd3caed0688afeda0718711baaa452eb0f52e727a1ef8",
+          "ais_validation.py": "2cd08ed51358dab2e30b77bb449f51a1b1699bd4393622523cf33c20757639e4",
+          "artifacts.py": "fc5e5d91bc15c09497c0281941b09cd9ee690f17cd912785b8962c3d10360314",
+          "baseline_statistics.py": "a37c91255ace0b8555e25fa6474ddcb00714c56af3e6c3ef1e0bf0906b2f3940",
+          "calibration.py": "03cbe4be08fd95dda87dd155d9c3e41e97aac96ad60d4a4c37291ae6ba60c5d6",
+          "hh_hv_candidates.py": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+          "hh_hv_shoreline.py": "5141cb16c920f6f68de557913f7fb1cb1635f0f3eaebc1dc17414e4f99ec9006",
+          "historical_catalogue.py": "081bd18aa58fe63c857b0d0b764b21ae1054be518fa2b71d5cf437f1098a4b3b",
+          "infrastructure.py": "0ddb811081687df3939287580b5a34f2fa55d58cddbf1439954bfdae57687a6f",
+          "navigation_annotation.py": "43040a29470489d3cd128c44d03be5a5b7b21a998ed57890983deda9c902a62a",
+          "navigation_archive.py": "620f3cb8bc93d8b376e821786b5338bf810efef9110ab353b094dca3a77c5192",
+          "navigation_exposure.py": "f1590e7f05454edc7d299e912bfd5c8d98507092ad2926e34be16e71116714b4",
+          "navigation_intake.py": "e0080114204bad4d0c9d5031a23e5f54d2afc64495ab6f88d43fa90da0b6e564",
+          "navigation_measurements.py": "14da3ee7650f42aa56a02a0d65a3f7e9bda4ebdfaf1c26efc8be963a9ee4adf1",
+          "navigation_raster.py": "24401f572675dd93f7f2281b45dd3298b323116742302261663efc1d6d4a371f",
+          "navigation_timing.py": "da349bf36a79ade3d76a0abf8be7ca0bf1a56b1e05536ca833b11e9e286546d5",
+          "navigation_water.py": "d2f0ab92766a78d905445781faac3e25c4dd0313985d9d2cceb7d2ad5e20b398",
+          "navigation_window.py": "8a0def20e9685b6a29fba25bc0cedfd4fc930b571544bd6e9d2968a9095a7e04",
+          "phase5_hh.py": "44b56241052b7272d46327aab1dc329d055d21a0c60202e814a7eace0b349851",
+          "phase5_vv.py": "d00c039c51cae8df0b8388cb455d9f2a4c7f556891303376a5bb4ac513b081bd",
+          "phase7.py": "81a26c56b117caf293f8a5a614544575a47cc9f21b268dbbe0a5726146ee3e66",
+          "phase75.py": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+          "phase7_collect.py": "05ba3774caa37cf693ae10d43cce96ac76bb7a2f774f289c0886da7e7a8fefd5",
+          "phase8a_context.py": "e0c16dbe0882fdecac9ea7f5e8c5afbc869de3578dafad54f387eba1d368ea58",
+          "phase8a_sources.py": "32fda5f2e18382bc4602e2884b6cd6a0534701bb1f26bdd26bdff2e9c4e548af",
+          "phase8e_cohort.py": "aa924de0b86243d5416b3ad8d9dae14b757b1ffeb651e3d11f90c2044dd77c4e",
+          "phase8e_screen.py": "d9fe823f08cb9847e6dead80f339b215a23c5da8722a32f49329ddc85b55f46c",
+          "phase8f.py": "177e445ff466f84c0978a7590b857d0f2a6f51761eec287cd22ff4536039126e",
+          "phase8f_sources.py": "97d3904d697dc949b8a7d7c72770189d35b31f526f3344502650c939320efbc4",
+          "phase8ga.py": "c040c89c18e232e02fa739bb01836921f53df50526758aa6ef2dea5b3010c4d3",
+          "phase8gb.py": "8692efa2e9d9dac7c7c9aad632c36f87e85fd2d4bde125a4dce0b6756c62709d",
+          "phase8gb_screen.py": "68229841c87dff5dca3e81ebd7321c8f7460b5ce790b3372fafd10cf99af6631",
+          "phase8gc_archive.py": "7dd1f36a48ed88ce16a73fa019ef442689dee3681bec8e8d7c6f2bdb7566c1bf",
+          "phase8gd_exposure.py": "b2fda9887a52de8916d6722069328e603c2631374220d25457ac191d66c0c872",
+          "phase8gd_plan.py": "0fe5d1292a992e0fb06d3f2da105956a5683536295016cdbbf44e6ae102e2d7a",
+          "phase9a.py": "b3cf86558575a34f9e2e433136c4df5adda40a4e6f700a4a2a0486ba3603f40a",
+          "phase9a_replay.py": "168f84cd08094a93693efd082847a4cf6b4f410f3a61fa7faee8d11786a97cb0",
+          "phase9b.py": "9264088ff51ab9a1e915cbb23763c8d0a118a62fa8d6872c09f5d6a909f95bf2",
+          "phase9b_inventory.py": "5d3625601fbc673b0eef51ab89a0019161a48fa92fc138733c898e528749dbaa",
+          "phase9b_native.py": "7461b978060f421b4a13221a0970a12bf5d7f2dde410d2b5357d19981aafc2bf",
+          "phase9b_sample.py": "7fd718793ec3189b855830a4f07576470820e3703f8bbf8c87d8e4f997a19868",
+          "public_cache.py": "7b00b331d833b64837dd0bdc7e4b02984544dd6b357565eec54e410fbec23995",
+          "public_navigation.py": "edf0df146a4936148f27cd7d34c562e8a719330e5145c7a9a8f003e919a76dd1",
+          "track_geometry.py": "3257834d80a40f7f6bf05f09cbb8eced8d05be5da5ffb0e81239bbd983e85efd"
+        },
+        "detector_config_sha256": "59360b88d1f07056d54e82e3fd6dbc33f6923f31eb6aa9797a1d36b161b5245d",
+        "development_sha256_lf": "32ccab60aa833a111f608948cd13a0ce1e2f39850e3a9ec0f0eedd1a7b3f45b1",
+        "hh_cutoff_db": 8.293354823142675,
+        "land_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+        "phase75_sha256": "9abba194fee51c525dbeaa1c486f413cfb2b05cde992796fb46955a6c0224ee9",
+        "projection_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+        "protocol_sha256_lf": "5b90d539ec5cd74ceddedc9462342f86871e6fb747b5a2f8d37a5897cf260510",
+        "rule": "phase9a.dual_hh3.v1"
+      }
+    },
+    "candidates": {
+      "ais": 34,
+      "reserve": 25
+    },
+    "environment": {
+      "geopandas": "1.1.4",
+      "numpy": "2.5.4",
+      "pyogrio": "0.13.0",
+      "pyproj": "3.7.2",
+      "python": "3.14.10",
+      "scipy": "1.18.1",
+      "shapely": "2.1.2"
+    },
+    "excluded": {
+      "edge": 5,
+      "previous_8f_site": 3,
+      "shore": 6,
+      "spacing": 3
+    },
+    "inventory": {
+      "directory_inventory_sha256": "4c14347a8546a08d28e075074e1a5ea7b7a53b8b55f84809bb4499236446bf51",
+      "directory_roots": 7,
+      "external_matches": 0,
+      "metadata_only_folders": 36,
+      "watch_records": 1034,
+      "watch_sha256": "eb32eff4de709ea5fbc97c48d59426230856554ae69cb3ffd101b3d11884948a"
+    },
+    "layout": {
+      "compressed_bytes": 164674187,
+      "groups": {
+        "ais": {
+          "orbits": 2,
+          "tracks": 26,
+          "windows": 26
+        },
+        "gps": {
+          "orbits": 4,
+          "tracks": 1,
+          "windows": 4
+        },
+        "near_prior": {
+          "orbits": 12,
+          "tracks": 3,
+          "windows": 12
+        }
+      },
+      "products": 20,
+      "ranges": 170,
+      "ranges_sha256": "616dd79d0b776e5f50c732b6a09c56a8e70cf96dff29fc2d542479b67202dc25",
+      "reported_sizes": {
+        "25to49": 8,
+        "50plus": 10,
+        "under25": 8
+      },
+      "storage_radius_m_max": 18248,
+      "windows": 42
+    },
+    "measurements_opened": 0,
+    "navigation_sha256": "ca75c0965048280ed211cfe1e69f5155dfbe70ce0bfb75e902d936cd2f5b962b",
+    "registered_utc": "2026-12-30T05:13:39.104771+00:00",
+    "roster_sha256": "9a053ad907a7d95c10ccd2d825b74153bd4e873b1eedc90c514ccb98a79aa4d5"
+  },
+  "plan_sha256": "c0419bead8abe4b0ce4fac855395390e56aa802b08c16351dc4836e1350f5a91"
+}

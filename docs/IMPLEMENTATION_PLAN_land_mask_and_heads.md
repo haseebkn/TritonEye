@@ -112,6 +112,28 @@ unmeasured. No inquiry was sent and no reading took place. Both test
 reservations and all prior exclusions still stand. No further record search
 or NOAA check is planned.
 
+**Phase 9A completed on 30 December 2026.** The [companion list](PHASE9A.md)
+requires a dual trigger and fixed HH contrast. Phase 7.5 remains the
+reference. The [development replay](evidence/phase9a_development.json)
+reproduced the reference ranking across 120 previously examined windows.
+
+**Phase 9B completed on 30 December 2026.** After owner approval of the
+[frozen sample](PHASE9B_FREEZE.md), all 24 passes were processed once.
+The [results](PHASE9B_RESULTS.md) satisfy the [protocol's](PHASE9B.md)
+conditional candidate limit in each group. Actual false alarms and
+regional accuracy remain unmeasured. Phase 8G stays closed.
+
+**Phase 9C pilot completed on 30 December 2026.** The [registered
+test](PHASE9C.md) scored all 42 forecasts. The [primary result](PHASE9C_RESULTS.md)
+is inconclusive. All four priority matches survived on a single ship.
+Separate diagnostics retained 12 of 12 repeat-area matches and 23 of
+25 AIS matches. Phase 7.5 stays the reference.
+
+For a fresh retention study, seek additional ships and voyages, including
+smaller craft with independently verified lengths. Plan for at least 25
+reference matches across five ships and account for shared passes.
+Exclude all Phase 9B and 9C orbits and storage footprints.
+
 Still required before any regional accuracy claim, in order. None of this
 is in progress:
 

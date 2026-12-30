@@ -1,0 +1,50 @@
+{
+  "by_setting": {
+    "mixed": {
+      "dual": 76,
+      "mapped_water": {
+        "priority": 26,
+        "raw": 89,
+        "strict": 5
+      },
+      "priority": 333,
+      "raw": 1138,
+      "strict": 34,
+      "windows": 3
+    },
+    "water_sampled": {
+      "dual": 0,
+      "mapped_water": {
+        "priority": 564,
+        "raw": 964,
+        "strict": 0
+      },
+      "priority": 564,
+      "raw": 964,
+      "strict": 0,
+      "windows": 117
+    }
+  },
+  "calibration_peaks": 964,
+  "code_sha256_lf": {
+    "hh_hv_candidates.py": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+    "phase75.py": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+    "phase9a.py": "b3cf86558575a34f9e2e433136c4df5adda40a4e6f700a4a2a0486ba3603f40a"
+  },
+  "detector_config_sha256": "59360b88d1f07056d54e82e3fd6dbc33f6923f31eb6aa9797a1d36b161b5245d",
+  "false_alarms_per_water_km2": null,
+  "hh_cutoff_db": 8.293354823142675,
+  "labels_admitted": 0,
+  "lists_sha256": "fd2480548bcb06570518281223dec046d444e2d93eedec38551386223df56daa",
+  "operational_alerts": 0,
+  "phase75_results_sha256": "ac817f95f32bc5d58b0b40761e8a535dbd120545f0c851e6a5cf70495667cd22",
+  "phase7_analysis_sha256": "7d5f14a4f624e3ea8819013695b9059c5ceb6f08543c2172ad8a5f80aeafce3c",
+  "precision": null,
+  "recall": null,
+  "rule": "phase9a.dual_hh3.v1",
+  "schema": "phase9a.development.v1",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  }
+}

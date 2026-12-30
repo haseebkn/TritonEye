@@ -5,6 +5,41 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9C known-vessel retention
+
+The [protocol](PHASE9C.md) and [registration](evidence/phase9c_preregistration.json)
+fixed the targets, read ranges and 100 m gate before acquisition. The
+[results](PHASE9C_RESULTS.md) are **inconclusive**. Four primary matches
+were retained on one ship. The 12 repeat-area matches and 26 AIS forecasts
+are separate diagnostics. Two AIS matches disappeared from the strict
+list. Continue to use Phase 7.5 as the reference.
+
+Run `python -m agents.phase9c verify` and
+`python -m agents.phase9c_run --verify` to check the public records.
+Compare the digests with the results note. With private caches,
+`python -m agents.phase9c_run --local` checks the calibrated windows and
+recounts saved peaks. Exclude all 18 orbits and their storage footprints
+from future unseen samples.
+
+## Phase 9A companion list and Phase 9B results
+
+The [new list](PHASE9A.md) preserves the full Phase 7.5 ranking. Its
+[development counts](evidence/phase9a_development.json) describe a shorter
+review queue and cannot show how many real vessels it would drop. The
+[Phase 9B plan](PHASE9B.md) explains how counting all listed water peaks
+can bound false alarms on a selected sample. The [freeze record](PHASE9B_FREEZE.md)
+documents clearance and the 24 selected windows. The owner approved
+that exact digest. All 24 visits have since been processed and marked
+exposed, with no substitutions. The [results](PHASE9B_RESULTS.md)
+include the three group decisions, near-shore counts and limitations.
+
+Run `python -m agents.phase9b verify` and
+`python -m agents.phase9b_test --verify` to check the public records.
+Compare both digests against the results note. The post-acquisition
+offline check is `python -m agents.phase9b_test --local`. It requires
+the original caches and verifies saved rankings without rerunning the
+detector. Never reuse these passes as unseen data.
+
 ## Phase 8G closed without a regional result
 
 Phase 8G was [closed](PHASE8G_CLOSURE.md) on 28 December 2026. Regional
