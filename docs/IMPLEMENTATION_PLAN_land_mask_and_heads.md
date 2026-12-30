@@ -129,10 +129,14 @@ is inconclusive. All four priority matches survived on a single ship.
 Separate diagnostics retained 12 of 12 repeat-area matches and 23 of
 25 AIS matches. Phase 7.5 stays the reference.
 
-For a fresh retention study, seek additional ships and voyages, including
-smaller craft with independently verified lengths. Plan for at least 25
-reference matches across five ships and account for shared passes.
-Exclude all Phase 9B and 9C orbits and storage footprints.
+**Phase 9D test plan written on 30 December 2026 (not yet approved).** The
+[vessel-size retention protocol](PHASE9D.md) plans a 20-pass stratified draw
+(16 `Apr–Sep`, 4 `Oct–Mar`) from 89 preliminary cleared New England HH/HV
+orbits paired with NOAA AccessAIS, keeping ~69 orbits unopened as a holdout
+reserve for any intermediate rule. No Phase 9D AIS files (~5 GB) or radar
+measurements have been downloaded or opened. Ice and coastal follow-up moves
+to Phase 9E and human-reader accuracy testing to Phase 9F. Exclude all
+Phase 9B and 9C orbits and storage footprints.
 
 Still required before any regional accuracy claim, in order. None of this
 is in progress:

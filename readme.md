@@ -21,6 +21,15 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Phase 9D vessel-size retention plan · December 2026
+
+The [Phase 9D test plan](docs/PHASE9D.md) is written and awaiting approval
+before downloading NOAA AIS archives (~5 GB) or opening any radar imagery.
+It proposes a deterministic 20-pass New England HH/HV study across vessel
+length bands (`5–14 m`, `15–24 m`, `25–49 m`, `50–400 m`), leaving ~69
+cleared orbits unopened as a reserve for evaluating any future intermediate
+rule. Phase 7.5 remains the reference.
+
 ## Phase 9C known-vessel retention · December 2026
 
 **Keep Phase 7.5 as the reference.** In the [Phase 9C pilot](docs/PHASE9C_RESULTS.md)

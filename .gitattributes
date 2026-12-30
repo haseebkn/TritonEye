@@ -187,3 +187,5 @@ docs/evidence/phase8e*.json text eol=lf
 docs/evidence/phase9a*.json text eol=lf
 docs/evidence/phase9b*.json text eol=lf
 docs/evidence/phase9c*.json text eol=lf
+docs/PHASE9D.md text eol=lf
+docs/evidence/phase9d*.json text eol=lf

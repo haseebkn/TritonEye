@@ -5,6 +5,17 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D vessel-size retention test plan (awaiting approval)
+
+The [Phase 9D test plan](PHASE9D.md) preregisters a 20-pass stratified New
+England HH/HV + NOAA AccessAIS retention study across reported length bins
+(`5–14 m`, `15–24 m`, `25–49 m`, `50–400 m`, plus the `5–24 m` roll-up),
+with pass-clustered uncertainty and ~69 cleared orbits kept unopened as a
+holdout reserve. It uses two approval gates: one before downloading ~5 GB of
+NOAA AIS files and freezing the sample, and a separate approval of the frozen
+digest before opening any radar measurement tiles. No Phase 9D AIS data or
+radar pixels have been accessed.
+
 ## Phase 9C known-vessel retention
 
 The [protocol](PHASE9C.md) and [registration](evidence/phase9c_preregistration.json)
