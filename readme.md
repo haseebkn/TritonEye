@@ -21,6 +21,44 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Phase 9D vessel-size retention plan · December 2026
+
+The [Phase 9D test plan](docs/PHASE9D.md) is written and awaiting approval
+before downloading NOAA AIS archives (~5 GB) or opening any radar imagery.
+It proposes a deterministic 20-pass New England HH/HV study across vessel
+length bands (`5–14 m`, `15–24 m`, `25–49 m`, `50–400 m`), leaving ~69
+cleared orbits unopened as a reserve for evaluating any future intermediate
+rule. Phase 7.5 remains the reference.
+
+## Phase 9C known-vessel retention · December 2026
+
+**Keep Phase 7.5 as the reference.** In the [Phase 9C pilot](docs/PHASE9C_RESULTS.md)
+the strict list retained all four primary matches within 100 m. All four
+involved one ship on one voyage. The [preregistered decision](docs/PHASE9C.md)
+is **inconclusive** because it required 25 priority matches across five ships.
+
+The strict list also retained 12 of 12 matches near earlier research sites.
+In a separate New England AIS check, it retained 23 of 25 priority matches
+among 26 forecasts. Both lost matches involved reported lengths under 50 m.
+These checks cannot establish small-vessel or regional recall.
+
+## Phase 9B candidate-density results · December 2026
+
+[Phase 9A](docs/PHASE9A.md) adds a stricter HH/HV list alongside the
+unchanged Phase 7.5 ranking. In 120 previously examined NL development
+windows, 5 of 590 priority peaks on mapped water met the stricter rule.
+Both possible HH-only vessel leads from Phase 7 would be omitted.
+The [replay](docs/evidence/phase9a_development.json) measures list size.
+It provides no independent vessel labels.
+
+The [Phase 9B test](docs/PHASE9B_RESULTS.md) processed all 24
+[frozen visits](docs/PHASE9B_FREEZE.md) over 471.025 km² of mapped water.
+Phase 7.5 listed 541 water candidates and the strict rule retained eight.
+All three groups met the [conditional candidate-density screen](docs/PHASE9B.md).
+The coastal upper limit was close to the 0.1 target at 0.0976 per km².
+The study leaves true false-alarm density and vessel recall unmeasured.
+Phase 7.5 remains the reference.
+
 ## Phase 8G closed without a regional result · December 2026
 
 **Detection accuracy in Newfoundland and Labrador waters remains

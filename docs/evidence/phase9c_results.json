@@ -1,0 +1,379 @@
+{
+  "report": {
+    "acquired_bytes": 164674187,
+    "acquired_ranges": 170,
+    "acquisition_sha256": "6f59ea577eb90889b9b4b4e876a09ad52344b9478a1fae2c7ecb6a63c505a9bd",
+    "automatic_promotion": false,
+    "exposed_windows": 42,
+    "gate_m": 100,
+    "groups": {
+      "ais": {
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 9,
+              "raw": 10,
+              "strict": 1
+            },
+            "priority": 25,
+            "raw": 25,
+            "retention": 0.92,
+            "strict": 23
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 10,
+              "raw": 13,
+              "strict": 2
+            },
+            "priority": 26,
+            "raw": 26,
+            "retention": 0.9230769230769231,
+            "strict": 24
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 14,
+              "raw": 15,
+              "strict": 3
+            },
+            "priority": 26,
+            "raw": 26,
+            "retention": 0.9230769230769231,
+            "strict": 24
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 3,
+              "raw": 3,
+              "strict": 0
+            },
+            "priority": 24,
+            "raw": 24,
+            "retention": 0.875,
+            "strict": 21
+          }
+        },
+        "distinct_orbits": 2,
+        "distinct_voyages": 0,
+        "failures": {},
+        "losses": {
+          "contrast": 1,
+          "dual_trigger": 1
+        },
+        "planned": 26,
+        "priority_misses": 1,
+        "reference_tracks": 25,
+        "scored": 26,
+        "strict_misses": 3,
+        "unique_tracks": 26
+      },
+      "ais_reported_length": {
+        "25to49": {
+          "by_radius_m": {
+            "100": {
+              "ambiguous": {
+                "priority": 4,
+                "raw": 4,
+                "strict": 0
+              },
+              "priority": 8,
+              "raw": 8,
+              "retention": 0.875,
+              "strict": 7
+            },
+            "150": {
+              "ambiguous": {
+                "priority": 5,
+                "raw": 6,
+                "strict": 1
+              },
+              "priority": 8,
+              "raw": 8,
+              "retention": 0.875,
+              "strict": 7
+            },
+            "250": {
+              "ambiguous": {
+                "priority": 7,
+                "raw": 7,
+                "strict": 1
+              },
+              "priority": 8,
+              "raw": 8,
+              "retention": 0.875,
+              "strict": 7
+            },
+            "50": {
+              "ambiguous": {
+                "priority": 1,
+                "raw": 1,
+                "strict": 0
+              },
+              "priority": 7,
+              "raw": 7,
+              "retention": 0.7142857142857143,
+              "strict": 5
+            }
+          },
+          "distinct_orbits": 2,
+          "distinct_voyages": 0,
+          "failures": {},
+          "losses": {
+            "contrast": 1
+          },
+          "planned": 8,
+          "priority_misses": 0,
+          "reference_tracks": 8,
+          "scored": 8,
+          "strict_misses": 1,
+          "unique_tracks": 8
+        },
+        "50plus": {
+          "by_radius_m": {
+            "100": {
+              "ambiguous": {
+                "priority": 1,
+                "raw": 2,
+                "strict": 1
+              },
+              "priority": 9,
+              "raw": 9,
+              "retention": 1.0,
+              "strict": 9
+            },
+            "150": {
+              "ambiguous": {
+                "priority": 1,
+                "raw": 3,
+                "strict": 1
+              },
+              "priority": 10,
+              "raw": 10,
+              "retention": 1.0,
+              "strict": 10
+            },
+            "250": {
+              "ambiguous": {
+                "priority": 3,
+                "raw": 4,
+                "strict": 2
+              },
+              "priority": 10,
+              "raw": 10,
+              "retention": 1.0,
+              "strict": 10
+            },
+            "50": {
+              "ambiguous": {
+                "priority": 0,
+                "raw": 0,
+                "strict": 0
+              },
+              "priority": 9,
+              "raw": 9,
+              "retention": 1.0,
+              "strict": 9
+            }
+          },
+          "distinct_orbits": 2,
+          "distinct_voyages": 0,
+          "failures": {},
+          "losses": {},
+          "planned": 10,
+          "priority_misses": 1,
+          "reference_tracks": 9,
+          "scored": 10,
+          "strict_misses": 1,
+          "unique_tracks": 10
+        },
+        "under25": {
+          "by_radius_m": {
+            "100": {
+              "ambiguous": {
+                "priority": 4,
+                "raw": 4,
+                "strict": 0
+              },
+              "priority": 8,
+              "raw": 8,
+              "retention": 0.875,
+              "strict": 7
+            },
+            "150": {
+              "ambiguous": {
+                "priority": 4,
+                "raw": 4,
+                "strict": 0
+              },
+              "priority": 8,
+              "raw": 8,
+              "retention": 0.875,
+              "strict": 7
+            },
+            "250": {
+              "ambiguous": {
+                "priority": 4,
+                "raw": 4,
+                "strict": 0
+              },
+              "priority": 8,
+              "raw": 8,
+              "retention": 0.875,
+              "strict": 7
+            },
+            "50": {
+              "ambiguous": {
+                "priority": 2,
+                "raw": 2,
+                "strict": 0
+              },
+              "priority": 8,
+              "raw": 8,
+              "retention": 0.875,
+              "strict": 7
+            }
+          },
+          "distinct_orbits": 1,
+          "distinct_voyages": 0,
+          "failures": {},
+          "losses": {
+            "dual_trigger": 1
+          },
+          "planned": 8,
+          "priority_misses": 0,
+          "reference_tracks": 8,
+          "scored": 8,
+          "strict_misses": 1,
+          "unique_tracks": 8
+        }
+      },
+      "gps": {
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "priority": 4,
+            "raw": 4,
+            "retention": 1.0,
+            "strict": 4
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "priority": 4,
+            "raw": 4,
+            "retention": 1.0,
+            "strict": 4
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "priority": 4,
+            "raw": 4,
+            "retention": 1.0,
+            "strict": 4
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "priority": 4,
+            "raw": 4,
+            "retention": 1.0,
+            "strict": 4
+          }
+        },
+        "decision": "inconclusive",
+        "distinct_orbits": 4,
+        "distinct_voyages": 1,
+        "failures": {},
+        "losses": {},
+        "lower_95_independent": 0.4728,
+        "minimum_leave_one_ship_out": null,
+        "planned": 4,
+        "priority_misses": 0,
+        "reference_tracks": 1,
+        "scored": 4,
+        "strict_chance_tail_independent": 0.0,
+        "strict_misses": 0,
+        "unique_tracks": 1
+      },
+      "near_prior": {
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 2,
+              "strict": 0
+            },
+            "priority": 12,
+            "raw": 12,
+            "retention": 1.0,
+            "strict": 12
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 3,
+              "strict": 0
+            },
+            "priority": 12,
+            "raw": 12,
+            "retention": 1.0,
+            "strict": 12
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 4,
+              "strict": 0
+            },
+            "priority": 12,
+            "raw": 12,
+            "retention": 1.0,
+            "strict": 12
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "priority": 12,
+            "raw": 12,
+            "retention": 1.0,
+            "strict": 12
+          }
+        },
+        "distinct_orbits": 12,
+        "distinct_voyages": 6,
+        "failures": {},
+        "losses": {},
+        "planned": 12,
+        "priority_misses": 0,
+        "reference_tracks": 3,
+        "scored": 12,
+        "strict_misses": 0,
+        "unique_tracks": 3
+      }
+    },
+    "labels_admitted": 0,
+    "plan_sha256": "c0419bead8abe4b0ce4fac855395390e56aa802b08c16351dc4836e1350f5a91",
+    "precision": null,
+    "recall": null,
+    "scores_sha256": "d71f2ff9ecfa95f5ce25b3dadb9ef6148a2f8ff1ffaeced4a3e6abc4653f523f"
+  },
+  "report_sha256": "d920cb268052233261fb44fc57e0e6ca1d7e875b80ddea36eee0aeda851aa377"
+}
