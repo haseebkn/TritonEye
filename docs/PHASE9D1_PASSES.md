@@ -103,7 +103,7 @@ passing.
 | --- | ---: | ---: | ---: | ---: |
 | True retention 90%, correlation 0.1 (planning case) | 42% | **81%** | 88% | 93% |
 | Passes like those observed, row 20 | 25% | 61% | 82% | 92% |
-| Passes like those observed, row 2 | 31% | 45% | 44% | 41% |
+| Passes like those observed, row 2 | 31% | 44% | 44% | 41% |
 | True retention 75%, correlation 0.1 (should fail) | 7% | 7% | 3% | 1% |
 
 - **Seven passes were too few.** Even a rule with 90% true retention would
