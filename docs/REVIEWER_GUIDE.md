@@ -5,7 +5,20 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
-## Phase 9D.1 development comparison
+## Phase 9D.1 spatial support and background variation
+
+The [second development comparison](PHASE9D1_SUPPORT.md) retained 24 of
+32 small-vessel priority matches at the original strict workload. Phase
+7.5 remains the reference. The 85% retention target and both uncertainty
+requirements were missed. No independent testing followed.
+
+Review the [plan](PHASE9D1_SUPPORT_PLAN.md) alongside the
+[129 aggregate rows](evidence/phase9d1_support.json). Run
+`python -m agents.phase9d1_support_run --verify` for the public checks.
+Use `--local` with the original private rankings and shoreline inputs
+to reproduce the full comparison without loading radar measurements.
+
+## Phase 9D.1 initial development comparison
 
 Read the [grid and selection criteria](PHASE9D1_PLAN.md) and
 [results](PHASE9D1.md). The comparison reuses 9B and 9D rankings.

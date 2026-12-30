@@ -139,8 +139,12 @@ material-loss criteria. Keep Phase 7.5 as the reference.
 [single-band comparison](PHASE9D1.md) reused 9B and 9D saved scores.
 All 99 additions missed the coastal limit. The strict baseline alone
 met the density criteria and retained 17 of 32 small-vessel matches.
-Next, investigate spatial support and background variability on the
-same development data. Keep independent testing on hold.
+The [second comparison](PHASE9D1_SUPPORT.md) used the same saved data.
+Limiting local HV background variation improved retention to 24/32 at
+the same NL water candidate count. The 85% target and both lower limits
+were missed. Keep Phase 7.5 as the reference and independent testing on
+hold. Further development must account for the extra Labrador winter
+candidates seen in every row reaching 85%.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve

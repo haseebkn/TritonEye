@@ -23,10 +23,13 @@ The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
 ## Phase 9D.1 single-band development · December 2026
 
-The [development comparison](docs/PHASE9D1.md) tested 99 ways to add
-single-band peaks to the strict list. Every addition exceeded the coastal
-candidate-density limit on the previously examined NL sample. Keep the
-full Phase 7.5 list available. No new rule advanced to independent testing.
+**Keep Phase 7.5 as the reference.** The [initial comparison](docs/PHASE9D1.md)
+found that every contrast-only addition exceeded the coastal limit.
+The [spatial support and background study](docs/PHASE9D1_SUPPORT.md)
+recovered seven additional 5–24 m matches by limiting local HV background
+variation. The companion list retained 24/32 (75%) and kept the same
+eight NL water candidates as the strict list on reused data. It missed
+the 85% retention target. Independent testing remains on hold.
 
 ## Phase 9D vessel-size retention · December 2026
 

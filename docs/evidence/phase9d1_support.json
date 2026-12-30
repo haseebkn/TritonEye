@@ -1,0 +1,3808 @@
+{
+  "report": {
+    "best_by_features": {
+      "all": 35,
+      "concentration": 34,
+      "spatial": 34,
+      "spread": 35,
+      "support": 0
+    },
+    "binding": {
+      "automatic_promotion": false,
+      "code_sha256_lf": {
+        "phase9d1_support.py": "656fd7e81430b42f5b77797310b9679efd97c39052e22a7713eae95184e106bc",
+        "phase9d1_support_run.py": "47e49cdf9a0c6441e6c627ea89ec37aff240454e48e95a50eceaa51b27fad270"
+      },
+      "development_only": true,
+      "false_alarms_per_water_km2": null,
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "plan_sha256_lf": "47b3da0a98f23294ffb17d7c9791f1d7a8eb3b640c06b69132d4ce342cf0293b",
+      "precision": null,
+      "prior_report_sha256": "dccca3117a82cf880287a01ad073a84f219744d55358d7ad4364478da3cde7cc",
+      "recall": null,
+      "reference": "phase75",
+      "schema": "phase9d1.support.v1"
+    },
+    "development_criteria_met": false,
+    "diagnostics": {
+      "25": {
+        "coastal_ceiling": {
+          "all": 23,
+          "concentration": 18,
+          "spatial": 18,
+          "spread": 20,
+          "support": 17
+        },
+        "extra_water": {
+          "coastal": {
+            "hh_only": {
+              "medians": {
+                "concentration": 0.7644483879564312,
+                "spread": 7.382265090942383,
+                "support": 5.0
+              },
+              "peaks": 16
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 2
+            }
+          },
+          "ice_context": {
+            "hh_only": {
+              "medians": {
+                "concentration": 0.6245590110270811,
+                "spread": 0.9170112609863244,
+                "support": 4
+              },
+              "peaks": 81
+            },
+            "hv": {
+              "medians": {
+                "concentration": 2.003053753022048,
+                "spread": 0.7915420532226534,
+                "support": 9
+              },
+              "peaks": 37
+            }
+          },
+          "offshore": {
+            "hh_only": {
+              "medians": {
+                "concentration": 1.1359898327398952,
+                "spread": 0.2772464752197259,
+                "support": 3
+              },
+              "peaks": 5
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          }
+        },
+        "in_gate": {
+          "hh_only": {
+            "medians": {
+              "concentration": 0.7983025264709624,
+              "spread": 0.5270671844482426,
+              "support": 5
+            },
+            "peaks": 11
+          },
+          "hv": {
+            "medians": {
+              "concentration": 2.5856624350869737,
+              "spread": 0.34029006958007874,
+              "support": 9
+            },
+            "peaks": 3
+          }
+        },
+        "missed_forecasts_with_addition": 13
+      },
+      "55": {
+        "coastal_ceiling": {
+          "all": 29,
+          "concentration": 23,
+          "spatial": 25,
+          "spread": 29,
+          "support": 17
+        },
+        "extra_water": {
+          "coastal": {
+            "hh_only": {
+              "medians": {
+                "concentration": 0.6923109866284163,
+                "spread": 5.34230899810791,
+                "support": 4.5
+              },
+              "peaks": 4
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 2
+            }
+          },
+          "ice_context": {
+            "hh_only": {
+              "medians": {
+                "concentration": 0.608187360601594,
+                "spread": 0.9162864685058557,
+                "support": 4
+              },
+              "peaks": 11
+            },
+            "hv": {
+              "medians": {
+                "concentration": 2.003053753022048,
+                "spread": 0.7915420532226534,
+                "support": 9
+              },
+              "peaks": 37
+            }
+          },
+          "offshore": {
+            "hh_only": {
+              "medians": null,
+              "peaks": 0
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          }
+        },
+        "in_gate": {
+          "hh_only": {
+            "medians": {
+              "concentration": 0.7983025264709624,
+              "spread": 0.5270671844482426,
+              "support": 5
+            },
+            "peaks": 9
+          },
+          "hv": {
+            "medians": {
+              "concentration": 2.5856624350869737,
+              "spread": 0.34029006958007874,
+              "support": 9
+            },
+            "peaks": 3
+          }
+        },
+        "missed_forecasts_with_addition": 12
+      },
+      "70": {
+        "coastal_ceiling": {
+          "all": 24,
+          "concentration": 20,
+          "spatial": 22,
+          "spread": 24,
+          "support": 17
+        },
+        "extra_water": {
+          "coastal": {
+            "hh_only": {
+              "medians": null,
+              "peaks": 2
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          },
+          "ice_context": {
+            "hh_only": {
+              "medians": null,
+              "peaks": 0
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          },
+          "offshore": {
+            "hh_only": {
+              "medians": null,
+              "peaks": 0
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          }
+        },
+        "in_gate": {
+          "hh_only": {
+            "medians": {
+              "concentration": 0.6902102578868217,
+              "spread": 0.5272026062011693,
+              "support": 5
+            },
+            "peaks": 7
+          },
+          "hv": {
+            "medians": null,
+            "peaks": 0
+          }
+        },
+        "missed_forecasts_with_addition": 7
+      },
+      "90": {
+        "coastal_ceiling": {
+          "all": 19,
+          "concentration": 19,
+          "spatial": 19,
+          "spread": 19,
+          "support": 17
+        },
+        "extra_water": {
+          "coastal": {
+            "hh_only": {
+              "medians": null,
+              "peaks": 1
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          },
+          "ice_context": {
+            "hh_only": {
+              "medians": null,
+              "peaks": 0
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          },
+          "offshore": {
+            "hh_only": {
+              "medians": null,
+              "peaks": 0
+            },
+            "hv": {
+              "medians": null,
+              "peaks": 0
+            }
+          }
+        },
+        "in_gate": {
+          "hh_only": {
+            "medians": null,
+            "peaks": 2
+          },
+          "hv": {
+            "medians": null,
+            "peaks": 0
+          }
+        },
+        "missed_forecasts_with_addition": 2
+      }
+    },
+    "grid": [
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 0,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 65,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 65,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 65,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 65,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 90,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 19,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 64,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 70,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 70,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 70,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 65,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 10
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 10
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 10
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 11,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 65,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 18,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 10,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 7
+        },
+        "overall": 63,
+        "rule": {
+          "anchor": 70,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 17,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.15493704903265829,
+          "ice_context": 0.5470160223438318,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 12,
+          "ice_context": 50,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4624805509888655,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 41,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.5376761717291858,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 49,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.4624805509888655,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 41,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.41497866291806695,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 36,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.3476340569671549,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 29,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 70,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.17707240252791184,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 12,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.15579748849215183,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 10,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.15493704903265829,
+          "ice_context": 0.5470160223438318,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 12,
+          "ice_context": 50,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4624805509888655,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 41,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.5376761717291858,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 49,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.4624805509888655,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 41,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.41497866291806695,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 36,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.3476340569671549,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 29,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 70,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.17707240252791184,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 12,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.15579748849215183,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 10,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 75,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 28,
+        "upper_per_km2": {
+          "coastal": 0.15493704903265829,
+          "ice_context": 0.5283240369557445,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 12,
+          "ice_context": 48,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4624805509888655,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 41,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 75,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 28,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.5189592386089049,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 47,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.4624805509888655,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 41,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 14
+        },
+        "overall": 75,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 28,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.39584755112115605,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 34,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.3476340569671549,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 29,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.1664882812803717,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 11,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 20,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.15579748849215183,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 10,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 11
+        },
+        "overall": 72,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 25,
+        "upper_per_km2": {
+          "coastal": 0.13632165582589048,
+          "ice_context": 0.4813650905400541,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 10,
+          "ice_context": 43,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4530145992845738,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 40,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 11
+        },
+        "overall": 72,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 25,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.4719305292677032,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 42,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.4530145992845738,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 40,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 11
+        },
+        "overall": 72,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 25,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.35732498598527845,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 30,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.3476340569671549,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 29,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.15579748849215183,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 10,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 55,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 20,
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.15579748849215183,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 10,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 77,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 30,
+        "upper_per_km2": {
+          "coastal": 0.261405369937248,
+          "ice_context": 1.1823010400410061,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 24,
+          "ice_context": 120,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.16411549276854476,
+          "ice_context": 0.6305761973318531,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 13,
+          "ice_context": 59,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 77,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 30,
+        "upper_per_km2": {
+          "coastal": 0.14567602083579267,
+          "ice_context": 1.1109297491571197,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 11,
+          "ice_context": 112,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.6213325280200125,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 58,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 77,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 30,
+        "upper_per_km2": {
+          "coastal": 0.14567602083579267,
+          "ice_context": 0.8137474661511537,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 11,
+          "ice_context": 79,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4813650905400541,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 43,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 10
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 0
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.30859040259320153,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 25,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 0
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.19796759093325653,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 14,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 77,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 30,
+        "upper_per_km2": {
+          "coastal": 0.261405369937248,
+          "ice_context": 1.1823010400410061,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 24,
+          "ice_context": 120,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.16411549276854476,
+          "ice_context": 0.6305761973318531,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 13,
+          "ice_context": 59,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 77,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 30,
+        "upper_per_km2": {
+          "coastal": 0.14567602083579267,
+          "ice_context": 1.1109297491571197,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 11,
+          "ice_context": 112,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.6213325280200125,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 58,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 15,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 77,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 30,
+        "upper_per_km2": {
+          "coastal": 0.14567602083579267,
+          "ice_context": 0.8137474661511537,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 11,
+          "ice_context": 79,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4813650905400541,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 43,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 10
+        },
+        "overall": 71,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 1
+        },
+        "under25": 24,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.30859040259320153,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 25,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 1
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.19796759093325653,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 14,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.2527658251697825,
+          "ice_context": 1.0303595651458182,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 23,
+          "ice_context": 103,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.16411549276854476,
+          "ice_context": 0.6213325280200125,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 13,
+          "ice_context": 58,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.14567602083579267,
+          "ice_context": 0.9584647104597555,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 11,
+          "ice_context": 95,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.612079283384799,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 57,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 15
+        },
+        "overall": 76,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 29,
+        "upper_per_km2": {
+          "coastal": 0.14567602083579267,
+          "ice_context": 0.6766589515162303,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 11,
+          "ice_context": 64,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 68,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4719305292677032,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 42,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 10
+        },
+        "overall": 70,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 3
+        },
+        "under25": 23,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.24898424630733615,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 19,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 3
+        },
+        "under25": 20,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.19796759093325653,
+          "offshore": 0.052386420355824054
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 14,
+          "offshore": 4
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 73,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 26,
+        "upper_per_km2": {
+          "coastal": 0.20903279665253535,
+          "ice_context": 0.7316866221530296,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 18,
+          "ice_context": 70,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 25,
+          "max_spread": null,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.16411549276854476,
+          "ice_context": 0.5749653920961604,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 13,
+          "ice_context": 53,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 73,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 26,
+        "upper_per_km2": {
+          "coastal": 0.12686064192109123,
+          "ice_context": 0.6950326914381182,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 9,
+          "ice_context": 66,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 2,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.5656602971128993,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 52,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 14,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 12
+        },
+        "overall": 73,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 26,
+        "upper_per_km2": {
+          "coastal": 0.12686064192109123,
+          "ice_context": 0.500190032307612,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 9,
+          "ice_context": 45,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 67,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 1,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 21,
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.4340323753703652,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 38,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 13,
+          "25to49": 23,
+          "50plus": 24,
+          "5to14": 9
+        },
+        "overall": 69,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": null,
+          "min_support": 5
+        },
+        "under25": 22,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.2082971666707917,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 15,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "hits": {
+          "15to24": 12,
+          "25to49": 22,
+          "50plus": 24,
+          "5to14": 8
+        },
+        "overall": 66,
+        "rule": {
+          "anchor": 25,
+          "max_spread": 0.5,
+          "min_concentration": 1,
+          "min_support": 5
+        },
+        "under25": 20,
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.1875621407404817,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 13,
+          "offshore": 0
+        },
+        "within_limits": false
+      }
+    ],
+    "pass_reselection": {
+      "choices": {
+        "35": 7
+      },
+      "denominator": 32,
+      "hits": 24
+    },
+    "priority": {
+      "15to24": 16,
+      "25to49": 25,
+      "50plus": 24,
+      "5to14": 16
+    },
+    "under25_retention": {
+      "bootstrap_95": [
+        0.4,
+        0.859375
+      ],
+      "bootstrap_lower_95": 0.44409722222222253,
+      "denominator": 32,
+      "hits": 24,
+      "leave_one_pass_out": [
+        0.5714285714285714,
+        0.7857142857142857
+      ],
+      "naive_independent_lower_95": 0.5939430482434944,
+      "passes": 7,
+      "rate": 0.75,
+      "unavailable_reason": null
+    },
+    "water_km2": {
+      "coastal": 140.71531515430286,
+      "ice_context": 123.12486515379798,
+      "offshore": 207.18528390073357
+    }
+  },
+  "report_sha256": "397f35c0ff1e96182cafe4647095ca4abcad414f72ddb9f8871b0fd5aaef7c8f"
+}
