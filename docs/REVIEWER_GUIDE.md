@@ -5,16 +5,18 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
-## Phase 9D vessel-size retention test plan (awaiting approval)
+## Phase 9D vessel-size retention sample frozen (Gate 1 complete)
 
-The [Phase 9D test plan](PHASE9D.md) preregisters a 20-pass stratified New
-England HH/HV + NOAA AccessAIS retention study across reported length bins
-(`5–14 m`, `15–24 m`, `25–49 m`, `50–400 m`, plus the `5–24 m` roll-up),
-with pass-clustered uncertainty and ~69 cleared orbits kept unopened as a
-holdout reserve. It uses two approval gates: one before downloading ~5 GB of
-NOAA AIS files and freezing the sample, and a separate approval of the frozen
-digest before opening any radar measurement tiles. No Phase 9D AIS data or
-radar pixels have been accessed.
+The [Phase 9D test plan](PHASE9D.md) and [Gate 1 freeze](PHASE9D_FREEZE.md)
+([preregistration record](evidence/phase9d_preregistration.json),
+`plan_sha256` `d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3`)
+freeze 88 distinct New England AIS transmitters across 11 contributing passes
+drawn from 20 cleared orbits (`5–14 m`: 20, `15–24 m`: 16, `25–49 m`: 25,
+`50–400 m`: 27; 69 cleared orbits kept unopened in reserve). Run
+`python -m agents.phase9d verify` to check the public record, or
+`python -m agents.phase9d verify --local` on the staging machine to replay
+offline. **Zero Sentinel-1 measurement tiles have been requested or opened;**
+Gate 2 requires separate owner approval for the exact frozen digest.
 
 ## Phase 9C known-vessel retention
 
