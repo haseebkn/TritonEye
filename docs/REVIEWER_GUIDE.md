@@ -5,6 +5,16 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 joint HV margin and support
+
+Read the [plan](PHASE9D1_JOINT_PLAN.md) and [results](PHASE9D1_JOINT.md).
+Joint row 0 preserves margin row 2. Row 43 gained two earlier matches on
+one pass and none in the extension. Compare rows 41 and 43 to isolate
+the effect of support. The bound covers monotone additions within the
+specified HH-only group. Check the [49 rows](evidence/phase9d1_joint.json)
+with `python -m agents.phase9d1_joint_run --verify`. Use `--local` to
+repeat from development rankings, cached NL annotations and shoreline.
+
 ## Phase 9D.1 HH-only comparison
 
 Read the [comparison](PHASE9D1_HH.md) alongside its [plan](PHASE9D1_HH_PLAN.md).

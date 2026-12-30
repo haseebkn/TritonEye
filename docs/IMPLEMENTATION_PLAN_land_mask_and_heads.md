@@ -172,9 +172,14 @@ cannot close the three-match gap to 85%.
 The [HH-only comparison](PHASE9D1_HH.md) found that 37 of 38 distant
 peaks equalled or exceeded the weakest of the three cases on HH contrast.
 Seven equalled or exceeded at least one case on all five measurements.
-Keep the thresholds fixed. The next development question is whether HV
-margin and spatial support together can limit review workload across
-passes. Plan that test on opened data before changing a rule.
+The [joint HV margin and support comparison](PHASE9D1_JOINT.md) found
+that none of the 17 rows within all NL workload limits recovered any
+extension match. The two earlier gains came from one pass. Even stepped
+boundaries increasing in margin, support and HH contrast cannot recover
+an extension match within these limits for the specified HH-only group.
+Keep the thresholds fixed. Investigate whether spatial structure beyond
+the central patch adds information on opened development data before
+considering further testing.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve

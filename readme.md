@@ -52,6 +52,12 @@ contrast enough to recover the three HH-only matches would also admit
 37 of 38 similar distant peaks. HV margin showed more separation, with
 substantial overlap. Keep the current thresholds and Phase 7.5 reference.
 
+The [joint HV margin and support test](docs/PHASE9D1_JOINT.md) found
+17 of 49 rows within all three NL workload limits, including the unchanged
+companion. None recovered an extension match. The two earlier gains came
+from one pass and disappeared under whole-pass reselection. Phase 9D.2
+remains on hold.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)
