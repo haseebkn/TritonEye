@@ -42,6 +42,11 @@ one match on each of three passes, retaining **21/28 (75%)** of the new
 remains unmet. The remaining 40 warm-season and 13 cool-season passes
 are sealed. Independent testing remains on hold.
 
+The [lost-match investigation](docs/PHASE9D1_MISSES.md) found all seven
+excluded matches within 50 m. Five failed only the HH contrast check.
+All four losses in the 5–14 m band fell short on HH contrast, with one
+also failing two HV checks. Widening the radius to 250 m recovered none.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)

@@ -163,8 +163,14 @@ The [new partition](evidence/phase9d1_extension_allocation.json) supersedes
 the original reserve count. Exclude all 16 passes from future independent
 testing, including passes with no eligible windows. The HV gains repeated,
 but row 2 retained 21/28 (75%) and row 20 added nothing. Keep Phase 7.5 as
-the reference. Investigate the seven lost priority matches from saved
-rankings, starting with the four in the 5–14 m band.
+the reference.
+
+The [lost-match diagnosis](PHASE9D1_MISSES.md) found that five of
+seven failed only HH contrast. The two HV-triggered losses alone
+cannot close the three-match gap to 85%. Next, compare the three
+HH-only peaks that failed HH contrast alone with the 38 distant peaks
+sharing that pattern and the earlier development data. Record a new
+plan before changing a rule.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve

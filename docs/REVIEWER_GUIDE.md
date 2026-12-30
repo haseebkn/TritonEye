@@ -5,6 +5,16 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 lost priority matches
+
+The [diagnosis](PHASE9D1_MISSES.md) separates the seven excluded
+priority matches from three forecasts with no raw peak. Start with
+the [plan](PHASE9D1_MISSES_PLAN.md) and check the [grouped evidence](evidence/phase9d1_misses.json)
+using `python -m agents.phase9d1_misses_run --verify`. The private
+`--local` replay checks the original roster and saved rankings without
+reading radar pixels. Peaks beyond 250 m describe possible review
+workload. They have no ground-truth labels.
+
 ## Phase 9D.1 development extension
 
 The [extension report](PHASE9D1_EXTENSION.md) covers only the 16 passes
