@@ -272,3 +272,17 @@ def test_published_comparison() -> None:
     assert not report["selection"]["extension"]["screens"]["reselection"]
     assert not report["bounds"]["concentration"]["both_targets"]["possible"]
     assert report["bounds"]["nine"]["extension"]["chance"] == 1
+
+
+def test_published_follow_up() -> None:
+    report = check.verify()
+    assert (
+        digest(report)
+        == "a9fba45ede7d72deb46556d295d0abe2c355c8c6a8c94ebe87c755eb79ec6c09"
+    )
+    assert report["binding"]["after_selection"] is True
+    assert report["supports_independent_test"] is False
+    passed = {s: r["within_limit"] for s, r in report["nl"].items()}
+    assert passed == dict(ice_context=False, coastal=True, offshore=False)
+    assert not report["nl"]["ice_context"]["testable"]
+    assert report["extension"]["matches_when_tighter"]["0.10"] == 0

@@ -177,9 +177,15 @@ that none of the 17 rows within all NL workload limits recovered any
 extension match. The two earlier gains came from one pass. Even stepped
 boundaries increasing in margin, support and HH contrast cannot recover
 an extension match within these limits for the specified HH-only group.
-Keep the thresholds fixed. Investigate whether spatial structure beyond
-the central patch adds information on opened development data before
-considering further testing.
+Keep the thresholds fixed.
+
+The [spatial structure study](PHASE9D1_STRUCTURE.md) found that signal
+concentration adds nothing within the NL limits and that smooth HH
+background does. Rule 50, chosen on the earlier sample, carried over to
+the extension and reached 24/28. The extension missed the held-out screen
+by one match. The opened NL windows cannot confirm the workload in smooth
+winter or offshore water. Next, freeze rule 50 and count its peaks on the
+117 opened Phase 7 water windows without retuning.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve

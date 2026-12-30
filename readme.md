@@ -58,6 +58,13 @@ companion. None recovered an extension match. The two earlier gains came
 from one pass and disappeared under whole-pass reselection. Phase 9D.2
 remains on hold.
 
+The [spatial structure study](docs/PHASE9D1_STRUCTURE.md) looked beyond
+the central 3 × 3 pixels. Signal concentration did not help. Smooth HH
+background did. A rule chosen on the earlier sample raised extension
+retention from 21/28 to **24/28 (85.7%)** within the NL limits. It is not
+ready to test. The cutoff rests on one coastal peak, and the NL windows
+hold too little smooth winter and offshore water to check its workload.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)

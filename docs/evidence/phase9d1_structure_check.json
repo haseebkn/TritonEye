@@ -1,0 +1,98 @@
+{
+  "report": {
+    "binding": {
+      "after_selection": true,
+      "automatic_promotion": false,
+      "code_sha256_lf": "503f72048942c51995759d8b5f4793aff20848b2c8d6272e09e551e79ea52c50",
+      "development_only": true,
+      "false_alarms_per_water_km2": null,
+      "labels_admitted": 0,
+      "measurements_opened": 0,
+      "precision": null,
+      "recall": null,
+      "schema": "phase9d1.structure.check.v1",
+      "structure_sha256": "9c08595c2e63a6b95ac2c7587b3af21f5d0448c8f478242185e2b538f277e41e"
+    },
+    "earlier": {
+      "distant_after": 74,
+      "distant_before": 65,
+      "kept_distant_case_passes": 8,
+      "matches_when_tighter": {
+        "0.00": 4,
+        "0.02": 4,
+        "0.05": 3,
+        "0.10": 1
+      },
+      "share_of_core": 0.7562486872505776,
+      "start_distant": 24,
+      "start_distant_case_passes": 18,
+      "upper_after": 0.12860401857972098,
+      "upper_before": 0.11481416075018284,
+      "windows": 36,
+      "windows_mostly_on": 34
+    },
+    "extension": {
+      "distant_after": 53,
+      "distant_before": 44,
+      "kept_distant_case_passes": 8,
+      "matches_when_tighter": {
+        "0.00": 3,
+        "0.02": 3,
+        "0.05": 3,
+        "0.10": 0
+      },
+      "share_of_core": 0.6854076468077321,
+      "start_distant": 20,
+      "start_distant_case_passes": 19,
+      "upper_after": 0.11177608884221289,
+      "upper_before": 0.09541096151328514,
+      "windows": 31,
+      "windows_mostly_on": 23
+    },
+    "minimum_testable_km2": 40.943445622221,
+    "nl": {
+      "coastal": {
+        "added_peaks": 0,
+        "peaks": 0,
+        "priority_peaks": 69,
+        "row2_peaks": 0,
+        "share_of_water": 0.5551532033426184,
+        "testable": true,
+        "upper_per_km2": 0.05241193218053456,
+        "water_km2": 78.11855796727733,
+        "windows": 8,
+        "windows_mostly_on": 5,
+        "within_limit": true
+      },
+      "ice_context": {
+        "added_peaks": 0,
+        "peaks": 0,
+        "priority_peaks": 327,
+        "row2_peaks": 0,
+        "share_of_water": 0.11075747931253978,
+        "testable": false,
+        "upper_per_km2": 0.3002379299518183,
+        "water_km2": 13.63699970513103,
+        "windows": 6,
+        "windows_mostly_on": 1,
+        "within_limit": false
+      },
+      "offshore": {
+        "added_peaks": 1,
+        "peaks": 1,
+        "priority_peaks": 145,
+        "row2_peaks": 0,
+        "share_of_water": 0.20850661625708886,
+        "testable": true,
+        "upper_per_km2": 0.13997702220520844,
+        "water_km2": 43.19950248440627,
+        "windows": 10,
+        "windows_mostly_on": 2,
+        "within_limit": false
+      }
+    },
+    "rule": 50,
+    "supports_independent_test": false
+  },
+  "report_sha256": "a9fba45ede7d72deb46556d295d0abe2c355c8c6a8c94ebe87c755eb79ec6c09"
+}

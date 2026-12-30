@@ -5,6 +5,17 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 spatial structure
+
+Read the [plan](PHASE9D1_STRUCTURE_PLAN.md) and [results](PHASE9D1_STRUCTURE.md).
+Rule 50 is the candidate. Its cutoff comes from the NL windows alone, and
+its chance rates include selection among all 432 rules. The follow-up
+check was written after rule 50 was selected and committed before it ran.
+It shows where the workload claim is untested. Check both records with
+`python -m agents.phase9d1_structure_run --verify` and
+`python -m agents.phase9d1_structure_check --verify`. With the private
+cache, `--pixels` on the first also rebuilds every measurement.
+
 ## Phase 9D.1 joint HV margin and support
 
 Read the [plan](PHASE9D1_JOINT_PLAN.md) and [results](PHASE9D1_JOINT.md).
