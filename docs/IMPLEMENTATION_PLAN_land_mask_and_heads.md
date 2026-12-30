@@ -156,14 +156,21 @@ addition recovered matches on three passes. Both HH-only gains came from
 the largest pass, and that path added nothing on the other six. Carry
 margin row 2, which retained 27/32, and hold the HH-only path. At its
 observed rate row 2 would pass the registered criteria less than half the
-time. Add development passes before writing a 9D.2 protocol. Using part of
-the April–September reserve for this needs separate approval.
+time.
+
+The owner authorized [16 additional development passes](PHASE9D1_EXTENSION.md).
+The [new partition](evidence/phase9d1_extension_allocation.json) supersedes
+the original reserve count. Exclude all 16 passes from future independent
+testing, including passes with no eligible windows. The HV gains repeated,
+but row 2 retained 21/28 (75%) and row 20 added nothing. Keep Phase 7.5 as
+the reference. Investigate the seven lost priority matches from saved
+rankings, starting with the four in the 5–14 m band.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve
 passes and unseen NL candidate-density windows. Keep
-all 69 reserve orbits sealed until that study. Exclude prior 9B, 9C and
-opened 9D orbits and storage footprints. NL ice and coastal diagnostics
+the remaining 40 April–September and 13 October–March passes sealed.
+Exclude all prior 9B, 9C, 9D and extension orbits and storage footprints. NL ice and coastal diagnostics
 (9E) and human-reader accuracy testing (9F) remain open.
 
 Still required before any regional accuracy claim, in order. None of this

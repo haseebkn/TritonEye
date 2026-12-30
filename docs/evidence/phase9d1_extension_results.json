@@ -1,0 +1,174 @@
+{
+  "report": {
+    "acquired_bytes": 291956208,
+    "acquired_ranges": 346,
+    "acquisition_sha256": "b9b72462adf4cef33faa0cfcf1979eaee693321d8b47babe842e2d293886f256",
+    "attempted_ranges": 346,
+    "automatic_promotion": false,
+    "by_size_bin": {
+      "15to24": {
+        "failed": 0,
+        "planned": 20,
+        "priority": 20,
+        "retained": {
+          "0": 14,
+          "2": 17,
+          "20": 17
+        },
+        "scored": 20
+      },
+      "25to49": {
+        "failed": 0,
+        "planned": 22,
+        "priority": 22,
+        "retained": {
+          "0": 21,
+          "2": 22,
+          "20": 22
+        },
+        "scored": 22
+      },
+      "50plus": {
+        "failed": 0,
+        "planned": 25,
+        "priority": 23,
+        "retained": {
+          "0": 23,
+          "2": 23,
+          "20": 23
+        },
+        "scored": 25
+      },
+      "5to14": {
+        "failed": 0,
+        "planned": 11,
+        "priority": 8,
+        "retained": {
+          "0": 4,
+          "2": 4,
+          "20": 4
+        },
+        "scored": 11
+      }
+    },
+    "development_only": true,
+    "gains": {
+      "hh_over_hv": {
+        "forecasts": 0,
+        "largest": 0,
+        "opportunity_passes": 3,
+        "passes": 0,
+        "verdict": "did_not_repeat"
+      },
+      "hv_over_base": {
+        "forecasts": 3,
+        "largest": 1,
+        "opportunity_passes": 4,
+        "passes": 3,
+        "verdict": "repeats"
+      }
+    },
+    "independent_testing": false,
+    "labels_admitted": 0,
+    "overall": {
+      "failed": 0,
+      "planned": 78,
+      "priority": 73,
+      "retained": {
+        "0": 62,
+        "2": 66,
+        "20": 66
+      },
+      "scored": 78
+    },
+    "plan_sha256": "146563aa94248235104d1c564416ef0bd820f5d0a875635c72c88d3955396dc7",
+    "precision": null,
+    "recall": null,
+    "reference": "phase75",
+    "retention": {
+      "0": {
+        "bootstrap_95": [
+          0.5666666666666667,
+          0.7777777777777778
+        ],
+        "bootstrap_lower_95": 0.5757575757575758,
+        "bounds_unavailable": false,
+        "deletion_at_least_75": false,
+        "denominator": 28,
+        "fewer_than_20": false,
+        "fewer_than_5_passes": false,
+        "hits": 18,
+        "leave_one_pass_out": [
+          0.6153846153846154,
+          0.6818181818181818
+        ],
+        "lower_at_least_75": false,
+        "naive_independent_lower_95": 0.47002111198566754,
+        "passes": 8,
+        "rate": 0.6428571428571429,
+        "rate_at_least_85": false,
+        "unavailable_reason": null
+      },
+      "2": {
+        "bootstrap_95": [
+          0.631578947368421,
+          0.9
+        ],
+        "bootstrap_lower_95": 0.6486486486486487,
+        "bounds_unavailable": false,
+        "deletion_at_least_75": false,
+        "denominator": 28,
+        "fewer_than_20": false,
+        "fewer_than_5_passes": false,
+        "hits": 21,
+        "leave_one_pass_out": [
+          0.7272727272727273,
+          0.8181818181818182
+        ],
+        "lower_at_least_75": false,
+        "naive_independent_lower_95": 0.5812722595884942,
+        "passes": 8,
+        "rate": 0.75,
+        "rate_at_least_85": false,
+        "unavailable_reason": null
+      },
+      "20": {
+        "bootstrap_95": [
+          0.631578947368421,
+          0.9
+        ],
+        "bootstrap_lower_95": 0.6486486486486487,
+        "bounds_unavailable": false,
+        "deletion_at_least_75": false,
+        "denominator": 28,
+        "fewer_than_20": false,
+        "fewer_than_5_passes": false,
+        "hits": 21,
+        "leave_one_pass_out": [
+          0.7272727272727273,
+          0.8181818181818182
+        ],
+        "lower_at_least_75": false,
+        "naive_independent_lower_95": 0.5812722595884942,
+        "passes": 8,
+        "rate": 0.75,
+        "rate_at_least_85": false,
+        "unavailable_reason": null
+      }
+    },
+    "schema": "phase9d1.extension.results.v1",
+    "scores_sha256": "d5bd271a63aefb1261e2f0bff317c672ab889a919d732bb58f5af90586d871b9",
+    "under25": {
+      "failed": 0,
+      "planned": 31,
+      "priority": 28,
+      "retained": {
+        "0": 18,
+        "2": 21,
+        "20": 21
+      },
+      "scored": 31
+    }
+  },
+  "report_sha256": "ded909f364c7ff20c36221636df5b718050a76f9be91a6f2df467e8e19c5b09b"
+}

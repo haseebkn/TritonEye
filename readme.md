@@ -33,8 +33,14 @@ water candidate. Repeating selection with each pass withheld gave
 27/32 (84.4%), one match short of the target. The bootstrap lower bound
 also fell short. The [pass consistency analysis](docs/PHASE9D1_PASSES.md)
 then showed that the HV-only addition repeats on three passes. The HH-only
-gains came from one. The development candidate is now the simpler HV-only
-rule at 27/32. Independent testing remains on hold.
+gains came from one. The simpler HV-only rule retained 27/32 in that study.
+
+The [development extension](docs/PHASE9D1_EXTENSION.md) allocated 16
+more passes to compare the three fixed lists. The HV-only rule recovered
+one match on each of three passes, retaining **21/28 (75%)** of the new
+5–24 m priority matches. The extra HH rule recovered none. The 85% target
+remains unmet. The remaining 40 warm-season and 13 cool-season passes
+are sealed. Independent testing remains on hold.
 
 ## Phase 9D vessel-size retention · December 2026
 
@@ -48,8 +54,8 @@ losses in that group. The strict list should not replace the full review list.
 The [protocol](docs/PHASE9D.md) and [freeze](docs/PHASE9D_FREEZE.md)
 preceded radar acquisition. The [aggregate results](docs/evidence/phase9d_results.json)
 measure proximity to AIS forecasts in April–September 2026. They cannot
-establish NL accuracy or detection of vessels without AIS. All 69 reserve
-orbits remain unopened.
+establish NL accuracy or detection of vessels without AIS. The original
+freeze set aside 69 passes before the development extension.
 
 ## Phase 9C known-vessel retention · December 2026
 

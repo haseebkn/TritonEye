@@ -174,3 +174,28 @@ def test_ranges_marked_before_read_and_verified(
     (root / "tiles/key.bin").write_bytes(b"abd")
     with pytest.raises(ValueError, match="tile"):
         run.check([entry], "synthetic")
+
+
+def test_public_report_and_changed_conclusions() -> None:
+    report = run.verify()
+    frozen = phase9d._load(freeze.PUBLIC)["plan"]
+    assert report["overall"]["planned"] == 78
+    assert report["under25"]["planned"] == 31
+    assert frozen["layout"]["distinct_orbits"] == 9
+    assert frozen["layout"]["ranges"] == 346
+    assert frozen["binding"]["allocation_sha256"] == freeze.ALLOCATION
+    assert (
+        report["plan_sha256"]
+        == "146563aa94248235104d1c564416ef0bd820f5d0a875635c72c88d3955396dc7"
+    )
+    assert (
+        digest(report)
+        == "ded909f364c7ff20c36221636df5b718050a76f9be91a6f2df467e8e19c5b09b"
+    )
+    with pytest.raises(ValueError, match="scope"):
+        run.validate(dict(report, independent_testing=True), frozen)
+    report["retention"]["2"]["fewer_than_20"] = not report["retention"]["2"][
+        "fewer_than_20"
+    ]
+    with pytest.raises(ValueError, match="Retention"):
+        run.validate(report, frozen)

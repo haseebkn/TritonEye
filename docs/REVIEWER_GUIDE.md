@@ -5,6 +5,19 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 development extension
+
+The [extension report](PHASE9D1_EXTENSION.md) covers only the 16 passes
+assigned to development under the [recorded plan](PHASE9D1_EXTENSION_PLAN.md).
+For future sampling use the [updated allocation](evidence/phase9d1_extension_allocation.json).
+The historical freeze predates the split. All 16 are excluded from future
+independent tests, even if a pass supplied no forecast.
+
+Run `python -m agents.phase9d1_extension_run --verify` to check the public
+commitments, counts and decision flags. The private `--local` check
+replays calibration and counts from saved rankings without downloading
+measurements or rerunning the detector.
+
 ## Phase 9D.1 pass consistency
 
 The [analysis](PHASE9D1_PASSES.md) follows a [plan](PHASE9D1_PASSES_PLAN.md)
@@ -12,7 +25,7 @@ recorded first and tests no new thresholds. HV-only additions recovered
 matches on three passes. HH-only additions did so on one, the largest of
 seven. The development candidate is now margin row 2 at 27/32. The report
 also estimates how many passes a later test would need. Phase 7.5 remains
-the reference and all 69 reserve passes stay sealed.
+the reference. All 69 reserve passes were sealed at that stage.
 
 Run `python -m agents.phase9d1_passes_run --verify` to reconcile the
 [aggregate results](evidence/phase9d1_passes.json) with the margin study
@@ -54,7 +67,7 @@ Only the strict baseline met the three density limits. It missed the
 small-vessel retention target. Run `python -m agents.phase9d1_run --verify`
 to check the [aggregate record](evidence/phase9d1_development.json).
 The private `--local` replay uses saved rankings and shoreline metadata.
-The reserve remains sealed.
+This comparison used no reserve passes.
 
 ## Phase 9D vessel-size retention
 
@@ -64,7 +77,7 @@ the status at registration. The owner approved
 the [frozen digest](evidence/phase9d_preregistration.json) for Gate 2.
 All 372 registered ranges were retrieved after [PR #57](https://github.com/haseebkn/TritonEye/pull/57)
 merged. Keep all 11 contributing passes and their storage footprints out
-of future unseen samples. The 69 reserve orbits remain unopened.
+of future unseen samples. The original 69 reserve orbits were unopened at Gate 2.
 
 The [aggregate report](evidence/phase9d_results.json) separates the share
 of all forecasts with a match from the share of Phase 7.5 matches retained.
