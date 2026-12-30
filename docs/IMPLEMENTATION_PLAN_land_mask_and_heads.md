@@ -135,10 +135,16 @@ scored all 88. Phase 9A retained 63 of 81 priority matches overall and 17
 of 32 for reported lengths of 5–24 m. Both groups met the [protocol's](PHASE9D.md)
 material-loss criteria. Keep Phase 7.5 as the reference.
 
-**Next experiment.** Investigate a selective single-band review rule using
-development data only. The dual-trigger requirement accounted for 14 of 15
-losses below 25 m. Preregister the proposed rule and test it once on fresh
-New England reserve passes and unseen NL candidate-density windows. Keep
+**Phase 9D.1 development started on 30 December 2026.** The first
+[single-band comparison](PHASE9D1.md) reused 9B and 9D saved scores.
+All 99 additions missed the coastal limit. The strict baseline alone
+met the density criteria and retained 17 of 32 small-vessel matches.
+Next, investigate spatial support and background variability on the
+same development data. Keep independent testing on hold.
+
+**Phase 9D.2 remains conditional.** If a rule meets the development
+criteria, preregister it for one test on fresh New England reserve
+passes and unseen NL candidate-density windows. Keep
 all 69 reserve orbits sealed until that study. Exclude prior 9B, 9C and
 opened 9D orbits and storage footprints. NL ice and coastal diagnostics
 (9E) and human-reader accuracy testing (9F) remain open.

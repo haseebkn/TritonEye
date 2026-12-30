@@ -21,6 +21,13 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Phase 9D.1 single-band development · December 2026
+
+The [development comparison](docs/PHASE9D1.md) tested 99 ways to add
+single-band peaks to the strict list. Every addition exceeded the coastal
+candidate-density limit on the previously examined NL sample. Keep the
+full Phase 7.5 list available. No new rule advanced to independent testing.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)
