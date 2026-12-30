@@ -47,6 +47,11 @@ excluded matches within 50 m. Five failed only the HH contrast check.
 All four losses in the 5–14 m band fell short on HH contrast, with one
 also failing two HV checks. Widening the radius to 250 m recovered none.
 
+The [HH-only comparison](docs/PHASE9D1_HH.md) found that relaxing HH
+contrast enough to recover the three HH-only matches would also admit
+37 of 38 similar distant peaks. HV margin showed more separation, with
+substantial overlap. Keep the current thresholds and Phase 7.5 reference.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)

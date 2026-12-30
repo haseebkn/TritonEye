@@ -5,6 +5,15 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 HH-only comparison
+
+Read the [comparison](PHASE9D1_HH.md) alongside its [plan](PHASE9D1_HH_PLAN.md).
+The extension has three missed matches and 38 unlabelled distant peaks.
+The earlier development data are reported separately. Repeated pairs
+share peaks and passes. Use `python -m agents.phase9d1_hh_run --verify`
+to check the [public evidence](evidence/phase9d1_hh.json), or `--local`
+to replay both sets of saved rankings without opening radar pixels.
+
 ## Phase 9D.1 lost priority matches
 
 The [diagnosis](PHASE9D1_MISSES.md) separates the seven excluded

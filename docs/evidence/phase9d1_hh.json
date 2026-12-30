@@ -1,0 +1,606 @@
+{
+  "report": {
+    "binding": {
+      "automatic_promotion": false,
+      "case_radius_m": 100,
+      "code_sha256_lf": {
+        "phase9d1_hh.py": "4d2b2b4e861fc269355a03641429937437138afe189806fff743b3416a793384",
+        "phase9d1_hh_run.py": "d9fe5bbba404bcda4f2ad36337bf4f5d05c88adae2d0bd24e639b1b85c4aae4c"
+      },
+      "development_only": true,
+      "distant_beyond_m": 250,
+      "earlier_margin_sha256": "9b575ba9b192937f500f42f1870e2593a4f84a6456b05aed19a5a4431ea39f72",
+      "earlier_phase9d_sha256": "dee7bf1aee6c4a6e1b74e63e7b67e1d5d0090c0d5b0c67ff9b4cd920e33faf42",
+      "false_alarms_per_water_km2": null,
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "margin_row": 2,
+      "measurements_opened": 0,
+      "misses_sha256": "b545ee8434c20b10c2d854cdd4993cf44a2eee97bb03e5fe787a74dfd1fc181b",
+      "plan_sha256_lf": "717c417f97112576c864cf8453171aa95db77c40031bfacaaaf4f448e96364ee",
+      "precision": null,
+      "recall": null,
+      "reference": "phase75",
+      "schema": "phase9d1.hh.v1",
+      "thresholds_changed": false
+    },
+    "earlier": {
+      "accounting": {
+        "distant_row2": 65,
+        "priority": 32,
+        "retained": {
+          "0": 24,
+          "2": 27,
+          "20": 29
+        },
+        "windows": 36
+      },
+      "cases": {
+        "four_non_hh": 4,
+        "full_row20": 2,
+        "largest_pass": 2,
+        "passes": 3,
+        "peaks": 5,
+        "windows": 4
+      },
+      "distant": {
+        "four_non_hh": 10,
+        "full_row20": 6,
+        "largest_pass": 39,
+        "passes": 5,
+        "peaks": 57,
+        "windows": 17
+      },
+      "features": {
+        "background": {
+          "cases": {
+            "maximum": -26.024898925106548,
+            "median": -28.69165358859178,
+            "minimum": -29.585531233866647
+          },
+          "distant": {
+            "maximum": -14.343290551469984,
+            "median": -28.30082576974482,
+            "minimum": -30.84829116264775
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.24074074074074073,
+              0.4627450980392157
+            ],
+            "pairs": 285,
+            "share": 0.4280701754385965,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.44871794871794873,
+              0.75
+            ],
+            "pairs": 82,
+            "share": 0.4634146341463415,
+            "undefined_deletions": 0
+          }
+        },
+        "concentration": {
+          "cases": {
+            "maximum": 1.1759268494539583,
+            "median": 0.8682814726748376,
+            "minimum": 0.4732292781095353
+          },
+          "distant": {
+            "maximum": 2.027653646939598,
+            "median": 0.40774300606337377,
+            "minimum": -0.8631584273821566
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.5740740740740741,
+              0.8070175438596491
+            ],
+            "pairs": 285,
+            "share": 0.7508771929824561,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.25,
+              0.8717948717948718
+            ],
+            "pairs": 82,
+            "share": 0.8414634146341463,
+            "undefined_deletions": 0
+          }
+        },
+        "hh": {
+          "cases": {
+            "maximum": 9.435247225571434,
+            "median": 7.896628675565795,
+            "minimum": 5.288603189384856
+          },
+          "distant": {
+            "maximum": 9.78135718011946,
+            "median": 7.23068018119603,
+            "minimum": 5.701235787088149
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.2777777777777778,
+              0.7169811320754716
+            ],
+            "pairs": 285,
+            "share": 0.5684210526315789,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.0,
+              0.8974358974358975
+            ],
+            "pairs": 82,
+            "share": 0.8536585365853658,
+            "undefined_deletions": 0
+          }
+        },
+        "hv": {
+          "cases": {
+            "maximum": 3.9370842522142233,
+            "median": 3.1251615387513922,
+            "minimum": 1.8318403362579367
+          },
+          "distant": {
+            "maximum": 4.185218993542044,
+            "median": 1.0633636884947855,
+            "minimum": 0.03865518833641701
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.7592592592592593,
+              0.9009433962264151
+            ],
+            "pairs": 285,
+            "share": 0.8631578947368421,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.5,
+              0.9487179487179487
+            ],
+            "pairs": 82,
+            "share": 0.926829268292683,
+            "undefined_deletions": 0
+          }
+        },
+        "hv5": {
+          "cases": {
+            "maximum": 3.2695087189768657,
+            "median": 2.2568800660765547,
+            "minimum": 0.9826149180163242
+          },
+          "distant": {
+            "maximum": 3.135946068537095,
+            "median": 0.7569285416062641,
+            "minimum": -0.4353203730955286
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.7037037037037037,
+              0.8962264150943396
+            ],
+            "pairs": 285,
+            "share": 0.8456140350877193,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.5,
+              0.9358974358974359
+            ],
+            "pairs": 82,
+            "share": 0.9146341463414634,
+            "undefined_deletions": 0
+          }
+        },
+        "margin": {
+          "cases": {
+            "maximum": -0.9968795710194449,
+            "median": -2.547140664025058,
+            "minimum": -4.412104210574604
+          },
+          "distant": {
+            "maximum": -1.2683565576891631,
+            "median": -5.316620706013801,
+            "minimum": -11.847384699111672
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.7407407407407407,
+              0.9292452830188679
+            ],
+            "pairs": 285,
+            "share": 0.8666666666666667,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.25,
+              0.9615384615384616
+            ],
+            "pairs": 82,
+            "share": 0.926829268292683,
+            "undefined_deletions": 0
+          }
+        },
+        "spread": {
+          "cases": {
+            "maximum": 0.9134864807128897,
+            "median": 0.4477615356445329,
+            "minimum": 0.4239082336425784
+          },
+          "distant": {
+            "maximum": 1.2718658447265605,
+            "median": 0.4948673248291028,
+            "minimum": 0.0012302398681636182
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.3888888888888889,
+              0.4858490566037736
+            ],
+            "pairs": 285,
+            "share": 0.4245614035087719,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.25,
+              0.6410256410256411
+            ],
+            "pairs": 82,
+            "share": 0.6219512195121951,
+            "undefined_deletions": 0
+          }
+        },
+        "support": {
+          "cases": {
+            "maximum": 7.0,
+            "median": 4.0,
+            "minimum": 2.0
+          },
+          "distant": {
+            "maximum": 7.0,
+            "median": 1.0,
+            "minimum": 0.0
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.8567251461988304,
+              0.9268867924528302
+            ],
+            "pairs": 285,
+            "share": 0.887719298245614,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.5,
+              0.9038461538461539
+            ],
+            "pairs": 82,
+            "share": 0.8841463414634146,
+            "undefined_deletions": 0
+          }
+        }
+      },
+      "overlap": {
+        "all": {
+          "all_five_at_least": 9,
+          "eligible": 57,
+          "hh_at_least": 57
+        },
+        "pass": {
+          "all_five_at_least": 1,
+          "eligible": 43,
+          "hh_at_least": 9
+        },
+        "window": {
+          "all_five_at_least": 0,
+          "eligible": 9,
+          "hh_at_least": 3
+        }
+      },
+      "shared_passes": 2
+    },
+    "extension": {
+      "accounting": {
+        "distant_row2": 44,
+        "priority": 28,
+        "retained": {
+          "0": 18,
+          "2": 21,
+          "20": 21
+        },
+        "windows": 31
+      },
+      "cases": {
+        "four_non_hh": 1,
+        "full_row20": 0,
+        "largest_pass": 1,
+        "passes": 3,
+        "peaks": 3,
+        "windows": 3
+      },
+      "distant": {
+        "four_non_hh": 8,
+        "full_row20": 3,
+        "largest_pass": 19,
+        "passes": 6,
+        "peaks": 38,
+        "windows": 13
+      },
+      "features": {
+        "background": {
+          "cases": {
+            "maximum": -25.841881684929874,
+            "median": -26.14171705598706,
+            "minimum": -31.26992757184468
+          },
+          "distant": {
+            "maximum": -14.989109116969598,
+            "median": -28.41346573419341,
+            "minimum": -31.6162319866821
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.46153846153846156,
+              0.8714285714285714
+            ],
+            "pairs": 114,
+            "share": 0.5964912280701754,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.7272727272727273,
+              0.9032258064516129
+            ],
+            "pairs": 34,
+            "share": 0.8235294117647058,
+            "undefined_deletions": 0
+          }
+        },
+        "concentration": {
+          "cases": {
+            "maximum": 1.35169783884988,
+            "median": 0.7688025878142781,
+            "minimum": 0.39343383025421375
+          },
+          "distant": {
+            "maximum": 1.8797723441726788,
+            "median": 0.5458587986586849,
+            "minimum": -0.9943441258296115
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.5384615384615384,
+              0.7142857142857143
+            ],
+            "pairs": 114,
+            "share": 0.631578947368421,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.6363636363636364,
+              0.8
+            ],
+            "pairs": 34,
+            "share": 0.7352941176470589,
+            "undefined_deletions": 0
+          }
+        },
+        "hh": {
+          "cases": {
+            "maximum": 7.558848440268172,
+            "median": 6.25751186074221,
+            "minimum": 5.5530233925812675
+          },
+          "distant": {
+            "maximum": 8.914878239233543,
+            "median": 6.721316450553211,
+            "minimum": 5.513232347428411
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.21052631578947367,
+              0.4857142857142857
+            ],
+            "pairs": 114,
+            "share": 0.34210526315789475,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.2,
+              0.6363636363636364
+            ],
+            "pairs": 34,
+            "share": 0.5,
+            "undefined_deletions": 0
+          }
+        },
+        "hv": {
+          "cases": {
+            "maximum": 4.101511419180952,
+            "median": 2.10079026294342,
+            "minimum": 1.4787994675373497
+          },
+          "distant": {
+            "maximum": 4.155727120514843,
+            "median": 1.5233264018946748,
+            "minimum": 0.10743499580673088
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.631578947368421,
+              0.8269230769230769
+            ],
+            "pairs": 114,
+            "share": 0.7105263157894737,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.5333333333333333,
+              0.9090909090909091
+            ],
+            "pairs": 34,
+            "share": 0.7647058823529411,
+            "undefined_deletions": 0
+          }
+        },
+        "hv5": {
+          "cases": {
+            "maximum": 2.7498135803310717,
+            "median": 1.7073564326892061,
+            "minimum": 0.7099968797230716
+          },
+          "distant": {
+            "maximum": 3.5606463666516,
+            "median": 1.081801172807575,
+            "minimum": -0.4446234958911113
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.6052631578947368,
+              0.9230769230769231
+            ],
+            "pairs": 114,
+            "share": 0.7105263157894737,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.3333333333333333,
+              0.9545454545454546
+            ],
+            "pairs": 34,
+            "share": 0.7058823529411765,
+            "undefined_deletions": 0
+          }
+        },
+        "margin": {
+          "cases": {
+            "maximum": -1.7519301379216294,
+            "median": -2.549672193854306,
+            "minimum": -3.929014612603563
+          },
+          "distant": {
+            "maximum": 0.029338142566910363,
+            "median": -4.592723322210976,
+            "minimum": -10.02454851939933
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.7631578947368421,
+              0.8428571428571429
+            ],
+            "pairs": 114,
+            "share": 0.7982456140350878,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.8,
+              0.8709677419354839
+            ],
+            "pairs": 34,
+            "share": 0.8529411764705882,
+            "undefined_deletions": 0
+          }
+        },
+        "spread": {
+          "cases": {
+            "maximum": 0.5286750793457036,
+            "median": 0.5222377777099573,
+            "minimum": 0.26205825805663857
+          },
+          "distant": {
+            "maximum": 1.9370326995849616,
+            "median": 0.4968862533569314,
+            "minimum": 0.0014152526855455458
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.46153846153846156,
+              0.6857142857142857
+            ],
+            "pairs": 114,
+            "share": 0.6052631578947368,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.5,
+              0.7333333333333333
+            ],
+            "pairs": 34,
+            "share": 0.6470588235294118,
+            "undefined_deletions": 0
+          }
+        },
+        "support": {
+          "cases": {
+            "maximum": 7.0,
+            "median": 2.0,
+            "minimum": 1.0
+          },
+          "distant": {
+            "maximum": 8.0,
+            "median": 1.0,
+            "minimum": 0.0
+          },
+          "pooled": {
+            "leave_one_pass_out": [
+              0.631578947368421,
+              0.8076923076923077
+            ],
+            "pairs": 114,
+            "share": 0.706140350877193,
+            "undefined_deletions": 0
+          },
+          "within_pass": {
+            "leave_one_pass_out": [
+              0.5333333333333333,
+              0.9090909090909091
+            ],
+            "pairs": 34,
+            "share": 0.7794117647058824,
+            "undefined_deletions": 0
+          }
+        }
+      },
+      "overlap": {
+        "all": {
+          "all_five_at_least": 7,
+          "eligible": 38,
+          "hh_at_least": 37
+        },
+        "pass": {
+          "all_five_at_least": 1,
+          "eligible": 34,
+          "hh_at_least": 17
+        },
+        "window": {
+          "all_five_at_least": 0,
+          "eligible": 0,
+          "hh_at_least": 0
+        }
+      },
+      "shared_passes": 3
+    },
+    "worksheet_sha256": "514f8b234e936d2a01f449758243b16af7e0809e7c2b88e81d940fa3ee802e83"
+  },
+  "report_sha256": "4845e13fe67cbb29696db228c5bc612782d26e258595e16dbf78b07a1e0de27f"
+}

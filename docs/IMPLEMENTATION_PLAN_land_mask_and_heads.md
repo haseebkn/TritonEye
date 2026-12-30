@@ -167,10 +167,14 @@ the reference.
 
 The [lost-match diagnosis](PHASE9D1_MISSES.md) found that five of
 seven failed only HH contrast. The two HV-triggered losses alone
-cannot close the three-match gap to 85%. Next, compare the three
-HH-only peaks that failed HH contrast alone with the 38 distant peaks
-sharing that pattern and the earlier development data. Record a new
-plan before changing a rule.
+cannot close the three-match gap to 85%.
+
+The [HH-only comparison](PHASE9D1_HH.md) found that 37 of 38 distant
+peaks equalled or exceeded the weakest of the three cases on HH contrast.
+Seven equalled or exceeded at least one case on all five measurements.
+Keep the thresholds fixed. The next development question is whether HV
+margin and spatial support together can limit review workload across
+passes. Plan that test on opened data before changing a rule.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve
