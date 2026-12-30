@@ -21,17 +21,20 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
-## Phase 9D vessel-size retention (Gate 1 frozen) · December 2026
+## Phase 9D vessel-size retention · December 2026
 
-Under the [Phase 9D test plan](docs/PHASE9D.md), Gate 1 clearance and NOAA
-AIS staging are complete and frozen ([freeze record](docs/PHASE9D_FREEZE.md),
-[preregistration](docs/evidence/phase9d_preregistration.json), `plan_sha256`
-`d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3`). The
-sample contains **88 distinct transmitters** across 11 contributing passes
-(`5–14 m`: 20, `15–24 m`: 16, `25–49 m`: 25, `50–400 m`: 27; 372 ranges,
-312.5 MB compressed), keeping **69 cleared orbits unopened** in reserve.
-**No Sentinel-1 measurement tiles have been opened**; Gate 2 awaits separate
-owner approval of the frozen digest. Phase 7.5 remains the reference.
+**Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)
+scored 88 forecasts from distinct AIS transmitters on 11 New England passes.
+Within 100 m of the predicted position, the strict list retained 63 of
+81 priority matches overall and **17 of 32 (53.1%)** for tracks reporting
+lengths of 5–24 m. The two-band requirement accounted for 14 of the 15
+losses in that group. The strict list should not replace the full review list.
+
+The [protocol](docs/PHASE9D.md) and [freeze](docs/PHASE9D_FREEZE.md)
+preceded radar acquisition. The [aggregate results](docs/evidence/phase9d_results.json)
+measure proximity to AIS forecasts in April–September 2026. They cannot
+establish NL accuracy or detection of vessels without AIS. All 69 reserve
+orbits remain unopened.
 
 ## Phase 9C known-vessel retention · December 2026
 

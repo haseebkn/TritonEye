@@ -129,18 +129,19 @@ is inconclusive. All four priority matches survived on a single ship.
 Separate diagnostics retained 12 of 12 repeat-area matches and 23 of
 25 AIS matches. Phase 7.5 stays the reference.
 
-**Phase 9D Gate 1 frozen on 30 December 2026 (awaiting Gate 2 radar approval).**
-Under the [vessel-size retention protocol](PHASE9D.md), live clearance found
-89 cleared New England HH/HV orbits, drew 20 passes (16 `Apr–Sep`, 4 `Oct–Mar`)
-and kept 69 orbits unopened in reserve. All 20 daily NOAA AccessAIS archives
-(5.30 GB compressed, 178.1M rows) were verified and screened into **88 distinct
-transmitters** across 11 contributing passes (`5–14 m`: 20, `15–24 m`: 16,
-`25–49 m`: 25, `50–400 m`: 27; 372 ranges, 312.5 MB compressed). See the
-[Gate 1 freeze record](PHASE9D_FREEZE.md) (`plan_sha256`
-`d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3`). Zero
-Sentinel-1 measurement tiles have been opened. Ice and coastal follow-up moves
-to Phase 9E and human-reader accuracy testing to Phase 9F. Exclude all
-Phase 9B and 9C orbits and storage footprints.
+**Phase 9D completed on 30 December 2026.** The [Gate 1 freeze](PHASE9D_FREEZE.md)
+selected 88 AIS forecasts on 11 contributing passes. The [Gate 2 test](PHASE9D_RESULTS.md)
+scored all 88. Phase 9A retained 63 of 81 priority matches overall and 17
+of 32 for reported lengths of 5–24 m. Both groups met the [protocol's](PHASE9D.md)
+material-loss criteria. Keep Phase 7.5 as the reference.
+
+**Next experiment.** Investigate a selective single-band review rule using
+development data only. The dual-trigger requirement accounted for 14 of 15
+losses below 25 m. Preregister the proposed rule and test it once on fresh
+New England reserve passes and unseen NL candidate-density windows. Keep
+all 69 reserve orbits sealed until that study. Exclude prior 9B, 9C and
+opened 9D orbits and storage footprints. NL ice and coastal diagnostics
+(9E) and human-reader accuracy testing (9F) remain open.
 
 Still required before any regional accuracy claim, in order. None of this
 is in progress:

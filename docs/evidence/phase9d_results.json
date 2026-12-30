@@ -1,0 +1,1916 @@
+{
+  "report": {
+    "acquired_bytes": 312512460,
+    "acquired_ranges": 372,
+    "acquisition_sha256": "074ae8740698feb04ebb07c157b9578504a642327b68563728d7f82d9ff18a18",
+    "analysis_sha256_lf": {
+      "baseline_statistics": "a37c91255ace0b8555e25fa6474ddcb00714c56af3e6c3ef1e0bf0906b2f3940",
+      "phase8f_score": "cf0110dd00e1f311feeb88e8f3ff61e4f9d0d21680af3c221f307eff3d7ee6a5",
+      "phase8gd_labrador": "b13fb91799656e14a9d6c513726c77bb6baec2c89db4a778a33a7ef9076b62e2",
+      "phase9b_acquire": "caf7498f3e53f410126c328fc85ca2e94da4af3334d2e17c14716efc75c4d87c",
+      "phase9b_windows": "2cccc5a3c6371eacbc33f70d8933a7abf9fe5d819d8e3a8def5c84910174085e",
+      "phase9c_counts": "00c625b981aac555876271fa40ceb944bb0ff2f3436140277ac788ea5a47b6f3",
+      "phase9c_run": "cc5d1f1b635adc37fee569560f95fc75509ed9ae80a2a35db92139d53b5bb4c1",
+      "phase9d_acquire": "7c5b1f6432f56ddf75cb4f4621324ebcebbda19fc252b249c98403b6e518d9de",
+      "phase9d_counts": "f16c0f16507dfbc8e8fb046238a01bdacd2c21a1efebff32b1f765be6b104142",
+      "phase9d_run": "ce65fe41e1e612f88b463e351bf9c9ba626b6638cc4672d9ffdf98fc5677dd30",
+      "phase9d_windows": "b8e6d20a11c6018eef26388669e561967183aae741a735c83f1064fe04db4200"
+    },
+    "attempted_ranges": 372,
+    "automatic_promotion": false,
+    "bins": {
+      "15to24": {
+        "adequacy": "underpowered",
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 3,
+              "raw": 3,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 16,
+              "raw": 16,
+              "strict": 10
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 6
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 0.625
+            },
+            "retention": 0.625
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 7,
+              "raw": 7,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 16,
+              "raw": 16,
+              "strict": 10
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 6
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 0.625
+            },
+            "retention": 0.625
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 7,
+              "raw": 7,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 16,
+              "raw": 16,
+              "strict": 10
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 6
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 0.625
+            },
+            "retention": 0.625
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 1,
+              "raw": 1,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 15,
+              "raw": 15,
+              "strict": 9
+            },
+            "misses": {
+              "priority": 1,
+              "raw": 1,
+              "strict": 7
+            },
+            "rates": {
+              "priority": 0.9375,
+              "raw": 0.9375,
+              "strict": 0.5625
+            },
+            "retention": 0.6
+          }
+        },
+        "chance": {
+          "priority": {
+            "expected_hits": 0.21446092157327293,
+            "independent_tail": 5.5993225489285735e-33,
+            "zero_coverage": 0
+          },
+          "raw": {
+            "expected_hits": 0.34499226875267774,
+            "independent_tail": 6.590508226036087e-29,
+            "zero_coverage": 0
+          },
+          "strict": {
+            "expected_hits": 0.012485566344416355,
+            "independent_tail": 0.0,
+            "zero_coverage": 11
+          }
+        },
+        "contrasts": {
+          "dropped": {
+            "hh_3_db": [
+              -0.43220830524308484,
+              5.1081700680692625,
+              5.46946763630651,
+              6.991293977227409,
+              20.460476139694773
+            ],
+            "hv_peak_db": [
+              5.275931323435714,
+              8.099140824737614,
+              8.364790450288917,
+              8.807529347962015,
+              15.737412668934716
+            ],
+            "matches": 6
+          },
+          "retained": {
+            "hh_3_db": [
+              8.772374004430398,
+              13.462115650813189,
+              16.16011752813211,
+              21.153252277254467,
+              26.049694126740075
+            ],
+            "hv_peak_db": [
+              6.294744487771954,
+              8.284186661772726,
+              11.227916331563847,
+              16.890402103212455,
+              22.59939278248025
+            ],
+            "matches": 10
+          }
+        },
+        "decision": "underpowered",
+        "distinct_orbits": 6,
+        "distinct_transmitters": 16,
+        "failures": {},
+        "losses": {
+          "contrast": 1,
+          "dual_trigger": 5
+        },
+        "metrics": {
+          "priority": {
+            "bootstrap_95": null,
+            "bootstrap_lower_95": null,
+            "denominator": 16,
+            "hits": 16,
+            "leave_one_pass_out": [
+              1.0,
+              1.0
+            ],
+            "naive_independent_lower_95": 0.8292502770175191,
+            "passes": 6,
+            "rate": 1.0,
+            "unavailable_reason": "degenerate empirical distribution; no uncertainty claim"
+          },
+          "raw": {
+            "bootstrap_95": null,
+            "bootstrap_lower_95": null,
+            "denominator": 16,
+            "hits": 16,
+            "leave_one_pass_out": [
+              1.0,
+              1.0
+            ],
+            "naive_independent_lower_95": 0.8292502770175191,
+            "passes": 6,
+            "rate": 1.0,
+            "unavailable_reason": "degenerate empirical distribution; no uncertainty claim"
+          },
+          "retention": {
+            "bootstrap_95": [
+              0.25,
+              0.7777777777777778
+            ],
+            "bootstrap_lower_95": 0.3333333333333333,
+            "denominator": 16,
+            "hits": 10,
+            "leave_one_pass_out": [
+              0.4444444444444444,
+              0.6666666666666666
+            ],
+            "naive_independent_lower_95": 0.3910115830207414,
+            "passes": 6,
+            "rate": 0.625,
+            "unavailable_reason": null
+          },
+          "strict": {
+            "bootstrap_95": [
+              0.25,
+              0.7777777777777778
+            ],
+            "bootstrap_lower_95": 0.3333333333333333,
+            "denominator": 16,
+            "hits": 10,
+            "leave_one_pass_out": [
+              0.4444444444444444,
+              0.6666666666666666
+            ],
+            "naive_independent_lower_95": 0.3910115830207414,
+            "passes": 6,
+            "rate": 0.625,
+            "unavailable_reason": null
+          }
+        },
+        "planned": 16,
+        "planned_orbits": 6,
+        "primary": {
+          "ambiguous": {
+            "priority": 3,
+            "raw": 3,
+            "strict": 0
+          },
+          "hits": {
+            "priority": 16,
+            "raw": 16,
+            "strict": 10
+          },
+          "misses": {
+            "priority": 0,
+            "raw": 0,
+            "strict": 6
+          },
+          "rates": {
+            "priority": 1.0,
+            "raw": 1.0,
+            "strict": 0.625
+          },
+          "retention": 0.625
+        },
+        "scored": 16,
+        "trigger_combinations": {
+          "hh_only": 1,
+          "strong_hv": 1,
+          "supported_hv": 3
+        }
+      },
+      "25to49": {
+        "adequacy": "adequately_powered",
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 5,
+              "raw": 8,
+              "strict": 1
+            },
+            "hits": {
+              "priority": 25,
+              "raw": 25,
+              "strict": 22
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 3
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 0.88
+            },
+            "retention": 0.88
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 8,
+              "raw": 11,
+              "strict": 2
+            },
+            "hits": {
+              "priority": 25,
+              "raw": 25,
+              "strict": 22
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 3
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 0.88
+            },
+            "retention": 0.88
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 9,
+              "raw": 16,
+              "strict": 3
+            },
+            "hits": {
+              "priority": 25,
+              "raw": 25,
+              "strict": 22
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 3
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 0.88
+            },
+            "retention": 0.88
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 3,
+              "raw": 3,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 24,
+              "raw": 24,
+              "strict": 21
+            },
+            "misses": {
+              "priority": 1,
+              "raw": 1,
+              "strict": 4
+            },
+            "rates": {
+              "priority": 0.96,
+              "raw": 0.96,
+              "strict": 0.84
+            },
+            "retention": 0.875
+          }
+        },
+        "chance": {
+          "priority": {
+            "expected_hits": 0.3869677682899498,
+            "independent_tail": 2.634587535345772e-49,
+            "zero_coverage": 0
+          },
+          "raw": {
+            "expected_hits": 0.6103112324929378,
+            "independent_tail": 7.047459849895063e-44,
+            "zero_coverage": 0
+          },
+          "strict": {
+            "expected_hits": 0.0343853190707417,
+            "independent_tail": 0.0,
+            "zero_coverage": 18
+          }
+        },
+        "contrasts": {
+          "dropped": {
+            "hh_3_db": [
+              8.027070903666646,
+              8.052459812429468,
+              8.07784872119229,
+              10.563091537148232,
+              13.048334353104176
+            ],
+            "hv_peak_db": [
+              5.939098449632127,
+              10.870508455605849,
+              15.801918461579572,
+              16.74510954710147,
+              17.688300632623367
+            ],
+            "matches": 3
+          },
+          "retained": {
+            "hh_3_db": [
+              9.465044367551254,
+              16.591241378082067,
+              20.47978345043,
+              22.46145591039192,
+              29.080766765920796
+            ],
+            "hv_peak_db": [
+              10.97372700574876,
+              16.277146963735742,
+              18.700222893170725,
+              23.720299773890112,
+              25.523280405154882
+            ],
+            "matches": 22
+          }
+        },
+        "decision": "high_retention",
+        "distinct_orbits": 8,
+        "distinct_transmitters": 25,
+        "failures": {},
+        "losses": {
+          "contrast": 2,
+          "dual_trigger": 1
+        },
+        "metrics": {
+          "priority": {
+            "bootstrap_95": null,
+            "bootstrap_lower_95": null,
+            "denominator": 25,
+            "hits": 25,
+            "leave_one_pass_out": [
+              1.0,
+              1.0
+            ],
+            "naive_independent_lower_95": 0.8870718549931568,
+            "passes": 8,
+            "rate": 1.0,
+            "unavailable_reason": "degenerate empirical distribution; no uncertainty claim"
+          },
+          "raw": {
+            "bootstrap_95": null,
+            "bootstrap_lower_95": null,
+            "denominator": 25,
+            "hits": 25,
+            "leave_one_pass_out": [
+              1.0,
+              1.0
+            ],
+            "naive_independent_lower_95": 0.8870718549931568,
+            "passes": 8,
+            "rate": 1.0,
+            "unavailable_reason": "degenerate empirical distribution; no uncertainty claim"
+          },
+          "retention": {
+            "bootstrap_95": [
+              0.782608695652174,
+              0.9687736742424239
+            ],
+            "bootstrap_lower_95": 0.8,
+            "denominator": 25,
+            "hits": 22,
+            "leave_one_pass_out": [
+              0.85,
+              0.9090909090909091
+            ],
+            "naive_independent_lower_95": 0.7182774920222859,
+            "passes": 8,
+            "rate": 0.88,
+            "unavailable_reason": null
+          },
+          "strict": {
+            "bootstrap_95": [
+              0.782608695652174,
+              0.9687736742424239
+            ],
+            "bootstrap_lower_95": 0.8,
+            "denominator": 25,
+            "hits": 22,
+            "leave_one_pass_out": [
+              0.85,
+              0.9090909090909091
+            ],
+            "naive_independent_lower_95": 0.7182774920222859,
+            "passes": 8,
+            "rate": 0.88,
+            "unavailable_reason": null
+          }
+        },
+        "planned": 25,
+        "planned_orbits": 8,
+        "primary": {
+          "ambiguous": {
+            "priority": 5,
+            "raw": 8,
+            "strict": 1
+          },
+          "hits": {
+            "priority": 25,
+            "raw": 25,
+            "strict": 22
+          },
+          "misses": {
+            "priority": 0,
+            "raw": 0,
+            "strict": 3
+          },
+          "rates": {
+            "priority": 1.0,
+            "raw": 1.0,
+            "strict": 0.88
+          },
+          "retention": 0.88
+        },
+        "scored": 25,
+        "trigger_combinations": {
+          "hh_only": 1
+        }
+      },
+      "50plus": {
+        "adequacy": "adequately_powered",
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 3,
+              "raw": 8,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 24,
+              "raw": 24,
+              "strict": 24
+            },
+            "misses": {
+              "priority": 3,
+              "raw": 3,
+              "strict": 3
+            },
+            "rates": {
+              "priority": 0.8888888888888888,
+              "raw": 0.8888888888888888,
+              "strict": 0.8888888888888888
+            },
+            "retention": 1.0
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 4,
+              "raw": 10,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 25,
+              "raw": 27,
+              "strict": 25
+            },
+            "misses": {
+              "priority": 2,
+              "raw": 0,
+              "strict": 2
+            },
+            "rates": {
+              "priority": 0.9259259259259259,
+              "raw": 1.0,
+              "strict": 0.9259259259259259
+            },
+            "retention": 1.0
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 8,
+              "raw": 16,
+              "strict": 3
+            },
+            "hits": {
+              "priority": 27,
+              "raw": 27,
+              "strict": 27
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 1.0
+            },
+            "retention": 1.0
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 1,
+              "raw": 1,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 21,
+              "raw": 21,
+              "strict": 21
+            },
+            "misses": {
+              "priority": 6,
+              "raw": 6,
+              "strict": 6
+            },
+            "rates": {
+              "priority": 0.7777777777777778,
+              "raw": 0.7777777777777778,
+              "strict": 0.7777777777777778
+            },
+            "retention": 1.0
+          }
+        },
+        "chance": {
+          "priority": {
+            "expected_hits": 0.643724475488995,
+            "independent_tail": 1.0616585946092789e-40,
+            "zero_coverage": 0
+          },
+          "raw": {
+            "expected_hits": 0.9733340996079208,
+            "independent_tail": 1.6072354874597554e-35,
+            "zero_coverage": 0
+          },
+          "strict": {
+            "expected_hits": 0.03858044715468001,
+            "independent_tail": 0.0,
+            "zero_coverage": 20
+          }
+        },
+        "contrasts": {
+          "dropped": {
+            "hh_3_db": null,
+            "hv_peak_db": null,
+            "matches": 0
+          },
+          "retained": {
+            "hh_3_db": [
+              17.5564748729318,
+              25.27298407003734,
+              29.306914951109682,
+              31.972404329364284,
+              38.674975725706105
+            ],
+            "hv_peak_db": [
+              11.894405390782861,
+              20.808533405438865,
+              24.02012538755502,
+              25.368794028831722,
+              37.172537394819145
+            ],
+            "matches": 24
+          }
+        },
+        "decision": "inconclusive",
+        "distinct_orbits": 10,
+        "distinct_transmitters": 27,
+        "failures": {},
+        "losses": {
+          "contrast": 0,
+          "dual_trigger": 0
+        },
+        "metrics": {
+          "priority": {
+            "bootstrap_95": [
+              0.7777777777777778,
+              1.0
+            ],
+            "bootstrap_lower_95": 0.7931034482758621,
+            "denominator": 27,
+            "hits": 24,
+            "leave_one_pass_out": [
+              0.8636363636363636,
+              0.92
+            ],
+            "naive_independent_lower_95": 0.7372611569249589,
+            "passes": 10,
+            "rate": 0.8888888888888888,
+            "unavailable_reason": null
+          },
+          "raw": {
+            "bootstrap_95": [
+              0.7777777777777778,
+              1.0
+            ],
+            "bootstrap_lower_95": 0.7931034482758621,
+            "denominator": 27,
+            "hits": 24,
+            "leave_one_pass_out": [
+              0.8636363636363636,
+              0.92
+            ],
+            "naive_independent_lower_95": 0.7372611569249589,
+            "passes": 10,
+            "rate": 0.8888888888888888,
+            "unavailable_reason": null
+          },
+          "retention": {
+            "bootstrap_95": null,
+            "bootstrap_lower_95": null,
+            "denominator": 24,
+            "hits": 24,
+            "leave_one_pass_out": [
+              1.0,
+              1.0
+            ],
+            "naive_independent_lower_95": 0.8826538438450512,
+            "passes": 10,
+            "rate": 1.0,
+            "unavailable_reason": "degenerate empirical distribution; no uncertainty claim"
+          },
+          "strict": {
+            "bootstrap_95": [
+              0.7777777777777778,
+              1.0
+            ],
+            "bootstrap_lower_95": 0.7931034482758621,
+            "denominator": 27,
+            "hits": 24,
+            "leave_one_pass_out": [
+              0.8636363636363636,
+              0.92
+            ],
+            "naive_independent_lower_95": 0.7372611569249589,
+            "passes": 10,
+            "rate": 0.8888888888888888,
+            "unavailable_reason": null
+          }
+        },
+        "planned": 27,
+        "planned_orbits": 10,
+        "primary": {
+          "ambiguous": {
+            "priority": 3,
+            "raw": 8,
+            "strict": 0
+          },
+          "hits": {
+            "priority": 24,
+            "raw": 24,
+            "strict": 24
+          },
+          "misses": {
+            "priority": 3,
+            "raw": 3,
+            "strict": 3
+          },
+          "rates": {
+            "priority": 0.8888888888888888,
+            "raw": 0.8888888888888888,
+            "strict": 0.8888888888888888
+          },
+          "retention": 1.0
+        },
+        "scored": 27,
+        "trigger_combinations": {}
+      },
+      "5to14": {
+        "adequacy": "underpowered",
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 4,
+              "raw": 5,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 16,
+              "raw": 16,
+              "strict": 7
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 13
+            },
+            "rates": {
+              "priority": 0.8,
+              "raw": 0.8,
+              "strict": 0.35
+            },
+            "retention": 0.4375
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 5,
+              "raw": 7,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 16,
+              "raw": 16,
+              "strict": 7
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 13
+            },
+            "rates": {
+              "priority": 0.8,
+              "raw": 0.8,
+              "strict": 0.35
+            },
+            "retention": 0.4375
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 5,
+              "raw": 7,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 16,
+              "raw": 16,
+              "strict": 7
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 13
+            },
+            "rates": {
+              "priority": 0.8,
+              "raw": 0.8,
+              "strict": 0.35
+            },
+            "retention": 0.4375
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 3,
+              "raw": 4,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 15,
+              "raw": 15,
+              "strict": 6
+            },
+            "misses": {
+              "priority": 5,
+              "raw": 5,
+              "strict": 14
+            },
+            "rates": {
+              "priority": 0.75,
+              "raw": 0.75,
+              "strict": 0.3
+            },
+            "retention": 0.4
+          }
+        },
+        "chance": {
+          "priority": {
+            "expected_hits": 0.35125716250337496,
+            "independent_tail": 7.904911175010276e-27,
+            "zero_coverage": 0
+          },
+          "raw": {
+            "expected_hits": 0.5720500088331636,
+            "independent_tail": 9.887377675566518e-24,
+            "zero_coverage": 0
+          },
+          "strict": {
+            "expected_hits": 0.027169181656731444,
+            "independent_tail": 0.0,
+            "zero_coverage": 14
+          }
+        },
+        "contrasts": {
+          "dropped": {
+            "hh_3_db": [
+              5.288603189384856,
+              8.935355532082522,
+              12.929169930243171,
+              13.286225242944463,
+              14.813824950127138
+            ],
+            "hv_peak_db": [
+              1.9783577111172903,
+              3.6754812536995516,
+              4.37066299503984,
+              5.215074545801844,
+              5.850877533577876
+            ],
+            "matches": 9
+          },
+          "retained": {
+            "hh_3_db": [
+              9.786063692782482,
+              12.826268399005386,
+              13.228082274499315,
+              15.02137461431971,
+              26.13804751885511
+            ],
+            "hv_peak_db": [
+              7.311252454447139,
+              7.893776204139817,
+              12.307557947293773,
+              12.975767607058316,
+              13.814223625376652
+            ],
+            "matches": 7
+          }
+        },
+        "decision": "underpowered",
+        "distinct_orbits": 5,
+        "distinct_transmitters": 20,
+        "failures": {},
+        "losses": {
+          "contrast": 0,
+          "dual_trigger": 9
+        },
+        "metrics": {
+          "priority": {
+            "bootstrap_95": [
+              0.5,
+              0.9
+            ],
+            "bootstrap_lower_95": 0.5714285714285714,
+            "denominator": 20,
+            "hits": 16,
+            "leave_one_pass_out": [
+              0.7142857142857143,
+              0.8421052631578947
+            ],
+            "naive_independent_lower_95": 0.5989718826680254,
+            "passes": 5,
+            "rate": 0.8,
+            "unavailable_reason": null
+          },
+          "raw": {
+            "bootstrap_95": [
+              0.5,
+              0.9
+            ],
+            "bootstrap_lower_95": 0.5714285714285714,
+            "denominator": 20,
+            "hits": 16,
+            "leave_one_pass_out": [
+              0.7142857142857143,
+              0.8421052631578947
+            ],
+            "naive_independent_lower_95": 0.5989718826680254,
+            "passes": 5,
+            "rate": 0.8,
+            "unavailable_reason": null
+          },
+          "retention": {
+            "bootstrap_95": null,
+            "bootstrap_lower_95": null,
+            "denominator": 16,
+            "hits": 7,
+            "leave_one_pass_out": [
+              0.4,
+              0.5
+            ],
+            "naive_independent_lower_95": 0.22669156846628724,
+            "passes": 4,
+            "rate": 0.4375,
+            "unavailable_reason": "insufficient independent blocks"
+          },
+          "strict": {
+            "bootstrap_95": [
+              0.09090909090909091,
+              0.5714285714285714
+            ],
+            "bootstrap_lower_95": 0.125,
+            "denominator": 20,
+            "hits": 7,
+            "leave_one_pass_out": [
+              0.2857142857142857,
+              0.4117647058823529
+            ],
+            "naive_independent_lower_95": 0.17731091757444914,
+            "passes": 5,
+            "rate": 0.35,
+            "unavailable_reason": null
+          }
+        },
+        "planned": 20,
+        "planned_orbits": 5,
+        "primary": {
+          "ambiguous": {
+            "priority": 4,
+            "raw": 5,
+            "strict": 0
+          },
+          "hits": {
+            "priority": 16,
+            "raw": 16,
+            "strict": 7
+          },
+          "misses": {
+            "priority": 4,
+            "raw": 4,
+            "strict": 13
+          },
+          "rates": {
+            "priority": 0.8,
+            "raw": 0.8,
+            "strict": 0.35
+          },
+          "retention": 0.4375
+        },
+        "scored": 20,
+        "trigger_combinations": {
+          "hh_only": 9
+        }
+      },
+      "all": {
+        "adequacy": "adequately_powered",
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 15,
+              "raw": 24,
+              "strict": 1
+            },
+            "hits": {
+              "priority": 81,
+              "raw": 81,
+              "strict": 63
+            },
+            "misses": {
+              "priority": 7,
+              "raw": 7,
+              "strict": 25
+            },
+            "rates": {
+              "priority": 0.9204545454545454,
+              "raw": 0.9204545454545454,
+              "strict": 0.7159090909090909
+            },
+            "retention": 0.7777777777777778
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 24,
+              "raw": 35,
+              "strict": 2
+            },
+            "hits": {
+              "priority": 82,
+              "raw": 84,
+              "strict": 64
+            },
+            "misses": {
+              "priority": 6,
+              "raw": 4,
+              "strict": 24
+            },
+            "rates": {
+              "priority": 0.9318181818181818,
+              "raw": 0.9545454545454546,
+              "strict": 0.7272727272727273
+            },
+            "retention": 0.7804878048780488
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 29,
+              "raw": 46,
+              "strict": 6
+            },
+            "hits": {
+              "priority": 84,
+              "raw": 84,
+              "strict": 66
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 22
+            },
+            "rates": {
+              "priority": 0.9545454545454546,
+              "raw": 0.9545454545454546,
+              "strict": 0.75
+            },
+            "retention": 0.7857142857142857
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 8,
+              "raw": 9,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 75,
+              "raw": 75,
+              "strict": 57
+            },
+            "misses": {
+              "priority": 13,
+              "raw": 13,
+              "strict": 31
+            },
+            "rates": {
+              "priority": 0.8522727272727273,
+              "raw": 0.8522727272727273,
+              "strict": 0.6477272727272727
+            },
+            "retention": 0.76
+          }
+        },
+        "chance": {
+          "priority": {
+            "expected_hits": 1.5964103278555926,
+            "independent_tail": 2.31818246055031e-144,
+            "zero_coverage": 0
+          },
+          "raw": {
+            "expected_hits": 2.5006876096867,
+            "independent_tail": 6.731799560951455e-127,
+            "zero_coverage": 0
+          },
+          "strict": {
+            "expected_hits": 0.1126205142265695,
+            "independent_tail": 0.0,
+            "zero_coverage": 63
+          }
+        },
+        "contrasts": {
+          "dropped": {
+            "hh_3_db": [
+              -0.43220830524308484,
+              6.07588745361055,
+              8.506602126637405,
+              13.208169520656549,
+              20.460476139694773
+            ],
+            "hv_peak_db": [
+              1.9783577111172903,
+              4.434115011716654,
+              5.656724488008283,
+              8.446133664837994,
+              17.688300632623367
+            ],
+            "matches": 18
+          },
+          "retained": {
+            "hh_3_db": [
+              8.772374004430398,
+              16.29586557511159,
+              21.75169482860459,
+              27.635005766062914,
+              38.674975725706105
+            ],
+            "hv_peak_db": [
+              6.294744487771954,
+              14.22664882781102,
+              19.571302932426494,
+              24.084333874650362,
+              37.172537394819145
+            ],
+            "matches": 63
+          }
+        },
+        "decision": "material_loss",
+        "distinct_orbits": 11,
+        "distinct_transmitters": 88,
+        "failures": {},
+        "losses": {
+          "contrast": 3,
+          "dual_trigger": 15
+        },
+        "metrics": {
+          "priority": {
+            "bootstrap_95": [
+              0.8631578947368421,
+              0.9661016949152542
+            ],
+            "bootstrap_lower_95": 0.875,
+            "denominator": 88,
+            "hits": 81,
+            "leave_one_pass_out": [
+              0.9090909090909091,
+              0.9342105263157895
+            ],
+            "naive_independent_lower_95": 0.8557816997478151,
+            "passes": 11,
+            "rate": 0.9204545454545454,
+            "unavailable_reason": null
+          },
+          "raw": {
+            "bootstrap_95": [
+              0.8631578947368421,
+              0.9661016949152542
+            ],
+            "bootstrap_lower_95": 0.875,
+            "denominator": 88,
+            "hits": 81,
+            "leave_one_pass_out": [
+              0.9090909090909091,
+              0.9342105263157895
+            ],
+            "naive_independent_lower_95": 0.8557816997478151,
+            "passes": 11,
+            "rate": 0.9204545454545454,
+            "unavailable_reason": null
+          },
+          "retention": {
+            "bootstrap_95": [
+              0.7096774193548387,
+              0.8793103448275862
+            ],
+            "bootstrap_lower_95": 0.72,
+            "denominator": 81,
+            "hits": 63,
+            "leave_one_pass_out": [
+              0.7571428571428571,
+              0.8181818181818182
+            ],
+            "naive_independent_lower_95": 0.6884913536355792,
+            "passes": 11,
+            "rate": 0.7777777777777778,
+            "unavailable_reason": null
+          },
+          "strict": {
+            "bootstrap_95": [
+              0.6385542168674698,
+              0.828125
+            ],
+            "bootstrap_lower_95": 0.6494815736461667,
+            "denominator": 88,
+            "hits": 63,
+            "leave_one_pass_out": [
+              0.6883116883116883,
+              0.75
+            ],
+            "naive_independent_lower_95": 0.6263778661896127,
+            "passes": 11,
+            "rate": 0.7159090909090909,
+            "unavailable_reason": null
+          }
+        },
+        "planned": 88,
+        "planned_orbits": 11,
+        "primary": {
+          "ambiguous": {
+            "priority": 15,
+            "raw": 24,
+            "strict": 1
+          },
+          "hits": {
+            "priority": 81,
+            "raw": 81,
+            "strict": 63
+          },
+          "misses": {
+            "priority": 7,
+            "raw": 7,
+            "strict": 25
+          },
+          "rates": {
+            "priority": 0.9204545454545454,
+            "raw": 0.9204545454545454,
+            "strict": 0.7159090909090909
+          },
+          "retention": 0.7777777777777778
+        },
+        "scored": 88,
+        "trigger_combinations": {
+          "hh_only": 11,
+          "strong_hv": 1,
+          "supported_hv": 3
+        }
+      },
+      "under25": {
+        "adequacy": "adequately_powered",
+        "by_radius_m": {
+          "100": {
+            "ambiguous": {
+              "priority": 7,
+              "raw": 8,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 32,
+              "raw": 32,
+              "strict": 17
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 19
+            },
+            "rates": {
+              "priority": 0.8888888888888888,
+              "raw": 0.8888888888888888,
+              "strict": 0.4722222222222222
+            },
+            "retention": 0.53125
+          },
+          "150": {
+            "ambiguous": {
+              "priority": 12,
+              "raw": 14,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 32,
+              "raw": 32,
+              "strict": 17
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 19
+            },
+            "rates": {
+              "priority": 0.8888888888888888,
+              "raw": 0.8888888888888888,
+              "strict": 0.4722222222222222
+            },
+            "retention": 0.53125
+          },
+          "250": {
+            "ambiguous": {
+              "priority": 12,
+              "raw": 14,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 32,
+              "raw": 32,
+              "strict": 17
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 19
+            },
+            "rates": {
+              "priority": 0.8888888888888888,
+              "raw": 0.8888888888888888,
+              "strict": 0.4722222222222222
+            },
+            "retention": 0.53125
+          },
+          "50": {
+            "ambiguous": {
+              "priority": 4,
+              "raw": 5,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 30,
+              "raw": 30,
+              "strict": 15
+            },
+            "misses": {
+              "priority": 6,
+              "raw": 6,
+              "strict": 21
+            },
+            "rates": {
+              "priority": 0.8333333333333334,
+              "raw": 0.8333333333333334,
+              "strict": 0.4166666666666667
+            },
+            "retention": 0.5
+          }
+        },
+        "chance": {
+          "priority": {
+            "expected_hits": 0.5657180840766479,
+            "independent_tail": 1.9709540329368265e-57,
+            "zero_coverage": 0
+          },
+          "raw": {
+            "expected_hits": 0.9170422775858413,
+            "independent_tail": 1.1625266068886435e-50,
+            "zero_coverage": 0
+          },
+          "strict": {
+            "expected_hits": 0.039654748001147794,
+            "independent_tail": 0.0,
+            "zero_coverage": 25
+          }
+        },
+        "contrasts": {
+          "dropped": {
+            "hh_3_db": [
+              -0.43220830524308484,
+              5.553457972911878,
+              8.935355532082522,
+              13.273836576392569,
+              20.460476139694773
+            ],
+            "hv_peak_db": [
+              1.9783577111172903,
+              4.073416862378048,
+              5.275931323435714,
+              8.133461890221996,
+              15.737412668934716
+            ],
+            "matches": 15
+          },
+          "retained": {
+            "hh_3_db": [
+              8.772374004430398,
+              13.173690317514765,
+              13.920476060522951,
+              20.04333872834006,
+              26.13804751885511
+            ],
+            "hv_peak_db": [
+              6.294744487771954,
+              8.070847248945377,
+              12.307557947293773,
+              13.814223625376652,
+              22.59939278248025
+            ],
+            "matches": 17
+          }
+        },
+        "decision": "material_loss",
+        "distinct_orbits": 7,
+        "distinct_transmitters": 36,
+        "failures": {},
+        "losses": {
+          "contrast": 1,
+          "dual_trigger": 14
+        },
+        "metrics": {
+          "priority": {
+            "bootstrap_95": [
+              0.7857142857142857,
+              0.9523809523809523
+            ],
+            "bootstrap_lower_95": 0.8095238095238095,
+            "denominator": 36,
+            "hits": 32,
+            "leave_one_pass_out": [
+              0.875,
+              0.9117647058823529
+            ],
+            "naive_independent_lower_95": 0.7635235563062885,
+            "passes": 7,
+            "rate": 0.8888888888888888,
+            "unavailable_reason": null
+          },
+          "raw": {
+            "bootstrap_95": [
+              0.7857142857142857,
+              0.9523809523809523
+            ],
+            "bootstrap_lower_95": 0.8095238095238095,
+            "denominator": 36,
+            "hits": 32,
+            "leave_one_pass_out": [
+              0.875,
+              0.9117647058823529
+            ],
+            "naive_independent_lower_95": 0.7635235563062885,
+            "passes": 7,
+            "rate": 0.8888888888888888,
+            "unavailable_reason": null
+          },
+          "retention": {
+            "bootstrap_95": [
+              0.2777777777777778,
+              0.6111111111111112
+            ],
+            "bootstrap_lower_95": 0.3125,
+            "denominator": 32,
+            "hits": 17,
+            "leave_one_pass_out": [
+              0.42857142857142855,
+              0.5714285714285714
+            ],
+            "naive_independent_lower_95": 0.373390892857708,
+            "passes": 7,
+            "rate": 0.53125,
+            "unavailable_reason": null
+          },
+          "strict": {
+            "bootstrap_95": [
+              0.2222222222222222,
+              0.5675675675675675
+            ],
+            "bootstrap_lower_95": 0.26666666666666666,
+            "denominator": 36,
+            "hits": 17,
+            "leave_one_pass_out": [
+              0.375,
+              0.5161290322580645
+            ],
+            "naive_independent_lower_95": 0.3275407373755651,
+            "passes": 7,
+            "rate": 0.4722222222222222,
+            "unavailable_reason": null
+          }
+        },
+        "planned": 36,
+        "planned_orbits": 7,
+        "primary": {
+          "ambiguous": {
+            "priority": 7,
+            "raw": 8,
+            "strict": 0
+          },
+          "hits": {
+            "priority": 32,
+            "raw": 32,
+            "strict": 17
+          },
+          "misses": {
+            "priority": 4,
+            "raw": 4,
+            "strict": 19
+          },
+          "rates": {
+            "priority": 0.8888888888888888,
+            "raw": 0.8888888888888888,
+            "strict": 0.4722222222222222
+          },
+          "retention": 0.53125
+        },
+        "scored": 36,
+        "trigger_combinations": {
+          "hh_only": 10,
+          "strong_hv": 1,
+          "supported_hv": 3
+        }
+      }
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261230,
+      "unit": "orbit"
+    },
+    "diagnostics": {
+      "permit_corroborated": {
+        "corroborated": {
+          "distinct_orbits": 7,
+          "distinct_transmitters": 13,
+          "failures": {},
+          "losses": {
+            "contrast": 1,
+            "dual_trigger": 4
+          },
+          "planned": 13,
+          "planned_orbits": 7,
+          "primary": {
+            "ambiguous": {
+              "priority": 4,
+              "raw": 5,
+              "strict": 1
+            },
+            "hits": {
+              "priority": 13,
+              "raw": 13,
+              "strict": 8
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 5
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 0.6153846153846154
+            },
+            "retention": 0.6153846153846154
+          },
+          "scored": 13,
+          "trigger_combinations": {
+            "hh_only": 4
+          }
+        },
+        "uncorroborated": {
+          "distinct_orbits": 10,
+          "distinct_transmitters": 75,
+          "failures": {},
+          "losses": {
+            "contrast": 2,
+            "dual_trigger": 11
+          },
+          "planned": 75,
+          "planned_orbits": 10,
+          "primary": {
+            "ambiguous": {
+              "priority": 11,
+              "raw": 19,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 68,
+              "raw": 68,
+              "strict": 55
+            },
+            "misses": {
+              "priority": 7,
+              "raw": 7,
+              "strict": 20
+            },
+            "rates": {
+              "priority": 0.9066666666666666,
+              "raw": 0.9066666666666666,
+              "strict": 0.7333333333333333
+            },
+            "retention": 0.8088235294117647
+          },
+          "scored": 75,
+          "trigger_combinations": {
+            "hh_only": 7,
+            "strong_hv": 1,
+            "supported_hv": 3
+          }
+        }
+      },
+      "season": {
+        "apr_sep": {
+          "distinct_orbits": 11,
+          "distinct_transmitters": 88,
+          "failures": {},
+          "losses": {
+            "contrast": 3,
+            "dual_trigger": 15
+          },
+          "planned": 88,
+          "planned_orbits": 11,
+          "primary": {
+            "ambiguous": {
+              "priority": 15,
+              "raw": 24,
+              "strict": 1
+            },
+            "hits": {
+              "priority": 81,
+              "raw": 81,
+              "strict": 63
+            },
+            "misses": {
+              "priority": 7,
+              "raw": 7,
+              "strict": 25
+            },
+            "rates": {
+              "priority": 0.9204545454545454,
+              "raw": 0.9204545454545454,
+              "strict": 0.7159090909090909
+            },
+            "retention": 0.7777777777777778
+          },
+          "scored": 88,
+          "trigger_combinations": {
+            "hh_only": 11,
+            "strong_hv": 1,
+            "supported_hv": 3
+          }
+        },
+        "oct_mar": {
+          "distinct_orbits": 0,
+          "distinct_transmitters": 0,
+          "failures": {},
+          "losses": {
+            "contrast": 0,
+            "dual_trigger": 0
+          },
+          "planned": 0,
+          "planned_orbits": 0,
+          "primary": {
+            "ambiguous": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "rates": {
+              "priority": null,
+              "raw": null,
+              "strict": null
+            },
+            "retention": null
+          },
+          "scored": 0,
+          "trigger_combinations": {}
+        }
+      },
+      "subregion": {
+        "gulf_of_maine": {
+          "distinct_orbits": 2,
+          "distinct_transmitters": 2,
+          "failures": {},
+          "losses": {
+            "contrast": 0,
+            "dual_trigger": 0
+          },
+          "planned": 2,
+          "planned_orbits": 2,
+          "primary": {
+            "ambiguous": {
+              "priority": 1,
+              "raw": 1,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 2,
+              "raw": 2,
+              "strict": 2
+            },
+            "misses": {
+              "priority": 0,
+              "raw": 0,
+              "strict": 0
+            },
+            "rates": {
+              "priority": 1.0,
+              "raw": 1.0,
+              "strict": 1.0
+            },
+            "retention": 1.0
+          },
+          "scored": 2,
+          "trigger_combinations": {}
+        },
+        "other_in_box": {
+          "distinct_orbits": 8,
+          "distinct_transmitters": 54,
+          "failures": {},
+          "losses": {
+            "contrast": 2,
+            "dual_trigger": 15
+          },
+          "planned": 54,
+          "planned_orbits": 8,
+          "primary": {
+            "ambiguous": {
+              "priority": 10,
+              "raw": 15,
+              "strict": 1
+            },
+            "hits": {
+              "priority": 50,
+              "raw": 50,
+              "strict": 33
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 21
+            },
+            "rates": {
+              "priority": 0.9259259259259259,
+              "raw": 0.9259259259259259,
+              "strict": 0.6111111111111112
+            },
+            "retention": 0.66
+          },
+          "scored": 54,
+          "trigger_combinations": {
+            "hh_only": 11,
+            "strong_hv": 1,
+            "supported_hv": 3
+          }
+        },
+        "south_of_new_england": {
+          "distinct_orbits": 10,
+          "distinct_transmitters": 32,
+          "failures": {},
+          "losses": {
+            "contrast": 1,
+            "dual_trigger": 0
+          },
+          "planned": 32,
+          "planned_orbits": 10,
+          "primary": {
+            "ambiguous": {
+              "priority": 4,
+              "raw": 8,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 29,
+              "raw": 29,
+              "strict": 28
+            },
+            "misses": {
+              "priority": 3,
+              "raw": 3,
+              "strict": 4
+            },
+            "rates": {
+              "priority": 0.90625,
+              "raw": 0.90625,
+              "strict": 0.875
+            },
+            "retention": 0.9655172413793104
+          },
+          "scored": 32,
+          "trigger_combinations": {}
+        }
+      },
+      "transceiver": {
+        "A": {
+          "distinct_orbits": 10,
+          "distinct_transmitters": 45,
+          "failures": {},
+          "losses": {
+            "contrast": 0,
+            "dual_trigger": 0
+          },
+          "planned": 45,
+          "planned_orbits": 10,
+          "primary": {
+            "ambiguous": {
+              "priority": 9,
+              "raw": 15,
+              "strict": 1
+            },
+            "hits": {
+              "priority": 42,
+              "raw": 42,
+              "strict": 42
+            },
+            "misses": {
+              "priority": 3,
+              "raw": 3,
+              "strict": 3
+            },
+            "rates": {
+              "priority": 0.9333333333333333,
+              "raw": 0.9333333333333333,
+              "strict": 0.9333333333333333
+            },
+            "retention": 1.0
+          },
+          "scored": 45,
+          "trigger_combinations": {}
+        },
+        "B": {
+          "distinct_orbits": 8,
+          "distinct_transmitters": 43,
+          "failures": {},
+          "losses": {
+            "contrast": 3,
+            "dual_trigger": 15
+          },
+          "planned": 43,
+          "planned_orbits": 8,
+          "primary": {
+            "ambiguous": {
+              "priority": 6,
+              "raw": 9,
+              "strict": 0
+            },
+            "hits": {
+              "priority": 39,
+              "raw": 39,
+              "strict": 21
+            },
+            "misses": {
+              "priority": 4,
+              "raw": 4,
+              "strict": 22
+            },
+            "rates": {
+              "priority": 0.9069767441860465,
+              "raw": 0.9069767441860465,
+              "strict": 0.4883720930232558
+            },
+            "retention": 0.5384615384615384
+          },
+          "scored": 43,
+          "trigger_combinations": {
+            "hh_only": 11,
+            "strong_hv": 1,
+            "supported_hv": 3
+          }
+        }
+      }
+    },
+    "exposed_orbits": 11,
+    "exposed_products": 21,
+    "exposed_windows": 88,
+    "gate_m": 100,
+    "labels_admitted": 0,
+    "plan_sha256": "d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3",
+    "precision": null,
+    "quantiles": [
+      "min",
+      "p25",
+      "median",
+      "p75",
+      "max"
+    ],
+    "recall": null,
+    "roster_sha256": "5ac462da9bd3cf756725379135679fb3178930ccf7787193665da3b9f22e92a7",
+    "schema": "phase9d.results.v1",
+    "scores_sha256": "52c2774e38cff7dc774a88e13687019a7ac670ddf1486d2de394dca405ef27f7"
+  },
+  "report_sha256": "dee7bf1aee6c4a6e1b74e63e7b67e1d5d0090c0d5b0c67ff9b4cd920e33faf42"
+}
