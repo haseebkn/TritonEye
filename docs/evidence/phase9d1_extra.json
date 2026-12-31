@@ -1,0 +1,307 @@
+{
+  "report": {
+    "groups": {
+      "offshore": {
+        "both_met": true,
+        "counts": {
+          "added": 1,
+          "baseline": 0,
+          "eligible": 54,
+          "land_added": 0,
+          "land_baseline": 0,
+          "land_priority": 0,
+          "land_raw": 0,
+          "near_added": 0,
+          "near_baseline": 0,
+          "near_priority": 0,
+          "priority": 659,
+          "raw": 1012,
+          "smooth_baseline": 0,
+          "smooth_priority": 167
+        },
+        "coverage": 1.0,
+        "failures": {},
+        "full": {
+          "added": 1,
+          "baseline": 0,
+          "blocks": 8,
+          "bootstrap": {
+            "blocks": 8,
+            "interval": [
+              0.0,
+              0.0030202548648541844
+            ],
+            "method": "paired connected acquisition/geography block percentile bootstrap",
+            "reason": null,
+            "resamples": 10000,
+            "seed": 20261230,
+            "valid_resamples": 10000
+          },
+          "deletion_robust": true,
+          "gap_at_fixed_count_km2": 0.0,
+          "grid_missed_exposure": false,
+          "leave_block_rate": [
+            0.0,
+            0.0009290039161329461
+          ],
+          "leave_block_upper": [
+            0.0032956365406097087,
+            0.005617628821111244
+          ],
+          "leave_parent_rate": [
+            0.0,
+            0.0009290039161329461
+          ],
+          "peaks": 1,
+          "priority": 659,
+          "rate": 0.00075452517591664,
+          "sensitive": false,
+          "status": "conditional_screen_met",
+          "upper": 0.00456256674581851,
+          "water_km2": 1325.3368236323504
+        },
+        "largest_pass_additions": 1,
+        "passes_adding": 1,
+        "planned": 64,
+        "planned_km2": 1325.3368236323504,
+        "processed": 64,
+        "smooth": {
+          "added": 1,
+          "baseline": 0,
+          "blocks": 7,
+          "bootstrap": {
+            "blocks": 7,
+            "interval": [
+              0.0,
+              0.01823210517516108
+            ],
+            "method": "paired connected acquisition/geography block percentile bootstrap",
+            "reason": null,
+            "resamples": 10000,
+            "seed": 20261230,
+            "valid_resamples": 10000
+          },
+          "deletion_robust": true,
+          "gap_at_fixed_count_km2": 0.0,
+          "grid_missed_exposure": false,
+          "leave_block_rate": [
+            0.0,
+            0.002899911909762882
+          ],
+          "leave_block_upper": [
+            0.007661231537956808,
+            0.01753558670751225
+          ],
+          "leave_parent_rate": [
+            0.0,
+            0.002899911909762882
+          ],
+          "peaks": 1,
+          "priority": 167,
+          "rate": 0.00186528814744348,
+          "sensitive": false,
+          "status": "conditional_screen_met",
+          "upper": 0.011279281254672511,
+          "water_km2": 536.1101990438187
+        }
+      },
+      "winter": {
+        "both_met": false,
+        "counts": {
+          "added": 1,
+          "baseline": 115,
+          "eligible": 635,
+          "land_added": 0,
+          "land_baseline": 5,
+          "land_priority": 61,
+          "land_raw": 323,
+          "near_added": 0,
+          "near_baseline": 5,
+          "near_priority": 31,
+          "priority": 2056,
+          "raw": 4190,
+          "smooth_baseline": 0,
+          "smooth_priority": 10
+        },
+        "coverage": 1.0,
+        "failures": {},
+        "full": {
+          "added": 1,
+          "baseline": 115,
+          "blocks": 7,
+          "bootstrap": {
+            "blocks": 7,
+            "interval": [
+              0.025479389304558044,
+              0.6978343717569456
+            ],
+            "method": "paired connected acquisition/geography block percentile bootstrap",
+            "reason": null,
+            "resamples": 10000,
+            "seed": 20261230,
+            "valid_resamples": 10000
+          },
+          "deletion_robust": false,
+          "gap_at_fixed_count_km2": 882.4170519438247,
+          "grid_missed_exposure": false,
+          "leave_block_rate": [
+            0.07989608342281969,
+            0.29670218591112735
+          ],
+          "leave_block_upper": [
+            0.11187465053122342,
+            0.3614131706641565
+          ],
+          "leave_parent_rate": [
+            0.07989608342281969,
+            0.29670218591112735
+          ],
+          "peaks": 116,
+          "priority": 2056,
+          "rate": 0.21912205766894577,
+          "sensitive": true,
+          "status": "above_target",
+          "upper": 0.2666871035724965,
+          "water_km2": 529.3853171790457
+        },
+        "largest_pass_additions": 1,
+        "passes_adding": 1,
+        "planned": 26,
+        "planned_km2": 529.3853171790457,
+        "processed": 26,
+        "smooth": {
+          "added": 1,
+          "baseline": 0,
+          "blocks": 7,
+          "bootstrap": {
+            "blocks": 7,
+            "interval": [
+              0.0,
+              0.11881407297571873
+            ],
+            "method": "paired connected acquisition/geography block percentile bootstrap",
+            "reason": null,
+            "resamples": 10000,
+            "seed": 20261230,
+            "valid_resamples": 10000
+          },
+          "deletion_robust": false,
+          "gap_at_fixed_count_km2": 20.986288773951166,
+          "grid_missed_exposure": false,
+          "leave_block_rate": [
+            0.0,
+            0.0433055285222127
+          ],
+          "leave_block_upper": [
+            0.11594811309181291,
+            0.26186583384113854
+          ],
+          "leave_parent_rate": [
+            0.0,
+            0.0433055285222127
+          ],
+          "peaks": 1,
+          "priority": 10,
+          "rate": 0.02532729936386371,
+          "sensitive": true,
+          "status": "insufficient_area",
+          "upper": 0.15315260183143536,
+          "water_km2": 39.48308841118577
+        }
+      },
+      "winter_centres": {
+        "both_met": false,
+        "counts": {
+          "added": 0,
+          "baseline": 36,
+          "eligible": 235,
+          "land_added": 0,
+          "land_baseline": 1,
+          "land_priority": 5,
+          "land_raw": 12,
+          "near_added": 0,
+          "near_baseline": 3,
+          "near_priority": 21,
+          "priority": 740,
+          "raw": 1675,
+          "smooth_baseline": 0,
+          "smooth_priority": 0
+        },
+        "coverage": 1.0,
+        "failures": {},
+        "full": {
+          "added": 0,
+          "baseline": 36,
+          "blocks": 4,
+          "bootstrap": {
+            "blocks": 4,
+            "interval": null,
+            "method": "paired connected acquisition/geography block percentile bootstrap",
+            "reason": "insufficient independent blocks",
+            "resamples": 10000,
+            "seed": 20261230
+          },
+          "deletion_robust": false,
+          "gap_at_fixed_count_km2": 428.4292215553769,
+          "grid_missed_exposure": false,
+          "leave_block_rate": [
+            0.2585295111992154,
+            0.5647998664662037
+          ],
+          "leave_block_upper": [
+            0.434813034354139,
+            0.8055284580668559
+          ],
+          "leave_parent_rate": [
+            0.2585295111992154,
+            0.5647998664662037
+          ],
+          "peaks": 36,
+          "priority": 740,
+          "rate": 0.43629648594754405,
+          "sensitive": true,
+          "status": "insufficient_coverage",
+          "upper": 0.6192282328940355,
+          "water_km2": 82.51269757952687
+        },
+        "largest_pass_additions": 0,
+        "passes_adding": 0,
+        "planned": 4,
+        "planned_km2": 82.51269757952687,
+        "processed": 4,
+        "smooth": {
+          "added": 0,
+          "baseline": 0,
+          "blocks": 1,
+          "bootstrap": {
+            "blocks": 1,
+            "interval": null,
+            "method": "paired connected acquisition/geography block percentile bootstrap",
+            "reason": "insufficient independent blocks",
+            "resamples": 10000,
+            "seed": 20261230
+          },
+          "deletion_robust": false,
+          "gap_at_fixed_count_km2": 40.66952769686731,
+          "grid_missed_exposure": false,
+          "leave_block_rate": null,
+          "leave_block_upper": null,
+          "leave_parent_rate": [
+            0.0,
+            0.0
+          ],
+          "peaks": 0,
+          "priority": 0,
+          "rate": 0.0,
+          "sensitive": null,
+          "status": "insufficient_coverage",
+          "upper": 14.947340729658302,
+          "water_km2": 0.2739179253536488
+        }
+      }
+    },
+    "measurements_sha256": "b24d5a714ef7c8d49cc080990ad76d88c9859f611ce77aaffd990aba8e39a6db",
+    "plan_sha256": "8c309e971be3845f83901ed4b07ad66866dfae1e7bec5bf251f48954f0c9129a"
+  },
+  "report_sha256": "ef9b2b81956f5e08b104b4eb51d1a491f4af92b10a19c36be2ef9a259f2b7d65"
+}

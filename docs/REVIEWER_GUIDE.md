@@ -5,6 +5,18 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 additional workload check
+
+Read the [protocol](PHASE9D1_EXTRA_PLAN.md) and [results](PHASE9D1_EXTRA.md).
+Check the [roster commitment](evidence/phase9d1_extra_freeze.json) with
+`python -m agents.phase9d1_extra_run --plan` and the
+[grouped evidence](evidence/phase9d1_extra.json) with
+`python -m agents.phase9d1_extra_run --verify`. The 90 new windows came
+from exposed passes. Keep the four earlier winter centres separate.
+Compare both all-water and smooth-water limits. Offshore cleared both.
+In winter, 115 of 116 peaks were already present before rule 50 added
+one. Do not infer false alarms from unlabelled peaks.
+
 ## Phase 9D.1 frozen rule 50
 
 Start with the [freeze](PHASE9D1_RULE50_FREEZE.md) and

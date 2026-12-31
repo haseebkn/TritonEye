@@ -189,9 +189,15 @@ winter or offshore water.
 The [frozen rule 50 replay](PHASE9D1_RULE50.md) counted four additions
 on 117 opened Phase 7 windows. They were all offshore and represented
 only two connected groups. The winter windows covered Avalon and the
-Labrador windows covered summer. Keep the rule fixed. Future workload
-planning needs separate Labrador winter coverage. The earlier held-out
-retention requirement also remains unmet.
+Labrador windows covered summer.
+
+The [additional workload check](PHASE9D1_EXTRA.md) on 90 new windows
+from exposed passes cleared both offshore limits. Labrador winter had
+too little smooth water and exceeded the all-water limit. Investigate
+the 115 existing winter peaks outside smooth water before considering
+a change to the companion list. Keep rule 50 frozen and Phase 7.5 as
+the reference. The earlier retention requirement remains unmet and
+Phase 9D.2 stays closed.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve

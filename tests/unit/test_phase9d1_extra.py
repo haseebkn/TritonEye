@@ -8,6 +8,7 @@ import pytest
 from agents import phase9d1_extra as plan
 from agents import phase9d1_extra_run as run
 from agents import phase9d1_rule50 as rule
+from agents.artifacts import digest
 
 Row = dict[str, Any]
 
@@ -103,3 +104,31 @@ def test_frozen_roster_and_threshold() -> None:
         == "fb5df6c1c6708cee65623829951fefefa8096cf3b7350614bdee46211aeb97c6"
     )
     assert [record["groups"][g]["windows"] for g in plan.GROUPS] == [26, 64, 4]
+
+
+def test_public_results() -> None:
+    report = run.verify()
+    assert (
+        digest(report)
+        == "ef9b2b81956f5e08b104b4eb51d1a491f4af92b10a19c36be2ef9a259f2b7d65"
+    )
+    groups = report["groups"]
+    for name, n, baseline, added, met in (
+        ("winter", 26, 115, 1, False),
+        ("offshore", 64, 0, 1, True),
+        ("winter_centres", 4, 36, 0, False),
+    ):
+        group = groups[name]
+        assert group["processed"] == group["planned"] == n
+        assert group["full"]["baseline"] == baseline
+        assert group["full"]["added"] == group["smooth"]["peaks"] == added
+        assert group["both_met"] is met
+    assert groups["winter"]["full"]["status"] == "above_target"
+    assert groups["winter"]["smooth"]["status"] == "insufficient_area"
+    assert groups["winter"]["full"]["leave_block_upper"][0] > 0.1
+    assert groups["offshore"]["smooth"]["blocks"] == 7
+    assert all(groups["offshore"][d]["deletion_robust"] for d in ("full", "smooth"))
+    assert groups["winter_centres"]["full"]["status"] == "insufficient_coverage"
+    groups["winter"]["smooth"]["peaks"] += 1
+    with pytest.raises(ValueError, match="Incorrect density"):
+        run.validate(report, run.frozen())

@@ -71,6 +71,13 @@ across three of nine offshore sites in 117 previously opened windows.
 All four additions were in summer. The winter sample covered Avalon
 only. Phase 7.5 remains the reference and Phase 9D.2 stays closed.
 
+The [additional workload check](docs/PHASE9D1_EXTRA.md) used 90 new
+windows on previously examined passes. Both offshore limits cleared.
+Labrador winter exceeded the all-water limit with 116 review peaks,
+115 already on the existing list. Winter also had too little smooth
+water to clear the separate limit. Rule 50 added one peak in each
+setting and stayed frozen.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)
