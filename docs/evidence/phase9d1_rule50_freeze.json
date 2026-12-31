@@ -1,0 +1,51 @@
+{
+  "freeze": {
+    "automatic_promotion": false,
+    "check_sha256": "a9fba45ede7d72deb46556d295d0abe2c355c8c6a8c94ebe87c755eb79ec6c09",
+    "code_sha256_lf": {
+      "baseline_statistics": "a37c91255ace0b8555e25fa6474ddcb00714c56af3e6c3ef1e0bf0906b2f3940",
+      "hh_hv_candidates": "dd7bea102668e7209cee01538479c8a585fc0f981bf1302c9a654783d8bbc7a0",
+      "hh_hv_shoreline": "5141cb16c920f6f68de557913f7fb1cb1635f0f3eaebc1dc17414e4f99ec9006",
+      "phase7": "81a26c56b117caf293f8a5a614544575a47cc9f21b268dbbe0a5726146ee3e66",
+      "phase75": "ba26b397c87c12ed165980c3819fd1dd6c22b6382512f3d476832a32f04243ca",
+      "phase7_collect": "05ba3774caa37cf693ae10d43cce96ac76bb7a2f774f289c0886da7e7a8fefd5",
+      "phase8gb": "8692efa2e9d9dac7c7c9aad632c36f87e85fd2d4bde125a4dce0b6756c62709d",
+      "phase8gb_screen": "68229841c87dff5dca3e81ebd7321c8f7460b5ce790b3372fafd10cf99af6631",
+      "phase9a": "b3cf86558575a34f9e2e433136c4df5adda40a4e6f700a4a2a0486ba3603f40a",
+      "phase9a_replay": "168f84cd08094a93693efd082847a4cf6b4f410f3a61fa7faee8d11786a97cb0",
+      "phase9b_counts": "30b9cce0b5514c2a9b2949dacfe9342f2285cc617b8387a8742a5f9f8e822c23",
+      "phase9d1": "7b7f0278d7b88070ed642a63d3ee1876eb95259fc164614e56c12adc39b8b7f6",
+      "phase9d1_joint": "b2766bafc4cb7e1f5a80b05d2c57dcbbf247f236ccbe29c407fd696dbfb36e62",
+      "phase9d1_margin": "fc39ff26d2ec52faf5f735c34e5dd12a2e20b8868cb62512402771abea07d29f",
+      "phase9d1_misses": "d57db777ff95f04e076af43ef279d73945e5cffe82da9a9f31228821e2387776",
+      "phase9d1_rule50": "9ac787e8ef34f5f0b313dfb541092566ebeb3356ce930f6efa4dd402b0708592",
+      "phase9d1_structure": "26c10f8cc232690d58f269981d397f912431bb84db56c8d16fd63e857cb5e94b",
+      "phase9d1_structure_check": "503f72048942c51995759d8b5f4793aff20848b2c8d6272e09e551e79ea52c50",
+      "phase9d1_support": "656fd7e81430b42f5b77797310b9679efd97c39052e22a7713eae95184e106bc"
+    },
+    "comparison": "strictly_below",
+    "cutoff_db": 2.1912355422973633,
+    "cutoff_hex": "0x1.187a680000000p+1",
+    "development_only": true,
+    "independent_testing": false,
+    "joint_row": 6,
+    "margin_row": 2,
+    "measurement": "fine_hh",
+    "measurements_sha256": "a6a0102e77c188f7f2871bbcd24034accdeec54a2b81e02aa6fa4f0a369946fb",
+    "original_additions": {
+      "coastal": 0,
+      "ice_context": 0,
+      "offshore": 1
+    },
+    "phase9a_sha256_lf": "32ccab60aa833a111f608948cd13a0ce1e2f39850e3a9ec0f0eedd1a7b3f45b1",
+    "phase9b_sha256": "c274058a70806758b7ac68bb0771540995d30c62441c84e04d70b33ffff336f2",
+    "plan_sha256_lf": "e8c5d6233d518872c1d90febb81ab1788711121841a01fff86fae56ecc35c3ca",
+    "reference": "phase75",
+    "roster_sha256": "a92679507df57bc2f7a79047c0acc54cec1fb403f53cfe951485dbfa0f541470",
+    "schema": "phase9d1.rule50.freeze.v1",
+    "structure_rule": 50,
+    "structure_sha256": "9c08595c2e63a6b95ac2c7587b3af21f5d0448c8f478242185e2b538f277e41e",
+    "windows": 117
+  },
+  "freeze_sha256": "d1066231c3d0aa4da00bacedacc58f6aa527d598a33d2d2dcb43c4312c894be8"
+}
