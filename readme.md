@@ -78,6 +78,12 @@ Labrador winter exceeded the all-water limit with 116 review peaks,
 water to clear the separate limit. Rule 50 added one peak in each
 setting and stayed frozen.
 
+The [winter investigation](docs/PHASE9D1_WINTER.md) found 76 of those
+115 existing peaks in two windows on one pass. Their surroundings
+were more variable than typical water in the same window. Other
+priority peaks often shared that pattern. The radar evidence alone
+cannot identify vessels, ice or false alarms.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)

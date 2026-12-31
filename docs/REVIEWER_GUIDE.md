@@ -5,6 +5,16 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 winter peak investigation
+
+Read the [diagnostic plan](PHASE9D1_WINTER_PLAN.md) and
+[results](PHASE9D1_WINTER.md). Check the [grouped evidence](evidence/phase9d1_winter.json)
+with `python -m agents.phase9d1_winter_run --verify`. Compare the same
+115 existing peaks against both water grid points and other priority
+peaks. Check how the differences change without the busiest pass.
+All 26 windows remain in the workload result. The single rule 50
+addition is separate.
+
 ## Phase 9D.1 additional workload check
 
 Read the [protocol](PHASE9D1_EXTRA_PLAN.md) and [results](PHASE9D1_EXTRA.md).
