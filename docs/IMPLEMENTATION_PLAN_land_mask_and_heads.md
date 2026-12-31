@@ -184,8 +184,14 @@ concentration adds nothing within the NL limits and that smooth HH
 background does. Rule 50, chosen on the earlier sample, carried over to
 the extension and reached 24/28. The extension missed the held-out screen
 by one match. The opened NL windows cannot confirm the workload in smooth
-winter or offshore water. Next, freeze rule 50 and count its peaks on the
-117 opened Phase 7 water windows without retuning.
+winter or offshore water.
+
+The [frozen rule 50 replay](PHASE9D1_RULE50.md) counted four additions
+on 117 opened Phase 7 windows. They were all offshore and represented
+only two connected groups. The winter windows covered Avalon and the
+Labrador windows covered summer. Keep the rule fixed. Future workload
+planning needs separate Labrador winter coverage. The earlier held-out
+retention requirement also remains unmet.
 
 **Phase 9D.2 remains conditional.** If a rule meets the development
 criteria, preregister it for one test on fresh New England reserve

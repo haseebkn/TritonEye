@@ -1,0 +1,542 @@
+{
+  "report": {
+    "binding": {
+      "alpha": 0.016666666666666666,
+      "automatic_promotion": false,
+      "development_only": true,
+      "false_alarms_per_water_km2": null,
+      "freeze_sha256": "d1066231c3d0aa4da00bacedacc58f6aa527d598a33d2d2dcb43c4312c894be8",
+      "grid_step_px": 20,
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "land_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+      "new_imagery": 0,
+      "precision": null,
+      "projection_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+      "recall": null,
+      "reference": "phase75",
+      "runner_sha256_lf": "bc19a5d9f22e34ff542b64aea0aae6fd3225a7887d8c8ba18525ab24c9779fef",
+      "schema": "phase9d1.rule50.workload.v1",
+      "target_per_km2": 0.1,
+      "thresholds_changed": false
+    },
+    "blocks": 2,
+    "fresh_minimum_km2": {
+      "0": 40.94344562222096,
+      "1": 60.469377185136935,
+      "2": 77.5294603280567
+    },
+    "groups": {
+      "avalon_summer": {
+        "added": 2,
+        "baseline": 0,
+        "eligible": 15,
+        "full": {
+          "peaks": 2,
+          "per_km2": 0.0017195811289143629,
+          "testable": true,
+          "upper_per_km2": 0.006665909845752054,
+          "water_km2": 1163.0739407233878,
+          "within_limit": true
+        },
+        "priority": 283,
+        "raw": 460,
+        "share_smooth": 0.6288800926548606,
+        "smooth": {
+          "peaks": 2,
+          "per_km2": 0.002734354527991231,
+          "testable": true,
+          "upper_per_km2": 0.010599651545036918,
+          "water_km2": 731.4340476065779,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 18633,
+        "smooth_priority": 125,
+        "water_points": 29624,
+        "windows": 56
+      },
+      "avalon_winter": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.007040525547021545,
+          "water_km2": 581.5396215633627,
+          "within_limit": true
+        },
+        "priority": 92,
+        "raw": 184,
+        "share_smooth": 0.4663761557353226,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.01509623821981409,
+          "water_km2": 271.21621311249544,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 6912,
+        "smooth_priority": 46,
+        "water_points": 14812,
+        "windows": 28
+      },
+      "labrador_summer": {
+        "added": 2,
+        "baseline": 0,
+        "eligible": 4,
+        "full": {
+          "peaks": 2,
+          "per_km2": 0.002929864565726071,
+          "testable": true,
+          "upper_per_km2": 0.011357540930751924,
+          "water_km2": 682.6254098555459,
+          "within_limit": true
+        },
+        "priority": 189,
+        "raw": 320,
+        "share_smooth": 0.8132329219500468,
+        "smooth": {
+          "peaks": 2,
+          "per_km2": 0.0036027372806065995,
+          "testable": true,
+          "upper_per_km2": 0.013965913853460013,
+          "water_km2": 555.1334566541739,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 14197,
+        "smooth_priority": 154,
+        "water_points": 17457,
+        "windows": 33
+      }
+    },
+    "leave_site_out": {
+      "full": [
+        0.0040197600885375105,
+        0.0051304593501730125
+      ],
+      "smooth": [
+        0.0063022751177317544,
+        0.008336526082937924
+      ]
+    },
+    "passes": 4,
+    "previous_smooth_water": {
+      "coastal": {
+        "gap_km2": 0.0,
+        "minimum_km2": 40.94344562222096,
+        "peaks": 0,
+        "smooth_km2": 78.11855796727733
+      },
+      "ice_context": {
+        "gap_km2": 27.30644591708993,
+        "minimum_km2": 40.94344562222096,
+        "peaks": 0,
+        "smooth_km2": 13.63699970513103
+      },
+      "offshore": {
+        "gap_km2": 17.269874700730668,
+        "minimum_km2": 60.469377185136935,
+        "peaks": 1,
+        "smooth_km2": 43.19950248440627
+      }
+    },
+    "sites": {
+      "site_01": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.039572651010753,
+          "water_km2": 103.46399489661555,
+          "within_limit": true
+        },
+        "priority": 23,
+        "raw": 39,
+        "region": "labrador",
+        "share_smooth": 0.8775043778517118,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.0450968132006748,
+          "water_km2": 90.7901084718073,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 2321,
+        "smooth_priority": 21,
+        "water_points": 2645,
+        "windows": 5
+      },
+      "site_02": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.01317125286665817,
+          "water_km2": 310.85460158361684,
+          "within_limit": true
+        },
+        "priority": 64,
+        "raw": 119,
+        "region": "avalon",
+        "share_smooth": 0.7417732068731335,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.017756441921352478,
+          "water_km2": 230.5836146879497,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 5886,
+        "smooth_priority": 42,
+        "water_points": 7935,
+        "windows": 15
+      },
+      "site_03": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.013135600800751868,
+          "water_km2": 311.69830937521647,
+          "within_limit": true
+        },
+        "priority": 50,
+        "raw": 92,
+        "region": "avalon",
+        "share_smooth": 0.6051554836907685,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.021706158425004198,
+          "water_km2": 188.62594117555395,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 4802,
+        "smooth_priority": 29,
+        "water_points": 7935,
+        "windows": 15
+      },
+      "site_04": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.03946950019788523,
+          "water_km2": 103.73439090169862,
+          "within_limit": true
+        },
+        "priority": 23,
+        "raw": 35,
+        "region": "labrador",
+        "share_smooth": 0.8423426781830742,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.04685682112536503,
+          "water_km2": 87.37990465182673,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 2228,
+        "smooth_priority": 21,
+        "water_points": 2645,
+        "windows": 5
+      },
+      "site_05": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.03963662828420805,
+          "water_km2": 103.29699420607271,
+          "within_limit": true
+        },
+        "priority": 41,
+        "raw": 72,
+        "region": "labrador",
+        "share_smooth": 0.719090808294082,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.05512047689531599,
+          "water_km2": 74.27991905799394,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 1902,
+        "smooth_priority": 27,
+        "water_points": 2645,
+        "windows": 5
+      },
+      "site_06": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.013149798695582892,
+          "water_km2": 311.3617673552231,
+          "within_limit": true
+        },
+        "priority": 53,
+        "raw": 104,
+        "region": "avalon",
+        "share_smooth": 0.8216779107316557,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": 0.0,
+          "testable": true,
+          "upper_per_km2": 0.0160035927993656,
+          "water_km2": 255.83908648215555,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 6520,
+        "smooth_priority": 46,
+        "water_points": 7935,
+        "windows": 15
+      },
+      "site_07": {
+        "added": 1,
+        "baseline": 0,
+        "eligible": 3,
+        "full": {
+          "peaks": 1,
+          "per_km2": 0.009644055673208621,
+          "testable": true,
+          "upper_per_km2": 0.05831700400977118,
+          "water_km2": 103.69081576105164,
+          "within_limit": true
+        },
+        "priority": 33,
+        "raw": 45,
+        "region": "labrador",
+        "share_smooth": 0.7319410276272208,
+        "smooth": {
+          "peaks": 1,
+          "per_km2": 0.013176000947060397,
+          "testable": true,
+          "upper_per_km2": 0.07967445710595167,
+          "water_km2": 75.89556224364895,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 1936,
+        "smooth_priority": 22,
+        "water_points": 2645,
+        "windows": 5
+      },
+      "site_08": {
+        "added": 2,
+        "baseline": 0,
+        "eligible": 15,
+        "full": {
+          "peaks": 2,
+          "per_km2": 0.0024670072199918856,
+          "testable": true,
+          "upper_per_km2": 0.009563286919569518,
+          "water_km2": 810.6988839726939,
+          "within_limit": true
+        },
+        "priority": 208,
+        "raw": 329,
+        "region": "avalon",
+        "share_smooth": 0.4040977789041196,
+        "smooth": {
+          "peaks": 2,
+          "per_km2": 0.006104975945876786,
+          "testable": true,
+          "upper_per_km2": 0.023665774519979737,
+          "water_km2": 327.60161837341417,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 8337,
+        "smooth_priority": 54,
+        "water_points": 20631,
+        "windows": 39
+      },
+      "site_09": {
+        "added": 1,
+        "baseline": 0,
+        "eligible": 1,
+        "full": {
+          "peaks": 1,
+          "per_km2": 0.0037252381452149864,
+          "testable": true,
+          "upper_per_km2": 0.02252628305074649,
+          "water_km2": 268.4392140901073,
+          "within_limit": true
+        },
+        "priority": 69,
+        "raw": 129,
+        "region": "labrador",
+        "share_smooth": 0.8448391677706626,
+        "smooth": {
+          "peaks": 1,
+          "per_km2": 0.004409405112034564,
+          "testable": true,
+          "upper_per_km2": 0.026663398088168904,
+          "water_km2": 226.787962228897,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 5810,
+        "smooth_priority": 63,
+        "water_points": 6877,
+        "windows": 13
+      }
+    },
+    "sites_adding": 3,
+    "total": {
+      "added": 4,
+      "baseline": 0,
+      "eligible": 19,
+      "full": {
+        "peaks": 4,
+        "per_km2": 0.0016479629924817725,
+        "testable": true,
+        "upper_per_km2": 0.004471622076991058,
+        "water_km2": 2427.238972142296,
+        "within_limit": true
+      },
+      "priority": 564,
+      "raw": 964,
+      "share_smooth": 0.6417924791304491,
+      "smooth": {
+        "peaks": 4,
+        "per_km2": 0.0025677505518833165,
+        "testable": true,
+        "upper_per_km2": 0.0069673955716177335,
+        "water_km2": 1557.7837173732473,
+        "within_limit": true
+      },
+      "smooth_baseline": 0,
+      "smooth_points": 39742,
+      "smooth_priority": 325,
+      "water_points": 61893,
+      "windows": 117
+    },
+    "zones": {
+      "coastal": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": null,
+          "testable": false,
+          "upper_per_km2": null,
+          "water_km2": 0.0,
+          "within_limit": false
+        },
+        "priority": 0,
+        "raw": 0,
+        "share_smooth": null,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": null,
+          "testable": false,
+          "upper_per_km2": null,
+          "water_km2": 0.0,
+          "within_limit": false
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 0,
+        "smooth_priority": 0,
+        "water_points": 0,
+        "windows": 0
+      },
+      "nearshore": {
+        "added": 0,
+        "baseline": 0,
+        "eligible": 0,
+        "full": {
+          "peaks": 0,
+          "per_km2": null,
+          "testable": false,
+          "upper_per_km2": null,
+          "water_km2": 0.0,
+          "within_limit": false
+        },
+        "priority": 0,
+        "raw": 0,
+        "share_smooth": null,
+        "smooth": {
+          "peaks": 0,
+          "per_km2": null,
+          "testable": false,
+          "upper_per_km2": null,
+          "water_km2": 0.0,
+          "within_limit": false
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 0,
+        "smooth_priority": 0,
+        "water_points": 0,
+        "windows": 0
+      },
+      "offshore": {
+        "added": 4,
+        "baseline": 0,
+        "eligible": 19,
+        "full": {
+          "peaks": 4,
+          "per_km2": 0.0016479629924817725,
+          "testable": true,
+          "upper_per_km2": 0.004471622076991058,
+          "water_km2": 2427.238972142296,
+          "within_limit": true
+        },
+        "priority": 564,
+        "raw": 964,
+        "share_smooth": 0.6417924791304491,
+        "smooth": {
+          "peaks": 4,
+          "per_km2": 0.0025677505518833165,
+          "testable": true,
+          "upper_per_km2": 0.0069673955716177335,
+          "water_km2": 1557.7837173732473,
+          "within_limit": true
+        },
+        "smooth_baseline": 0,
+        "smooth_points": 39742,
+        "smooth_priority": 325,
+        "water_points": 61893,
+        "windows": 117
+      }
+    }
+  },
+  "report_sha256": "21ebbd578413e107011d980ac589c9e0e7f527d7a78e470e777941a6d06cc6af"
+}

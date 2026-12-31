@@ -65,6 +65,12 @@ retention from 21/28 to **24/28 (85.7%)** within the NL limits. It is not
 ready to test. The cutoff rests on one coastal peak, and the NL windows
 hold too little smooth winter and offshore water to check its workload.
 
+[Rule 50 is now frozen](docs/PHASE9D1_RULE50_FREEZE.md). The
+[Phase 7 replay](docs/PHASE9D1_RULE50.md) added four review peaks
+across three of nine offshore sites in 117 previously opened windows.
+All four additions were in summer. The winter sample covered Avalon
+only. Phase 7.5 remains the reference and Phase 9D.2 stays closed.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)

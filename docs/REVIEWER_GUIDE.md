@@ -5,6 +5,17 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 frozen rule 50
+
+Start with the [freeze](PHASE9D1_RULE50_FREEZE.md) and
+[Phase 7 counts](PHASE9D1_RULE50.md). The comparison uses nine offshore
+sites on four passes. It provides no Labrador winter evidence. Check the
+[threshold receipt](evidence/phase9d1_rule50_freeze.json) with
+`python -m agents.phase9d1_rule50 --verify` and the
+[grouped results](evidence/phase9d1_rule50.json) with
+`python -m agents.phase9d1_rule50_run --verify`. The receipt binds the
+exact cutoff. A rounded value may change decisions.
+
 ## Phase 9D.1 spatial structure
 
 Read the [plan](PHASE9D1_STRUCTURE_PLAN.md) and [results](PHASE9D1_STRUCTURE.md).
