@@ -84,6 +84,12 @@ were more variable than typical water in the same window. Other
 priority peaks often shared that pattern. The radar evidence alone
 cannot identify vessels, ice or false alarms.
 
+The [cluster analysis](docs/PHASE9D1_CLUSTERS.md) found 82 peaks in
+13 spatial groups and 33 isolated within the existing winter list.
+All groups larger than two came from one pass. Bright cores generally
+separated even when they shared a brighter background. All 4,513
+original radar detections retained their ranks.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)

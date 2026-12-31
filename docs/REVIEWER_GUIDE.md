@@ -5,6 +5,16 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 spatial groups and isolated returns
+
+Read the [plan](PHASE9D1_CLUSTERS_PLAN.md) and
+[results](PHASE9D1_CLUSTERS.md). Verify the [grouped evidence](evidence/phase9d1_clusters.json)
+with `python -m agents.phase9d1_clusters_run --verify`. Distinguish
+the 69 links needed to connect 13 groups from the 114 direct links.
+Check the endpoint counts before interpreting the paths. All 33 peaks
+isolated within the existing list had a nearby water priority detection
+in the wider reference list. Every detection and rank was retained.
+
 ## Phase 9D.1 winter peak investigation
 
 Read the [diagnostic plan](PHASE9D1_WINTER_PLAN.md) and
