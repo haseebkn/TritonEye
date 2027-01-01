@@ -197,9 +197,11 @@ too little smooth water and exceeded the all-water limit. The
 [winter investigation](PHASE9D1_WINTER.md) found 76 of 115 existing
 peaks on one pass. The [spatial analysis](PHASE9D1_CLUSTERS.md) found
 13 groups and 33 isolated peaks within the existing list. Most bright
-cores separated even where their backgrounds connected. A useful next
-check is whether showing neighbours together saves review time without
-losing markers. Preserve every detection and rank. Keep rule 50 frozen
+cores separated even where their backgrounds connected. The
+[offline grouped review](PHASE9D1_REVIEW.md) preserves every detection
+and avoids 28 context switches in the original queue. The next check
+is a human comparison of time, skips and actual misses in individual
+and grouped modes. Keep rule 50 frozen
 and Phase 7.5 as the reference. The earlier retention requirement remains
 unmet and Phase 9D.2 stays closed.
 

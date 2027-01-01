@@ -5,6 +5,16 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 individual and grouped review
+
+Read the [protocol](PHASE9D1_REVIEW_PLAN.md) and
+[viewer guide and results](PHASE9D1_REVIEW.md). Verify the
+[workload evidence](evidence/phase9d1_review.json) with
+`python -m agents.phase9d1_review --verify`. Distinguish 46 distinct
+contexts from 87 visits in rank order. Both modes require a response
+at each of 115 markers. The viewer contains private radar imagery and
+must stay local. Browser simulations do not measure human performance.
+
 ## Phase 9D.1 spatial groups and isolated returns
 
 Read the [plan](PHASE9D1_CLUSTERS_PLAN.md) and

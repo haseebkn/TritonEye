@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>TritonEye · Winter radar review</title>
+<style>
+:root{--ink:#142c36;--soft:#526873;--line:#ccd8dc;--teal:#006d64;--tint:#e2f4ef;--navy:#102933;--gold:#ffd05b}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{font:14px/1.46 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f1f5f5;margin:0;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,2vw,27px);letter-spacing:-.6px}h2{font-size:17px}h3{font-size:14px}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b9cbcf;min-height:36px;border-radius:7px;padding:6px 12px}
+select{max-width:100%;padding-right:8px}button,select{cursor:pointer}button{font-weight:600}button:enabled:hover{border-color:var(--teal);background:#edf8f6;color:#00574f}
+button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2da6df;outline-offset:2px}
+.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:enabled:hover{background:#00554f;color:white}
+.row,.between,.head,.lower,.bar,.seg,.key,.tools,.ranklist{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.between,.head,.lower,.bar{justify-content:space-between}
+.wrap{margin:0 auto;max-width:1440px;width:95%}
+header{background:var(--navy);color:#f7fbfc}
+.head{padding:13px 0}.brand{font-weight:650;letter-spacing:-.4px;font-size:19px;gap:10px}
+svg{display:block}.head small{color:#b0d1d4}.badge,.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px}
+.badge{border:1px solid #47666e;padding:4px 9px;border-radius:5px;color:#b4e5d8}
+main{padding:18px 0 28px}.muted,small{color:var(--soft)}small{font-size:12px}.eyebrow{color:var(--teal)}
+.seg{border:1px solid var(--line);background:#e8efef;padding:3px;gap:0;border-radius:9px}
+.seg button{background:transparent;border:1px solid transparent;min-height:30px;padding:4px 12px;font-size:13px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1b364527;color:var(--teal)}
+.box{border:1px solid var(--line);border-radius:12px;background:white;min-width:0;overflow:hidden}
+.bar{padding:10px 14px;margin:15px 0 12px;background:white;border:1px solid var(--line);border-radius:10px}
+input{width:73px;text-align:center}#position{min-width:102px;text-align:center;font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 309px;gap:14px;align-items:start}
+.panels{padding:14px;background:#14222b;color:white;border:1px solid #1a2d39;border-radius:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+figure{margin:0;min-width:0}figcaption{margin-bottom:7px;font-size:12px;font-weight:600;letter-spacing:.5px}figcaption span{font-size:12px;letter-spacing:0;font-weight:400;color:#a6bdc7;margin-left:7px}
+canvas{display:block;aspect-ratio:1;width:100%;height:auto;image-rendering:pixelated;background:#090e11;border-radius:4px}
+.panels .pair{max-width:calc(133vh - 320px);min-width:min(100%,430px);margin:auto}
+.key{margin:13px 0 0;gap:12px;font-size:12px;color:#c3d9df}
+.dot{width:11px;height:11px;border:2px solid var(--gold);border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:6px}
+.cyan{border-color:#4ce6fe}.ramp{display:inline-block;width:72px;height:8px;background:linear-gradient(to right,black,white);border-radius:2px;margin:0 5px}
+.detail{padding:14px 16px}.detail+.detail{border-top:1px solid var(--line)}
+#rank{font-weight:700;font-size:23px;letter-spacing:-.5px}#kind{font-size:13px;color:var(--soft)}
+.tag{font-size:12px;color:var(--teal);background:var(--tint);padding:3px 8px;font-weight:600;border-radius:5px}
+.detail .pair{margin-top:7px}.detail figcaption{margin-bottom:4px}
+.ranklist{gap:5px;max-height:172px;overflow:auto;margin-top:10px;padding:2px}
+.ranklist button{font-size:12px;padding:4px 8px;min-height:29px;min-width:42px}
+.ranklist button[aria-current=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.ranklist button:disabled{opacity:1;cursor:default}
+.tools{gap:6px}.lower{font-size:12px;color:var(--soft);margin-top:12px}
+#status{padding:28px;font-size:16px;text-align:center}#timer{font-family:ui-monospace,monospace;font-weight:650}
+dialog{padding:24px;border-radius:14px;color:var(--ink);border:1px solid var(--line);width:min(440px,94vw);box-shadow:0 15px 45px #10293344}
+dialog::backdrop{background:#0b202bd9;backdrop-filter:blur(5px)}dialog h2{font-size:22px;margin:3px 0 12px}dialog p{margin-bottom:12px}
+dialog .row{margin-top:18px;justify-content:flex-end}#counts{background:#edf5f4;border-radius:7px;padding:12px;line-height:1.9;white-space:pre-line}
+#session{background:#e3f3ef;border-color:#accec8}#session .row{flex-wrap:wrap}
+#choice{padding:6px 8px;max-width:100%}
+@media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr) 238px;gap:10px}.detail{padding:11px}.panels{padding:10px}.bar{gap:12px}figcaption span{display:none}.wrap{width:96%}.panels .pair{min-width:0}.key{gap:9px}}
+@media(max-width:730px){.layout{display:block}.box{margin-top:10px}.detail .pair{max-width:300px}.head small{display:none}.detail:first-child{padding:12px}.head{padding:8px 0}.bar{padding:10px}.wrap{width:94%}.bar .between{width:100%}.seg button{padding:4px 9px}.ranklist{max-height:none}.panels .pair{max-width:100%}#nav{width:100%;justify-content:space-between}main{padding-top:12px}.head .badge{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="row brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#7ce5d0" stroke-width="1.7"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8"/><path d="M16 16 27 5M2 16h5M16 25v5"/><circle cx="16" cy="16" r="2.5" fill="#7ce5d0"/></svg>TritonEye <small>Phase 9D.1 &nbsp; / &nbsp; Labrador winter</small></div>
+<span class="badge">Private · Offline</span>
+</div></header>
+<div id="status" role="status">Preparing the local radar views…</div>
+<main class="wrap" hidden>
+<div class="between">
+<div><div class="eyebrow">Development review</div><h1>Winter radar returns</h1></div>
+<div class="row">
+<div class="seg" aria-label="Viewing mode" role="group"><button id="individual">Individual</button><button id="grouped">Grouped</button></div>
+<button id="trial" class="primary">Timed review</button>
+</div></div>
+<div id="browse" class="bar">
+<div class="tools">
+<select id="scope" aria-label="Detection list"><option value="existing">Existing peaks · 115</option><option value="rule">Rule 50 · 116</option><option value="all">Full ranking · 4,513</option></select>
+<select id="window" aria-label="Window"></select>
+<select id="choice" aria-label="Original rank in this window"></select>
+</div>
+<div id="nav" class="row"><button id="prev" aria-label="Previous rank">← Prev</button><span id="position"></span><button id="next" aria-label="Next rank">Next →</button></div>
+</div>
+<div id="session" class="bar" hidden>
+<div class="row"><strong id="progress"></strong><span id="timer"></span><span id="skips"></span></div>
+<div class="row"><button id="pause">Pause</button><button id="skip">Skip</button><button class="primary" id="check">Checked · Next</button></div>
+</div>
+<div class="layout">
+<div class="panels">
+<div class="pair">
+<figure><figcaption>HH <span>Co-polarized</span></figcaption><canvas id="hh" aria-label="HH radar overview"></canvas></figure>
+<figure><figcaption>HV <span>Cross-polarized</span></figcaption><canvas id="hv" aria-label="HV radar overview"></canvas></figure>
+</div>
+<div class="between key">
+<div class="row"><span><i class="dot"></i>Active peak</span><span id="peerKey"><i class="dot cyan"></i>Group members</span><span id="scale"></span></div>
+<div>−32 dB <span class="ramp"></span> +8 dB</div>
+</div>
+</div>
+<aside class="box">
+<div class="detail" aria-live="polite"><div class="between"><span id="win" class="eyebrow"></span><span class="tag" id="badge"></span></div><div id="rank"></div><div id="kind"></div></div>
+<div class="detail"><div class="between"><h3>Active peak</h3><small>61 × 61 pixels</small></div>
+<div class="pair">
+<figure><figcaption>HH</figcaption><canvas id="zoomHH" aria-label="HH close-up"></canvas></figure>
+<figure><figcaption>HV</figcaption><canvas id="zoomHV" aria-label="HV close-up"></canvas></figure>
+</div></div>
+<div class="detail"><div class="between"><h3 id="groupTitle"></h3><small id="memberCount"></small></div>
+<div id="members" class="ranklist" aria-label="Original ranks in view"></div><small id="hint"></small></div>
+</aside></div>
+<div class="lower"><span>Phase 7.5 ranks restart in each window. Grouping leaves them unchanged.</span><span id="help">← → to move · Original radar display scale</span></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="eyebrow" id="dialogMode"></div><h2 id="dialogTitle"></h2><p id="message"></p><div id="counts" hidden></div><div class="row" id="actions"></div></dialog>
+<script type="application/json" id="packet">__PACKET__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const main = document.querySelector("main");
+const packet = JSON.parse($("packet").textContent);
+const windows = packet.windows, contexts = packet.contexts;
+const images = windows.map(w => {
+  const image = new Image();
+  image.src = "data:image/png;base64," + w.png;
+  return image;
+});
+const all = windows.flatMap((w,win) => w.entries.map(p => Object.freeze({...p,win})));
+const lists = {all, existing:all.filter(p=>p.baseline), rule:all.filter(p=>p.baseline||p.added)};
+const initial = location.hash.slice(1);
+let mode = initial === "individual" ? "individual" : "grouped";
+let queue = lists.existing, cursor = 0, lastWin = -1, trial = null;
+const nameOf = win => "Window " + String(win+1).padStart(2,"0");
+const label = () => mode === "grouped" ? "Grouped" : "Individual";
+const reason = {defer:"Deferred", hh_only:"HH only", dual:"Dual channel", strong_hv:"Strong HV", supported_hv:"Supported HV"};
+const pad = n => String(n).padStart(2,"0");
+const view = p => [p.xy[0]-30,p.xy[1]-30,61];
+function button(text,action,primary=false) {
+  const el = document.createElement("button");
+  el.textContent=text;
+  el.onclick=action;
+  if(primary) el.className="primary";
+  return el;
+}
+function draw(id,band,box,points,p) {
+  const canvas=$(id), c=canvas.getContext("2d");
+  const [x,y,n]=box;
+  const size=id.startsWith("zoom") ? 244 : 880;
+  canvas.width=canvas.height=size;
+  canvas.title="";
+  canvas.style.cursor="default";
+  c.imageSmoothingEnabled=false;
+  c.drawImage(images[p.win],band*512+x,y,n,n,0,0,size,size);
+  const scale=size/n;
+  const ring=(q,active)=>{
+    const u=(q.xy[0]-x+.5)*scale, v=(q.xy[1]-y+.5)*scale;
+    const r=active ? Math.max(12,2.9*scale) : Math.min(11,1.65*scale);
+    c.beginPath();
+    c.arc(u,v,r,0,Math.PI*2);
+    if(active) {
+      for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]) {
+        c.moveTo(u+dx*(r+2),v+dy*(r+2));
+        c.lineTo(u+dx*(r+12),v+dy*(r+12));
+      }
+    }
+    c.lineWidth=active ? 7 : 4;
+    c.strokeStyle="rgba(0,0,0,.83)";
+    c.stroke();
+    c.lineWidth=active ? 3.8 : 2.6;
+    c.strokeStyle=active ? "#ffd05b" : "#4ce6fe";
+    c.stroke();
+  };
+  for(const q of points) if(q.rank!==p.rank) ring(q,false);
+  ring(p,true);
+}
+function configure(scope,keep) {
+  queue=lists[scope];
+  $("scope").value=scope;
+  const choices=new Map();
+  queue.forEach((p,i)=>{ if(!choices.has(p.win)) choices.set(p.win,i); });
+  $("window").replaceChildren(...Array.from(choices,([win,i])=>new Option(nameOf(win),i)));
+  lastWin=-1;
+  go(Math.max(0,queue.indexOf(keep)));
+}
+function go(i) {
+  if(i<0 || i>=queue.length) return;
+  cursor=i;
+  const p=queue[i];
+  const w=windows[p.win];
+  const g=mode==="grouped" && p.context ? contexts[p.context-1] : null;
+  const box=g ? g.box : view(p);
+  const members=g ? g.ranks.map(r=>w.entries[r]) : [p];
+  if(p.win!==lastWin) {
+    lastWin=p.win;
+    const start=queue.findIndex(q=>q.win===p.win);
+    $("window").value=String(start);
+    const opts=[];
+    for(let j=start; j<queue.length && queue[j].win===p.win; j++) {
+      const q=queue[j];
+      opts.push(new Option("Rank "+(q.rank+1)+(q.added ? " · Added" : ""),j));
+    }
+    $("choice").replaceChildren(...opts);
+  }
+  $("choice").value=String(i);
+  $("position").textContent=(i+1).toLocaleString("en-US")+" of "+queue.length.toLocaleString("en-US");
+  $("prev").disabled=i===0;
+  $("next").disabled=i===queue.length-1;
+  for(const m of ["individual","grouped"]) {
+    $(m).setAttribute("aria-pressed",String(mode===m));
+    $(m).disabled=!!trial;
+  }
+  $("win").textContent=nameOf(p.win);
+  $("rank").textContent="Rank "+(p.rank+1)+" of "+w.entries.length;
+  $("badge").textContent=p.baseline ? "Existing" : p.added ? "Rule 50 addition" : p.reason==="defer" ? "Deferred" : p.water_priority ? "Water priority" : "Land priority";
+  $("kind").textContent=reason[p.reason] || p.reason;
+  $("peerKey").hidden=members.length<2;
+  $("scale").textContent=box[2]+" × "+box[2]+" pixels";
+  $("groupTitle").textContent=g ? "Context "+g.id+" of "+contexts.length : "Individual view";
+  $("memberCount").textContent=members.length+(members.length===1 ? " marker":" markers");
+  $("hint").textContent=trial ? "Respond only to the active marker." :
+    members.length>1 ? "Select a rank or marker to inspect it." : p.context && g ?
+    "No other existing peak within 60 pixels." : "One marker shown at its original rank.";
+  $("members").replaceChildren(...members.map(q=>{
+    const el=button("#"+(q.rank+1),()=>{
+      if(!trial) go(queue.findIndex(v=>v.win===p.win && v.rank===q.rank));
+    });
+    el.disabled=!!trial;
+    el.setAttribute("aria-current",String(q.rank===p.rank));
+    return el;
+  }));
+  draw("hh",0,box,members,p);
+  draw("hv",1,box,members,p);
+  draw("zoomHH",0,view(p),[p],p);
+  draw("zoomHV",1,view(p),[p],p);
+  if(trial) {
+    $("progress").textContent="Marker "+(i+1)+" of 115";
+    $("skips").textContent=trial.skipped+" skipped";
+    $("check").textContent=i===114 ? "Checked · Finish" : "Checked · Next";
+  }
+}
+// Browsing can select a marker directly. The rank list resolves any overlap.
+for(const id of ["hh","hv"]) {
+  const canvas=$(id);
+  function nearest(e) {
+    const p=queue[cursor];
+    if(trial || mode!=="grouped" || !p.context) return null;
+    const g=contexts[p.context-1], [x,y,n]=g.box;
+    const rect=canvas.getBoundingClientRect();
+    let best=null, limit=Math.max(10,3*rect.width/n);
+    for(const rank of g.ranks) {
+      const [u,v]=windows[p.win].entries[rank].xy;
+      const d=Math.hypot(e.clientX-rect.left-(u-x+.5)*rect.width/n,
+                         e.clientY-rect.top-(v-y+.5)*rect.height/n);
+      if(d<=limit) {best=rank;limit=d;}
+    }
+    return best;
+  }
+  canvas.onpointermove=e=>{
+    const rank=nearest(e);
+    canvas.title=rank===null ? "" : "Rank "+(rank+1);
+    canvas.style.cursor=rank===null ? "default" : "pointer";
+  };
+  canvas.onclick=e=>{
+    const rank=nearest(e);
+    if(rank!==null) go(queue.findIndex(q=>q.win===queue[cursor].win && q.rank===rank));
+  };
+}
+$("scope").onchange=()=>configure($("scope").value,queue[cursor]);
+$("window").onchange=()=>go(Number($("window").value));
+$("choice").onchange=()=>go(Number($("choice").value));
+$("prev").onclick=()=>go(cursor-1);
+$("next").onclick=()=>go(cursor+1);
+for(const m of ["individual","grouped"]) $(m).onclick=()=>{if(!trial){mode=m;go(cursor);}};
+function dialog(title,text,controls,counts="") {
+  $("dialogMode").textContent=label()+" · Timed review";
+  $("dialogTitle").textContent=title;
+  $("message").textContent=text;
+  $("counts").textContent=counts;
+  $("counts").hidden=!counts;
+  $("actions").replaceChildren(...controls);
+  if(!$("modal").open) $("modal").showModal();
+  else controls[0].focus();
+}
+$("modal").oncancel=e=>e.preventDefault();
+function browse() {
+  trial=null;
+  $("modal").close();
+  main.hidden=false;
+  $("session").hidden=true;
+  $("browse").hidden=$("trial").hidden=false;
+  $("help").textContent="← → to move · Original radar display scale";
+  go(cursor);
+}
+function offer() {
+  dialog("Review 115 peaks","Inspect the yellow marker in both channels. Choose Checked once you have inspected it, or Skip if unresolved. The queue follows original rank order. Losing focus pauses the clock. Only a summary can be saved, and closing this tab ends the session.",
+    [button("Browse instead",browse),button("Start review",start,true)]);
+}
+$("trial").onclick=offer;
+function start(){
+  trial={checked:0,skipped:0,pauses:0,ms:0,since:null,done:false};
+  $("modal").close();
+  main.hidden=false;
+  $("browse").hidden=$("trial").hidden=true;
+  $("session").hidden=false;
+  $("help").textContent="C to check · S to skip · P to pause";
+  configure("existing",null);
+  resume();
+}
+function seconds(){
+  return (trial.ms+(trial.since===null ? 0 : performance.now()-trial.since))/1000;
+}
+function tick(){
+  if(!trial) return;
+  const t=Math.floor(seconds());
+  $("timer").textContent=pad(Math.floor(t/60))+":"+pad(t%60);
+}
+setInterval(tick,500);
+function resume(){
+  $("modal").close();
+  trial.since=performance.now();
+  tick();
+  if(document.hidden || !document.hasFocus()) pause();
+}
+function stopClock(){
+  if(trial.since!==null) trial.ms+=performance.now()-trial.since;
+  trial.since=null;
+}
+function pause(){
+  if(!trial || trial.since===null) return;
+  stopClock();
+  trial.pauses++;
+  dialog("Review paused","The timer is stopped. Resume at the same marker or finish with a partial summary.",
+    [button("End early",()=>finish(false)),button("Resume",resume,true)]);
+}
+function answer(skip) {
+  if(!trial || trial.since===null || trial.done) return;
+  if(document.hidden || !document.hasFocus()) return pause();
+  if(skip) trial.skipped++; else trial.checked++;
+  if(cursor===114) finish(true);
+  else go(cursor+1);
+}
+function finish(complete){
+  stopClock();
+  trial.done=true;
+  const checked=trial.checked,skipped=trial.skipped,unvisited=115-checked-skipped;
+  const summary={schema:"tritoneye.review.v1",source:packet.source,mode,complete,assigned:115,
+    checked,skipped,unvisited,pauses:trial.pauses,activeSeconds:Number(seconds().toFixed(3))};
+  const save=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(summary,null,2)],{type:"application/json"}));
+    a.download="winter-review-"+mode+".json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  dialog(complete ? "Review complete" : "Partial review","Checked means acknowledged. A separate observer is needed to establish actual misses. No labels or ranks were changed.",
+    [button("Return to browsing",browse),button("Save summary",save,true)],
+    checked+" checked · "+skipped+" skipped · "+unvisited+" unvisited\n"+
+    summary.activeSeconds.toFixed(1)+" active seconds · "+summary.pauses+" pauses"+
+    (complete ? "\n"+(summary.activeSeconds/115).toFixed(2)+" s per marker · "+(100*skipped/115).toFixed(1)+"% skipped" : ""));
+}
+$("pause").onclick=pause;
+$("check").onclick=()=>answer(false);
+$("skip").onclick=()=>answer(true);
+window.addEventListener("blur",pause);
+document.addEventListener("visibilitychange",()=>{if(document.hidden) pause();});
+document.addEventListener("keydown",e=>{
+  if(e.repeat && trial) {e.preventDefault();return;}
+  if(e.repeat || $("modal").open || main.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(trial) {
+    const key=e.key.toLowerCase();
+    if(key==="p") pause();
+    else if(key==="c" || key==="s") answer(key==="s");
+  } else if(!e.target.matches("select,input") && ["ArrowLeft","ArrowRight"].includes(e.key)) {
+    e.preventDefault();
+    go(cursor+(e.key==="ArrowLeft" ? -1 : 1));
+  }
+});
+Promise.all(images.map(image=>image.decode())).then(()=>{
+  if(all.length!==4513 || lists.existing.length!==115 || lists.rule.length!==116 ||
+     contexts.length!==46 || images.some(i=>i.naturalWidth!==1024 || i.naturalHeight!==512)) {
+    throw new Error("Review inventory differs");
+  }
+  configure("existing",null);
+  $("status").hidden=true;
+  if(["individual","grouped"].includes(initial)) offer();
+  else main.hidden=false;
+}).catch(()=>{
+  $("status").hidden=false;
+  $("status").textContent="Could not load the complete review. Verify the local file before continuing.";
+  main.hidden=true;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "report": {
+    "active_seconds": null,
+    "binding": {
+      "annotations_sha256": "77ce0034f4692ed736e748e9eb2f71ab5dc0455265c338629a20f4ff6fc99227",
+      "clusters_sha256": "a63a86da665353be4340fb35ebfb485a40a12fe9e697ed22ce6efc4bcd1dd7c4",
+      "code_sha256_lf": "604c70743442d5eec3fb2af04f192e612b1e09c2ca51d3c3a641687838118b38",
+      "development_only": true,
+      "display_db": [
+        -32,
+        8
+      ],
+      "display_sha256_lf": "b42b5e8731a5fdba0c56864f0ca396468d4f2f2197773333361d368065e3b5a0",
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "new_acquisitions": 0,
+      "protocol_sha256_lf": "8f1176063898df6f663abc9f5810ce01e3d97560e60d15c303bcac9788fc07ac",
+      "reference": "phase75",
+      "rule50_sha256": "d1066231c3d0aa4da00bacedacc58f6aa527d598a33d2d2dcb43c4312c894be8",
+      "schema": "phase9d1.review.v1",
+      "template_sha256_lf": "60a2ddbf09942baf6d109d554be967a827b0d3857a0258b8dca32bd54f1c52b2",
+      "thresholds_changed": false
+    },
+    "human_runs": 0,
+    "missed_markers": null,
+    "preserved": {
+      "added": 1,
+      "deferred": 2396,
+      "existing": 115,
+      "priority": 2117,
+      "ranking_hashes_sha256": "3ad28b05b3801e96b9b909b8949f994f8b663cdfd03472f01ae8671b71622ed8",
+      "raw": 4513,
+      "water_priority": 2056
+    },
+    "review_sha256": "c572f33b798336b429de4a8997a3691c09e438dd0d9af4dc8c764d15f530ae27",
+    "workload": {
+      "all": {
+        "adjacent_stays": 28,
+        "distinct": 46,
+        "grouped_switches": 86,
+        "grouped_visits": 87,
+        "groups": 13,
+        "hypothetical_inversions": 518,
+        "hypothetical_positions_changed": 80,
+        "individual_switches": 114,
+        "individual_visits": 115,
+        "interleaved": 11,
+        "most_visits": 9,
+        "responses": 115,
+        "revisits": 41,
+        "singletons": 33,
+        "windows": 26
+      },
+      "busiest": {
+        "adjacent_stays": 26,
+        "distinct": 12,
+        "grouped_switches": 49,
+        "grouped_visits": 50,
+        "groups": 8,
+        "hypothetical_inversions": 514,
+        "hypothetical_positions_changed": 73,
+        "individual_switches": 75,
+        "individual_visits": 76,
+        "interleaved": 8,
+        "most_visits": 9,
+        "responses": 76,
+        "revisits": 38,
+        "singletons": 4,
+        "windows": 2
+      },
+      "frames": {
+        "diameter_over_radius": 6,
+        "largest_box": 334,
+        "largest_group": 20,
+        "markers_with_overlap": 17,
+        "minimum_separation_px": 5.385164807134504,
+        "overlapping_pairs": 10
+      },
+      "rest": {
+        "adjacent_stays": 2,
+        "distinct": 34,
+        "grouped_switches": 36,
+        "grouped_visits": 37,
+        "groups": 5,
+        "hypothetical_inversions": 4,
+        "hypothetical_positions_changed": 7,
+        "individual_switches": 38,
+        "individual_visits": 39,
+        "interleaved": 3,
+        "most_visits": 2,
+        "responses": 39,
+        "revisits": 3,
+        "singletons": 29,
+        "windows": 24
+      }
+    }
+  },
+  "report_sha256": "a05c282b842e74d850964af4b36582d1d871c8a2051ffbd260c3d1147bc17a0f"
+}

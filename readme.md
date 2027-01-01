@@ -90,6 +90,12 @@ All groups larger than two came from one pass. Bright cores generally
 separated even when they shared a brighter background. All 4,513
 original radar detections retained their ranks.
 
+The [offline review comparison](docs/PHASE9D1_REVIEW.md) keeps all
+ranks and responses individual. Showing neighbours reduces context
+switches from 114 to 86 during the 115-peak walk. One pass accounts
+for 26 of the 28 avoided switches. Human review time and missed markers
+remain unmeasured.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)
