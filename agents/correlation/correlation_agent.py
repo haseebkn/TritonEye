@@ -53,6 +53,7 @@ def correlate_targets(
     metric_crs: str = "",
     *,
     ais_coverage: str = "unknown",
+    synthetic_demo: bool = False,
     analysis_region: Any = None,
     sar_bands: dict[str, str] | None = None,
 ) -> gpd.GeoDataFrame:
@@ -82,6 +83,20 @@ def correlate_targets(
     targets.attrs["ais_diagnostics"] = diagnostics
     targets.attrs["scene_support"] = support.diagnostics
     targets.attrs["ais_positions"] = len(positions)
+    # Exercise geometry independently of surface policy. Never assign identities
+    # or change the eligibility of simulated returns for real AIS evaluation.
+    if synthetic_demo and ais_coverage == "mock" and sar_bands:
+        demo_matches, _, _ = one_to_one_matches(
+            list(support.points.values()),
+            list(positions.geometry),
+            [CORRELATION_RADIUS_M + float(u) for u in positions.uncertainty_m],
+        )
+        targets.attrs["synthetic_demo"] = {
+            "targets": len(support.points),
+            "tracks": len(positions),
+            "matched": len(demo_matches),
+            "unmatched": len(support.points) - len(demo_matches),
+        }
     defaults: dict[str, Any] = {
         "correlation_status": "unassessable",
         "correlation_reason": "AIS coverage or timing is unavailable",
@@ -248,6 +263,8 @@ def main() -> None:
         detections,
         ais,
         payload.get("acquisition_time", ""),
+        synthetic_demo=payload.get("mode") == "mock"
+        and (payload.get("processing") or {}).get("detector") == "mock",
         ais_coverage=bounds.get("ais_coverage", "unknown"),
         analysis_region=bounds.get("analysis_region"),
         sar_bands=payload.get("sar_bands") or {},
@@ -268,6 +285,8 @@ def main() -> None:
         dict.fromkeys(payload.get("deprecated_fields", []) + ["dark_vessels_geojson"])
     )
     summary = summarize_correlation(targets)
+    if "synthetic_demo" in targets.attrs:
+        summary["synthetic_demo"] = targets.attrs["synthetic_demo"]
     payload["correlation_summary"] = summary
     tracker = RunTracker.resume(payload.get("mlflow_run_id"))
     try:

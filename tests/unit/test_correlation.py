@@ -301,3 +301,32 @@ def test_geojson_round_trip_and_private_artifacts(
                 assert props["association_mmsi"] is None
                 assert props["association_distance_m"] is None
                 assert props["association_uncertainty_m"] is None
+
+
+def test_demo_geometry_does_not_assign_identities(
+    temp_files: tuple[str, str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "agents.sar_support.joint_sar_points",
+        lambda bands, points: [True] * len(points),
+    )
+    for enabled, coverage in [(True, "mock"), (False, "mock"), (True, "unknown")]:
+        targets = correlate_targets(
+            *temp_files,
+            "2026-07-08T05:00:00Z",
+            ais_coverage=coverage,
+            synthetic_demo=enabled,
+            sar_bands={"vv": "vv", "vh": "vh"},
+        )
+        assert targets.association_mmsi.isna().all()
+        assert set(targets.correlation_status) == {"unassessable"}
+        assert not targets.operational_alert.any()
+        if enabled and coverage == "mock":
+            assert targets.attrs["synthetic_demo"] == {
+                "targets": 2,
+                "tracks": 1,
+                "matched": 1,
+                "unmatched": 1,
+            }
+        else:
+            assert "synthetic_demo" not in targets.attrs

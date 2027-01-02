@@ -390,6 +390,19 @@ def _render(payload: dict[str, Any], data: dict[str, Any]) -> str:
         or data["ais_coverage"] in {"mock", "synthetic"}
         else ""
     )
+    demo = (payload.get("correlation_summary") or {}).get("synthetic_demo")
+    if (
+        payload.get("mode") == model.get("detector") == data["ais_coverage"] == "mock"
+        and isinstance(demo, dict)
+        and all(type(demo.get(k)) is int for k in ("matched", "targets", "unmatched"))
+    ):
+        synthetic_notice += (
+            '<div class="notice"><strong>Simulated proximity matches</strong><br>'
+            f'{demo["matched"]} of {demo["targets"]} simulated targets matched a '
+            f'simulated AIS track. {demo["unmatched"]} remained unmatched. '
+            "These geometry-only matches are excluded from real AIS associations "
+            "and accuracy metrics.</div>"
+        )
     summary = " · ".join(
         f"{name}: {surfaces.get(name, 0)}"
         for name in (

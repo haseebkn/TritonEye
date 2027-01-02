@@ -266,3 +266,19 @@ def test_report_states_what_a_replay_could_not_verify() -> None:
     older = build_html_report({"replay_verified_inputs": private}, detections)
     assert older.count("not recorded") == 2
     assert "replay_verification" not in build_html_report({}, detections)
+
+
+def test_demo_counts_only_appear_on_simulated_reports() -> None:
+    payload: dict[str, Any] = {
+        "mode": "mock",
+        "processing": {"detector": "mock"},
+        "spatial_bounds": {"ais_coverage": "mock"},
+        "correlation_summary": {
+            "synthetic_demo": {"matched": 1, "targets": 2, "unmatched": 1}
+        },
+    }
+    detections = collection(feature("a"), feature("b"))
+    message = "1 of 2 simulated targets matched"
+    assert message in build_html_report(payload, detections)
+    payload["mode"] = "production"
+    assert message not in build_html_report(payload, detections)
