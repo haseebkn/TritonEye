@@ -188,6 +188,12 @@ disable_error_code = ["var-annotated"]
 module = ["agents.phase8d_sources"]
 disable_error_code = ["arg-type", "var-annotated"]
 
+# Phase 9D.1 and rule 50 pin this file's hash. NumPy 2.2.6 types
+# ndarray.all(-1) in dominates as possibly scalar despite the 3-D input.
+[[tool.mypy.overrides]]
+module = ["agents.phase9d1_structure"]
+disable_error_code = ["assignment"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 markers = [
