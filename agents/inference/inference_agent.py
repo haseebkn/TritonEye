@@ -10,6 +10,7 @@ import json
 import os
 import sys
 import time
+from contextlib import redirect_stdout
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -24,11 +25,6 @@ try:
     import rasterio
     import rasterio.windows
     import yaml
-    from huggingface_hub import hf_hub_download
-
-    # Added for production YOLOv8 and Hugging Face Hub integration
-    # ultralytics does not declare an explicit __all__ re-export for YOLO
-    from ultralytics import YOLO
 
     from agents.acquisition import native_acquisition_group
     from agents.artifacts import mission_directory, sha256_file, write_json
@@ -194,6 +190,8 @@ def load_yolo_model(base_dir: str, config: Dict[str, Any]) -> Tuple[Any, str]:
             file=sys.stderr,
         )
         try:
+            from huggingface_hub import hf_hub_download
+
             downloaded_path = hf_hub_download(
                 repo_id=repo,
                 filename=hf_filename,
@@ -213,6 +211,8 @@ def load_yolo_model(base_dir: str, config: Dict[str, Any]) -> Tuple[Any, str]:
         )
     if sha256_file(local_weights_path) != str(expected).lower():
         raise ValueError("SAR weights SHA-256 does not match configured model identity")
+    from ultralytics import YOLO
+
     model = YOLO(local_weights_path)
     if set(str(v).lower() for v in model.names.values()) - {"ship", "vessel", "boat"}:
         raise ValueError("Configured detector is not a ship/vessel-only SAR model")
@@ -601,7 +601,7 @@ def classify_surfaces(
     return surfaces, dist, meta
 
 
-def main() -> None:
+def _run() -> Dict[str, Any]:
     # Load dotenv to configure environment variables
     try:
         from dotenv import load_dotenv
@@ -845,6 +845,7 @@ def main() -> None:
         "software_versions": {
             name: version(name)
             for name in ("torch", "rasterio", "numpy", "geopandas", "scipy")
+            if name != "torch" or not is_mock_mode
         },
         "complete": True,
         "detector": detector,
@@ -936,6 +937,14 @@ def main() -> None:
     finally:
         tracker.end("FAILED" if sys.exc_info()[0] else "FINISHED")
 
+    return payload
+
+
+def main() -> None:
+    # The first Ultralytics import and model logs can print to stdout.
+    # Reserve that stream for the single JSON document consumed by the pipeline.
+    with redirect_stdout(sys.stderr):
+        payload = _run()
     print(json.dumps(payload, indent=2))
 
 

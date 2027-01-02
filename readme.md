@@ -1,25 +1,66 @@
 # TritonEye
 
+TritonEye looks for ship-like spots in satellite radar images off Newfoundland
+and Labrador (NL). It compares them with positions that ships broadcast through
+the Automatic Identification System (AIS). A reviewer can then investigate
+spots without a nearby broadcast. Ice, coastal clutter and gaps in AIS coverage
+can all leave a spot unmatched.
+
+**Research prototype.** We haven't measured vessel detection accuracy or the
+false-alarm rate in NL waters. An unmatched spot alone cannot establish that
+a ship is hiding.
+
+[Open a saved NL case](examples/nl-real-case.html) ·
+[Run the offline demo](#offline-synthetic-demonstration) ·
+[Read the reviewer guide](docs/REVIEWER_GUIDE.md)
+
 **A Second Look** · 1 min 36 sec · Concept film
 
 https://github.com/user-attachments/assets/b608de0a-a3e7-47ba-8a28-2735193f7f1e
 
-Follow a radar contact off Newfoundland from the first satellite image to a
-request for another pass. The film uses simulated radar and AIS data to show
-a proposed analyst interface.
+The film uses simulated radar and AIS data to show a proposed analyst interface.
 
-Newfoundland and Labrador SAR/AIS maritime target research pipeline.
+## Results so far
 
-Independent maritime AI research project.
-**Research prototype, not a validated operational surveillance
-system. Native-NL vessel precision, overall recall and false-alarm rate remain
-unmeasured.** Unmatched returns are unassociated candidates, not confirmed dark vessels.
+**A shorter review list missed many small boats.** We kept the standard list
+as the reference. The open question is how to reduce review time while keeping
+the returns that matter.
 
-**Start here: [Reviewer guide — built, measured and blocked](docs/REVIEWER_GUIDE.md).**
-For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.html),
-[demo and lifecycle rehearsal](docs/PORTFOLIO_DEMO.md), and
-[technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
-The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
+| Study | What we found | What the result covers |
+| --- | --- | --- |
+| [Vessels broadcasting off New England](docs/PHASE9D_RESULTS.md) | A radar spot fell within 100 m of **81 of 88** predicted positions (92%). | Moving, isolated vessels on 11 passes from April to September 2026. |
+| [Small vessels in the same study](docs/PHASE9D_RESULTS.md) | The stricter list dropped **15 of 32** standard matches. | Tracks reporting lengths of 5 to 24 m. |
+| [Arctic research ships](docs/PHASE8F_RESULTS.md) | A spot fell within 100 m of all **29 known positions**. | Five ships observed repeatedly. |
+| [Review workload off NL](docs/PHASE9B_RESULTS.md) | The standard list produced **541 spots** and the strict list kept **8**. | 24 windows covering 471 km² of mapped water. The number of actual vessels is unknown. |
+| [Ship or iceberg classification](docs/STATOIL_BASELINE.md) | A neural network ensemble classified **88%** correctly versus **59%** for a simple baseline. | A separate test on 241 held-out image chips. It does not measure how well we find vessels in full scenes. |
+
+## How the two radar workflows fit together
+
+Sentinel-1 radar scenes come in different polarization pairs. The letters
+describe how the radar transmits and receives signals.
+
+- **VV/VH** — The end-to-end Python pipeline runs a pretrained
+  [xView3 detector](https://github.com/BloodAxe/xView3-The-First-Place-Solution),
+  compares returns with AIS and generates a report. In two saved NL scenes,
+  [three vessel observations](docs/AIS_SUBSET_RESULT.md) each had a return
+  within 500 m. That sample is too small to estimate regional performance.
+- **HH/HV** — Separate research scripts produced the position and workload
+  results above. [All 75 scenes checked over the offshore oil fields in 2026](docs/DATA_SOURCES.md#polarization-availability-constrains-what-can-be-processed)
+  used this pair. The end-to-end pipeline cannot yet process these scenes.
+
+The next steps are to test the frozen research rule on independent passes,
+integrate HH/HV processing and obtain independently reviewed NL vessel labels.
+The pipeline sends no operational alerts.
+
+Haseeb directed the project with substantial AI assistance on implementation,
+tests, experiments and documentation. The project reuses pretrained xView3
+and CROMA models. See the [technical explanation](docs/TECHNICAL_EXPLANATION.md),
+[evaluation limits](EVALUATION.md) and [demo walkthrough](docs/PORTFOLIO_DEMO.md).
+
+## Study record
+
+The studies below are ordered from newest to oldest. Phase 7.5 is the standard
+review list and Phase 9A is the stricter list.
 
 ## Phase 9D.1 single-band development · December 2026
 
@@ -472,6 +513,10 @@ Open the `report_html` path printed in the final JSON. No credentials, network
 data downloads or trained model are required for this **synthetic** demonstration.
 It proves workflow behavior, not vessel detection accuracy. The demo uses
 deterministic NL imagery/AIS; missing coastline data stays explicitly unverified.
+The default run shows **40 of 50 simulated targets** matched to simulated AIS
+tracks and 10 unmatched. The report displays this geometry exercise separately.
+Real AIS associations stay empty and accuracy remains unscored.
+
 Paths to each stage's JSON and log are under `missions/execution_*/`.
 
 ## Finding acquisitions eligible for evaluation

@@ -1,10 +1,5 @@
 # TritonEye technical explanation and contributions
 
-Use these notes to explain the engineering decisions and the limits of the
-evidence. They describe repository behavior; they do not certify the owner's
-personal implementation history or understanding. Practice the explanations
-against the linked code and saved artifacts before using them in an interview.
-
 ## Project introduction
 
 TritonEye is an independent Newfoundland and Labrador maritime AI research
@@ -101,41 +96,12 @@ See [the adoption report](ALLENAI_ADOPTION.md).
 
 ## Contributions and AI assistance
 
-The conversation records the owner's project objective,
-Newfoundland/Labrador scope, low-false-positive priority, staged roadmap requests,
-approval decisions and insistence on honest limitations. Those are supported
-project-direction contributions.
+Haseeb set the Newfoundland and Labrador focus, prioritized reducing false
+alarms and made decisions about which experiments to pursue. AI assistants
+contributed substantially to code, tests, experiment execution, documentation
+and preliminary image interpretation. The project uses upstream xView3 and
+CROMA architectures and pretrained weights.
 
-The assistant inspected data and code, proposed and implemented substantial
-engineering changes, authored tests/documentation, ran experiments and performed
-AI-assisted image interpretation. Upstream xView3 and CROMA models were reused;
-their architecture and pretraining are not original TritonEye contributions.
-Software tests and CI check executable behavior. Further AI review does not
-satisfy independent SAR annotation review.
-
-The record does **not** establish which modules the owner personally wrote,
-which design details they independently developed, or what they can explain
-without assistance. Do not substitute assistant work for personal authorship or
-claim understanding solely because a task was approved. Add specific personal
-contributions only when true, with commit/artifact references where available.
-
-A truthful starting account is: “I directed the project toward Newfoundland and
-Labrador MDA and used substantial AI assistance for implementation, debugging,
-tests, experiments and documentation. The repository records what ran and what
-remains unverified.” Follow it with your actual personal design, coding and
-evaluation contributions; avoid claiming sole implementation.
-
-Before presenting, demonstrate your understanding by doing these tasks yourself:
-
-1. Trace the real case's product UUID, native window, polarization LUTs and output
-   hashes, and explain the distinction between display pixels and model inputs.
-2. Follow one return's physical classification and policy eligibility. Explain
-   the effect of a buffer change without equating fewer candidates with accuracy.
-3. Explain a training objective, its lack of negative supervision, the controls,
-   and why the recorded loss reduction cannot select a deployment candidate.
-4. Walk through promotion refusal and rollback. Identify the transaction that
-   keeps model selection and decision history consistent after failure.
-
-If you cannot yet explain a component, state that it was AI-assisted and remains
-an area you are studying. The [presentation walkthrough](PORTFOLIO_DEMO.md)
-provides a concrete rehearsal without overstating personal mastery.
+The repository records the experiments and their outputs. Software tests
+check pipeline behavior. Establishing vessel accuracy in NL waters still
+requires independent expert review of radar imagery and reference labels.
