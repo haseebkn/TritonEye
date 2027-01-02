@@ -21,6 +21,81 @@ For a five-minute review: [saved real Newfoundland case](examples/nl-real-case.h
 [technical explanation / AI-assistance disclosure](docs/TECHNICAL_EXPLANATION.md).
 The [synthetic demonstration](#offline-synthetic-demonstration) is separate.
 
+## Phase 9D.1 single-band development · December 2026
+
+**Keep Phase 7.5 as the reference.** The [initial comparison](docs/PHASE9D1.md)
+found that every contrast-only addition exceeded the coastal limit.
+The [spatial support and background study](docs/PHASE9D1_SUPPORT.md)
+recovered seven additional 5–24 m matches by limiting local HV background
+variation. The [HV margin study](docs/PHASE9D1_MARGIN.md) improved that
+companion list from 24/32 to 29/32 matches with one additional winter
+water candidate. Repeating selection with each pass withheld gave
+27/32 (84.4%), one match short of the target. The bootstrap lower bound
+also fell short. The [pass consistency analysis](docs/PHASE9D1_PASSES.md)
+then showed that the HV-only addition repeats on three passes. The HH-only
+gains came from one. The simpler HV-only rule retained 27/32 in that study.
+
+The [development extension](docs/PHASE9D1_EXTENSION.md) allocated 16
+more passes to compare the three fixed lists. The HV-only rule recovered
+one match on each of three passes, retaining **21/28 (75%)** of the new
+5–24 m priority matches. The extra HH rule recovered none. The 85% target
+remains unmet. The remaining 40 warm-season and 13 cool-season passes
+are sealed. Independent testing remains on hold.
+
+The [lost-match investigation](docs/PHASE9D1_MISSES.md) found all seven
+excluded matches within 50 m. Five failed only the HH contrast check.
+All four losses in the 5–14 m band fell short on HH contrast, with one
+also failing two HV checks. Widening the radius to 250 m recovered none.
+
+The [HH-only comparison](docs/PHASE9D1_HH.md) found that relaxing HH
+contrast enough to recover the three HH-only matches would also admit
+37 of 38 similar distant peaks. HV margin showed more separation, with
+substantial overlap. Keep the current thresholds and Phase 7.5 reference.
+
+The [joint HV margin and support test](docs/PHASE9D1_JOINT.md) found
+17 of 49 rows within all three NL workload limits, including the unchanged
+companion. None recovered an extension match. The two earlier gains came
+from one pass and disappeared under whole-pass reselection. Phase 9D.2
+remains on hold.
+
+The [spatial structure study](docs/PHASE9D1_STRUCTURE.md) looked beyond
+the central 3 × 3 pixels. Signal concentration did not help. Smooth HH
+background did. A rule chosen on the earlier sample raised extension
+retention from 21/28 to **24/28 (85.7%)** within the NL limits. It is not
+ready to test. The cutoff rests on one coastal peak, and the NL windows
+hold too little smooth winter and offshore water to check its workload.
+
+[Rule 50 is now frozen](docs/PHASE9D1_RULE50_FREEZE.md). The
+[Phase 7 replay](docs/PHASE9D1_RULE50.md) added four review peaks
+across three of nine offshore sites in 117 previously opened windows.
+All four additions were in summer. The winter sample covered Avalon
+only. Phase 7.5 remains the reference and Phase 9D.2 stays closed.
+
+The [additional workload check](docs/PHASE9D1_EXTRA.md) used 90 new
+windows on previously examined passes. Both offshore limits cleared.
+Labrador winter exceeded the all-water limit with 116 review peaks,
+115 already on the existing list. Winter also had too little smooth
+water to clear the separate limit. Rule 50 added one peak in each
+setting and stayed frozen.
+
+The [winter investigation](docs/PHASE9D1_WINTER.md) found 76 of those
+115 existing peaks in two windows on one pass. Their surroundings
+were more variable than typical water in the same window. Other
+priority peaks often shared that pattern. The radar evidence alone
+cannot identify vessels, ice or false alarms.
+
+The [cluster analysis](docs/PHASE9D1_CLUSTERS.md) found 82 peaks in
+13 spatial groups and 33 isolated within the existing winter list.
+All groups larger than two came from one pass. Bright cores generally
+separated even when they shared a brighter background. All 4,513
+original radar detections retained their ranks.
+
+The [offline review comparison](docs/PHASE9D1_REVIEW.md) keeps all
+ranks and responses individual. Showing neighbours reduces context
+switches from 114 to 86 during the 115-peak walk. One pass accounts
+for 26 of the 28 avoided switches. Human review time and missed markers
+remain unmeasured.
+
 ## Phase 9D vessel-size retention · December 2026
 
 **Keep Phase 7.5 as the reference.** The [Phase 9D test](docs/PHASE9D_RESULTS.md)
@@ -33,8 +108,8 @@ losses in that group. The strict list should not replace the full review list.
 The [protocol](docs/PHASE9D.md) and [freeze](docs/PHASE9D_FREEZE.md)
 preceded radar acquisition. The [aggregate results](docs/evidence/phase9d_results.json)
 measure proximity to AIS forecasts in April–September 2026. They cannot
-establish NL accuracy or detection of vessels without AIS. All 69 reserve
-orbits remain unopened.
+establish NL accuracy or detection of vessels without AIS. The original
+freeze set aside 69 passes before the development extension.
 
 ## Phase 9C known-vessel retention · December 2026
 

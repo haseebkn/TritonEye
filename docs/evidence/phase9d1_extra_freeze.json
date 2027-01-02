@@ -1,0 +1,77 @@
+{
+  "plan": {
+    "binding": {
+      "acquired": "25de822653496acb0b51158f9e7cd9b6d2102202cde4f043e505a033fd3dc323",
+      "automatic_promotion": false,
+      "code_sha256_lf": {
+        "calibration": "03cbe4be08fd95dda87dd155d9c3e41e97aac96ad60d4a4c37291ae6ba60c5d6",
+        "navigation_intake": "e0080114204bad4d0c9d5031a23e5f54d2afc64495ab6f88d43fa90da0b6e564",
+        "navigation_raster": "24401f572675dd93f7f2281b45dd3298b323116742302261663efc1d6d4a371f",
+        "navigation_timing": "da349bf36a79ade3d76a0abf8be7ca0bf1a56b1e05536ca833b11e9e286546d5",
+        "phase8a_context": "e0c16dbe0882fdecac9ea7f5e8c5afbc869de3578dafad54f387eba1d368ea58",
+        "phase8f_sources": "97d3904d697dc949b8a7d7c72770189d35b31f526f3344502650c939320efbc4",
+        "phase8gc_archive": "7dd1f36a48ed88ce16a73fa019ef442689dee3681bec8e8d7c6f2bdb7566c1bf",
+        "phase8gd_labrador": "b13fb91799656e14a9d6c513726c77bb6baec2c89db4a778a33a7ef9076b62e2",
+        "phase8gd_plan": "0fe5d1292a992e0fb06d3f2da105956a5683536295016cdbbf44e6ae102e2d7a",
+        "phase9b_acquire": "caf7498f3e53f410126c328fc85ca2e94da4af3334d2e17c14716efc75c4d87c",
+        "phase9b_native": "7461b978060f421b4a13221a0970a12bf5d7f2dde410d2b5357d19981aafc2bf",
+        "phase9b_sample": "7fd718793ec3189b855830a4f07576470820e3703f8bbf8c87d8e4f997a19868",
+        "phase9b_windows": "2cccc5a3c6371eacbc33f70d8933a7abf9fe5d819d8e3a8def5c84910174085e",
+        "phase9d1_extra": "0768385585937926b1090204ea89ab7a941e0aeffa8b5bc2b5c96298aca17eca",
+        "phase9d1_extra_run": "181a70e5030ba1a55013025c3225cf28a4b0bdd6f0b94bcdf3507946b8492f78",
+        "phase9d1_rule50_run": "bc19a5d9f22e34ff542b64aea0aae6fd3225a7887d8c8ba18525ab24c9779fef"
+      },
+      "cutoff_hex": "0x1.187a680000000p+1",
+      "development_only": true,
+      "false_alarms_per_water_km2": null,
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "labrador_plan": "b5f9170779d3480f60f67cac084e852ac7d560f3df70326954a05f49c8d59c1d",
+      "land_sha256": "aa13c07469a82836f9fafc7547e8aede7cb2b167b3826a094816fcea0b5bc996",
+      "new_acquisitions": 0,
+      "phase8gd": "4323ae20515d02ebd9a3e39fc01e54369bcf01394979665d289849cd72990346",
+      "phase9b": "5fd31b2f9e8bd54d9717f5234c76107d48e8436886728fedc65c98a055cd9c1b",
+      "precision": null,
+      "projection_sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+      "protocol_sha256_lf": "9822670212e8b19b028e6612ee64994362b9bebd5daa8d1c13abde38d73d9aa1",
+      "recall": null,
+      "reference": "phase75",
+      "region_sha256": "d2de48d5eb100cf778d6122ad364f03e67bffa96f3b62ad4523a8183c3018dec",
+      "rule50_sha256": "d1066231c3d0aa4da00bacedacc58f6aa527d598a33d2d2dcb43c4312c894be8",
+      "schema": "phase9d1.extra.v1",
+      "thresholds_changed": false
+    },
+    "exclusions": {
+      "no_nearby_ice": 2,
+      "shore_distance": 6
+    },
+    "groups": {
+      "offshore": {
+        "blocks": 8,
+        "coastal": 0,
+        "from_8gd": 0,
+        "passes": 8,
+        "planned_km2": 1325.3368236323504,
+        "windows": 64
+      },
+      "winter": {
+        "blocks": 7,
+        "coastal": 6,
+        "from_8gd": 6,
+        "passes": 7,
+        "planned_km2": 529.3853171790457,
+        "windows": 26
+      },
+      "winter_centres": {
+        "blocks": 4,
+        "coastal": 2,
+        "from_8gd": 4,
+        "passes": 4,
+        "planned_km2": 82.51269757952687,
+        "windows": 4
+      }
+    },
+    "roster_sha256": "fb5df6c1c6708cee65623829951fefefa8096cf3b7350614bdee46211aeb97c6"
+  },
+  "plan_sha256": "8c309e971be3845f83901ed4b07ad66866dfae1e7bec5bf251f48954f0c9129a"
+}

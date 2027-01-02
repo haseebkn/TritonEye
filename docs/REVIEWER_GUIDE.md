@@ -5,6 +5,163 @@ Independent Newfoundland and Labrador maritime AI research project.
 dark-vessel detector.** No organizational endorsement or operational compliance
 is claimed. The NL study polygon is not an authoritative jurisdiction boundary.
 
+## Phase 9D.1 individual and grouped review
+
+Read the [protocol](PHASE9D1_REVIEW_PLAN.md) and
+[viewer guide and results](PHASE9D1_REVIEW.md). Verify the
+[workload evidence](evidence/phase9d1_review.json) with
+`python -m agents.phase9d1_review --verify`. Distinguish 46 distinct
+contexts from 87 visits in rank order. Both modes require a response
+at each of 115 markers. The viewer contains private radar imagery and
+must stay local. Browser simulations do not measure human performance.
+
+## Phase 9D.1 spatial groups and isolated returns
+
+Read the [plan](PHASE9D1_CLUSTERS_PLAN.md) and
+[results](PHASE9D1_CLUSTERS.md). Verify the [grouped evidence](evidence/phase9d1_clusters.json)
+with `python -m agents.phase9d1_clusters_run --verify`. Distinguish
+the 69 links needed to connect 13 groups from the 114 direct links.
+Check the endpoint counts before interpreting the paths. All 33 peaks
+isolated within the existing list had a nearby water priority detection
+in the wider reference list. Every detection and rank was retained.
+
+## Phase 9D.1 winter peak investigation
+
+Read the [diagnostic plan](PHASE9D1_WINTER_PLAN.md) and
+[results](PHASE9D1_WINTER.md). Check the [grouped evidence](evidence/phase9d1_winter.json)
+with `python -m agents.phase9d1_winter_run --verify`. Compare the same
+115 existing peaks against both water grid points and other priority
+peaks. Check how the differences change without the busiest pass.
+All 26 windows remain in the workload result. The single rule 50
+addition is separate.
+
+## Phase 9D.1 additional workload check
+
+Read the [protocol](PHASE9D1_EXTRA_PLAN.md) and [results](PHASE9D1_EXTRA.md).
+Check the [roster commitment](evidence/phase9d1_extra_freeze.json) with
+`python -m agents.phase9d1_extra_run --plan` and the
+[grouped evidence](evidence/phase9d1_extra.json) with
+`python -m agents.phase9d1_extra_run --verify`. The 90 new windows came
+from exposed passes. Keep the four earlier winter centres separate.
+Compare both all-water and smooth-water limits. Offshore cleared both.
+In winter, 115 of 116 peaks were already present before rule 50 added
+one. Do not infer false alarms from unlabelled peaks.
+
+## Phase 9D.1 frozen rule 50
+
+Start with the [freeze](PHASE9D1_RULE50_FREEZE.md) and
+[Phase 7 counts](PHASE9D1_RULE50.md). The comparison uses nine offshore
+sites on four passes. It provides no Labrador winter evidence. Check the
+[threshold receipt](evidence/phase9d1_rule50_freeze.json) with
+`python -m agents.phase9d1_rule50 --verify` and the
+[grouped results](evidence/phase9d1_rule50.json) with
+`python -m agents.phase9d1_rule50_run --verify`. The receipt binds the
+exact cutoff. A rounded value may change decisions.
+
+## Phase 9D.1 spatial structure
+
+Read the [plan](PHASE9D1_STRUCTURE_PLAN.md) and [results](PHASE9D1_STRUCTURE.md).
+Rule 50 is the candidate. Its cutoff comes from the NL windows alone, and
+its chance rates include selection among all 432 rules. The follow-up
+check was written after rule 50 was selected and committed before it ran.
+It shows where the workload claim is untested. Check both records with
+`python -m agents.phase9d1_structure_run --verify` and
+`python -m agents.phase9d1_structure_check --verify`. With the private
+cache, `--pixels` on the first also rebuilds every measurement.
+
+## Phase 9D.1 joint HV margin and support
+
+Read the [plan](PHASE9D1_JOINT_PLAN.md) and [results](PHASE9D1_JOINT.md).
+Joint row 0 preserves margin row 2. Row 43 gained two earlier matches on
+one pass and none in the extension. Compare rows 41 and 43 to isolate
+the effect of support. The bound covers monotone additions within the
+specified HH-only group. Check the [49 rows](evidence/phase9d1_joint.json)
+with `python -m agents.phase9d1_joint_run --verify`. Use `--local` to
+repeat from development rankings, cached NL annotations and shoreline.
+
+## Phase 9D.1 HH-only comparison
+
+Read the [comparison](PHASE9D1_HH.md) alongside its [plan](PHASE9D1_HH_PLAN.md).
+The extension has three missed matches and 38 unlabelled distant peaks.
+The earlier development data are reported separately. Repeated pairs
+share peaks and passes. Use `python -m agents.phase9d1_hh_run --verify`
+to check the [public evidence](evidence/phase9d1_hh.json), or `--local`
+to replay both sets of saved rankings without opening radar pixels.
+
+## Phase 9D.1 lost priority matches
+
+The [diagnosis](PHASE9D1_MISSES.md) separates the seven excluded
+priority matches from three forecasts with no raw peak. Start with
+the [plan](PHASE9D1_MISSES_PLAN.md) and check the [grouped evidence](evidence/phase9d1_misses.json)
+using `python -m agents.phase9d1_misses_run --verify`. The private
+`--local` replay checks the original roster and saved rankings without
+reading radar pixels. Peaks beyond 250 m describe possible review
+workload. They have no ground-truth labels.
+
+## Phase 9D.1 development extension
+
+The [extension report](PHASE9D1_EXTENSION.md) covers only the 16 passes
+assigned to development under the [recorded plan](PHASE9D1_EXTENSION_PLAN.md).
+For future sampling use the [updated allocation](evidence/phase9d1_extension_allocation.json).
+The historical freeze predates the split. All 16 are excluded from future
+independent tests, even if a pass supplied no forecast.
+
+Run `python -m agents.phase9d1_extension_run --verify` to check the public
+commitments, counts and decision flags. The private `--local` check
+replays calibration and counts from saved rankings without downloading
+measurements or rerunning the detector.
+
+## Phase 9D.1 pass consistency
+
+The [analysis](PHASE9D1_PASSES.md) follows a [plan](PHASE9D1_PASSES_PLAN.md)
+recorded first and tests no new thresholds. HV-only additions recovered
+matches on three passes. HH-only additions did so on one, the largest of
+seven. The development candidate is now margin row 2 at 27/32. The report
+also estimates how many passes a later test would need. Phase 7.5 remains
+the reference. All 69 reserve passes were sealed at that stage.
+
+Run `python -m agents.phase9d1_passes_run --verify` to reconcile the
+[aggregate results](evidence/phase9d1_passes.json) with the margin study
+and published 9B ranges. The private `--local` replay repeats every
+calculation from saved rankings.
+
+## Phase 9D.1 HV margin
+
+The [margin comparison](PHASE9D1_MARGIN.md) retained 29/32 small-vessel
+matches on reused data and 27/32 when rule selection excluded each pass
+in turn. Both the held-out retention and bootstrap lower bound missed the
+[development criteria](PHASE9D1_MARGIN_PLAN.md). Phase 7.5 remains the
+reference. The NL counts measure review workload. False alarms remain
+unmeasured.
+
+Run `python -m agents.phase9d1_margin_run --verify` to check the
+[aggregate results](evidence/phase9d1_margin.json). The private
+`--local` replay also checks the five starting lists against the original
+rankings and recomputes the comparison without reading radar measurements.
+
+## Phase 9D.1 spatial support and background variation
+
+The [second development comparison](PHASE9D1_SUPPORT.md) retained 24 of
+32 small-vessel priority matches at the original strict workload. Phase
+7.5 remains the reference. The 85% retention target and both uncertainty
+requirements were missed. No independent testing followed.
+
+Review the [plan](PHASE9D1_SUPPORT_PLAN.md) alongside the
+[129 aggregate rows](evidence/phase9d1_support.json). Run
+`python -m agents.phase9d1_support_run --verify` for the public checks.
+Use `--local` with the original private rankings and shoreline inputs
+to reproduce the full comparison without loading radar measurements.
+
+## Phase 9D.1 initial development comparison
+
+Read the [grid and selection criteria](PHASE9D1_PLAN.md) and
+[results](PHASE9D1.md). The comparison reuses 9B and 9D rankings.
+Only the strict baseline met the three density limits. It missed the
+small-vessel retention target. Run `python -m agents.phase9d1_run --verify`
+to check the [aggregate record](evidence/phase9d1_development.json).
+The private `--local` replay uses saved rankings and shoreline metadata.
+This comparison used no reserve passes.
+
 ## Phase 9D vessel-size retention
 
 Read the [results](PHASE9D_RESULTS.md) alongside the [protocol](PHASE9D.md)
@@ -13,7 +170,7 @@ the status at registration. The owner approved
 the [frozen digest](evidence/phase9d_preregistration.json) for Gate 2.
 All 372 registered ranges were retrieved after [PR #57](https://github.com/haseebkn/TritonEye/pull/57)
 merged. Keep all 11 contributing passes and their storage footprints out
-of future unseen samples. The 69 reserve orbits remain unopened.
+of future unseen samples. The original 69 reserve orbits were unopened at Gate 2.
 
 The [aggregate report](evidence/phase9d_results.json) separates the share
 of all forecasts with a match from the share of Phase 7.5 matches retained.

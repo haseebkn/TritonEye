@@ -135,12 +135,81 @@ scored all 88. Phase 9A retained 63 of 81 priority matches overall and 17
 of 32 for reported lengths of 5–24 m. Both groups met the [protocol's](PHASE9D.md)
 material-loss criteria. Keep Phase 7.5 as the reference.
 
-**Next experiment.** Investigate a selective single-band review rule using
-development data only. The dual-trigger requirement accounted for 14 of 15
-losses below 25 m. Preregister the proposed rule and test it once on fresh
-New England reserve passes and unseen NL candidate-density windows. Keep
-all 69 reserve orbits sealed until that study. Exclude prior 9B, 9C and
-opened 9D orbits and storage footprints. NL ice and coastal diagnostics
+**Phase 9D.1 development started on 30 December 2026.** The first
+[single-band comparison](PHASE9D1.md) reused 9B and 9D saved scores.
+All 99 additions missed the coastal limit. The strict baseline alone
+met the density criteria and retained 17 of 32 small-vessel matches.
+The [second comparison](PHASE9D1_SUPPORT.md) used the same saved data.
+Limiting local HV background variation improved retention to 24/32 at
+the same NL water candidate count. The 85% target and both lower limits
+were missed.
+
+The [HV margin comparison](PHASE9D1_MARGIN.md) retained 29/32 with nine
+NL water candidates. Leaving each pass out of selection gave 27/32,
+below 85%. The one-sided bootstrap lower bound was 68.4%, below 75%.
+Both extra HH-only matches depended on one pass. Further margin tuning
+within the five starting lists cannot improve full-sample retention.
+Keep Phase 7.5 as the reference and independent testing on hold.
+
+The [pass consistency analysis](PHASE9D1_PASSES.md) found that the HV-only
+addition recovered matches on three passes. Both HH-only gains came from
+the largest pass, and that path added nothing on the other six. Carry
+margin row 2, which retained 27/32, and hold the HH-only path. At its
+observed rate row 2 would pass the registered criteria less than half the
+time.
+
+The owner authorized [16 additional development passes](PHASE9D1_EXTENSION.md).
+The [new partition](evidence/phase9d1_extension_allocation.json) supersedes
+the original reserve count. Exclude all 16 passes from future independent
+testing, including passes with no eligible windows. The HV gains repeated,
+but row 2 retained 21/28 (75%) and row 20 added nothing. Keep Phase 7.5 as
+the reference.
+
+The [lost-match diagnosis](PHASE9D1_MISSES.md) found that five of
+seven failed only HH contrast. The two HV-triggered losses alone
+cannot close the three-match gap to 85%.
+
+The [HH-only comparison](PHASE9D1_HH.md) found that 37 of 38 distant
+peaks equalled or exceeded the weakest of the three cases on HH contrast.
+Seven equalled or exceeded at least one case on all five measurements.
+The [joint HV margin and support comparison](PHASE9D1_JOINT.md) found
+that none of the 17 rows within all NL workload limits recovered any
+extension match. The two earlier gains came from one pass. Even stepped
+boundaries increasing in margin, support and HH contrast cannot recover
+an extension match within these limits for the specified HH-only group.
+Keep the thresholds fixed.
+
+The [spatial structure study](PHASE9D1_STRUCTURE.md) found that signal
+concentration adds nothing within the NL limits and that smooth HH
+background does. Rule 50, chosen on the earlier sample, carried over to
+the extension and reached 24/28. The extension missed the held-out screen
+by one match. The opened NL windows cannot confirm the workload in smooth
+winter or offshore water.
+
+The [frozen rule 50 replay](PHASE9D1_RULE50.md) counted four additions
+on 117 opened Phase 7 windows. They were all offshore and represented
+only two connected groups. The winter windows covered Avalon and the
+Labrador windows covered summer.
+
+The [additional workload check](PHASE9D1_EXTRA.md) on 90 new windows
+from exposed passes cleared both offshore limits. Labrador winter had
+too little smooth water and exceeded the all-water limit. The
+[winter investigation](PHASE9D1_WINTER.md) found 76 of 115 existing
+peaks on one pass. The [spatial analysis](PHASE9D1_CLUSTERS.md) found
+13 groups and 33 isolated peaks within the existing list. Most bright
+cores separated even where their backgrounds connected. The
+[offline grouped review](PHASE9D1_REVIEW.md) preserves every detection
+and avoids 28 context switches in the original queue. The next check
+is a human comparison of time, skips and actual misses in individual
+and grouped modes. Keep rule 50 frozen
+and Phase 7.5 as the reference. The earlier retention requirement remains
+unmet and Phase 9D.2 stays closed.
+
+**Phase 9D.2 remains conditional.** If a rule meets the development
+criteria, preregister it for one test on fresh New England reserve
+passes and unseen NL candidate-density windows. Keep
+the remaining 40 April–September and 13 October–March passes sealed.
+Exclude all prior 9B, 9C, 9D and extension orbits and storage footprints. NL ice and coastal diagnostics
 (9E) and human-reader accuracy testing (9F) remain open.
 
 Still required before any regional accuracy claim, in order. None of this

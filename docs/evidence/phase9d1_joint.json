@@ -1,0 +1,2725 @@
+{
+  "report": {
+    "binding": {
+      "automatic_promotion": false,
+      "code_sha256_lf": {
+        "phase9d1_joint.py": "b2766bafc4cb7e1f5a80b05d2c57dcbbf247f236ccbe29c407fd696dbfb36e62",
+        "phase9d1_joint_run.py": "8cce1f69bc6560cce9af95a2e639df05722fd8434249018835325b22b76b1cf4"
+      },
+      "development_only": true,
+      "earlier_sha256": "dee7bf1aee6c4a6e1b74e63e7b67e1d5d0090c0d5b0c67ff9b4cd920e33faf42",
+      "extension_sha256": "ded909f364c7ff20c36221636df5b718050a76f9be91a6f2df467e8e19c5b09b",
+      "false_alarms_per_water_km2": null,
+      "hh_sha256": "4845e13fe67cbb29696db228c5bc612782d26e258595e16dbf78b07a1e0de27f",
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "margin_row": 2,
+      "margin_sha256": "9b575ba9b192937f500f42f1870e2593a4f84a6456b05aed19a5a4431ea39f72",
+      "measurements_opened": 0,
+      "nl_sha256": "c274058a70806758b7ac68bb0771540995d30c62441c84e04d70b33ffff336f2",
+      "plan_sha256_lf": "740389fca3938cd7d4c21b635fe4a6916e7a9142d0deeb3dc1adf692846ac863",
+      "precision": null,
+      "recall": null,
+      "reference": "phase75",
+      "schema": "phase9d1.joint.v1",
+      "thresholds_changed": false
+    },
+    "both_targets": [],
+    "ceilings": {
+      "margin_support": {
+        "all_extension_minimum": {
+          "added_distant": {
+            "earlier": 12,
+            "extension": 10
+          },
+          "added_water": {
+            "coastal": 2,
+            "ice_context": 52,
+            "offshore": 9
+          },
+          "gains": {
+            "earlier": 3,
+            "extension": 3
+          },
+          "upper_per_km2": {
+            "coastal": 0.11727616263380905,
+            "ice_context": 0.5842595467697129,
+            "offshore": 0.08616072952920915
+          },
+          "water": {
+            "coastal": 8,
+            "ice_context": 54,
+            "offshore": 9
+          },
+          "within_limits": false
+        },
+        "gain_pairs": [
+          [
+            0,
+            0
+          ]
+        ],
+        "subsets": 256
+      },
+      "margin_support_hh": {
+        "all_extension_minimum": {
+          "added_distant": {
+            "earlier": 12,
+            "extension": 10
+          },
+          "added_water": {
+            "coastal": 2,
+            "ice_context": 51,
+            "offshore": 8
+          },
+          "gains": {
+            "earlier": 3,
+            "extension": 3
+          },
+          "upper_per_km2": {
+            "coastal": 0.11727616263380905,
+            "ice_context": 0.5749653920961604,
+            "offshore": 0.07965117924596617
+          },
+          "water": {
+            "coastal": 8,
+            "ice_context": 53,
+            "offshore": 8
+          },
+          "within_limits": false
+        },
+        "gain_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "subsets": 256
+      }
+    },
+    "grid": [
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "baseline",
+        "index": 0,
+        "rule": {
+          "enabled": false,
+          "hh": null,
+          "margin": null,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 72,
+          "added_distant": 57,
+          "gain_passes": 3,
+          "gained": 4,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 16
+          },
+          "largest_gain": 2,
+          "overall": 78,
+          "under25": 31
+        },
+        "extension": {
+          "added": 50,
+          "added_distant": 38,
+          "gain_passes": 3,
+          "gained": 3,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 6
+          },
+          "largest_gain": 1,
+          "overall": 69,
+          "under25": 24
+        },
+        "family": "neither",
+        "index": 1,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": null,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.1732201851074354,
+          "ice_context": 1.5979468788249385,
+          "offshore": 0.3028310562756194
+        },
+        "water": {
+          "coastal": 14,
+          "ice_context": 167,
+          "offshore": 46
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 46,
+          "added_distant": 33,
+          "gain_passes": 3,
+          "gained": 4,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 16
+          },
+          "largest_gain": 2,
+          "overall": 78,
+          "under25": 31
+        },
+        "extension": {
+          "added": 33,
+          "added_distant": 24,
+          "gain_passes": 3,
+          "gained": 3,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 6
+          },
+          "largest_gain": 1,
+          "overall": 69,
+          "under25": 24
+        },
+        "family": "support",
+        "index": 2,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": null,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.15493704903265829,
+          "ice_context": 1.306710821916482,
+          "offshore": 0.15986923311406387
+        },
+        "water": {
+          "coastal": 12,
+          "ice_context": 134,
+          "offshore": 21
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 18,
+          "added_distant": 13,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "support",
+        "index": 3,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": null,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.13632165582589048,
+          "ice_context": 0.7042076086053926,
+          "offshore": 0.08616072952920915
+        },
+        "water": {
+          "coastal": 10,
+          "ice_context": 67,
+          "offshore": 9
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 1,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 7,
+          "added_distant": 4,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "support",
+        "index": 4,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": null,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.36699066193347735,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 31,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 49,
+          "added_distant": 36,
+          "gain_passes": 3,
+          "gained": 4,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 16
+          },
+          "largest_gain": 2,
+          "overall": 78,
+          "under25": 31
+        },
+        "extension": {
+          "added": 40,
+          "added_distant": 29,
+          "gain_passes": 3,
+          "gained": 3,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 6
+          },
+          "largest_gain": 1,
+          "overall": 69,
+          "under25": 24
+        },
+        "family": "margin",
+        "index": 5,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -6,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.13632165582589048,
+          "ice_context": 1.2445792354804361,
+          "offshore": 0.2466111055357126
+        },
+        "water": {
+          "coastal": 10,
+          "ice_context": 127,
+          "offshore": 36
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 35,
+          "added_distant": 24,
+          "gain_passes": 3,
+          "gained": 4,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 16
+          },
+          "largest_gain": 2,
+          "overall": 78,
+          "under25": 31
+        },
+        "extension": {
+          "added": 29,
+          "added_distant": 20,
+          "gain_passes": 3,
+          "gained": 3,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 6
+          },
+          "largest_gain": 1,
+          "overall": 69,
+          "under25": 24
+        },
+        "family": "both",
+        "index": 6,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -6,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.12686064192109123,
+          "ice_context": 1.0662069612078486,
+          "offshore": 0.14197010185646042
+        },
+        "water": {
+          "coastal": 9,
+          "ice_context": 107,
+          "offshore": 18
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 17,
+          "added_distant": 13,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 13,
+          "added_distant": 9,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 7,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -6,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.6674597599409087,
+          "offshore": 0.08616072952920915
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 63,
+          "offshore": 9
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 1,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 7,
+          "added_distant": 4,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 8,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -6,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.35732498598527845,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 30,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 12,
+          "added_distant": 8,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "margin",
+        "index": 9,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -3,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.3183963581399631,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 26,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 12,
+          "added_distant": 8,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "both",
+        "index": 10,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -3,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.3183963581399631,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 26,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 11,
+          "added_distant": 8,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 11,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -3,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.30859040259320153,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 25,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 1,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 6,
+          "added_distant": 3,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 12,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": -3,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.24898424630733615,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 19,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "margin",
+        "index": 13,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": 0,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 14,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": 0,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 15,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": 0,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 16,
+        "rule": {
+          "enabled": true,
+          "hh": null,
+          "margin": 0,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 67,
+          "added_distant": 54,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 47,
+          "added_distant": 36,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "neither",
+        "index": 17,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": null,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.1732201851074354,
+          "ice_context": 1.4746994614609252,
+          "offshore": 0.23524197971804373
+        },
+        "water": {
+          "coastal": 14,
+          "ice_context": 153,
+          "offshore": 34
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 44,
+          "added_distant": 32,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 31,
+          "added_distant": 23,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "support",
+        "index": 18,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": null,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.15493704903265829,
+          "ice_context": 1.2001104903544941,
+          "offshore": 0.10522955720230567
+        },
+        "water": {
+          "coastal": 12,
+          "ice_context": 122,
+          "offshore": 12
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 18,
+          "added_distant": 13,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "support",
+        "index": 19,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": null,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.13632165582589048,
+          "ice_context": 0.6582520960146354,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 10,
+          "ice_context": 62,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 1,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 7,
+          "added_distant": 4,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "support",
+        "index": 20,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": null,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.3476340569671549,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 29,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 46,
+          "added_distant": 35,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 39,
+          "added_distant": 29,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "margin",
+        "index": 21,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -6,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.13632165582589048,
+          "ice_context": 1.1733914557259124,
+          "offshore": 0.19502367171822751
+        },
+        "water": {
+          "coastal": 10,
+          "ice_context": 119,
+          "offshore": 27
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 33,
+          "added_distant": 23,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 28,
+          "added_distant": 20,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "both",
+        "index": 22,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -6,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.12686064192109123,
+          "ice_context": 0.9944468049543689,
+          "offshore": 0.09258642506234811
+        },
+        "water": {
+          "coastal": 9,
+          "ice_context": 99,
+          "offshore": 10
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 17,
+          "added_distant": 13,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 13,
+          "added_distant": 9,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 23,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -6,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.6213325280200125,
+          "offshore": 0.059444194466431705
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 58,
+          "offshore": 5
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 1,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 7,
+          "added_distant": 4,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 24,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -6,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.33791659310899663,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 28,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 12,
+          "added_distant": 8,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "margin",
+        "index": 25,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -3,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.29875150699900954,
+          "offshore": 0.04508093416176829
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 24,
+          "offshore": 3
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 12,
+          "added_distant": 8,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 18,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 68,
+          "under25": 23
+        },
+        "family": "both",
+        "index": 26,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -3,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.29875150699900954,
+          "offshore": 0.04508093416176829
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 24,
+          "offshore": 3
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 14,
+          "added_distant": 10,
+          "gain_passes": 2,
+          "gained": 3,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 15
+          },
+          "largest_gain": 2,
+          "overall": 77,
+          "under25": 30
+        },
+        "extension": {
+          "added": 11,
+          "added_distant": 8,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 27,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -3,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.28887765850199765,
+          "offshore": 0.04508093416176829
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 23,
+          "offshore": 3
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 2,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 1,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 6,
+          "added_distant": 3,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 5
+          },
+          "largest_gain": 1,
+          "overall": 67,
+          "under25": 22
+        },
+        "family": "both",
+        "index": 28,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": -3,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.22875605159212226,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 17,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "margin",
+        "index": 29,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": 0,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 30,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": 0,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 31,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": 0,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 1,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 32,
+        "rule": {
+          "enabled": true,
+          "hh": 6,
+          "margin": 0,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 23,
+          "added_distant": 16,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 8,
+          "added_distant": 6,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "neither",
+        "index": 33,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": null,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.2789666304246098,
+          "offshore": 0.029186135253751407
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 22,
+          "offshore": 1
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 20,
+          "added_distant": 13,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "support",
+        "index": 34,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": null,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.25902285339238,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 20,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 10,
+          "added_distant": 7,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "support",
+        "index": 35,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": null,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.15579748849215183,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 10,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 13
+          },
+          "largest_gain": 1,
+          "overall": 75,
+          "under25": 28
+        },
+        "extension": {
+          "added": 2,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "support",
+        "index": 36,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": null,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.10002822980877119,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 5,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 16,
+          "added_distant": 11,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 7,
+          "added_distant": 5,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "margin",
+        "index": 37,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -6,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.25902285339238,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 20,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 15,
+          "added_distant": 10,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 6,
+          "added_distant": 4,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 38,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -6,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.11727616263380905,
+          "ice_context": 0.23889663409421805,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 8,
+          "ice_context": 18,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 9,
+          "added_distant": 7,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 39,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -6,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.10754645030802787,
+          "ice_context": 0.15579748849215183,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 7,
+          "ice_context": 10,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 13
+          },
+          "largest_gain": 1,
+          "overall": 75,
+          "under25": 28
+        },
+        "extension": {
+          "added": 2,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 40,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -6,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.10002822980877119,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 5,
+          "offshore": 0
+        },
+        "within_limits": false
+      },
+      {
+        "earlier": {
+          "added": 8,
+          "added_distant": 6,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "margin",
+        "index": 41,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -3,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.08815193714451573,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 4,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 8,
+          "added_distant": 6,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 42,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -3,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.08815193714451573,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 4,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 8,
+          "added_distant": 6,
+          "gain_passes": 1,
+          "gained": 2,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 14
+          },
+          "largest_gain": 2,
+          "overall": 76,
+          "under25": 29
+        },
+        "extension": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 43,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -3,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.0758588131743276,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 3,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 4,
+          "added_distant": 3,
+          "gain_passes": 1,
+          "gained": 1,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 13
+          },
+          "largest_gain": 1,
+          "overall": 75,
+          "under25": 28
+        },
+        "extension": {
+          "added": 2,
+          "added_distant": 1,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 44,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": -3,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.0758588131743276,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 3,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "margin",
+        "index": 45,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": 0,
+          "support": 0
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 46,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": 0,
+          "support": 1
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 47,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": 0,
+          "support": 3
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      },
+      {
+        "earlier": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 15,
+            "25to49": 23,
+            "50plus": 24,
+            "5to14": 12
+          },
+          "largest_gain": 0,
+          "overall": 74,
+          "under25": 27
+        },
+        "extension": {
+          "added": 0,
+          "added_distant": 0,
+          "gain_passes": 0,
+          "gained": 0,
+          "hits": {
+            "15to24": 17,
+            "25to49": 22,
+            "50plus": 23,
+            "5to14": 4
+          },
+          "largest_gain": 0,
+          "overall": 66,
+          "under25": 21
+        },
+        "family": "both",
+        "index": 48,
+        "rule": {
+          "enabled": true,
+          "hh": 8,
+          "margin": 0,
+          "support": 5
+        },
+        "upper_per_km2": {
+          "coastal": 0.09764246659393708,
+          "ice_context": 0.06296815856911839,
+          "offshore": 0.019761753755560052
+        },
+        "water": {
+          "coastal": 6,
+          "ice_context": 2,
+          "offshore": 0
+        },
+        "within_limits": true
+      }
+    ],
+    "headroom": {
+      "coastal": 0,
+      "ice_context": 2,
+      "offshore": 11
+    },
+    "priority": {
+      "earlier": {
+        "15to24": 16,
+        "25to49": 25,
+        "50plus": 24,
+        "5to14": 16
+      },
+      "extension": {
+        "15to24": 20,
+        "25to49": 22,
+        "50plus": 23,
+        "5to14": 8
+      }
+    },
+    "selection": {
+      "earlier": {
+        "best": {
+          "all": 43,
+          "both": 43,
+          "margin": 41,
+          "neither": 0,
+          "support": 0
+        },
+        "full": {
+          "bootstrap_95": [
+            0.6470588235294118,
+            1.0
+          ],
+          "bootstrap_lower_95": 0.6842105263157895,
+          "denominator": 32,
+          "hits": 29,
+          "leave_one_pass_out": [
+            0.7857142857142857,
+            0.9642857142857143
+          ],
+          "naive_independent_lower_95": 0.7751838914107743,
+          "passes": 7,
+          "rate": 0.90625,
+          "unavailable_reason": null
+        },
+        "held_hits": 27,
+        "screens": {
+          "bootstrap": false,
+          "deletion": true,
+          "point": true,
+          "repetition": false,
+          "reselection": false
+        }
+      },
+      "extension": {
+        "best": {
+          "all": 0,
+          "both": 0,
+          "margin": 0,
+          "neither": 0,
+          "support": 0
+        },
+        "full": {
+          "bootstrap_95": [
+            0.631578947368421,
+            0.9
+          ],
+          "bootstrap_lower_95": 0.6486486486486487,
+          "denominator": 28,
+          "hits": 21,
+          "leave_one_pass_out": [
+            0.7272727272727273,
+            0.8181818181818182
+          ],
+          "naive_independent_lower_95": 0.5812722595884942,
+          "passes": 8,
+          "rate": 0.75,
+          "unavailable_reason": null
+        },
+        "held_hits": 21,
+        "screens": {
+          "bootstrap": false,
+          "deletion": false,
+          "point": false,
+          "repetition": false,
+          "reselection": false
+        }
+      }
+    },
+    "transfer": {
+      "added": 4,
+      "added_distant": 3,
+      "gain_passes": 0,
+      "gained": 0,
+      "hits": {
+        "15to24": 17,
+        "25to49": 22,
+        "50plus": 23,
+        "5to14": 4
+      },
+      "index": 43,
+      "largest_gain": 0,
+      "overall": 66,
+      "under25": 21
+    },
+    "water_km2": {
+      "coastal": 140.71531515430286,
+      "ice_context": 123.12486515379798,
+      "offshore": 207.18528390073357
+    }
+  },
+  "report_sha256": "70cc8c7502f965879713ab135faf4db33aca54161a1e725e0adb372cabb2c717"
+}

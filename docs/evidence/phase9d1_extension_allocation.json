@@ -1,0 +1,15 @@
+{
+  "development_orbits": 16,
+  "development_sha256": "b8ba560587e45bb384c3b8d6f032e6d3976805ce69924f02bbe45abd7c83869b",
+  "independent_test_opened": false,
+  "original_plan_sha256": "d1b1e257b28efee5ba31833e338d122937657cf977097c5724fa2dc667da9df3",
+  "original_reserve_sha256": "ff11327353ea7a17b1212e5d6500f27cd34f19b4033b31872ab07ddf0dfd8e44",
+  "partition_sha256": "29bae133926caa1aefca686c7b9217d3ca6d3fa6ed2759e8f04f5b31c792f79f",
+  "protocol_sha256_lf": "95d6d4dc1231e752bed0799ec68e21d892214d65af96dbe1e2e47f8f7fd0c075",
+  "replacements_allowed": false,
+  "schema": "phase9d1.extension.allocation.v1",
+  "sealed_apr_sep": 40,
+  "sealed_oct_mar": 13,
+  "unopened_reserve_orbits": 53,
+  "unopened_reserve_sha256": "fd3bf9929ed95ff5e8800fe258c682249f3eb1be8f59bda1fb7ade3b11aea36f"
+}

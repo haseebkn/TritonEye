@@ -1,0 +1,192 @@
+{
+  "report": {
+    "binding": {
+      "automatic_promotion": false,
+      "code_sha256_lf": {
+        "phase9d1_misses.py": "d57db777ff95f04e076af43ef279d73945e5cffe82da9a9f31228821e2387776",
+        "phase9d1_misses_run.py": "dc57727c4c222f4820bf957b4bf14e72a0d7f980723f6792c9c0060831341188"
+      },
+      "development_only": true,
+      "extension_report_sha256": "ded909f364c7ff20c36221636df5b718050a76f9be91a6f2df467e8e19c5b09b",
+      "false_alarms_per_water_km2": null,
+      "gate_m": 100,
+      "independent_testing": false,
+      "labels_admitted": 0,
+      "margin_row": 2,
+      "measurements_opened": 0,
+      "plan_sha256_lf": "386118caf2000afea0bca3228f856e537170b8c0ad25baaa0c354f85b5a6cdf5",
+      "precision": null,
+      "recall": null,
+      "reference": "phase75",
+      "schema": "phase9d1.misses.v1"
+    },
+    "by_size_bin": {
+      "15to24": {
+        "deferred_only": 0,
+        "diagnostic_hh_failures": {
+          "hh+hv+support": 1,
+          "hv+support+margin": 1
+        },
+        "failed_gates": {
+          "hh": 2,
+          "hv": 1
+        },
+        "forecasts": 20,
+        "lost": {
+          "largest_pass": 2,
+          "matches": 3,
+          "median_background_db": -26.15,
+          "multiple_peaks": 0,
+          "passes": 2,
+          "priority_within_50m": 3,
+          "row2_by_radius_m": {
+            "100": 0,
+            "150": 0,
+            "250": 0,
+            "50": 0
+          }
+        },
+        "lost_peaks": 3,
+        "no_raw": 0,
+        "one_gate_forecasts": 3,
+        "patterns": {
+          "hh_only/hh": 1,
+          "hh_only/hv": 1,
+          "supported_hv/hh": 1
+        },
+        "retained": {
+          "largest_pass": 5,
+          "matches": 17,
+          "median_background_db": -29.49,
+          "multiple_peaks": 3,
+          "passes": 7,
+          "priority_within_50m": 17,
+          "row2_by_radius_m": {
+            "100": 17,
+            "150": 17,
+            "250": 17,
+            "50": 15
+          }
+        }
+      },
+      "5to14": {
+        "deferred_only": 0,
+        "diagnostic_hh_failures": {
+          "hh": 1,
+          "hh+support+margin": 1
+        },
+        "failed_gates": {
+          "hh": 4,
+          "hv": 1,
+          "margin": 1
+        },
+        "forecasts": 11,
+        "lost": {
+          "largest_pass": 1,
+          "matches": 4,
+          "median_background_db": -29.13,
+          "multiple_peaks": 0,
+          "passes": 4,
+          "priority_within_50m": 4,
+          "row2_by_radius_m": {
+            "100": 0,
+            "150": 0,
+            "250": 0,
+            "50": 0
+          }
+        },
+        "lost_peaks": 4,
+        "no_raw": 3,
+        "one_gate_forecasts": 3,
+        "patterns": {
+          "dual/hh": 1,
+          "hh_only/hh": 2,
+          "supported_hv/hh+hv+margin": 1
+        },
+        "retained": {
+          "largest_pass": 1,
+          "matches": 4,
+          "median_background_db": -29.49,
+          "multiple_peaks": 2,
+          "passes": 4,
+          "priority_within_50m": 4,
+          "row2_by_radius_m": {
+            "100": 4,
+            "150": 4,
+            "250": 4,
+            "50": 3
+          }
+        }
+      }
+    },
+    "under25": {
+      "deferred_only": 0,
+      "diagnostic_hh_failures": {
+        "hh": 1,
+        "hh+hv+support": 1,
+        "hh+support+margin": 1,
+        "hv+support+margin": 1
+      },
+      "failed_gates": {
+        "hh": 6,
+        "hv": 2,
+        "margin": 1
+      },
+      "forecasts": 31,
+      "lost": {
+        "largest_pass": 3,
+        "matches": 7,
+        "median_background_db": -27.39,
+        "multiple_peaks": 0,
+        "passes": 4,
+        "priority_within_50m": 7,
+        "row2_by_radius_m": {
+          "100": 0,
+          "150": 0,
+          "250": 0,
+          "50": 0
+        }
+      },
+      "lost_peaks": 7,
+      "no_raw": 3,
+      "one_gate_forecasts": 6,
+      "patterns": {
+        "dual/hh": 1,
+        "hh_only/hh": 3,
+        "hh_only/hv": 1,
+        "supported_hv/hh": 1,
+        "supported_hv/hh+hv+margin": 1
+      },
+      "retained": {
+        "largest_pass": 5,
+        "matches": 21,
+        "median_background_db": -29.49,
+        "multiple_peaks": 5,
+        "passes": 8,
+        "priority_within_50m": 21,
+        "row2_by_radius_m": {
+          "100": 21,
+          "150": 21,
+          "250": 21,
+          "50": 18
+        }
+      }
+    },
+    "workload": {
+      "excluded_by_row2": 261,
+      "passes": 8,
+      "patterns": {
+        "dual/hh": 13,
+        "hh_only/hh": 38,
+        "hh_only/hv": 1,
+        "supported_hv/hh": 0,
+        "supported_hv/hh+hv+margin": 140
+      },
+      "priority_peaks": 305,
+      "same_pattern": 192,
+      "windows": 31
+    },
+    "worksheet_sha256": "a79104a36af1159f5532d705609752079446236ade8d6b069511b174c95f28ec"
+  },
+  "report_sha256": "b545ee8434c20b10c2d854cdd4993cf44a2eee97bb03e5fe787a74dfd1fc181b"
+}
