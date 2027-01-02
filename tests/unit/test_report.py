@@ -280,5 +280,12 @@ def test_demo_counts_only_appear_on_simulated_reports() -> None:
     detections = collection(feature("a"), feature("b"))
     message = "1 of 2 simulated targets matched"
     assert message in build_html_report(payload, detections)
+    stale = {**detections, "detections_digest": "0" * 64}
+    rejected = build_html_report(payload, detections, stale)
+    assert "AIS associations withheld" in rejected
+    assert "SYNTHETIC DEMONSTRATION" in rejected
+    assert "synthetic_demo" not in rejected
+    assert message not in rejected
+
     payload["mode"] = "production"
     assert message not in build_html_report(payload, detections)

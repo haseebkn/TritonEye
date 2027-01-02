@@ -390,7 +390,7 @@ def _render(payload: dict[str, Any], data: dict[str, Any]) -> str:
         or data["ais_coverage"] in {"mock", "synthetic"}
         else ""
     )
-    demo = (payload.get("correlation_summary") or {}).get("synthetic_demo")
+    demo = (provenance["correlation_summary"] or {}).get("synthetic_demo")
     if (
         payload.get("mode") == model.get("detector") == data["ais_coverage"] == "mock"
         and isinstance(demo, dict)
